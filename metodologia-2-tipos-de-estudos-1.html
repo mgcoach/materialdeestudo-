@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodologia Científica 2 &middot; Tipos de estudos I | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Metodologia Científica · Aula 2 — Tipos de estudos I | MG COACH">
+    <meta property="og:description" content="Como classificar uma pesquisa (natureza, abordagem, objetivos e procedimentos), descritiva x experimental, estudos transversais e longitudinais, prospectivo x retrospectivo — com classificador interativo, árvore de decisão, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/metodologia-2-tipos-de-estudos-1.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Metodologia Científica · Aula 2 — Tipos de estudos I">
+    <meta name="twitter:description" content="Como classificar uma pesquisa, descritiva x experimental, transversal x longitudinal, prospectivo x retrospectivo — com classificador interativo, árvore de decisão, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes desta aula (escopo .mc-) ===== */
+.mc-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.mc-card{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:16px 16px 14px;position:relative;overflow:hidden}
+.mc-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,#ff6b1a)}
+.mc-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#ff6b1a) 14%,transparent);margin-bottom:10px}
+.mc-card .ic svg{width:26px;height:26px}
+.mc-card b.t{font:700 17px Poppins,Inter,sans-serif;display:block;margin-bottom:4px}
+.mc-card p{font-size:14.5px;line-height:1.55;color:var(--text-dim);margin:0}
+.mc-card .q{font-size:12.5px;font-weight:700;color:var(--c,#ff6b1a);margin-top:10px;display:block}
+@media (max-width:700px){.mc-trio{grid-template-columns:1fr}}
+
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.mc-svg{width:100%;height:auto;display:block}
+.mc-svg text{font-family:Inter,sans-serif;font-size:16px;font-weight:600;fill:var(--text)}
+.mc-svg .sm{font-size:13.5px;font-weight:500;fill:var(--text-dim)}
+.mc-svg .big{font:800 20px Poppins,Inter,sans-serif}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2)}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+
+/* academias */
+.gyms{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:12px 0;min-height:60px}
+.gym{border:1px solid var(--line);border-radius:12px;padding:8px 9px;font-size:12.5px;line-height:1.3;background:var(--bg-card-2);animation:pop .35s ease}
+.gym b{display:block;font-size:13px}
+.gym .st{font-weight:700;color:#16a34a}
+.gym.bad{border:2px solid #e11d48;background:rgba(225,29,72,.08)}
+.gym.bad .st{color:#e11d48}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.conds{display:grid;gap:6px;margin-top:8px}
+.cond{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--bg-card-2)}
+.cond i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--line);color:var(--text-faint)}
+.cond.on i{background:#16a34a;color:#fff}
+.cond.fail i{background:#e11d48;color:#fff}
+.meter{height:12px;border-radius:999px;background:var(--bg-card-2);overflow:hidden;margin:6px 0 2px;border:1px solid var(--line)}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb37f,#ff6b1a);transition:width .4s}
+.meter.broken span{background:#e11d48}
+
+/* setas indução x dedução */
+.updown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.ud{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--bg-card)}
+.ud h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:6px}
+.ud.ind h4{color:#2563eb}.ud.ded h4{color:#ea580c}
+.ud p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px}
+@media (max-width:700px){.updown{grid-template-columns:1fr}}
+
+/* matriz validade x verdade */
+.mtx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:18px 0;font-size:14px}
+.mtx div{border-radius:12px;padding:10px 12px;background:var(--bg-card-2);line-height:1.45}
+.mtx .h{background:transparent;font-weight:800;font-family:Poppins,Inter,sans-serif;font-size:13px;color:var(--text-dim);display:flex;align-items:flex-end}
+.mtx .rh{background:transparent;font-weight:800;font-family:Poppins,Inter,sans-serif;font-size:13px;color:var(--text-dim);display:flex;align-items:center}
+.mtx .g{background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.35)}
+.mtx .o{background:var(--orange-dim);border:1px solid var(--orange-line)}
+.mtx .r{background:rgba(225,29,72,.07);border:1px solid rgba(225,29,72,.3)}
+.mtx b{display:block;font-family:Poppins,Inter,sans-serif}
+
+/* popper */
+.swans{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.swans i{width:16px;height:16px;border-radius:50%;display:inline-block;background:#fff;border:2px solid #a1a1aa}
+.swans i.bk{width:26px;height:26px;background:#111;border:3px solid #e11d48;box-shadow:0 0 0 5px rgba(225,29,72,.18)}
+.swans i.fd{opacity:.35}
+.swans em{font-style:normal;font-weight:800;color:var(--text-faint);font-size:14px;align-self:center}
+.asym{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.asym>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card)}
+.asym>div>b{font:800 16px Poppins,Inter,sans-serif;display:block;margin-bottom:4px}
+@media (max-width:640px){.asym{grid-template-columns:1fr}}
+
+/* pseudociência */
+.rfp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.rfp div{border-radius:16px;padding:14px;background:var(--bg-card);border:1px solid var(--line);text-align:center}
+.rfp .L{font:800 40px Poppins,Inter,sans-serif;color:var(--orange);line-height:1}
+.rfp b{display:block;font-family:Poppins,Inter,sans-serif;margin:6px 0 2px}
+.rfp p{font-size:13.5px;color:var(--text-dim);margin:0;line-height:1.45}
+.rfp em{display:block;font-style:normal;font-weight:700;font-size:13px;margin-top:8px;color:var(--text)}
+@media (max-width:640px){.rfp{grid-template-columns:1fr}}
+
+/* falácias */
+.fals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.fal{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:var(--bg-card)}
+.fal b{font:700 15.5px Poppins,Inter,sans-serif;display:block}
+.fal .d{font-size:13.5px;color:var(--text-dim);margin:2px 0 8px;line-height:1.45}
+.fal .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.fal .ex::before{content:"No feed: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.fals{grid-template-columns:1fr}}
+.post{border:1px solid var(--line);border-radius:16px;margin:12px 0;background:var(--bg-card);overflow:hidden}
+.post .ph{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.post .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff6b1a,#fbbf24);flex:none}
+.post .pt{padding:12px 12px 4px;font-size:15.5px;line-height:1.5}
+.post .seg{padding:6px 12px 10px}
+.post .ex{display:none;font-size:14px;margin:0 12px 12px;color:var(--text-dim)}
+.post.done .ex{display:block}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:150px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qz .seg button{display:inline-flex;width:auto;margin:0;min-height:40px}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+.lede-mini{font-size:15px;color:var(--text-dim)}
+@media (max-width:520px){.sim{padding:12px 10px}.mtx{font-size:13px;grid-template-columns:62px 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}.gym{animation:none}}
+
+/* ===== componentes da aula 2 ===== */
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.axis{border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.axis .n{font:800 13px Poppins,Inter,sans-serif;color:var(--c);letter-spacing:.5px}
+.axis b.t{display:block;font:800 17px Poppins,Inter,sans-serif;margin:2px 0 8px}
+.axis .opt{display:block;font-size:13.5px;font-weight:600;border-radius:10px;padding:7px 9px;margin:5px 0;background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.axis .q{display:block;font-size:12.5px;color:var(--text-faint);margin-top:8px;line-height:1.4}
+@media (max-width:760px){.axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.axes{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"Exemplo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .lvl{display:flex;gap:3px;margin:6px 0 8px}.trio3 .lvl i{height:6px;flex:1;border-radius:4px;background:var(--line)}.trio3 .lvl i.on{background:var(--c)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+/* classificador */
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.pick button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:12px;padding:8px 12px;min-height:38px;cursor:pointer}
+.pick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.case{background:var(--bg-card-2);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55;margin-bottom:10px}
+.case b{font-family:Poppins,Inter,sans-serif}
+.axrow{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.axrow>span{font-weight:700;font-size:14px}
+.axrow .seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.axrow .seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.axrow .why{grid-column:2;font-size:13.5px;color:var(--text-dim);display:none}
+.axrow.done .why{display:block}
+@media (max-width:560px){.axrow{grid-template-columns:1fr}.axrow .why{grid-column:1}}
+
+/* árvore */
+.tree-step{background:var(--bg-card-2);border-radius:14px;padding:12px 14px;margin:8px 0;animation:pop .3s ease}
+.tree-step p{margin:0 0 8px;font-weight:700}
+.tree-path{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tree-path span{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--orange-dim);color:var(--orange-soft);border:1px solid var(--orange-line)}
+.tree-res{border-radius:14px;padding:14px;margin-top:8px;animation:pop .3s ease;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.tree-res b.t{display:block;font:800 19px Poppins,Inter,sans-serif;color:var(--c);margin-bottom:4px}
+.tree-res p{margin:0;font-size:14.5px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+/* prós e contras */
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.pc>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card)}
+.pc h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:8px}
+.pc ul{list-style:none;margin:0;padding:0}
+.pc li{position:relative;padding-left:24px;margin:7px 0;font-size:14.5px;line-height:1.45}
+.pc li::before{position:absolute;left:0;top:0;font-weight:800}
+.pc li.p::before{content:"+";color:#16a34a;font-size:17px}
+.pc li.m::before{content:"−";color:#e11d48;font-size:17px}
+.pc li.m{color:#be123c}
+[data-theme]:not([data-theme="light"]) .pc li.m{color:#fb7185}
+@media (max-width:640px){.pc{grid-template-columns:1fr}}
+
+/* tabela comparativa com destaque */
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td.win{background:rgba(22,163,74,.09)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da aula</a>
+    <a href="#contexto">Contexto</a>
+    <a href="#natureza">Natureza</a>
+    <a href="#abordagem">Abordagem</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#procedimentos">Procedimentos</a>
+    <a href="#classificador">Classificador</a>
+    <a href="#desc-exp">Descritiva x experimental</a>
+    <a href="#arvore">Árvore de decisão</a>
+    <a href="#transversal">Transversal</a>
+    <a href="#longitudinal">Longitudinal</a>
+    <a href="#pro-retro">Prospectivo x retrospectivo</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#treino">Que estudo é esse?</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">METODOLOGIA CIENTÍFICA &middot; CBMF &nbsp;·&nbsp; <b>AULA 2</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Metodologia Científica &middot; CBMF &middot; Aula 2</div>
+  <h1>Tipos de estudos <span class="em">parte I</span></h1>
+  <p class="lede">Todo artigo começa dizendo <b>que tipo de estudo ele é</b>, e essa etiqueta já diz o quanto você pode confiar nas conclusões. Aqui você aprende a <b>classificar uma pesquisa em 4 eixos</b>, separar <b>descritiva de experimental</b> e não confundir mais <b>transversal, longitudinal, prospectivo e retrospectivo</b>. Com classificador interativo, árvore de decisão, <b>24 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA AULA</span>
+  <h2>Uma pesquisa, <span class="accent">quatro etiquetas</span></h2>
+  <p class="sec-sub">Cada eixo responde a uma pergunta diferente. Toda pesquisa recebe uma etiqueta em cada um.</p>
+
+  <div class="axes">
+    <div class="axis" style="--c:#9333ea"><span class="n">EIXO 1</span><b class="t">Natureza</b><span class="opt">Básica</span><span class="opt">Aplicada</span><span class="q">Para que serve o conhecimento?</span></div>
+    <div class="axis" style="--c:#2563eb"><span class="n">EIXO 2</span><b class="t">Abordagem</b><span class="opt">Qualitativa</span><span class="opt">Quantitativa</span><span class="q">Que tipo de dado ela produz?</span></div>
+    <div class="axis" style="--c:#ea580c"><span class="n">EIXO 3</span><b class="t">Objetivos</b><span class="opt">Exploratória</span><span class="opt">Descritiva</span><span class="opt">Experimental</span><span class="q">Até onde ela quer chegar?</span></div>
+    <div class="axis" style="--c:#16a34a"><span class="n">EIXO 4</span><b class="t">Procedimentos</b><span class="opt">Teórica</span><span class="opt">Empírica</span><span class="q">De onde vêm os dados?</span></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · os eixos não competem</span>
+    <p>O erro mais comum é achar que "quantitativa" e "experimental" são opções da mesma lista. Não são: estão em eixos diferentes. Um estudo que compara dois volumes de treino e mede hipertrofia por ultrassom é, ao mesmo tempo, <b>aplicado</b> (natureza), <b>quantitativo</b> (abordagem), <b>experimental</b> (objetivo) e <b>empírico</b> (procedimento). Quatro etiquetas, uma pesquisa.</p>
+  </div>
+</section>
+
+<!-- 02 CONTEXTO -->
+<section id="contexto">
+  <span class="sec-num">02 &mdash; CONTEXTO</span>
+  <h2>O tipo de estudo <span class="accent">depende da área</span></h2>
+  <p class="sec-sub">E na musculação, dois tipos dominam.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Os tipos de estudo geralmente estão relacionados à <b>área de interesse</b>. No <b>treinamento de força (musculação)</b>, predominam as pesquisas <b>descritivas ex post facto</b> e as <b>experimentais / quase experimentais</b>.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o que é "ex post facto"</span>
+    <p>Do latim, "<b>a partir do fato passado</b>". O pesquisador estuda algo que <b>já aconteceu</b> e que ele não controlou. Exemplo: comparar a força de quem já treina há 5 anos com a de quem nunca treinou. Ele não mandou ninguém treinar; só mede o resultado de uma história que já existe. Por isso é descritiva: <b>observa sem manipular</b>.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">O que isso muda na prática</span>
+    <p>Quando você ler um artigo de musculação, a primeira pergunta é: <b>"os pesquisadores aplicaram o treino, ou só compararam pessoas que já treinavam de um jeito ou de outro?"</b> No primeiro caso, é experimental (ou quase). No segundo, é descritivo ex post facto, e a conclusão sobre causa fica bem mais fraca.</p>
+  </div>
+</section>
+
+<!-- 03 NATUREZA -->
+<section id="natureza">
+  <span class="sec-num">03 &mdash; EIXO 1 · NATUREZA</span>
+  <h2>Básica ou <span class="accent">aplicada</span>?</h2>
+  <p class="sec-sub">A pergunta é: para que esse conhecimento vai servir?</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <ul class="clean">
+      <li><b>Natureza básica:</b> objetiva gerar conhecimentos novos úteis para o avanço da ciência, <b>sem aplicação prática prevista</b>.</li>
+      <li><b>Natureza aplicada:</b> objetiva gerar conhecimentos para <b>aplicação prática</b>, dirigidos à <b>solução de problemas específicos</b>.</li>
+    </ul>
+  </div>
+
+  <div class="duo">
+    <div style="border-top:4px solid #9333ea"><h4 style="color:#9333ea">Básica</h4><p>Quer entender <b>como funciona</b>. Não tem um aluno ou um treino em mente.</p><div class="ex">Como a tensão mecânica ativa a via mTOR dentro da célula muscular.</div></div>
+    <div style="border-top:4px solid #ea580c"><h4 style="color:#ea580c">Aplicada</h4><p>Quer resolver <b>um problema concreto</b>. A resposta vira decisão.</p><div class="ex">Quantas séries semanais por músculo dão mais hipertrofia em iniciantes.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · uma alimenta a outra</span>
+    <p>"Sem aplicação prevista" não quer dizer inútil. A pesquisa básica sobre mecanismos de hipertrofia é o que permite, anos depois, formular as hipóteses que a pesquisa aplicada testa na academia. Lembra da Aula 1? Teorias passadas geram novas hipóteses.</p>
+  </div>
+</section>
+
+<!-- 04 ABORDAGEM -->
+<section id="abordagem">
+  <span class="sec-num">04 &mdash; EIXO 2 · ABORDAGEM DO PROBLEMA</span>
+  <h2>Palavras ou <span class="accent">números</span>?</h2>
+  <p class="sec-sub">O que a pesquisa coleta e como ela analisa.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <ul class="clean">
+      <li><b>Qualitativa:</b> conceitos, percepções, comportamento.</li>
+      <li><b>Quantitativa:</b> explicações objetivas com ênfase nos <b>dados numéricos</b>.</li>
+    </ul>
+  </div>
+
+  <div class="duo">
+    <div style="border-top:4px solid #2563eb"><h4 style="color:#2563eb">Qualitativa</h4><p>Entrevistas, grupos focais, relatos. Busca <b>significados</b>: o porquê, o como as pessoas vivem algo.</p><div class="ex">Entrevistar alunas para entender por que abandonam a academia nos 3 primeiros meses.</div></div>
+    <div style="border-top:4px solid #0891b2"><h4 style="color:#0891b2">Quantitativa</h4><p>Medidas, escalas, testes. Busca <b>quantidades</b> e relações entre elas, analisadas com estatística.</p><div class="ex">Medir 1RM no agachamento antes e depois de 8 semanas de treino.</div></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · pegadinha das escalas</span>
+    <p>Um questionário com notas de 0 a 10 de "percepção de esforço" (escala PSE) gera <b>números</b>, então é tratado como <b>quantitativo</b>, mesmo medindo uma percepção. O que define a abordagem é <b>como o dado é coletado e analisado</b>, não o tema. Existem também os estudos <b>mistos</b>, que combinam as duas abordagens.</p>
+  </div>
+</section>
+
+<!-- 05 OBJETIVOS -->
+<section id="objetivos">
+  <span class="sec-num">05 &mdash; EIXO 3 · OBJETIVOS</span>
+  <h2>Até onde a pesquisa <span class="accent">quer chegar</span></h2>
+  <p class="sec-sub">Conhecer o terreno, descrever o que existe ou descobrir o que causa o quê.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <ul class="clean">
+      <li><b>Exploratória:</b> aprimoramento de ideias, proporcionando maior familiaridade com o problema. Em geral assume a forma de <b>pesquisa bibliográfica e estudos de caso</b>.</li>
+      <li><b>Descritiva:</b> busca observação, descrição e explicação de algo.</li>
+      <li><b>Experimental:</b> identificar os fatores que <b>determinam ou contribuem</b> para a ocorrência dos fenômenos.</li>
+    </ul>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#9333ea"><h4>Exploratória</h4><div class="lvl"><i class="on"></i><i></i><i></i></div><p>"Do que se trata isso?" Tema novo, pouco estudado.</p><div class="ex">Levantar o que já se publicou sobre treino de força em pessoas com fibromialgia.</div></div>
+    <div style="--c:#2563eb"><h4>Descritiva</h4><div class="lvl"><i class="on"></i><i class="on"></i><i></i></div><p>"Como é?" Retrata e relaciona, sem intervir.</p><div class="ex">Quantos frequentadores de academia de Salvador usam suplementos.</div></div>
+    <div style="--c:#ea580c"><h4>Experimental</h4><div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></div><p>"O que causa?" Intervém e mede o efeito.</p><div class="ex">Sortear dois grupos: um com creatina, outro com placebo, e comparar a força.</div></div>
+  </div>
+  <p class="lede-mini" style="text-align:center;margin-top:-6px">A barrinha mostra o <b>nível de profundidade</b>: cada tipo vai um passo além do anterior.</p>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "explicativa" e "experimental"</span>
+    <p>No livro de Antonio Carlos Gil (<i>Como elaborar projetos de pesquisa</i>), muito usado no Brasil, o terceiro tipo se chama <b>explicativa</b>, com exatamente a definição da aula. A pesquisa <b>experimental</b> é a forma mais típica de pesquisa explicativa. Se a prova trouxer "explicativa", é o mesmo grupo.</p>
+  </div>
+</section>
+
+<!-- 06 PROCEDIMENTOS -->
+<section id="procedimentos">
+  <span class="sec-num">06 &mdash; EIXO 4 · PROCEDIMENTOS TÉCNICOS</span>
+  <h2>Na biblioteca ou <span class="accent">no campo</span>?</h2>
+  <p class="sec-sub">De onde a pesquisa tira os dados que analisa.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p><b>Teóricos</b> (bibliografia, documental): baseiam-se na análise de conceitos, teorias e modelos já existentes. Não têm parte prática e não implicam intervenção imediata na realidade. Ainda assim são importantes para <b>criar condições para a intervenção</b>: o conhecimento teórico adequado contribui para a análise acurada, a argumentação diversificada e a capacidade explicativa.</p>
+    <p><b>Empíricos</b> (descritiva/diagnóstica, inter-relação e experimental: experimental, pré e quase experimental): utilizam métodos e técnicas para coletar <b>dados mensuráveis e observáveis</b>. Baseiam-se em evidências obtidas por observação ou experimentação. São fundamentais para <b>comprovar e validar teorias</b>.</p>
+  </div>
+
+  <svg class="mc-svg" viewBox="0 0 760 262" role="img" aria-label="Árvore dos procedimentos técnicos: teórica e empírica com subdivisões">
+    <defs><marker id="pA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs>
+    <rect x="290" y="10" width="180" height="48" rx="14" fill="#ff6b1a"/><text x="380" y="40" text-anchor="middle" style="fill:#0a0a0a;font-weight:800">Procedimentos</text>
+    <rect x="60" y="100" width="220" height="56" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/><text x="170" y="125" text-anchor="middle" style="font-weight:800;fill:#7e22ce">Teórica</text><text x="170" y="145" text-anchor="middle" class="sm" style="fill:#52525b">sem parte prática</text>
+    <rect x="480" y="100" width="220" height="56" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="590" y="125" text-anchor="middle" style="font-weight:800;fill:#15803d">Empírica</text><text x="590" y="145" text-anchor="middle" class="sm" style="fill:#52525b">dados observáveis</text>
+    <g stroke="#9ca3af" stroke-width="2.5" fill="none"><path d="M350 60 L200 96" marker-end="url(#pA)"/><path d="M410 60 L560 96" marker-end="url(#pA)"/>
+      <path d="M130 158 L95 196" marker-end="url(#pA)"/><path d="M210 158 L245 196" marker-end="url(#pA)"/>
+      <path d="M530 158 L425 196" marker-end="url(#pA)"/><path d="M590 158 L560 196" marker-end="url(#pA)"/><path d="M650 158 L690 196" marker-end="url(#pA)"/></g>
+    <rect x="20" y="200" width="150" height="44" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/><text x="95" y="227" text-anchor="middle" style="fill:#7e22ce;font-size:14px">Bibliográfica</text>
+    <rect x="180" y="200" width="140" height="44" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/><text x="250" y="227" text-anchor="middle" style="fill:#7e22ce;font-size:14px">Documental</text>
+    <rect x="360" y="200" width="130" height="50" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="425" y="221" text-anchor="middle" style="fill:#1d4ed8;font-size:14px">Descritiva</text><text x="425" y="239" text-anchor="middle" style="fill:#52525b;font-size:12px">(diagnóstica)</text>
+    <rect x="500" y="200" width="120" height="50" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="560" y="230" text-anchor="middle" style="fill:#1d4ed8;font-size:14px">Inter-relação</text>
+    <rect x="624" y="200" width="134" height="50" rx="12" fill="#fff1e8" stroke="#ea580c" stroke-width="1.5"/><text x="692" y="221" text-anchor="middle" style="fill:#c2410c;font-size:14px">Experimental</text><text x="691" y="239" text-anchor="middle" style="fill:#52525b;font-size:11px">pré · quase · verdadeira</text>
+  </svg>
+
+  <div class="duo">
+    <div style="border-top:4px solid #9333ea"><h4 style="color:#9333ea">Teórica</h4><p><b>Bibliográfica:</b> livros e artigos já publicados. <b>Documental:</b> documentos que ainda não foram analisados cientificamente (fichas de avaliação, súmulas, prontuários, leis).</p><div class="ex">Revisão sobre os modelos que explicam a fadiga muscular.</div></div>
+    <div style="border-top:4px solid #16a34a"><h4 style="color:#16a34a">Empírica</h4><p>Vai a campo, ao laboratório ou à academia e <b>mede</b> algo no mundo real, observando ou experimentando.</p><div class="ex">Avaliar a composição corporal de 200 alunos com bioimpedância.</div></div>
+  </div>
+</section>
+
+<!-- 07 CLASSIFICADOR -->
+<section id="classificador">
+  <span class="sec-num">07 &mdash; CLASSIFICADOR</span>
+  <h2>Coloque as <span class="accent">quatro etiquetas</span></h2>
+  <p class="sec-sub">Escolha um estudo e classifique nos quatro eixos. A explicação aparece em cada resposta.</p>
+
+  <div class="sim" id="clsSim">
+    <div class="pick" id="clsPick"></div>
+    <div class="case" id="clsCase"></div>
+    <div id="clsAxes"></div>
+    <div class="mc-v" id="clsScore" style="display:none"></div>
+  </div>
+</section>
+
+<!-- 08 DESCRITIVA X EXPERIMENTAL -->
+<section id="desc-exp">
+  <span class="sec-num">08 &mdash; DESCRITIVA X EXPERIMENTAL</span>
+  <h2>Uma pergunta separa tudo: <span class="accent">manipulou?</span></h2>
+  <p class="sec-sub">O resumo da aula cabe nessa diferença.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula · resumindo</span>
+    <p><b>Pesquisa descritiva:</b> observa, registra, analisa e correlaciona fatos ou fenômenos (variáveis) <b>sem manipulá-los</b>.</p>
+    <p><b>Pesquisa experimental:</b> determina um objeto de estudo, seleciona as variáveis capazes de influenciá-lo e define as formas de <b>controle e observação</b> dos efeitos que a variável produz no objeto. É o tipo de pesquisa <b>mais prestigiado</b>, pelo elevado grau de controle e certeza dos resultados.</p>
+    <p><b>Descritiva:</b> transversal, longitudinal, diagnóstico, estudo de caso, inter-relação, coorte, caso-controle.<br><b>Experimental:</b> pré ou quase experimental, experimental.</p>
+  </div>
+
+  <svg class="mc-svg" viewBox="0 0 760 250" role="img" aria-label="Comparação: na descritiva o pesquisador observa; na experimental ele aplica a intervenção e controla">
+    <rect x="10" y="10" width="360" height="230" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="190" y="42" text-anchor="middle" style="font-weight:800;fill:#1d4ed8;font-size:18px">Descritiva</text>
+    <text x="190" y="64" text-anchor="middle" style="fill:#52525b;font-size:13.5px">o pesquisador é um fotógrafo</text>
+    <g transform="translate(70 90)"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#2563eb" stroke-width="2"/><rect x="22" y="30" width="36" height="24" rx="5" fill="#2563eb"/><circle cx="40" cy="42" r="8" fill="#fff"/><rect x="33" y="24" width="14" height="7" rx="2" fill="#2563eb"/></g>
+    <g fill="#2563eb"><circle cx="215" cy="110" r="10"/><rect x="205" y="122" width="20" height="30" rx="8"/><circle cx="255" cy="110" r="10"/><rect x="245" y="122" width="20" height="30" rx="8"/><circle cx="295" cy="110" r="10"/><rect x="285" y="122" width="20" height="30" rx="8"/></g>
+    <text x="190" y="196" text-anchor="middle" style="fill:#111;font-size:14.5px;font-weight:700">Observa, registra, correlaciona</text>
+    <text x="190" y="218" text-anchor="middle" style="fill:#52525b;font-size:13.5px">não interfere em nada</text>
+    <rect x="390" y="10" width="360" height="230" rx="18" fill="#fff1e8" stroke="#ea580c" stroke-width="2"/>
+    <text x="570" y="42" text-anchor="middle" style="font-weight:800;fill:#c2410c;font-size:18px">Experimental</text>
+    <text x="570" y="64" text-anchor="middle" style="fill:#52525b;font-size:13.5px">o pesquisador é o diretor da cena</text>
+    <g fill="#ea580c"><circle cx="470" cy="100" r="9"/><rect x="461" y="111" width="18" height="26" rx="7"/><circle cx="500" cy="100" r="9"/><rect x="491" y="111" width="18" height="26" rx="7"/></g>
+    <g fill="#9ca3af"><circle cx="470" cy="160" r="9"/><rect x="461" y="171" width="18" height="26" rx="7"/><circle cx="500" cy="160" r="9"/><rect x="491" y="171" width="18" height="26" rx="7"/></g>
+    <text x="530" y="125" style="fill:#c2410c;font-size:13.5px;font-weight:700">recebe a intervenção</text>
+    <text x="530" y="185" style="fill:#52525b;font-size:13.5px;font-weight:700">grupo controle</text>
+    <text x="570" y="222" text-anchor="middle" style="fill:#111;font-size:14.5px;font-weight:700">Manipula, controla e mede o efeito</text>
+  </svg>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · pré, quase e experimental verdadeiro</span>
+    <p>A aula lista três níveis de pesquisa experimental (a próxima aula deve aprofundar). Em resumo, o que muda é o grau de controle:</p>
+    <ul class="clean">
+      <li><b>Pré-experimental:</b> há intervenção, mas <b>sem grupo controle</b>. Ex.: um grupo treina 8 semanas e é medido antes e depois.</li>
+      <li><b>Quase experimental:</b> há grupo controle, mas os participantes <b>não são sorteados</b>. Ex.: uma turma da manhã treina com o método A e a da noite com o B.</li>
+      <li><b>Experimental verdadeiro:</b> grupo controle <b>e sorteio</b> (randomização). É o ensaio clínico randomizado.</li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · descritiva também "relaciona"</span>
+    <p>Descritiva não é só "tirar média". Ela pode <b>correlacionar</b> variáveis (por isso existe a "inter-relação"). O que ela não pode é afirmar com segurança que uma <b>causou</b> a outra, porque não controlou nada. Lembre da Aula 1: relação não é causa.</p>
+  </div>
+</section>
+
+<!-- 09 ÁRVORE -->
+<section id="arvore">
+  <span class="sec-num">09 &mdash; ÁRVORE DE DECISÃO</span>
+  <h2>Descubra o tipo <span class="accent">respondendo perguntas</span></h2>
+  <p class="sec-sub">Pense num estudo qualquer (ou num artigo que você leu) e siga o caminho.</p>
+  <div class="sim" id="treeSim">
+    <div class="sim-head"><b>Que tipo de estudo é?</b><button class="play ghost" type="button" id="treeReset">Recomeçar</button></div>
+    <div class="tree-path" id="treePath"></div>
+    <div id="treeBox"></div>
+  </div>
+</section>
+
+<!-- 10 TRANSVERSAL -->
+<section id="transversal">
+  <span class="sec-num">10 &mdash; ESTUDOS TRANSVERSAIS</span>
+  <h2>Uma <span class="accent">fotografia</span></h2>
+  <p class="sec-sub">Uma única medida, num único momento.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Também chamados de <b>estudos de prevalência</b>. Fornecem retratos <b>pontuais</b> de uma determinada situação. As medidas ou coletas de dados são realizadas <b>uma única vez</b> e no mesmo intervalo de tempo. São apropriados para <b>descrever características das populações</b> e também podem ser usados para <b>descrever associações entre variáveis</b>.</p>
+    <p><b>Exemplos:</b> valores normativos de potência de salto em jogadores de basquete. Será que o nível de hipertrofia se relaciona com o nível de força?</p>
+  </div>
+
+  <div class="sim" id="tlSim">
+    <div class="sim-head"><b>Foto ou filme?</b><div class="seg" id="tlSeg"><button type="button" class="on" data-m="t">Transversal</button><button type="button" data-m="l">Longitudinal</button></div></div>
+    <svg class="mc-svg" id="tlSvg" viewBox="0 0 640 300" aria-label="Pessoas ao longo do tempo e o recorte de cada tipo de estudo"></svg>
+    <div class="mc-v" id="tlTxt"></div>
+  </div>
+
+  <div class="pc">
+    <div><h4 style="color:#2563eb">Transversal · pontos fortes</h4><ul>
+      <li class="p">Prontidão: as conclusões saem rápido</li>
+      <li class="p">Mais rápido, barato e fácil de organizar</li>
+      <li class="p">Não sofre com perdas de amostragem (ninguém precisa voltar)</li>
+      <li class="p">Mostra a prevalência de doenças e de fatores de risco</li>
+      <li class="p">Permite analisar redes de associação entre variáveis</li></ul></div>
+    <div><h4 style="color:#e11d48">Transversal · limitação central</h4><ul>
+      <li class="m">Não estabelece causa e efeito: não existe sequência temporal entre a exposição e o surgimento da característica</li></ul>
+      <p style="font-size:14px;color:var(--text-dim);margin:12px 0 0">Se medimos força e hipertrofia no mesmo dia, não dá para saber quem veio primeiro: o músculo maior gerou mais força, ou treinar com mais força gerou o músculo maior?</p></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · prevalência</span>
+    <p><b>Prevalência</b> é a proporção de pessoas que <b>têm</b> uma característica num dado momento: "30% dos alunos desta academia relatam dor lombar". É justamente o que uma foto consegue mostrar. Guarde a dupla: <b>transversal = prevalência</b>.</p>
+  </div>
+</section>
+
+<!-- 11 LONGITUDINAL -->
+<section id="longitudinal">
+  <span class="sec-num">11 &mdash; ESTUDOS LONGITUDINAIS</span>
+  <h2>Um <span class="accent">filme</span></h2>
+  <p class="sec-sub">As mesmas pessoas, medidas várias vezes ao longo do tempo.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Visam analisar as <b>variações</b> nas características dos elementos amostrais <b>ao longo de um período de tempo</b>. Limitam-se a <b>observar</b>, sem manipular fatores que possam alterar as variáveis de interesse. Utilizam <b>a mesma amostra</b> em todos os momentos de coleta. Também chamados de <b>estudos de coorte</b> (prospectivo ou retrospectivo) ou <b>follow-up</b>.</p>
+    <p><b>Exemplo:</b> será que os níveis de força de um atleta de basquete se modificam ao longo da temporada? Permitem investigar <b>relações de causa e efeito</b>.</p>
+  </div>
+
+  <div class="pc">
+    <div><h4 style="color:#16a34a">Longitudinal · pontos fortes</h4><ul>
+      <li class="p">Mostra a incidência do fenômeno, com mais precisão nas inferências causais</li>
+      <li class="p">Mais adequado para testar causa e efeito</li>
+      <li class="p">Livre de certos tipos de variáveis intervenientes e de vícios na seleção da amostra</li>
+      <li class="p">Condições adequadas para controlar fatores secundários, diminuindo erros ligados à variação individual</li></ul></div>
+    <div><h4 style="color:#e11d48">Longitudinal · limitações</h4><ul>
+      <li class="m">Custo financeiro elevado</li>
+      <li class="m">Perda de amostragem ao longo do estudo (pessoas desistem, mudam, se lesionam)</li></ul></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · incidência x prevalência</span>
+    <p><b>Incidência</b> é quantos <b>casos novos</b> surgem num período: "das 100 pessoas sem dor lombar que começaram a treinar, 8 passaram a ter dor em 1 ano". Só dá para medir acompanhando as pessoas no tempo. <b>Transversal mede prevalência (quem tem); longitudinal mede incidência (quem passou a ter).</b></p>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · "causa e efeito" com moderação</span>
+    <p>O longitudinal ganha do transversal porque mostra <b>o que veio antes</b>. Mas ele continua sendo <b>observacional</b>: ninguém sorteou quem treina e quem fica sedentário. Quem escolheu treinar pode também dormir melhor, comer melhor e trabalhar sentado menos horas. Essas variáveis de confusão continuam lá. Por isso o experimental segue no topo em certeza dos resultados.</p>
+  </div>
+</section>
+
+<!-- 12 PRO X RETRO -->
+<section id="pro-retro">
+  <span class="sec-num">12 &mdash; PROSPECTIVO X RETROSPECTIVO</span>
+  <h2>Para a frente ou <span class="accent">para trás</span></h2>
+  <p class="sec-sub">A seta do tempo a partir do dia em que o estudo começa.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p><b>Prospectivo:</b> acompanha a jornada dos sujeitos <b>do presente para o futuro</b>. Ex.: acompanhar pessoas que iniciaram o treinamento de força e a relação com dores lombares, em comparação com quem se manteve sedentário.</p>
+    <p><b>Retrospectivo:</b> parte de um resultado que <b>já aconteceu</b> e analisa os registros para entender as possíveis causas. Ex.: buscar prontuários de pessoas com dor crônica nas costas e entrevistá-las ou analisar seus históricos de treino.</p>
+  </div>
+
+  <div class="sim" id="prSim">
+    <div class="sim-head"><b>A seta do tempo</b><div class="seg" id="prSeg"><button type="button" class="on" data-m="p">Prospectivo</button><button type="button" data-m="r">Retrospectivo</button></div></div>
+    <svg class="mc-svg" id="prSvg" viewBox="0 0 640 235" aria-label="Linha do tempo do estudo prospectivo e retrospectivo"></svg>
+    <div class="mc-v" id="prTxt"></div>
+  </div>
+
+  <div class="table-wrap cmp">
+    <table>
+      <thead><tr><th>Aspecto</th><th>Prospectivo</th><th>Retrospectivo</th></tr></thead>
+      <tbody>
+        <tr><td>Momento da coleta</td><td>A partir do presente, acompanhando eventos futuros</td><td>Usa dados já existentes sobre eventos passados</td></tr>
+        <tr><td>Tempo necessário</td><td>Mais longo: exige acompanhar os participantes</td><td class="win">Mais curto: analisa registros já disponíveis</td></tr>
+        <tr><td>Controle das variáveis</td><td class="win">Maior: o pesquisador define como os dados serão coletados</td><td>Menor: depende da qualidade dos registros anteriores</td></tr>
+        <tr><td>Custo</td><td>Geralmente mais alto (acompanhamento prolongado)</td><td class="win">Geralmente mais baixo (dados existentes)</td></tr>
+        <tr><td>Causalidade</td><td class="win">Mais apto a estabelecer relações de causa e efeito</td><td>Limitado para identificar causalidade direta</td></tr>
+        <tr><td>Exemplo</td><td>Acompanhar pessoas que treinam força para verificar lesões futuras</td><td>Analisar registros de pessoas lesionadas para identificar padrões nos treinos</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede-mini">Em verde, quem leva vantagem em cada aspecto. Repare no padrão: o <b>retrospectivo ganha em praticidade</b>, o <b>prospectivo ganha em qualidade da evidência</b>.</p>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · retrospectivo, coorte ou caso-controle?</span>
+    <p>Nos livros de epidemiologia há uma distinção fina. <b>Partir do desfecho</b> (quem já tem dor lombar) e olhar para trás procurando causas é a lógica do estudo <b>caso-controle</b>. Já a <b>coorte retrospectiva</b> parte de registros da <b>exposição</b> no passado (fichas de treino de 2018, por exemplo) e segue nesses registros até ver quem desenvolveu o desfecho. Os dois usam dados do passado; muda o ponto de partida. Para a prova desta disciplina, use a definição da aula; para ler artigos, vale saber dessa diferença.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o viés de memória</span>
+    <p>Quando o retrospectivo depende de <b>entrevista</b> ("quanto você treinava há 5 anos?"), entra o <b>viés de recordação</b>: quem tem dor tende a lembrar mais (e de forma diferente) do que fez de errado. É um exemplo direto de por que o controle das variáveis é menor.</p>
+  </div>
+</section>
+
+<!-- 13 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">13 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>A aula em <span class="accent">seis ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k" style="font-size:15px">N·A·O·P</span><div><b>Natureza, Abordagem, Objetivos, Procedimentos</b><p>Quatro eixos, uma etiqueta em cada. Frase-gancho: "<b>N</b>unca <b>A</b>nalise <b>O</b> <b>P</b>aper" sem colocar as quatro etiquetas.</p></div></div>
+    <div class="mn"><span class="k">?</span><div><b>MANIPULOU?</b><p>Não → descritiva (observa). Sim → experimental (controla). A pergunta que separa os dois grandes grupos.</p></div></div>
+    <div class="mn"><span class="k">📷</span><div><b>TRANSVERSAL = FOTO</b><p>Uma medida, um momento, prevalência. Rápido e barato, mas sem causa e efeito.</p></div></div>
+    <div class="mn"><span class="k">🎬</span><div><b>LONGITUDINAL = FILME</b><p>Mesma amostra, várias medidas, incidência. Mais causal, mas caro e perde gente pelo caminho.</p></div></div>
+    <div class="mn"><span class="k">→</span><div><b>PROSPECTIVO olha para a frente</b><p>Começa hoje e espera o futuro. Lento, caro, mais controle, mais causal.</p></div></div>
+    <div class="mn"><span class="k">←</span><div><b>RETROSPECTIVO olha para trás</b><p>Parte do resultado e revira registros. Rápido, barato, depende da qualidade dos registros.</p></div></div>
+  </div>
+</section>
+
+<!-- 14 TREINO -->
+<section id="treino">
+  <span class="sec-num">14 &mdash; QUE ESTUDO É ESSE?</span>
+  <h2>Oito resumos <span class="accent">de artigo</span></h2>
+  <p class="sec-sub">Leia o cenário e classifique.</p>
+  <div id="clsTipo"></div>
+  <p class="qscore" id="tipoScore"></p>
+</section>
+
+<!-- 15 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">15 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 16 TESTE -->
+<section id="teste">
+  <span class="sec-num">16 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 17 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">17 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da aula 2</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Pesquisa básica</td><td>Gera conhecimento novo para o avanço da ciência, sem aplicação prática prevista.</td></tr>
+        <tr><td>Pesquisa aplicada</td><td>Gera conhecimento para aplicação prática e solução de problemas específicos.</td></tr>
+        <tr><td>Qualitativa</td><td>Trabalha com conceitos, percepções e comportamentos.</td></tr>
+        <tr><td>Quantitativa</td><td>Explicações objetivas com ênfase em dados numéricos.</td></tr>
+        <tr><td>Exploratória</td><td>Aprimora ideias e dá familiaridade com o problema; em geral bibliográfica ou estudo de caso.</td></tr>
+        <tr><td>Descritiva</td><td>Observa, registra, analisa e correlaciona variáveis sem manipulá-las.</td></tr>
+        <tr><td>Experimental</td><td>Seleciona variáveis, manipula e controla para observar seus efeitos. A de maior prestígio.</td></tr>
+        <tr><td>Pesquisa teórica</td><td>Analisa conceitos, teorias e modelos existentes (bibliográfica, documental); sem parte prática.</td></tr>
+        <tr><td>Pesquisa empírica</td><td>Coleta dados mensuráveis e observáveis; valida teorias.</td></tr>
+        <tr><td>Ex post facto</td><td>Estuda algo que já aconteceu, sem o pesquisador ter controlado a exposição.</td></tr>
+        <tr><td>Transversal</td><td>Estudo de prevalência: uma única coleta, num único momento.</td></tr>
+        <tr><td>Longitudinal</td><td>Mesma amostra medida várias vezes ao longo do tempo; coorte ou follow-up.</td></tr>
+        <tr><td>Prospectivo</td><td>Acompanha do presente para o futuro.</td></tr>
+        <tr><td>Retrospectivo</td><td>Parte de um resultado já ocorrido e analisa registros do passado.</td></tr>
+        <tr><td>Prevalência</td><td>Proporção de pessoas que têm a característica num momento.</td></tr>
+        <tr><td>Incidência</td><td>Casos novos que surgem num período de acompanhamento.</td></tr>
+        <tr><td>Perda amostral</td><td>Participantes que saem do estudo antes do fim.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nav-next"><a href="metodologia-1-ciencia-inducao-deducao.html"><span class="lbl">Aula anterior</span><span class="ttl">&larr; 1 · Ciência, indução e dedução</span></a><a href="index.html"><span class="lbl">Voltar</span><span class="ttl">Biblioteca de estudos</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Metodologia Científica &middot; Aula 2 &middot; Tipos de estudos I</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações e nos slides da Aula 2 do módulo de Metodologia Científica do CBMF, organizado de forma didática e complementado com exemplos, aprofundamentos e aplicação prática. Leitura de apoio: A. C. Gil, <i>Como elaborar projetos de pesquisa</i>. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function segInit(id,cb){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cb(b.dataset.m)})}
+
+/* ---------- classificador 4 eixos ---------- */
+(function(){
+ var AX=[['Natureza',['Básica','Aplicada']],['Abordagem',['Qualitativa','Quantitativa']],['Objetivo',['Exploratória','Descritiva','Experimental']],['Procedimento',['Teórica','Empírica']]];
+ var S=[
+  {n:'Creatina x placebo',t:'<b>Estudo A.</b> 40 homens treinados foram <b>sorteados</b> para tomar creatina ou placebo por 8 semanas, com o mesmo treino. Mediu-se o 1RM no supino antes e depois.',a:[1,1,2,1],w:['Responde a uma pergunta prática: vale usar creatina para ganhar força?','O desfecho é numérico (kg no 1RM).','Há intervenção, grupo controle e sorteio: identifica o que causa o efeito.','Coletou dados medidos em pessoas reais.']},
+  {n:'Por que desistem?',t:'<b>Estudo B.</b> Pesquisadores <b>entrevistaram</b> 15 mulheres que abandonaram a academia no primeiro trimestre para entender os motivos, analisando as falas por temas.',a:[1,0,1,1],w:['Quer resolver um problema concreto: a evasão de alunas.','Analisa falas e percepções, não números.','Descreve e explica um fenômeno sem intervir.','Os dados vieram de entrevistas com pessoas reais (campo).']},
+  {n:'Revisão sobre fadiga',t:'<b>Estudo C.</b> Um autor reuniu livros e artigos sobre os <b>modelos teóricos que explicam a fadiga</b> central e periférica, comparando os conceitos de cada corrente.',a:[0,0,0,0],w:['Busca entender o fenômeno, sem aplicação prática prevista.','Trabalha com conceitos e argumentação, não com dados numéricos.','Aprimora ideias e dá familiaridade com o tema; pesquisa bibliográfica é a forma típica de exploratória.','Não tem parte prática: analisa teorias e modelos já existentes.']},
+  {n:'Força x massa magra',t:'<b>Estudo D.</b> 120 frequentadores de academia fizeram, <b>num único dia</b>, teste de força de preensão e bioimpedância. Os autores calcularam a correlação entre força e massa magra.',a:[1,1,1,1],w:['Gera informação útil para avaliação na prática.','Força em kg, massa magra em kg: dados numéricos.','Observa e correlaciona variáveis sem manipular nada (transversal).','Mediu pessoas reais.']}
+ ];
+ var cur=0,pick=$('clsPick');
+ S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.n;if(!i)b.className='on';b.onclick=function(){cur=i;pick.querySelectorAll('button').forEach(function(x,j){x.classList.toggle('on',j===i)});render()};pick.appendChild(b)});
+ function render(){var s=S[cur];$('clsCase').innerHTML=s.t;var box=$('clsAxes');box.innerHTML='';var done=0,ok=0;$('clsScore').style.display='none';
+  AX.forEach(function(ax,k){var r=document.createElement('div');r.className='axrow';r.innerHTML='<span>'+ax[0]+'</span><div class="seg">'+ax[1].map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>'}).join('')+'</div><div class="why"></div>';box.appendChild(r);
+   r.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(r.classList.contains('done'))return;r.classList.add('done');var j=+b.dataset.j,c=s.a[k];r.querySelector('[data-j="'+c+'"]').classList.add('ok');if(j!==c)b.classList.add('no');else ok++;done++;r.querySelector('.why').innerHTML=(j===c?'✔ ':'✘ É <b>'+ax[1][c]+'</b>. ')+s.w[k];
+    if(done===4){var v=$('clsScore');v.style.display='block';v.className='mc-v '+(ok===4?'ok':'mid');v.innerHTML='<b>'+ok+' de 4 etiquetas certas.</b> '+(ok===4?'Classificação completa!':'Releia o eixo que errou e tente o próximo estudo.')}}})})}
+ render();
+})();
+
+/* ---------- árvore de decisão ---------- */
+(function(){
+ var N={
+  q1:{p:'O pesquisador aplicou alguma intervenção (treino, suplemento, dieta) nos participantes?',o:[['Sim, ele manipulou','q2'],['Não, só observou','q4']]},
+  q2:{p:'Existe um grupo controle para comparar?',o:[['Não','pre'],['Sim','q3']]},
+  q3:{p:'Os participantes foram sorteados entre os grupos?',o:[['Sim, por sorteio','exp'],['Não, os grupos já existiam ou foram escolhidos','quase']]},
+  q4:{p:'Quantas vezes os dados de cada participante foram coletados?',o:[['Uma única vez','trans'],['Várias vezes, na mesma amostra','q5']]},
+  q5:{p:'O estudo começa hoje e acompanha o futuro, ou parte de um resultado e analisa registros do passado?',o:[['Começa hoje → futuro','pro'],['Parte do resultado → passado','retro']]},
+  pre:{r:'Pré-experimental',c:'#f59e0b',d:'Teve intervenção, mas sem grupo controle. Ex.: um grupo treina 8 semanas, medido antes e depois. Não dá para saber se a melhora veio do treino ou de outra coisa (tempo, aprendizado do teste).'},
+  quase:{r:'Quase experimental',c:'#ea580c',d:'Intervenção e grupo controle, mas sem sorteio. Ex.: turma da manhã x turma da noite. Os grupos podem ser diferentes desde o início.'},
+  exp:{r:'Experimental (verdadeiro)',c:'#16a34a',d:'Intervenção, grupo controle e randomização. O mais alto grau de controle e certeza dos resultados.'},
+  trans:{r:'Descritivo · Transversal',c:'#2563eb',d:'Uma fotografia: prevalência e associações. Rápido e barato, mas sem sequência temporal para afirmar causa.'},
+  pro:{r:'Descritivo · Longitudinal prospectivo',c:'#7c3aed',d:'Um filme gravado a partir de hoje: coorte que acompanha a mesma amostra no futuro. Mais causal, mais caro, sofre com perda amostral.'},
+  retro:{r:'Descritivo · Longitudinal retrospectivo',c:'#0891b2',d:'Um filme reconstruído a partir de registros do passado. Mais rápido e barato, mas depende da qualidade dos registros.'}
+ };
+ var path=[];
+ function go(id){var box=$('treeBox');var n=N[id];
+  if(n.r){box.insertAdjacentHTML('beforeend','<div class="tree-res" style="--c:'+n.c+'"><b class="t">'+n.r+'</b><p>'+n.d+'</p></div>');return}
+  var d=document.createElement('div');d.className='tree-step';d.innerHTML='<p>'+n.p+'</p><div class="seg">'+n.o.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;b.classList.add('on');var o=n.o[+b.dataset.i];path.push(o[0]);$('treePath').innerHTML=path.map(function(p){return '<span>'+p+'</span>'}).join('');go(o[1])}})}
+ function reset(){path=[];$('treePath').innerHTML='';$('treeBox').innerHTML='';go('q1')}
+ $('treeReset').onclick=reset;reset();
+})();
+
+/* ---------- foto x filme ---------- */
+(function(){
+ var svg=$('tlSvg');if(!svg)return;
+ var X0=90,X1=610,rows=6,T=['2022','2023','2024','2025','2026'];
+ function x(i){return X0+(X1-X0)*i/4}function y(r){return 40+r*38}
+ function draw(m){var o='';
+  T.forEach(function(t,i){o+='<text x="'+x(i)+'" y="22" text-anchor="middle" class="sm">'+t+'</text><line x1="'+x(i)+'" y1="30" x2="'+x(i)+'" y2="262" stroke="#9ca3af" stroke-opacity=".25"/>'});
+  for(var r=0;r<rows;r++){o+='<text x="12" y="'+(y(r)+5)+'" class="sm">Pessoa '+(r+1)+'</text>';for(var i=0;i<5;i++){var on=m==='t'?i===2:(r<4||i<3);var lost=m==='l'&&r>=4&&i>=3;o+='<circle cx="'+x(i)+'" cy="'+y(r)+'" r="9" fill="'+(on?(m==='t'?'#2563eb':'#16a34a'):'#d4d4d8')+'" fill-opacity="'+(on?1:(lost?.25:.55))+'"/>';if(lost&&i===3)o+='<text x="'+(x(i)+14)+'" y="'+(y(r)+5)+'" style="fill:#e11d48;font-size:12px;font-weight:700">saiu do estudo</text>'}}
+  if(m==='t'){o+='<rect x="'+(x(2)-24)+'" y="28" width="48" height="236" rx="12" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5"/><text x="'+x(2)+'" y="288" text-anchor="middle" style="fill:#1d4ed8;font-weight:800">📷 uma coleta, todos de uma vez</text>';
+   $('tlTxt').innerHTML='<b>Transversal.</b> Um corte vertical: cada pessoa aparece <b>uma vez</b>, todas no mesmo momento. Mostra como a população <b>está</b>, não como ela <b>mudou</b>.';$('tlTxt').className='mc-v mid'}
+  else{for(var r2=0;r2<4;r2++)o+='<line x1="'+x(0)+'" y1="'+y(r2)+'" x2="'+x(4)+'" y2="'+y(r2)+'" stroke="#16a34a" stroke-width="3" stroke-opacity=".5"/>';
+   o+='<text x="'+((X0+X1)/2)+'" y="288" text-anchor="middle" style="fill:#15803d;font-weight:800">🎬 a mesma amostra, acompanhada no tempo</text>';
+   $('tlTxt').innerHTML='<b>Longitudinal.</b> Linhas horizontais: as <b>mesmas pessoas</b> medidas várias vezes. Mostra <b>mudança</b> e o que veio antes. Repare nas pessoas 5 e 6: é a <b>perda amostral</b>, uma das desvantagens.';$('tlTxt').className='mc-v ok'}
+  svg.innerHTML=o}
+ segInit('tlSeg',draw);draw('t');
+})();
+
+/* ---------- prospectivo x retrospectivo ---------- */
+(function(){
+ var svg=$('prSvg');if(!svg)return;
+ function draw(m){var o='<defs><marker id="prA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+(m==='p'?'#7c3aed':'#0891b2')+'"/></marker></defs>';
+  o+='<line x1="30" y1="120" x2="610" y2="120" stroke="#9ca3af" stroke-width="3"/><text x="30" y="160" class="sm">passado</text><text x="610" y="160" text-anchor="end" class="sm">futuro</text>';
+  o+='<line x1="320" y1="40" x2="320" y2="168" stroke="#ff6b1a" stroke-width="3"/><rect x="225" y="166" width="190" height="30" rx="10" fill="#ff6b1a"/><text x="320" y="187" text-anchor="middle" style="fill:#0a0a0a;font-weight:800;font-size:14px">HOJE · o estudo começa</text>';
+  if(m==='p'){o+='<path d="M335 92 L575 92" stroke="#7c3aed" stroke-width="5" marker-end="url(#prA)"/><text x="455" y="70" text-anchor="middle" style="fill:#7c3aed;font-weight:800">acompanha → espera acontecer</text>';
+   o+='<g fill="#7c3aed"><circle cx="420" cy="120" r="7"/><circle cx="500" cy="120" r="7"/><circle cx="580" cy="120" r="7"/></g><text x="470" y="222" text-anchor="middle" style="fill:#7c3aed;font-size:13.5px">novas medidas: 6 meses · 1 ano · 2 anos</text>';
+   $('prTxt').innerHTML='<b>Prospectivo.</b> Hoje você recruta quem começou a treinar e quem ficou sedentário, e <b>espera</b> para ver quem desenvolve dor lombar. Você escolhe como medir tudo (mais controle), mas leva anos e custa caro.';$('prTxt').className='mc-v ok'}
+  else{o+='<path d="M305 92 L65 92" stroke="#0891b2" stroke-width="5" marker-end="url(#prA)"/><text x="185" y="70" text-anchor="middle" style="fill:#0891b2;font-weight:800">revira o que já aconteceu</text>';
+   o+='<g><rect x="70" y="108" width="26" height="30" rx="4" fill="#0891b2"/><rect x="140" y="108" width="26" height="30" rx="4" fill="#0891b2"/><rect x="210" y="108" width="26" height="30" rx="4" fill="#0891b2"/></g><text x="170" y="222" text-anchor="middle" style="fill:#0891b2;font-size:13.5px">prontuários · fichas de treino · entrevistas</text>';
+   $('prTxt').innerHTML='<b>Retrospectivo.</b> Hoje você reúne pessoas que <b>já têm</b> dor lombar crônica e analisa prontuários e históricos de treino em busca de padrões. É rápido e barato, mas você fica refém do que foi (ou não foi) registrado.';$('prTxt').className='mc-v mid'}
+  svg.innerHTML=o}
+ segInit('prSeg',draw);draw('p');
+})();
+
+/* ---------- que estudo é esse ---------- */
+(function(){
+ var box=$('clsTipo');if(!box)return;var ok=0,n=0;
+ var O=['Transversal','Longitudinal prospectivo','Longitudinal retrospectivo','Experimental'];
+ var I=[
+  ['Pesquisadores mediram, numa única avaliação, a potência de salto de 300 jogadores de basquete sub-17 para criar valores de referência.',0,'Uma coleta, um momento, descrevendo a população: transversal (é o exemplo da aula).'],
+  ['Um time de basquete teve a força medida no início, no meio e no fim da temporada, sem nenhuma mudança no treino imposta pelos pesquisadores.',1,'Mesma amostra, várias medidas, sem manipular, do presente para o futuro.'],
+  ['Atletas lesionados no joelho tiveram suas fichas de treino dos últimos 3 anos analisadas para encontrar padrões de volume.',2,'Parte de um resultado que já aconteceu (lesão) e analisa registros do passado.'],
+  ['60 idosos foram sorteados para treino de força ou alongamento por 12 semanas, e a velocidade de marcha foi comparada.',3,'Intervenção, grupo controle e sorteio: experimental.'],
+  ['Questionário aplicado uma vez em 500 alunos de academia sobre uso de suplementos e presença de dor articular, buscando associação.',0,'Associação entre variáveis numa única coleta: transversal (ele descreve associações, mas não causa).'],
+  ['1.000 adultos sem dor lombar são recrutados hoje (metade treina força, metade é sedentária) e reavaliados por 5 anos.',1,'Começa hoje e acompanha o futuro, sem sortear quem treina: coorte prospectiva.'],
+  ['Pesquisadores analisaram prontuários de uma clínica de fisioterapia de 2015 a 2024 para levantar quais exercícios precederam as lesões no ombro.',2,'Usa dados que já existem sobre eventos passados: retrospectivo.'],
+  ['Comparou-se a densidade óssea de mulheres que fazem musculação há mais de 10 anos com a de sedentárias, numa única medida.',0,'Ninguém foi sorteado para treinar (ex post facto) e houve uma medida só: transversal.']
+ ];
+ I.forEach(function(x){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+x[0]+'</p><div class="seg">'+O.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o+'</button>'}).join('')+'</div><p class="ex"></p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;d.querySelector('[data-i="'+x[1]+'"]').classList.add('on');var good=+b.dataset.i===x[1];if(good)ok++;else b.style.outline='2px solid #e11d48';d.querySelector('.ex').innerHTML=(good?'✔ ':'✘ Era: '+O[x[1]]+'. ')+x[2];$('tipoScore').textContent=ok+' de '+n+' certas'+(n===I.length?(ok===n?' · leitor de artigo nível avançado!':' · revise a árvore de decisão'):'')}})});
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Contexto','Quais tipos de estudo predominam no treinamento de força?','Os <b>descritivos ex post facto</b> e os <b>experimentais / quase experimentais</b>.'],
+  ['Contexto','O que significa "ex post facto"?','"A partir do fato passado": estuda algo que <b>já aconteceu</b>, sem o pesquisador ter controlado.'],
+  ['Natureza','O que é pesquisa básica?','Gera conhecimento novo para o <b>avanço da ciência</b>, <b>sem aplicação prática prevista</b>.'],
+  ['Natureza','O que é pesquisa aplicada?','Gera conhecimento para <b>aplicação prática</b>, dirigido à <b>solução de problemas específicos</b>.'],
+  ['Abordagem','O que caracteriza a abordagem qualitativa?','Trabalha com <b>conceitos, percepções e comportamentos</b>.'],
+  ['Abordagem','O que caracteriza a abordagem quantitativa?','Explicações objetivas com ênfase nos <b>dados numéricos</b>.'],
+  ['Objetivos','Pesquisa exploratória: objetivo e forma típica?','Aprimorar ideias e dar <b>familiaridade com o problema</b>. Em geral: <b>pesquisa bibliográfica e estudo de caso</b>.'],
+  ['Objetivos','Pesquisa descritiva busca…','<b>Observação, descrição e explicação</b> de algo, sem intervir.'],
+  ['Objetivos','Pesquisa experimental (objetivo) busca…','Identificar os fatores que <b>determinam ou contribuem</b> para a ocorrência dos fenômenos.'],
+  ['Procedimentos','Quais são os procedimentos teóricos?','<b>Bibliográfico e documental</b>: analisam conceitos, teorias e modelos já existentes, sem parte prática.'],
+  ['Procedimentos','Se a pesquisa teórica não intervém, por que importa?','Cria <b>condições para a intervenção</b>: dá análise acurada, argumentação diversificada e capacidade explicativa.'],
+  ['Procedimentos','O que é pesquisa empírica?','Coleta <b>dados mensuráveis e observáveis</b> por observação ou experimentação. Fundamental para <b>comprovar e validar teorias</b>.'],
+  ['Resumo','Descritiva x experimental: a diferença central?','A descritiva <b>não manipula</b> as variáveis; a experimental <b>manipula e controla</b>.'],
+  ['Resumo','Por que a experimental é a mais prestigiada?','Pelo <b>elevado grau de controle</b> e de <b>certeza dos resultados</b>.'],
+  ['Resumo','Cite os tipos de estudo descritivo da aula.','Transversal, longitudinal, diagnóstico, estudo de caso, inter-relação, coorte, caso-controle.'],
+  ['Transversal','Outro nome do estudo transversal?','<b>Estudo de prevalência</b>.'],
+  ['Transversal','Como é a coleta no transversal?','<b>Uma única vez</b>, no mesmo intervalo de tempo: um retrato pontual.'],
+  ['Transversal','Principal limitação do transversal?','<b>Não estabelece causa e efeito</b>: não há sequência temporal entre exposição e característica.'],
+  ['Transversal','Vantagens do transversal?','Conclusões rápidas; mais <b>rápido, barato</b> e fácil; <b>não sofre perdas</b> de amostragem; mostra prevalência; analisa redes de associação.'],
+  ['Longitudinal','O que define o estudo longitudinal?','Analisa variações <b>ao longo do tempo</b>, com <b>a mesma amostra</b> em todas as coletas, sem manipular.'],
+  ['Longitudinal','Outros nomes do longitudinal?','<b>Coorte</b> (prospectiva ou retrospectiva) ou <b>follow-up</b>.'],
+  ['Longitudinal','Desvantagens do longitudinal?','<b>Custo financeiro elevado</b> e <b>perda de amostragem</b> ao longo do estudo.'],
+  ['Pro x Retro','Prospectivo x retrospectivo: direção?','Prospectivo: <b>presente → futuro</b>. Retrospectivo: parte do <b>resultado já ocorrido</b> e analisa registros do passado.'],
+  ['Pro x Retro','Qual é mais apto a estabelecer causa e efeito?','O <b>prospectivo</b> (mais controle das variáveis). O retrospectivo é mais rápido e barato.']
+ ];
+ var KEY='mc2-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'Na área do treinamento de força, segundo a aula, predominam as pesquisas:',a:['Qualitativas e exploratórias','Descritivas ex post facto e experimentais/quase experimentais','Bibliográficas e documentais','Básicas e teóricas'],c:1,e:'A aula destaca que, na musculação, os estudos descritivos ex post facto e os experimentais/quase experimentais são maioria.'},
+ {q:'Uma pesquisa que investiga o mecanismo molecular da síntese proteica, sem aplicação prática prevista, tem natureza:',a:['Aplicada','Básica','Quantitativa','Empírica'],c:1,e:'Natureza básica: conhecimento novo para o avanço da ciência, sem aplicação prática prevista. "Quantitativa" e "empírica" são de outros eixos.'},
+ {q:'"Qual o volume semanal ideal de séries para hipertrofia em iniciantes?" é uma pergunta típica de pesquisa:',a:['Básica','Aplicada','Teórica','Documental'],c:1,e:'Busca solucionar um problema específico da prática: natureza aplicada.'},
+ {q:'Entrevistas sobre a percepção de alunos a respeito do atendimento em academias caracterizam abordagem:',a:['Quantitativa','Qualitativa','Experimental','Básica'],c:1,e:'Percepções, conceitos e comportamentos: abordagem qualitativa.'},
+ {q:'A pesquisa exploratória, em geral, assume a forma de:',a:['Ensaio clínico randomizado','Pesquisa bibliográfica e estudo de caso','Estudo de coorte prospectivo','Estudo transversal populacional'],c:1,e:'Definição da aula: aprimorar ideias e dar familiaridade com o problema, em geral por pesquisa bibliográfica e estudos de caso.'},
+ {q:'"Identificar os fatores que determinam ou contribuem para a ocorrência dos fenômenos" define a pesquisa:',a:['Exploratória','Descritiva','Experimental (explicativa)','Documental'],c:2,e:'É o objetivo da pesquisa experimental (chamada de explicativa em alguns livros, como o de Gil).'},
+ {q:'Sobre a pesquisa teórica, é correto afirmar:',a:['Ela intervém diretamente na realidade','Ela não tem parte prática, mas cria condições para a intervenção','Ela coleta dados mensuráveis em laboratório','Ela é sempre experimental'],c:1,e:'Não implica intervenção imediata, mas contribui para análise acurada, argumentação e capacidade explicativa.'},
+ {q:'A pesquisa empírica é fundamental para:',a:['Substituir a revisão bibliográfica','Comprovar e validar teorias','Evitar o uso de estatística','Eliminar a necessidade de hipóteses'],c:1,e:'Baseada em evidências por observação ou experimentação, ela comprova e valida teorias.'},
+ {q:'O que diferencia a pesquisa descritiva da experimental?',a:['A descritiva usa números; a experimental, não','A descritiva não manipula as variáveis; a experimental manipula e controla','A descritiva é sempre qualitativa','A experimental nunca usa grupo controle'],c:1,e:'A descritiva observa, registra e correlaciona sem manipular. A experimental seleciona, manipula e controla variáveis.'},
+ {q:'Por que a pesquisa experimental é a mais prestigiada?',a:['Porque é a mais barata','Pelo elevado grau de controle e certeza dos resultados','Porque dispensa amostra','Porque é a mais rápida'],c:1,e:'É o que a aula afirma: alto controle e maior certeza dos resultados.'},
+ {q:'Estudos transversais também são chamados de:',a:['Estudos de incidência','Estudos de prevalência','Estudos de follow-up','Ensaios clínicos'],c:1,e:'Transversal = prevalência (retrato num momento). Follow-up é o longitudinal.'},
+ {q:'Qual é a principal limitação dos estudos transversais?',a:['Custo elevado','Perda amostral ao longo do tempo','Impossibilidade de estabelecer causa e efeito por falta de sequência temporal','Demora para obter conclusões'],c:2,e:'Exposição e característica são medidas juntas: não se sabe o que veio primeiro. Custo e perda amostral são problemas do longitudinal.'},
+ {q:'"Será que a força de atletas de basquete muda ao longo da temporada?" Qual desenho responde melhor?',a:['Transversal','Longitudinal','Pesquisa documental','Pesquisa bibliográfica'],c:1,e:'É preciso medir a mesma amostra várias vezes ao longo do tempo: longitudinal.'},
+ {q:'São desvantagens dos estudos longitudinais:',a:['Rapidez e baixo custo','Custo financeiro elevado e perda de amostragem','Impossibilidade de medir mais de uma vez','Ausência de sequência temporal'],c:1,e:'Acompanhar pessoas por muito tempo custa caro, e parte delas abandona o estudo.'},
+ {q:'Analisar prontuários de pessoas que já têm dor lombar crônica para buscar padrões nos treinos é um exemplo de estudo:',a:['Prospectivo','Retrospectivo','Experimental','Transversal de prevalência'],c:1,e:'Parte de um resultado que já aconteceu e analisa registros do passado: retrospectivo (definição da aula).'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=idx[k];idx[k]=idx[r];idx[r]=t}q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
