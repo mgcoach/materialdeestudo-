@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Metodologia Científica 1: Ciência, Indução, Dedução, Pseudociência e Falácias",
+    "categoria": "fisiologia",
+    "serie": "Metodologia Científica (CBMF)",
+    "data": "Dez · 2026",
+    "resumo": "Aula 1 do módulo: o que é ciência, método e estatística (e por que o método existe para combater vieses); indução e suas 3 condições; dedução, validade x verdade e o exemplo do leite; o problema da indução (o peru de Hume); o falsificacionismo de Popper e o cisne negro; os sinais de pseudociência (reprodutibilidade, falseabilidade, parcimônia) e as falácias mais comuns no feed. Com simulador do indutivista, construtor de silogismo, caça às falácias, 24 flashcards e 15 questões comentadas.",
+    "arquivo": "metodologia-1-ciencia-inducao-deducao.html"
+  },
+  {
     "titulo": "Histologia do Digestório: Bate o Olho (Prova Prática)",
     "categoria": "fisiologia",
     "serie": "Tutoria (Graduação)",

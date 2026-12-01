@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodologia Científica 1 &middot; Ciência, indução e dedução | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Metodologia Científica · Aula 1 — Ciência, indução, dedução e pseudociência | MG COACH">
+    <meta property="og:description" content="O que é ciência, método e estatística; indução x dedução; o problema da indução; falsificacionismo de Popper; pseudociência e falácias — com simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/metodologia-1-ciencia-inducao-deducao.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Metodologia Científica · Aula 1 — Ciência, indução e dedução">
+    <meta name="twitter:description" content="O que é ciência, método e estatística; indução x dedução; o problema da indução; falsificacionismo de Popper; pseudociência e falácias — com simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes desta aula (escopo .mc-) ===== */
+.mc-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.mc-card{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:16px 16px 14px;position:relative;overflow:hidden}
+.mc-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,#ff6b1a)}
+.mc-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#ff6b1a) 14%,transparent);margin-bottom:10px}
+.mc-card .ic svg{width:26px;height:26px}
+.mc-card b.t{font:700 17px Poppins,Inter,sans-serif;display:block;margin-bottom:4px}
+.mc-card p{font-size:14.5px;line-height:1.55;color:var(--text-dim);margin:0}
+.mc-card .q{font-size:12.5px;font-weight:700;color:var(--c,#ff6b1a);margin-top:10px;display:block}
+@media (max-width:700px){.mc-trio{grid-template-columns:1fr}}
+
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.mc-svg{width:100%;height:auto;display:block}
+.mc-svg text{font-family:Inter,sans-serif;font-size:16px;font-weight:600;fill:var(--text)}
+.mc-svg .sm{font-size:13.5px;font-weight:500;fill:var(--text-dim)}
+.mc-svg .big{font:800 20px Poppins,Inter,sans-serif}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2)}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+
+/* academias */
+.gyms{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:12px 0;min-height:60px}
+.gym{border:1px solid var(--line);border-radius:12px;padding:8px 9px;font-size:12.5px;line-height:1.3;background:var(--bg-card-2);animation:pop .35s ease}
+.gym b{display:block;font-size:13px}
+.gym .st{font-weight:700;color:#16a34a}
+.gym.bad{border:2px solid #e11d48;background:rgba(225,29,72,.08)}
+.gym.bad .st{color:#e11d48}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.conds{display:grid;gap:6px;margin-top:8px}
+.cond{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--bg-card-2)}
+.cond i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--line);color:var(--text-faint)}
+.cond.on i{background:#16a34a;color:#fff}
+.cond.fail i{background:#e11d48;color:#fff}
+.meter{height:12px;border-radius:999px;background:var(--bg-card-2);overflow:hidden;margin:6px 0 2px;border:1px solid var(--line)}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb37f,#ff6b1a);transition:width .4s}
+.meter.broken span{background:#e11d48}
+
+/* setas indução x dedução */
+.updown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.ud{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--bg-card)}
+.ud h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:6px}
+.ud.ind h4{color:#2563eb}.ud.ded h4{color:#ea580c}
+.ud p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px}
+@media (max-width:700px){.updown{grid-template-columns:1fr}}
+
+/* matriz validade x verdade */
+.mtx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:18px 0;font-size:14px}
+.mtx div{border-radius:12px;padding:10px 12px;background:var(--bg-card-2);line-height:1.45}
+.mtx .h{background:transparent;font-weight:800;font-family:Poppins,Inter,sans-serif;font-size:13px;color:var(--text-dim);display:flex;align-items:flex-end}
+.mtx .rh{background:transparent;font-weight:800;font-family:Poppins,Inter,sans-serif;font-size:13px;color:var(--text-dim);display:flex;align-items:center}
+.mtx .g{background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.35)}
+.mtx .o{background:var(--orange-dim);border:1px solid var(--orange-line)}
+.mtx .r{background:rgba(225,29,72,.07);border:1px solid rgba(225,29,72,.3)}
+.mtx b{display:block;font-family:Poppins,Inter,sans-serif}
+
+/* popper */
+.swans{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.swans i{width:16px;height:16px;border-radius:50%;display:inline-block;background:#fff;border:2px solid #a1a1aa}
+.swans i.bk{width:26px;height:26px;background:#111;border:3px solid #e11d48;box-shadow:0 0 0 5px rgba(225,29,72,.18)}
+.swans i.fd{opacity:.35}
+.swans em{font-style:normal;font-weight:800;color:var(--text-faint);font-size:14px;align-self:center}
+.asym{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.asym>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card)}
+.asym>div>b{font:800 16px Poppins,Inter,sans-serif;display:block;margin-bottom:4px}
+@media (max-width:640px){.asym{grid-template-columns:1fr}}
+
+/* pseudociência */
+.rfp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.rfp div{border-radius:16px;padding:14px;background:var(--bg-card);border:1px solid var(--line);text-align:center}
+.rfp .L{font:800 40px Poppins,Inter,sans-serif;color:var(--orange);line-height:1}
+.rfp b{display:block;font-family:Poppins,Inter,sans-serif;margin:6px 0 2px}
+.rfp p{font-size:13.5px;color:var(--text-dim);margin:0;line-height:1.45}
+.rfp em{display:block;font-style:normal;font-weight:700;font-size:13px;margin-top:8px;color:var(--text)}
+@media (max-width:640px){.rfp{grid-template-columns:1fr}}
+
+/* falácias */
+.fals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.fal{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:var(--bg-card)}
+.fal b{font:700 15.5px Poppins,Inter,sans-serif;display:block}
+.fal .d{font-size:13.5px;color:var(--text-dim);margin:2px 0 8px;line-height:1.45}
+.fal .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.fal .ex::before{content:"No feed: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.fals{grid-template-columns:1fr}}
+.post{border:1px solid var(--line);border-radius:16px;margin:12px 0;background:var(--bg-card);overflow:hidden}
+.post .ph{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.post .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff6b1a,#fbbf24);flex:none}
+.post .pt{padding:12px 12px 4px;font-size:15.5px;line-height:1.5}
+.post .seg{padding:6px 12px 10px}
+.post .ex{display:none;font-size:14px;margin:0 12px 12px;color:var(--text-dim)}
+.post.done .ex{display:block}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:150px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qz .seg button{display:inline-flex;width:auto;margin:0;min-height:40px}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+.lede-mini{font-size:15px;color:var(--text-dim)}
+@media (max-width:520px){.sim{padding:12px 10px}.mtx{font-size:13px;grid-template-columns:62px 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}.gym{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da aula</a>
+    <a href="#ciencia">Ciência, método e estatística</a>
+    <a href="#inducao">Indução</a>
+    <a href="#deducao">Dedução</a>
+    <a href="#problema">O problema da indução</a>
+    <a href="#popper">Falsificacionismo</a>
+    <a href="#pseudo">Pseudociência</a>
+    <a href="#falacias">Falácias</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">METODOLOGIA CIENTÍFICA &middot; CBMF &nbsp;·&nbsp; <b>AULA 1</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Metodologia Científica &middot; CBMF &middot; Aula 1</div>
+  <h1>Como a ciência <span class="em">sabe o que sabe</span></h1>
+  <p class="lede">Antes de ler um artigo, você precisa saber <b>como um conhecimento vira conhecimento</b>. Esta aula vai de "o que é ciência" até como reconhecer <b>pseudociência e falácias</b> no feed. Com dois simuladores, um construtor de argumentos, um jogo de caça às falácias, <b>24 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- ============ 01 MAPA ============ -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA AULA</span>
+  <h2>Uma história em <span class="accent">sete passos</span></h2>
+  <p class="sec-sub">Cada conceito resolve um problema que o anterior deixou.</p>
+
+  <svg class="mc-svg" viewBox="0 0 760 330" role="img" aria-label="Mapa da aula: ciência, método e estatística; indução; dedução; problema da indução; falsificacionismo; pseudociência; falácias">
+    <defs><marker id="mpA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker></defs>
+    <g>
+      <rect x="10" y="20" width="230" height="74" rx="16" fill="#ff6b1a"/>
+      <text x="125" y="52" text-anchor="middle" style="fill:#0a0a0a;font-weight:800">Ciência · Método</text>
+      <text x="125" y="74" text-anchor="middle" style="fill:#0a0a0a;font-weight:800">· Estatística</text>
+      <rect x="275" y="20" width="210" height="74" rx="16" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="380" y="52" text-anchor="middle">Indução</text>
+      <text x="380" y="74" text-anchor="middle" class="sm">dos casos para a regra</text>
+      <rect x="520" y="20" width="230" height="74" rx="16" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+      <text x="635" y="52" text-anchor="middle">Dedução</text>
+      <text x="635" y="74" text-anchor="middle" class="sm">da regra para o caso</text>
+      <rect x="520" y="130" width="230" height="74" rx="16" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+      <text x="635" y="162" text-anchor="middle">Problema da indução</text>
+      <text x="635" y="184" text-anchor="middle" class="sm">o passado não prova o futuro</text>
+      <rect x="275" y="130" width="210" height="74" rx="16" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <text x="380" y="162" text-anchor="middle">Falsificacionismo</text>
+      <text x="380" y="184" text-anchor="middle" class="sm">testar para derrubar</text>
+      <rect x="10" y="130" width="230" height="74" rx="16" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+      <text x="125" y="162" text-anchor="middle">Pseudociência</text>
+      <text x="125" y="184" text-anchor="middle" class="sm">parece ciência, não é</text>
+      <rect x="10" y="240" width="230" height="74" rx="16" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <text x="125" y="272" text-anchor="middle">Falácias</text>
+      <text x="125" y="294" text-anchor="middle" class="sm">raciocínio errado que convence</text>
+      <line x1="242" y1="57" x2="270" y2="57" stroke="#ff6b1a" stroke-width="3" marker-end="url(#mpA)"/>
+      <line x1="487" y1="57" x2="515" y2="57" stroke="#ff6b1a" stroke-width="3" marker-end="url(#mpA)"/>
+      <line x1="635" y1="96" x2="635" y2="125" stroke="#ff6b1a" stroke-width="3" marker-end="url(#mpA)"/>
+      <line x1="518" y1="167" x2="490" y2="167" stroke="#ff6b1a" stroke-width="3" marker-end="url(#mpA)"/>
+      <line x1="273" y1="167" x2="245" y2="167" stroke="#ff6b1a" stroke-width="3" marker-end="url(#mpA)"/>
+      <line x1="125" y1="206" x2="125" y2="235" stroke="#ff6b1a" stroke-width="3" marker-end="url(#mpA)"/>
+      <text x="300" y="282" class="sm">A pergunta que costura tudo:</text>
+      <text x="300" y="306" style="font-weight:800;fill:#ea580c">"Como eu sei que isso é verdade?"</text>
+    </g>
+  </svg>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Blocos azuis trazem o conteúdo da aula, reescrito e organizado. Os laranja aprofundam e exemplificam, os verdes levam para a prática de treino e os vermelhos marcam pegadinhas e cuidados.</p>
+  </div>
+</section>
+
+<!-- ============ 02 CIÊNCIA ============ -->
+<section id="ciencia">
+  <span class="sec-num">02 &mdash; CIÊNCIA, MÉTODO E ESTATÍSTICA</span>
+  <h2>Três palavras que <span class="accent">sustentam tudo</span></h2>
+  <p class="sec-sub">A ferramenta, o modo de usar e o instrumento de medida.</p>
+
+  <div class="mc-trio">
+    <div class="mc-card" style="--c:#ff6b1a">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
+      <b class="t">Ciência</b>
+      <p>Uma conquista humana. Uma <b>ferramenta</b> que usamos para compreender fenômenos.</p>
+      <span class="q">Responde: o que está acontecendo?</span>
+    </div>
+    <div class="mc-card" style="--c:#2563eb">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"><path d="M9 4h6M10 4v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V4"/><path d="M7.5 15h9"/></svg></div>
+      <b class="t">Método</b>
+      <p>Os <b>procedimentos</b> adotados para responder perguntas de pesquisa. Apoia-se em premissas planejadas para <b>minimizar vieses</b>.</p>
+      <span class="q">Responde: como vou descobrir?</span>
+    </div>
+    <div class="mc-card" style="--c:#16a34a">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <b class="t">Estatística</b>
+      <p>O <b>teste</b> que investiga relações, causa e efeito dos fenômenos e <b>sintetiza os dados</b>.</p>
+      <span class="q">Responde: o que os números dizem?</span>
+    </div>
+  </div>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <ul class="clean">
+      <li><b>Ciência:</b> conquista humana; ferramenta para compreender fenômenos.</li>
+      <li><b>Método:</b> procedimentos para responder perguntas de pesquisa, fundamentado em inúmeras premissas que precisam ser estrategicamente desenvolvidas para <b>minimizar vieses</b>.</li>
+      <li><b>Estatística:</b> teste para investigar relações, causa e efeito; sintetizar dados.</li>
+    </ul>
+  </div>
+
+  <h3>Exemplo completo: a creatina melhora a força?</h3>
+  <svg class="mc-svg" viewBox="0 0 760 300" role="img" aria-label="Ciclo da pesquisa: pergunta, hipótese, método, dados, estatística, conclusão, nova pergunta">
+    <defs><marker id="cyA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs>
+    <g font-size="14">
+      <rect x="20" y="20" width="160" height="80" rx="14" fill="#fff1e8" stroke="#ff6b1a" stroke-width="2"/>
+      <text x="100" y="50" text-anchor="middle" style="font-weight:800;fill:#c2410c">1 · Pergunta</text>
+      <text x="100" y="74" text-anchor="middle" class="sm" style="fill:#52525b">Creatina aumenta</text>
+      <text x="100" y="92" text-anchor="middle" class="sm" style="fill:#52525b">a força?</text>
+      <rect x="210" y="20" width="160" height="80" rx="14" fill="#fff1e8" stroke="#ff6b1a" stroke-width="2"/>
+      <text x="290" y="50" text-anchor="middle" style="font-weight:800;fill:#c2410c">2 · Hipótese</text>
+      <text x="290" y="74" text-anchor="middle" class="sm" style="fill:#52525b">Quem toma ganha</text>
+      <text x="290" y="92" text-anchor="middle" class="sm" style="fill:#52525b">mais força</text>
+      <rect x="400" y="20" width="160" height="80" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="480" y="50" text-anchor="middle" style="font-weight:800;fill:#1d4ed8">3 · Método</text>
+      <text x="480" y="74" text-anchor="middle" class="sm" style="fill:#52525b">Sorteio, placebo,</text>
+      <text x="480" y="92" text-anchor="middle" class="sm" style="fill:#52525b">mesmo treino</text>
+      <rect x="590" y="20" width="150" height="80" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="665" y="50" text-anchor="middle" style="font-weight:800;fill:#1d4ed8">4 · Dados</text>
+      <text x="665" y="74" text-anchor="middle" class="sm" style="fill:#52525b">1RM antes</text>
+      <text x="665" y="92" text-anchor="middle" class="sm" style="fill:#52525b">e depois</text>
+      <rect x="590" y="190" width="150" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="665" y="220" text-anchor="middle" style="font-weight:800;fill:#15803d">5 · Estatística</text>
+      <text x="665" y="244" text-anchor="middle" class="sm" style="fill:#52525b">A diferença é real</text>
+      <text x="665" y="262" text-anchor="middle" class="sm" style="fill:#52525b">ou foi acaso?</text>
+      <rect x="370" y="190" width="190" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="465" y="220" text-anchor="middle" style="font-weight:800;fill:#15803d">6 · Conclusão</text>
+      <text x="465" y="244" text-anchor="middle" class="sm" style="fill:#52525b">Provisória: vale até</text>
+      <text x="465" y="262" text-anchor="middle" class="sm" style="fill:#52525b">ser derrubada</text>
+      <rect x="140" y="190" width="200" height="80" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="240" y="220" text-anchor="middle" style="font-weight:800;fill:#7e22ce">7 · Nova pergunta</text>
+      <text x="240" y="244" text-anchor="middle" class="sm" style="fill:#52525b">Funciona em mulheres?</text>
+      <text x="240" y="262" text-anchor="middle" class="sm" style="fill:#52525b">Em idosos? Na resistência?</text>
+      <g stroke="#9ca3af" stroke-width="2.5" fill="none">
+        <line x1="182" y1="60" x2="205" y2="60" marker-end="url(#cyA)"/>
+        <line x1="372" y1="60" x2="395" y2="60" marker-end="url(#cyA)"/>
+        <line x1="562" y1="60" x2="585" y2="60" marker-end="url(#cyA)"/>
+        <line x1="665" y1="102" x2="665" y2="185" marker-end="url(#cyA)"/>
+        <line x1="588" y1="230" x2="565" y2="230" marker-end="url(#cyA)"/>
+        <line x1="368" y1="230" x2="345" y2="230" marker-end="url(#cyA)"/>
+        <path d="M138 230 H70 V105" marker-end="url(#cyA)"/>
+      </g>
+    </g>
+  </svg>
+
+  <h3>Viés: o inimigo que o método combate</h3>
+  <p><b>Viés é um erro sistemático</b>: um desvio que empurra o resultado sempre para o mesmo lado. É diferente do erro aleatório, que espalha os resultados para todos os lados e tende a se cancelar quando a amostra cresce. O viés não se cancela. Aumentar a amostra só deixa você <b>mais confiante numa resposta errada</b>.</p>
+
+  <div class="sim" id="alvoSim">
+    <div class="sim-head"><b>Alvo da verdade</b><div class="seg" id="alvoSeg"><button type="button" class="on" data-m="0">Sem viés</button><button type="button" data-m="1">Com viés</button><button type="button" data-m="2">Viés + bagunça</button></div></div>
+    <svg class="mc-svg" id="alvoSvg" viewBox="0 0 600 284" aria-label="Alvo com tiros representando medidas"></svg>
+    <div class="mc-v" id="alvoTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · as "premissas estratégicas" do método</span>
+    <p>Quando a aula diz que o método se apoia em premissas desenvolvidas para minimizar vieses, pense nestas ferramentas clássicas:</p>
+    <ul class="clean">
+      <li><b>Grupo controle:</b> sem ele, você não sabe se o ganho veio da creatina ou só do treino.</li>
+      <li><b>Randomização (sorteio):</b> impede que o pesquisador coloque os "mais fortes" no grupo da creatina.</li>
+      <li><b>Cegamento e placebo:</b> se o aluno sabe que tomou creatina, pode se esforçar mais no teste.</li>
+      <li><b>Padronização:</b> mesmo treino, mesma dieta, mesmo protocolo de teste para todos.</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · as duas faces da estatística</span>
+    <p><b>Descritiva</b> resume: "o grupo creatina ganhou em média 8 kg no supino". <b>Inferencial</b> testa: "essa diferença para o placebo é grande demais para ter sido só sorte?". As duas funções da aula (sintetizar e investigar relações) correspondem a essas duas faces.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · relação não é causa</span>
+    <p>"Quem toma whey é mais forte" é uma <b>relação</b>. Não prova que o whey causou a força: quem toma whey também treina há mais tempo, come mais proteína e dorme melhor. Para falar em <b>causa e efeito</b>, precisa de experimento controlado. É exatamente o trabalho do método.</p>
+  </div>
+</section>
+
+<!-- ============ 03 INDUÇÃO ============ -->
+<section id="inducao">
+  <span class="sec-num">03 &mdash; INDUÇÃO</span>
+  <h2>Dos casos <span class="accent">para a regra</span></h2>
+  <p class="sec-sub">Ver muitas vezes e concluir "sempre".</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p><b>Indução</b> é a possibilidade de criar teorias a partir de observações individuais. O indutivismo busca <b>explicar e generalizar</b> fenômenos a partir da observação.</p>
+    <p><i>"Todas as academias que eu vi usam tapete de borracha. Logo, todas as academias usam tapete de borracha."</i></p>
+    <p><b>3 condições para o indutivismo:</b></p>
+    <ul class="clean">
+      <li>O <b>número de observações</b> deve ser grande.</li>
+      <li>As observações devem se <b>repetir em condições variadas</b>.</li>
+      <li><b>Nenhuma observação</b> pode conflitar com a lei universal estabelecida.</li>
+    </ul>
+    <p><b>Falhas:</b> número limitado de observações; ausência de testes em inúmeras condições ou com condições de controle; inúmeros vieses na observação dos desfechos.</p>
+  </div>
+
+  <div class="sim" id="gymSim">
+    <div class="sim-head"><b>Simulador do indutivista</b><span class="muted">Visite academias e veja sua "lei" nascer, e morrer</span></div>
+    <p class="lede-mini" style="margin:4px 0 8px">Sua lei: <b>"Toda academia tem piso de borracha."</b></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="play" type="button" id="gymGo">+ Visitar academia</button><button class="play ghost" type="button" id="gymReset">Recomeçar</button></div>
+    <div class="muted" style="margin-top:10px">Sua confiança na lei</div>
+    <div class="meter" id="gymMeter"><span></span></div>
+    <div class="gyms" id="gymGrid"></div>
+    <div class="conds">
+      <div class="cond" id="c1"><i>1</i><span>Muitas observações <b id="c1n">(0 de 10)</b></span></div>
+      <div class="cond" id="c2"><i>2</i><span>Condições variadas <b id="c2n">(0 de 4 cidades)</b></span></div>
+      <div class="cond on" id="c3"><i>3</i><span>Nenhuma observação conflitante</span></div>
+    </div>
+    <div class="mc-v" id="gymTxt">Clique em <b>Visitar academia</b> para começar a observar.</div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o salto da indução</span>
+    <p>A conclusão da indução <b>vai além</b> do que foi observado. Você viu 30 academias e falou de <b>todas</b> as academias do mundo, inclusive as que você nunca verá. Por isso ela é chamada de raciocínio <b>ampliativo</b>: gera conhecimento novo, mas sem garantia. As três condições da aula aparecem no livro clássico de Alan Chalmers, <i>O que é ciência, afinal?</i>, como as regras do "indutivista ingênuo".</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">O que isso muda na prática</span>
+    <p>"Todos os alunos que treinaram comigo até a falha cresceram, então treinar até a falha é obrigatório para crescer." Isso é indução com as três falhas da aula: <b>poucas observações</b> (seus alunos), <b>sem grupo controle</b> (será que cresceriam do mesmo jeito parando 2 repetições antes?) e <b>viés de observação</b> (você lembra mais de quem cresceu).</p>
+  </div>
+</section>
+
+<!-- ============ 04 DEDUÇÃO ============ -->
+<section id="deducao">
+  <span class="sec-num">04 &mdash; DEDUÇÃO</span>
+  <h2>Da regra <span class="accent">para o caso</span></h2>
+  <p class="sec-sub">Se as premissas forem verdadeiras e a forma for válida, a conclusão é obrigatória.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p><b>Dedução</b> serve para previsões e explicações. É o estudo da <b>lógica</b>: baseamos nossas <b>conclusões (3)</b> em <b>premissas (1 e 2)</b>.</p>
+    <p>1. Todas as aulas do Gustavo são legais.<br>2. Esta é uma aula do Gustavo.<br>3. <b>Logo, esta aula é legal.</b></p>
+    <p>A conclusão precisa concordar com as premissas: <b>lógica dedutiva válida</b>. Mas o argumento também pode ser <b>inválido</b>: troque "todas" por "algumas" e a conclusão deixa de ser garantida.</p>
+    <p><b>O problema:</b> a dedução pode ser perfeitamente lógica mesmo partindo de uma <b>premissa falsa</b>.</p>
+  </div>
+
+  <div class="sim" id="silSim">
+    <div class="sim-head"><b>Construtor de silogismo</b><div class="seg" id="silSeg"><button type="button" class="on" data-m="todas">Todas</button><button type="button" data-m="algumas">Algumas</button><button type="button" data-m="nenhuma">Nenhuma</button></div></div>
+    <p style="margin:6px 2px 4px;font-size:15.5px">1. <b id="silP1">Todas</b> as aulas do Gustavo são legais.<br>2. Esta é uma aula do Gustavo.<br>3. Logo, esta aula é legal.</p>
+    <svg class="mc-svg" id="silSvg" viewBox="0 0 600 270" aria-label="Diagrama de conjuntos do silogismo"></svg>
+    <div class="mc-v" id="silTxt"></div>
+  </div>
+
+  <h3>Válido não é o mesmo que verdadeiro</h3>
+  <p><b>Validade</b> fala da <b>forma</b>: a conclusão decorre das premissas? <b>Verdade</b> fala do <b>conteúdo</b>: as premissas batem com o mundo? São duas perguntas diferentes, e misturá-las é a pegadinha mais comum de prova.</p>
+
+  <div class="mtx">
+    <div class="h"></div><div class="h">Forma VÁLIDA</div><div class="h">Forma INVÁLIDA</div>
+    <div class="rh">Premissas verdadeiras</div>
+    <div class="g"><b>Argumento sólido ✓</b>Conclusão garantida. É o que a ciência quer.</div>
+    <div class="r"><b>Inválido</b>"<i>Algumas</i> aulas do Gustavo são legais… logo, esta é legal." Premissas ok, conclusão sem garantia.</div>
+    <div class="rh">Alguma premissa falsa</div>
+    <div class="o"><b>Válido, mas não confiável</b>O exemplo do leite: a lógica está perfeita, a premissa é que falha.</div>
+    <div class="r"><b>Descartar</b>Forma ruim e conteúdo ruim.</div>
+  </div>
+
+  <div class="aula">
+    <span class="tag">Da aula · o exemplo do leite</span>
+    <p>1. O leite induz processos inflamatórios em humanos.<br>2. Essa pessoa vai tomar leite.<br>3. Logo, essa pessoa vai ter processos inflamatórios.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · onde mora o erro</span>
+    <p>A forma é impecável, idêntica à das aulas do Gustavo. O problema está na <b>premissa 1</b>: revisões de estudos clínicos não sustentam que o leite seja inflamatório para a população em geral (a exceção são pessoas com alergia à proteína do leite). É assim que muito conteúdo de nutrição viraliza: <b>uma lógica bonita em cima de uma premissa que ninguém testou</b>. Diante de um argumento redondo, a pergunta certa é: <b>"de onde veio a premissa?"</b></p>
+  </div>
+
+  <div class="updown">
+    <div class="ud ind">
+      <h4>↑ Indução</h4>
+      <p><b>Sobe</b> dos casos para a regra.</p>
+      <p>Muitas observações → lei geral.</p>
+      <p>Conclusão <b>vai além</b> das premissas: ampliativa, provável, nunca garantida.</p>
+    </div>
+    <div class="ud ded">
+      <h4>↓ Dedução</h4>
+      <p><b>Desce</b> da regra para o caso.</p>
+      <p>Premissa geral + caso particular → conclusão.</p>
+      <p>Conclusão <b>já estava contida</b> nas premissas: se válida e com premissas verdadeiras, é garantida.</p>
+    </div>
+  </div>
+
+  <h3>Treine: válido ou inválido?</h3>
+  <div id="clsDed"></div>
+</section>
+
+<!-- ============ 05 PROBLEMA DA INDUÇÃO ============ -->
+<section id="problema">
+  <span class="sec-num">05 &mdash; O PROBLEMA DA INDUÇÃO</span>
+  <h2>O passado <span class="accent">não prova o futuro</span></h2>
+  <p class="sec-sub">Aprendemos por indução, mas isso não é ciência.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Nós <b>aprendemos por indução</b>, mas esse método é um <b>hábito psicológico</b> adquirido como resultado de repetidas observações. Isso não é ciência: <b>não podemos provar o futuro a partir da experiência do passado</b>.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · Hume e o peru indutivista</span>
+    <p>Essa crítica é do filósofo escocês <b>David Hume</b> (século XVIII): esperamos que o sol nasça amanhã por <b>costume</b>, não porque a lógica obrigue. A história mais famosa para ilustrar a ideia é a do <b>peru indutivista</b>: ele recebe comida todo dia às 9h, em dias de sol e de chuva, quentes e frios. Cumpre as três condições da indução. Na véspera de Natal, a "lei" acaba. Mova o controle e veja.</p>
+  </div>
+
+  <div class="sim" id="peruSim">
+    <div class="sim-head"><b>O diário do peru</b><button class="play" type="button" id="peruPlay">▶ Animar os dias</button></div>
+    <svg class="mc-svg" id="peruSvg" viewBox="0 0 600 250" aria-label="Gráfico da confiança do peru ao longo dos dias"></svg>
+    <label style="display:block;font-size:13px;font-weight:600;color:var(--text-dim)">Dia <output id="peruOut" style="color:var(--orange-soft);font-weight:800">1</output>
+      <input type="range" id="peruR" min="1" max="100" value="1" style="width:100%;accent-color:#ff6b1a;height:30px"></label>
+    <div class="mc-v" id="peruTxt"></div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">O que isso muda na prática</span>
+    <p>"Faço esse treino há 10 anos e nunca me lesionei, então é seguro." É o raciocínio do peru. A experiência acumulada vale como <b>pista</b>, não como <b>prova</b>. Quando um aluno diz "comigo sempre funcionou", trate como hipótese a ser testada, não como lei.</p>
+  </div>
+</section>
+
+<!-- ============ 06 POPPER ============ -->
+<section id="popper">
+  <span class="sec-num">06 &mdash; FALSIFICACIONISMO</span>
+  <h2>A ciência avança <span class="accent">tentando se derrubar</span></h2>
+  <p class="sec-sub">A resposta de Karl Popper ao problema da indução.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>O <b>falsificacionismo</b> sugere que a ciência avança pela formulação de <b>hipóteses que possam ser testadas e potencialmente refutadas</b> (falsificadas). Usa <b>teorias passadas</b> para formular hipóteses.</p>
+    <p>Essa abordagem enfatiza o <b>caráter provisório</b> do conhecimento científico: <b>nenhuma teoria é definitiva</b>. Portanto, a ciência progride por <b>tentativa e erro</b>.</p>
+  </div>
+
+  <h3>A assimetria que muda tudo</h3>
+  <div class="asym">
+    <div>
+      <b style="color:#2563eb">Mil confirmações não provam</b>
+      <div class="swans" id="swWhite"></div>
+      <p style="font-size:14.5px;color:var(--text-dim);margin:0">Ver 1.000 cisnes brancos não prova que "todo cisne é branco". O próximo pode não ser.</p>
+    </div>
+    <div>
+      <b style="color:#e11d48">Uma refutação derruba</b>
+      <div class="swans" id="swBlack"></div>
+      <p style="font-size:14.5px;color:var(--text-dim);margin:0">Um único cisne negro (eles existem, na Austrália) <b>derruba</b> a lei. Logicamente, isso é dedução: se todos fossem brancos, este seria branco; não é; logo, a lei é falsa.</p>
+    </div>
+  </div>
+
+  <svg class="mc-svg" viewBox="0 0 760 292" role="img" aria-label="Ciclo de tentativa e erro de Popper">
+    <defs><marker id="ppA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker></defs>
+    <rect x="10" y="95" width="150" height="76" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+    <text x="85" y="126" text-anchor="middle" style="font-weight:800;fill:#7e22ce">Teorias</text>
+    <text x="85" y="148" text-anchor="middle" class="sm" style="fill:#52525b">passadas</text>
+    <rect x="200" y="95" width="160" height="76" rx="14" fill="#fff1e8" stroke="#ff6b1a" stroke-width="2"/>
+    <text x="280" y="126" text-anchor="middle" style="font-weight:800;fill:#c2410c">Hipótese</text>
+    <text x="280" y="148" text-anchor="middle" class="sm" style="fill:#52525b">ousada e testável</text>
+    <rect x="400" y="95" width="160" height="76" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="480" y="126" text-anchor="middle" style="font-weight:800;fill:#1d4ed8">Teste</text>
+    <text x="480" y="148" text-anchor="middle" class="sm" style="fill:#52525b">tentando refutar</text>
+    <rect x="585" y="20" width="170" height="76" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="670" y="51" text-anchor="middle" style="font-weight:800;fill:#15803d">Sobreviveu</text>
+    <text x="670" y="73" text-anchor="middle" class="sm" style="fill:#52525b">corroborada (por ora)</text>
+    <rect x="585" y="170" width="170" height="76" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+    <text x="670" y="201" text-anchor="middle" style="font-weight:800;fill:#be123c">Refutada</text>
+    <text x="670" y="223" text-anchor="middle" class="sm" style="fill:#52525b">o erro ensina</text>
+    <g stroke="#16a34a" stroke-width="2.5" fill="none">
+      <line x1="162" y1="133" x2="195" y2="133" marker-end="url(#ppA)"/>
+      <line x1="362" y1="133" x2="395" y2="133" marker-end="url(#ppA)"/>
+      <line x1="562" y1="120" x2="582" y2="80" marker-end="url(#ppA)"/>
+      <line x1="562" y1="146" x2="582" y2="186" marker-end="url(#ppA)"/>
+      <path d="M585 236 C 400 268, 300 260, 280 176" marker-end="url(#ppA)"/>
+      <path d="M640 18 C 620 2, 480 4, 480 90" stroke-dasharray="6 5" marker-end="url(#ppA)"/>
+    </g>
+    <text x="440" y="286" class="sm" text-anchor="middle">nova hipótese</text>
+    <text x="580" y="14" class="sm" text-anchor="end">novos testes, mais duros</text>
+  </svg>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o que é ser "falseável"</span>
+    <p>Uma afirmação é <b>falseável</b> quando dá para imaginar um resultado que provaria que ela está errada. "Treinar até a falha gera mais hipertrofia do que parar 3 repetições antes" é falseável: basta medir os dois grupos. "Esse método funciona para quem acredita de verdade" não é: qualquer fracasso vira "você não acreditou o suficiente".</p>
+    <p>Na estatística, a lógica aparece na <b>hipótese nula</b> (a ideia de que "não há efeito"). O teste não "prova" que a creatina funciona: ele verifica se os dados são <b>compatíveis demais</b> com "não há efeito" para continuarmos aceitando essa ideia.</p>
+  </div>
+
+  <h3>Treine: é falseável?</h3>
+  <div id="clsFal"></div>
+</section>
+
+<!-- ============ 07 PSEUDOCIÊNCIA ============ -->
+<section id="pseudo">
+  <span class="sec-num">07 &mdash; PSEUDOCIÊNCIA</span>
+  <h2>Fantasiada <span class="accent">de ciência</span></h2>
+  <p class="sec-sub">Tem jaleco, gráfico e termo difícil. Falta o método.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p><b>Pseudociência</b> é a prática, crença ou afirmação que se diz científica, mas é <b>incompatível com o método científico</b>. Geralmente se apresenta como ciência, mas carece de evidências sólidas, metodologia adequada ou possibilidade de refutação.</p>
+    <p>Sinais:</p>
+    <ul class="clean">
+      <li><b>Ausência de reprodutibilidade:</b> resultados semelhantes não aparecem em outros estudos.</li>
+      <li><b>Ausência de falseabilidade:</b> não há teste capaz de avaliar se é verdade ou não.</li>
+      <li><b>Falha de parcimônia:</b> não busca a explicação com o menor número possível de premissas quando várias explicações são possíveis.</li>
+    </ul>
+  </div>
+
+  <div class="rfp">
+    <div><span class="L">R</span><b>Reprodutibilidade</b><p>Outros grupos repetem o estudo e encontram o mesmo?</p><em>"Repete?"</em></div>
+    <div><span class="L">F</span><b>Falseabilidade</b><p>Existe algum resultado que provaria que está errado?</p><em>"Refuta?"</em></div>
+    <div><span class="L">P</span><b>Parcimônia</b><p>É a explicação mais simples que dá conta dos fatos?</p><em>"Resume?"</em></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · a navalha de Ockham</span>
+    <p>Parcimônia é a famosa <b>navalha de Ockham</b>: entre explicações que dão conta dos mesmos fatos, prefira a que precisa de <b>menos suposições</b>. Se alguém ganhou gordura comendo mais do que gasta, não é preciso supor "toxinas emocionais acumuladas na fáscia". A pseudociência costuma empilhar premissas extras, e cada uma delas é um lugar onde o argumento pode estar errado.</p>
+  </div>
+
+  <h3>Raio-X: qual sinal falha mais claramente?</h3>
+  <div id="clsPseudo"></div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · ciência ruim ≠ pseudociência</span>
+    <p>Um estudo mal feito (amostra pequena, sem controle) é <b>ciência ruim</b>: ainda joga o jogo do método e pode ser corrigido por estudos melhores. A pseudociência <b>recusa o jogo</b>: foge do teste, ignora as falhas de replicação e muda a explicação para nunca perder.</p>
+  </div>
+</section>
+
+<!-- ============ 08 FALÁCIAS ============ -->
+<section id="falacias">
+  <span class="sec-num">08 &mdash; FALÁCIAS</span>
+  <h2>Errado, mas <span class="accent">convincente</span></h2>
+  <p class="sec-sub">O vírus mais comum dos posts de saúde e treino.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p><b>Falácias</b> são raciocínios errados com aparência de corretos. Podem surgir de <b>manipulações intencionais</b> ou de <b>equívocos</b>.</p>
+  </div>
+
+  <p>A aula definiu o conceito. Para você reconhecer na prática, estas são as falácias que mais aparecem no mundo do treino e da nutrição:</p>
+
+  <div class="fals">
+    <div class="fal"><b>Apelo à autoridade</b><p class="d">"É verdade porque alguém importante disse", sem mostrar a evidência.</p><div class="ex">"Sou médico há 30 anos: carboidrato à noite engorda."</div></div>
+    <div class="fal"><b>Ataque à pessoa (ad hominem)</b><p class="d">Ataca quem fala em vez do argumento.</p><div class="ex">"Ele nem é grande, não pode falar de hipertrofia."</div></div>
+    <div class="fal"><b>Espantalho</b><p class="d">Distorce a ideia do outro para atacar uma versão mais fraca.</p><div class="ex">"Então você acha que dá para crescer comendo só alface?"</div></div>
+    <div class="fal"><b>Depois disso, logo por causa disso</b><p class="d">Confunde sequência no tempo com causa.</p><div class="ex">"Comecei o chá e perdi 3 kg na semana."</div></div>
+    <div class="fal"><b>Apelo à natureza</b><p class="d">"É natural, então é bom (ou seguro)."</p><div class="ex">"Esse emagrecedor é 100% natural, não faz mal."</div></div>
+    <div class="fal"><b>Generalização apressada</b><p class="d">A indução mal feita: poucos casos viram lei.</p><div class="ex">"Minha prima fez jejum e emagreceu, funciona para todo mundo."</div></div>
+    <div class="fal"><b>Apelo à popularidade</b><p class="d">"Todo mundo faz, então está certo."</p><div class="ex">"Todo mundo na academia toma, deve funcionar."</div></div>
+    <div class="fal"><b>Falso dilema</b><p class="d">Mostra só duas opções quando existem outras.</p><div class="ex">"Ou você treina todo dia, ou não quer resultado."</div></div>
+  </div>
+
+  <h3>Jogo: caça às falácias no feed</h3>
+  <p class="lede-mini">Leia o post e escolha a falácia. A explicação aparece depois.</p>
+  <div id="feed"></div>
+  <p class="qscore" id="feedScore"></p>
+</section>
+
+<!-- ============ 09 MEMÓRIA ============ -->
+<section id="memoria">
+  <span class="sec-num">09 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>A aula inteira em <span class="accent">seis ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova. Cada gancho puxa o resto do conteúdo.</p>
+
+  <div class="mnemo">
+    <div class="mn"><span class="k">↑</span><div><b>INDUÇÃO sobe</b><p>Dos casos para a regra. Ampliativa: a conclusão vai além do que foi visto. "Todas as academias que eu vi…"</p></div></div>
+    <div class="mn"><span class="k">↓</span><div><b>DEDUÇÃO desce</b><p>Da regra para o caso. A conclusão já estava dentro das premissas. "Todas as aulas do Gustavo…"</p></div></div>
+    <div class="mn"><span class="k">≠</span><div><b>VÁLIDO ≠ VERDADEIRO</b><p>Validade é forma, verdade é conteúdo. O leite é válido e falso.</p></div></div>
+    <div class="mn"><span class="k">🦃</span><div><b>O PERU</b><p>Aprender por repetição é hábito psicológico, não prova. O passado não garante o futuro.</p></div></div>
+    <div class="mn"><span class="k">🦢</span><div><b>O CISNE NEGRO</b><p>Popper: mil confirmações não provam, uma refutação derruba. Ciência = tentativa e erro, sempre provisória.</p></div></div>
+    <div class="mn"><span class="k">RFP</span><div><b>Repete? Refuta? Resume?</b><p>Os três testes contra pseudociência: reprodutibilidade, falseabilidade e parcimônia.</p></div></div>
+  </div>
+
+  <h3>Comparativo final</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Indução</th><th>Dedução</th><th>Falsificacionismo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Direção</b></td><td>Casos → regra</td><td>Regra → caso</td><td>Hipótese → teste para refutar</td></tr>
+        <tr><td><b>Serve para</b></td><td>Generalizar a partir da observação</td><td>Prever e explicar</td><td>Fazer a ciência avançar</td></tr>
+        <tr><td><b>Garantia</b></td><td>Nunca total</td><td>Total, se válida e com premissas verdadeiras</td><td>Nenhuma teoria é definitiva</td></tr>
+        <tr><td><b>Ponto fraco</b></td><td>Poucas observações, sem controle, vieses</td><td>Premissa falsa com lógica perfeita</td><td>Exige hipóteses que possam ser testadas</td></tr>
+        <tr><td><b>Exemplo</b></td><td>Tapete de borracha</td><td>Aulas do Gustavo / leite</td><td>Cisne negro</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 10 FLASHCARDS ============ -->
+<section id="flashcards">
+  <span class="sec-num">10 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span class="muted" id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- ============ 11 TESTE ============ -->
+<section id="teste">
+  <span class="sec-num">11 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- ============ 12 GLOSSÁRIO ============ -->
+<section id="glossario">
+  <span class="sec-num">12 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da aula 1</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Ciência</td><td>Conquista humana; ferramenta para compreender fenômenos.</td></tr>
+        <tr><td>Método</td><td>Procedimentos para responder perguntas de pesquisa, com premissas planejadas para minimizar vieses.</td></tr>
+        <tr><td>Estatística</td><td>Teste que investiga relações, causa e efeito, e sintetiza dados.</td></tr>
+        <tr><td>Viés</td><td>Erro sistemático que desvia o resultado sempre para o mesmo lado.</td></tr>
+        <tr><td>Indução</td><td>Criar teorias gerais a partir de observações individuais.</td></tr>
+        <tr><td>Dedução</td><td>Tirar conclusões a partir de premissas, seguindo as regras da lógica.</td></tr>
+        <tr><td>Premissa</td><td>Afirmação de partida de um argumento.</td></tr>
+        <tr><td>Argumento válido</td><td>Aquele em que, se as premissas forem verdadeiras, a conclusão é obrigatoriamente verdadeira.</td></tr>
+        <tr><td>Problema da indução</td><td>Não é possível provar o futuro pela experiência do passado; a indução é hábito psicológico.</td></tr>
+        <tr><td>Falsificacionismo</td><td>A ciência avança propondo hipóteses testáveis e tentando refutá-las.</td></tr>
+        <tr><td>Falseabilidade</td><td>Possibilidade de um resultado mostrar que a afirmação é falsa.</td></tr>
+        <tr><td>Reprodutibilidade</td><td>Outros estudos encontram resultados semelhantes ao repetir a pesquisa.</td></tr>
+        <tr><td>Parcimônia</td><td>Preferir a explicação com menos premissas quando várias explicam os fatos.</td></tr>
+        <tr><td>Pseudociência</td><td>Prática que se diz científica, mas é incompatível com o método científico.</td></tr>
+        <tr><td>Falácia</td><td>Raciocínio errado com aparência de correto, intencional ou por equívoco.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="nav-next"><a href="index.html"><span class="lbl">Próxima aula</span><span class="ttl">Em breve &rarr;</span></a><a href="index.html"><span class="lbl">Voltar</span><span class="ttl">Biblioteca de estudos</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Metodologia Científica &middot; Aula 1 &middot; Ciência, indução e dedução</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações da Aula 1 do módulo de Metodologia Científica do CBMF, organizado de forma didática e complementado com exemplos, aprofundamentos e aplicação prática. Leitura de apoio: A. F. Chalmers, <i>O que é ciência, afinal?</i>; K. Popper, <i>A lógica da pesquisa científica</i>. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id)}
+function segInit(id,cb){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cb(b.dataset.m)})}
+function isDark(){return document.documentElement.getAttribute('data-theme')!=='light'}
+
+/* ---------- alvo (viés) ---------- */
+(function(){
+ var svg=$('alvoSvg');if(!svg)return;
+ var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ function gauss(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+ var base=[];for(var i=0;i<18;i++)base.push([gauss(),gauss()]);
+ var TXT=['<b>Sem viés.</b> Os tiros se espalham <b>em volta do centro</b>. A média deles cai praticamente na verdade. Mais tiros (amostra maior) = média mais precisa.',
+  '<b>Com viés.</b> Os tiros estão juntinhos, parecem ótimos, mas <b>todos no lugar errado</b>. Repetir mil vezes não resolve: você só fica mais confiante no erro.',
+  '<b>Viés + bagunça.</b> Espalhado <b>e</b> deslocado. É o retrato de uma observação sem método: sem controle, sem padronização.'];
+ function draw(m){
+  var out='';var cx=300,cy=130;
+  [110,82,54,26].forEach(function(r,i){out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(i%2?'rgba(255,107,26,.10)':'rgba(255,107,26,.04)')+'" stroke="#ff6b1a" stroke-opacity=".45" stroke-width="1.5"/>'});
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#ff6b1a"/>';
+  var spread=m===1?9:(m===2?30:30),ox=m===0?0:58,oy=m===0?0:-40;
+  var sx=0,sy=0;
+  base.forEach(function(p){var x=cx+ox+p[0]*spread,y=cy+oy+p[1]*spread;sx+=x;sy+=y;out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.5" fill="#2563eb" fill-opacity=".85"/>'});
+  sx/=base.length;sy/=base.length;
+  out+='<g stroke="#16a34a" stroke-width="3"><line x1="'+(sx-9)+'" y1="'+sy+'" x2="'+(sx+9)+'" y2="'+sy+'"/><line x1="'+sx+'" y1="'+(sy-9)+'" x2="'+sx+'" y2="'+(sy+9)+'"/></g>';
+  out+='<circle cx="30" cy="262" r="5.5" fill="#2563eb"/><text x="42" y="267" class="sm">cada medida</text><g stroke="#16a34a" stroke-width="3"><line x1="160" y1="262" x2="176" y2="262"/><line x1="168" y1="254" x2="168" y2="270"/></g><text x="184" y="267" class="sm">média das medidas</text><circle cx="370" cy="262" r="6" fill="#ff6b1a"/><text x="382" y="267" class="sm">centro = valor verdadeiro</text>';
+  svg.innerHTML=out;$('alvoTxt').innerHTML=TXT[m];
+  $('alvoTxt').className='mc-v '+(m===0?'ok':'no');
+ }
+ segInit('alvoSeg',function(m){draw(+m)});draw(0);
+})();
+
+/* ---------- simulador do indutivista ---------- */
+(function(){
+ var go=$('gymGo');if(!go)return;
+ var CIDADES=['Salvador','Feira de Santana','Recife','São Paulo','Lauro de Freitas','Aracaju','Belo Horizonte','Fortaleza'];
+ var NOMES=['Smart Fit','Academia do bairro','Box de cross','Studio Fit','Academia do condomínio','Rede 24h','Academia da faculdade','Bluefit','Academia de luta','Academia de shopping'];
+ var n=0,cities={},broken=false,breakAt=0;
+ function reset(){n=0;cities={};broken=false;breakAt=10+Math.floor(Math.random()*5);$('gymGrid').innerHTML='';paint();$('gymTxt').innerHTML='Clique em <b>Visitar academia</b> para começar a observar.';$('gymTxt').className='mc-v';go.disabled=false;go.style.opacity=1}
+ function paint(){
+  var nc=Object.keys(cities).length;
+  $('c1n').textContent='('+Math.min(n,10)+' de 10)';$('c2n').textContent='('+Math.min(nc,4)+' de 4 cidades)';
+  $('c1').className='cond'+(n>=10?' on':'');$('c2').className='cond'+(nc>=4?' on':'');
+  $('c3').className='cond '+(broken?'fail':'on');$('c3').querySelector('i').textContent=broken?'✗':'3';
+  var conf=broken?100:Math.round(100*(n/(n+3)));
+  var m=$('gymMeter');m.classList.toggle('broken',broken);m.querySelector('span').style.width=(broken?100:conf)+'%';
+ }
+ go.addEventListener('click',function(){
+  if(broken)return;n++;
+  var c=CIDADES[Math.floor(Math.random()*CIDADES.length)];cities[c]=1;
+  var d=document.createElement('div');
+  if(n>=breakAt){broken=true;d.className='gym bad';d.innerHTML='<b>Studio de pilates</b>'+c+'<br><span class="st">✗ piso de madeira</span>';
+   $('gymTxt').innerHTML='<b>A lei caiu.</b> Bastou <b>uma</b> academia para derrubar '+(n-1)+' confirmações. A 3ª condição exige que nenhuma observação conflite com a lei, e você nunca sabe se a próxima vai conflitar. É a fraqueza central da indução.';$('gymTxt').className='mc-v no';go.disabled=true;go.style.opacity=.5}
+  else{d.className='gym';d.innerHTML='<b>'+NOMES[(n-1)%NOMES.length]+'</b>'+c+'<br><span class="st">✓ borracha</span>';
+   var nc=Object.keys(cities).length;
+   if(n>=10&&nc>=4){$('gymTxt').innerHTML='<b>As três condições foram cumpridas.</b> O indutivista declararia a lei provada. Sua confiança está em '+Math.round(100*n/(n+3))+'%… continue visitando.';$('gymTxt').className='mc-v ok'}
+   else{$('gymTxt').innerHTML=n+' '+(n===1?'academia confirma':'academias confirmam')+' a lei. Ainda faltam condições para o indutivista se dar por satisfeito.';$('gymTxt').className='mc-v mid'}}
+  $('gymGrid').appendChild(d);paint();
+ });
+ $('gymReset').addEventListener('click',reset);reset();
+})();
+
+/* ---------- silogismo ---------- */
+(function(){
+ var svg=$('silSvg');if(!svg)return;
+ var DATA={
+  todas:{p:'Todas',cls:'ok',t:'<b>VÁLIDO.</b> O círculo "aulas do Gustavo" está inteiro dentro de "aulas legais". Se esta aula está no círculo azul, ela <b>não tem como</b> estar fora do laranja. A conclusão é obrigatória.'},
+  algumas:{p:'Algumas',cls:'no',t:'<b>INVÁLIDO.</b> As duas premissas podem ser verdadeiras e, mesmo assim, esta aula cair na parte azul que <b>não é legal</b>. A conclusão "esta aula é legal" deixa de ser garantida. Esse é o exemplo inválido da aula.'},
+  nenhuma:{p:'Nenhuma',cls:'no',t:'<b>A conclusão contradiz as premissas.</b> Os círculos não se tocam: se esta é uma aula do Gustavo, a dedução válida seria "logo, esta aula <b>não</b> é legal". Afirmar que é legal é ilógico.'}
+ };
+ function circ(x,y,r,c,lbl,lx,ly){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-width="2.5"/><text x="'+lx+'" y="'+ly+'" text-anchor="middle" style="fill:'+c+';font-weight:800">'+lbl+'</text>'}
+ function dot(x,y,q){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#111" stroke="#fff" stroke-width="2.5"/><text x="'+x+'" y="'+(y+30)+'" text-anchor="middle" class="sm" style="font-weight:700">esta aula'+(q?' ?':'')+'</text>'}
+ function draw(m){
+  var o='';
+  if(m==='todas'){o+=circ(300,145,118,'#ea580c','aulas legais',300,60)+circ(300,165,62,'#2563eb','aulas do Gustavo',300,146)+dot(300,170)}
+  if(m==='algumas'){o+=circ(235,145,108,'#ea580c','aulas legais',170,24)+circ(365,145,108,'#2563eb','aulas do Gustavo',440,24)+dot(420,150,true)+'<circle cx="300" cy="130" r="9" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><text x="300" y="112" text-anchor="middle" class="sm">ou aqui?</text>'}
+  if(m==='nenhuma'){o+=circ(160,145,100,'#ea580c','aulas legais',160,26)+circ(440,145,100,'#2563eb','aulas do Gustavo',440,26)+dot(440,150)}
+  svg.innerHTML=o;$('silP1').textContent=DATA[m].p;$('silTxt').innerHTML=DATA[m].t;$('silTxt').className='mc-v '+DATA[m].cls;
+ }
+ segInit('silSeg',draw);draw('todas');
+})();
+
+/* ---------- peru ---------- */
+(function(){
+ var svg=$('peruSvg'),r=$('peruR');if(!svg)return;
+ var X0=56,X1=580,Y0=200,Y1=26;
+ function xs(d){return X0+(X1-X0)*(d-1)/99}
+ function conf(d){return (d)/(d+1.5)}
+ function ys(c){return Y0-(Y0-Y1)*c}
+ function draw(){
+  var d=+r.value;$('peruOut').textContent=d;
+  var o='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" stroke="#9ca3af"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'" stroke="#9ca3af"/>';
+  o+='<text x="'+(X0-8)+'" y="'+(Y1+5)+'" text-anchor="end" class="sm">100%</text><text x="'+(X0-8)+'" y="'+(Y0+5)+'" text-anchor="end" class="sm">0%</text>';
+  o+='<text x="'+X0+'" y="'+(Y0+24)+'" class="sm">dia 1</text><text x="'+X1+'" y="'+(Y0+24)+'" text-anchor="end" class="sm">dia 100 · véspera de Natal</text>';
+  o+='<text x="'+(X0+8)+'" y="'+(Y1-6)+'" class="sm">confiança do peru: "amanhã tem comida"</text>';
+  var end=Math.min(d,99),pts=[];for(var i=1;i<=end;i++)pts.push(xs(i).toFixed(1)+','+ys(conf(i)).toFixed(1));
+  if(pts.length>1)o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#ff6b1a" stroke-width="3.5" stroke-linejoin="round"/>';
+  for(var j=1;j<=end;j+=7)o+='<circle cx="'+xs(j).toFixed(1)+'" cy="'+(Y0-8)+'" r="3" fill="#16a34a"/>';
+  if(d===100){o+='<line x1="'+xs(99)+'" y1="'+ys(conf(99))+'" x2="'+xs(100)+'" y2="'+Y0+'" stroke="#e11d48" stroke-width="4"/><circle cx="'+xs(100)+'" cy="'+Y0+'" r="8" fill="#e11d48"/>';
+   $('peruTxt').innerHTML='<b>Dia 100.</b> O fazendeiro chega às 9h, como sempre, mas desta vez não traz ração. Cem confirmações, condições variadas, nenhuma exceção… e a "lei" estava errada. <b>Repetição gera hábito, não prova.</b>';$('peruTxt').className='mc-v no'}
+  else{o+='<circle cx="'+xs(d)+'" cy="'+ys(conf(d))+'" r="7" fill="#ff6b1a" stroke="#fff" stroke-width="2"/>';
+   $('peruTxt').innerHTML='<b>Dia '+d+'.</b> Comida às 9h, de novo. Confiança do peru: <b>'+Math.round(100*conf(d))+'%</b>. '+(d<10?'Ainda desconfiado.':(d<60?'As observações se acumulam, em dias de sol e de chuva.':'Ele já tem certeza: "é uma lei da natureza".'));$('peruTxt').className='mc-v '+(d<60?'mid':'ok')}
+  svg.innerHTML=o;
+ }
+ r.addEventListener('input',draw);draw();
+ var on=false,raf;$('peruPlay').addEventListener('click',function(){on=!on;this.textContent=on?'❚❚ Pausar':'▶ Animar os dias';if(on){if(+r.value>=100)r.value=1;var last=0;var step=function(t){if(!on)return;if(t-last>70){last=t;r.value=Math.min(100,+r.value+1);draw();if(+r.value>=100){on=false;$('peruPlay').textContent='▶ Animar os dias';return}}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}else cancelAnimationFrame(raf)});
+})();
+
+/* ---------- cisnes ---------- */
+(function(){
+ function swan(c){return '<svg viewBox="0 0 24 24"><path d="M6 19c-2-3 0-7 5-7 2 0 3-1 3-3V6a2 2 0 0 1 4 0l1 1-2 .5V10c0 5-3 9-9 9z" fill="'+c+'" stroke="#9ca3af" stroke-width=".8"/></svg>'}
+ var w=$('swWhite'),b=$('swBlack');if(!w)return;
+ var s='';for(var i=0;i<40;i++)s+='<i></i>';w.innerHTML=s+'<em>… ×1.000 ✓</em>';
+ s='';for(i=0;i<9;i++)s+='<i class="fd"></i>';b.innerHTML=s+'<i class="bk"></i><em style="color:#e11d48">✗ lei derrubada</em>';
+})();
+
+/* ---------- classificadores ---------- */
+function classify(boxId,items){var box=$(boxId);if(!box)return;items.forEach(function(x){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+x[0]+'</p><div class="seg">'+x[1].map(function(o,i){return '<button type="button" data-i="'+i+'">'+o+'</button>'}).join('')+'</div><p class="ex"></p>';box.appendChild(d);
+ d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');d.querySelector('[data-i="'+x[2]+'"]').classList.add('on');var ok=+b.dataset.i===x[2];if(!ok)b.style.outline='2px solid #e11d48';d.querySelector('.ex').innerHTML=(ok?'✔ ':'✘ Resposta: '+x[1][x[2]]+'. ')+x[3]})})})}
+
+classify('clsDed',[
+ ['1. Todo músculo esquelético é estriado. 2. O bíceps é músculo esquelético. 3. Logo, o bíceps é estriado.',['Válido','Inválido'],0,'A regra geral cobre o caso. Premissas verdadeiras e forma válida: argumento sólido.'],
+ ['1. Alguns suplementos são inúteis. 2. A creatina é um suplemento. 3. Logo, a creatina é inútil.',['Válido','Inválido'],1,'"Alguns" não garante nada sobre um caso específico: é a mesma estrutura de "algumas aulas do Gustavo".'],
+ ['1. Todo carboidrato engorda. 2. O arroz é carboidrato. 3. Logo, o arroz engorda.',['Válido','Inválido'],0,'Pegadinha: a forma é válida! O problema é a premissa 1, que é falsa (o que engorda é o saldo calórico). Válido não é verdadeiro.'],
+ ['1. Todo atleta de elite treina pesado. 2. João treina pesado. 3. Logo, João é atleta de elite.',['Válido','Inválido'],1,'Inverteu a direção: muita gente treina pesado sem ser de elite. O círculo "treina pesado" é maior que o círculo "atleta de elite".'],
+ ['1. Nenhum mamífero respira por brânquias. 2. A baleia é um mamífero. 3. Logo, a baleia não respira por brânquias.',['Válido','Inválido'],0,'Com "nenhum", a conclusão válida é a negativa, e é exatamente o que o argumento conclui.']
+]);
+classify('clsFal',[
+ ['"Treinar até a falha gera mais hipertrofia do que parar 3 repetições antes."',['Falseável','Não falseável'],0,'Dá para comparar dois grupos e medir a espessura muscular. Um resultado contrário derrubaria a afirmação.'],
+ ['"Esse protocolo funciona para quem tem a mentalidade certa."',['Falseável','Não falseável'],1,'Todo fracasso vira "você não tinha a mentalidade certa". Nenhum resultado consegue derrubar a afirmação.'],
+ ['"A creatina aumenta a força no supino em homens treinados."',['Falseável','Não falseável'],0,'Grupo creatina x placebo, teste de 1RM antes e depois. Se não houver diferença, a hipótese cai.'],
+ ['"A energia do cristal age em um nível que os aparelhos não conseguem detectar."',['Falseável','Não falseável'],1,'A própria afirmação se blinda contra qualquer medida. É o sinal clássico de pseudociência.'],
+ ['"Dormir menos de 6 horas reduz o desempenho no treino de força no dia seguinte."',['Falseável','Não falseável'],0,'Basta controlar o sono e medir o desempenho. Um resultado nulo seria uma refutação.']
+]);
+classify('clsPseudo',[
+ ['"O suplemento X dobrou a massa muscular em um estudo do próprio fabricante. Seis laboratórios independentes repetiram e não encontraram nada."',['Reprodutibilidade','Falseabilidade','Parcimônia'],0,'O resultado não se repete em outros estudos. Um achado isolado, ainda mais com conflito de interesse, não sustenta a afirmação.'],
+ ['"A técnica funciona sempre. Se não funcionou, é porque a sua energia estava bloqueada."',['Reprodutibilidade','Falseabilidade','Parcimônia'],1,'Não existe resultado capaz de mostrar que a técnica falhou: a explicação muda para nunca perder.'],
+ ['"Você engordou porque traumas antigos ficaram presos na fáscia e travaram o metabolismo", para alguém que passou a comer mais e a se mexer menos.',['Reprodutibilidade','Falseabilidade','Parcimônia'],2,'Já existe uma explicação simples (saldo calórico positivo). Empilhar suposições extras viola a parcimônia.'],
+ ['"Os resultados só aparecem quando o praticante é treinado pelo criador do método, e ninguém mais consegue replicar."',['Reprodutibilidade','Falseabilidade','Parcimônia'],0,'Ciência precisa funcionar nas mãos de outros pesquisadores. Se só o criador consegue, falha a reprodutibilidade.']
+]);
+
+/* ---------- caça às falácias ---------- */
+(function(){
+ var box=$('feed');if(!box)return;var ok=0,n=0;
+ var P=[
+  ['@dr.fitmaster','"Tenho 2 milhões de seguidores e digo: treino em jejum queima mais gordura. Confia."',['Apelo à autoridade','Falso dilema','Espantalho'],0,'Número de seguidores (ou título) não é evidência. A pergunta certa: o que os estudos mostram?'],
+  ['@coachrafa','"Comecei a tomar vinagre de maçã em janeiro e em março estava 4 kg mais leve. O vinagre seca!"',['Apelo à natureza','Depois disso, logo por causa disso','Ataque à pessoa'],1,'O vinagre veio antes da perda de peso, mas a dieta, o treino e o sono também mudaram. Sequência no tempo não é causa.'],
+  ['@maromba_raiz','"Esse nutricionista diz que dá pra crescer sem 6 refeições, mas olha o shape dele. Ignora."',['Ataque à pessoa','Generalização apressada','Apelo à popularidade'],0,'O físico de quem fala não diz nada sobre se o argumento está certo. Ataca a pessoa, não a ideia.'],
+  ['@vidanatural','"Nosso termogênico é feito só de plantas, por isso não tem efeito colateral nenhum."',['Apelo à natureza','Falso dilema','Apelo à autoridade'],0,'Natural não é sinônimo de seguro: muitas plantas são tóxicas ou interagem com remédios.'],
+  ['@treinador.pro','"Quem defende treino de volume moderado acha que dá pra crescer sem esforço nenhum."',['Espantalho','Depois disso, logo por causa disso','Apelo à natureza'],0,'Distorceu a ideia do outro ("volume moderado" virou "sem esforço") para atacar uma versão mais fraca.'],
+  ['@fitlife','"Ou você corta o açúcar 100%, ou nunca vai emagrecer."',['Generalização apressada','Falso dilema','Apelo à autoridade'],1,'Apresenta só dois caminhos. Existem vários meios-termos que funcionam dentro de um déficit calórico.'],
+  ['@gymbro','"Três amigos meus pararam de comer glúten e emagreceram. Glúten engorda, simples."',['Generalização apressada','Espantalho','Ataque à pessoa'],0,'Três casos viraram lei: é a indução mal feita da aula. Sem controle, poucos casos e com vieses.']
+ ];
+ P.forEach(function(p,i){var d=document.createElement('div');d.className='post';
+  d.innerHTML='<div class="ph"><span class="av"></span>'+p[0]+'</div><div class="pt">'+p[1]+'</div><div class="seg">'+p[2].map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>'}).join('')+'</div><p class="ex"></p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;d.querySelector('[data-j="'+p[3]+'"]').classList.add('on');if(j===p[3])ok++;else b.style.outline='2px solid #e11d48';d.querySelector('.ex').innerHTML=(j===p[3]?'✔ ':'✘ Era: '+p[2][p[3]]+'. ')+p[4];$('feedScore').textContent=ok+' de '+n+' falácias identificadas'+(n===P.length?(ok===n?' · olho de águia!':' · revise os cards acima e tente de novo'):'')})})});
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Conceito','O que é ciência, segundo a aula?','Uma <b>conquista humana</b>: uma ferramenta usada para compreender fenômenos.'],
+  ['Conceito','O que é método?','Os <b>procedimentos</b> adotados para responder perguntas de pesquisa, apoiados em premissas planejadas para <b>minimizar vieses</b>.'],
+  ['Conceito','Para que serve a estatística?','Investigar <b>relações, causa e efeito</b> dos fenômenos e <b>sintetizar dados</b>.'],
+  ['Conceito','O que é viés?','Um <b>erro sistemático</b> que desvia o resultado sempre para o mesmo lado. Não some com amostra maior.'],
+  ['Indução','Defina indução.','Criar <b>teorias gerais</b> a partir de <b>observações individuais</b>. Sobe dos casos para a regra.'],
+  ['Indução','Quais as 3 condições do indutivismo?','1. Número <b>grande</b> de observações. 2. Repetidas em <b>condições variadas</b>. 3. <b>Nenhuma</b> pode conflitar com a lei.'],
+  ['Indução','Quais as falhas da indução?','Número <b>limitado</b> de observações; falta de testes em várias condições ou <b>com controle</b>; <b>vieses</b> de observação dos desfechos.'],
+  ['Indução','Exemplo da aula para indução?','"Todas as academias que eu vi usam <b>tapete de borracha</b>; logo, todas usam." Uma academia sem borracha já conflita com a lei.'],
+  ['Dedução','Defina dedução.','Tirar <b>conclusões</b> a partir de <b>premissas</b> pela lógica. Serve para previsões e explicações. Desce da regra para o caso.'],
+  ['Dedução','No silogismo do Gustavo, quais são as premissas e a conclusão?','Premissas: (1) todas as aulas do Gustavo são legais; (2) esta é uma aula do Gustavo. Conclusão: (3) esta aula é legal.'],
+  ['Dedução','Por que "algumas aulas do Gustavo são legais" torna o argumento inválido?','Porque esta aula pode estar entre as que <b>não</b> são legais. As premissas são verdadeiras, mas não garantem a conclusão.'],
+  ['Dedução','Qual o "problema" da dedução?','Ela pode ser <b>perfeitamente lógica</b> mesmo partindo de uma <b>premissa falsa</b>. Exemplo do leite.'],
+  ['Dedução','Validade x verdade?','<b>Validade</b> = forma (a conclusão decorre das premissas?). <b>Verdade</b> = conteúdo (as premissas batem com o mundo?).'],
+  ['Problema','Por que a indução "não é ciência", segundo a aula?','É um <b>hábito psicológico</b> criado pela repetição. Não podemos <b>provar o futuro</b> pela experiência do passado.'],
+  ['Problema','O que ensina o peru indutivista?','Alimentado todo dia, ele conclui que sempre será. Na véspera de Natal a "lei" cai: <b>repetição não é prova</b>.'],
+  ['Popper','O que é falsificacionismo?','A ciência avança formulando hipóteses <b>testáveis e potencialmente refutáveis</b>, por <b>tentativa e erro</b>.'],
+  ['Popper','De onde vêm as hipóteses no falsificacionismo?','De <b>teorias passadas</b>.'],
+  ['Popper','Por que o conhecimento científico é provisório?','Porque <b>nenhuma teoria é definitiva</b>: qualquer uma pode ser refutada por um teste futuro.'],
+  ['Popper','O que mostra o cisne negro?','A <b>assimetria</b>: mil confirmações não provam uma lei, mas uma única refutação a derruba.'],
+  ['Pseudo','O que é pseudociência?','Prática, crença ou afirmação que <b>se diz científica</b>, mas é <b>incompatível com o método</b>: sem evidência sólida, metodologia adequada ou possibilidade de refutação.'],
+  ['Pseudo','Quais os 3 sinais de pseudociência (RFP)?','<b>R</b>eprodutibilidade ausente, <b>F</b>alseabilidade ausente, <b>P</b>arcimônia ignorada. "Repete? Refuta? Resume?"'],
+  ['Pseudo','O que é parcimônia?','Preferir a explicação com o <b>menor número de premissas</b> quando várias explicam os fatos (navalha de Ockham).'],
+  ['Falácia','O que é uma falácia?','Um <b>raciocínio errado</b> com <b>aparência de correto</b>.'],
+  ['Falácia','De onde surgem as falácias?','De <b>manipulações intencionais</b> ou de <b>equívocos</b>.']
+ ];
+ var KEY='mc1-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false;
+ function render(order){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ function count(){var k=Object.keys(known).length;$('fcCount').textContent=k+' de '+F.length+' marcados como "já sei"'}
+ var order=F.map(function(_,i){return i});
+ $('fcShuffle').addEventListener('click',function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}render(order)});
+ $('fcHide').addEventListener('click',function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render(order)});
+ render(order);
+})();
+
+/* ---------- teste final ---------- */
+var QZ=[
+ {q:'Segundo a aula, o método científico precisa de premissas estrategicamente desenvolvidas principalmente para:',a:['Deixar o estudo mais rápido','Minimizar vieses','Garantir que a hipótese seja confirmada','Dispensar a estatística'],c:1,e:'O método existe para reduzir vieses. Ele não garante que a hipótese seja confirmada; aliás, deve permitir que ela seja refutada.'},
+ {q:'"Investigar relações, causa e efeito dos fenômenos e sintetizar dados" define:',a:['Ciência','Método','Estatística','Dedução'],c:2,e:'É a definição da aula para estatística: testar relações e resumir dados.'},
+ {q:'"Todos os alunos que eu vi usando cinto de levantamento eram fortes. Logo, todo mundo que usa cinto é forte." Esse raciocínio é:',a:['Dedutivo válido','Dedutivo inválido','Indutivo','Falsificacionista'],c:2,e:'Parte de observações individuais para uma lei geral: indução. E tem as falhas típicas (poucas observações, sem controle).'},
+ {q:'Qual NÃO é uma das três condições do indutivismo apresentadas na aula?',a:['Grande número de observações','Observações em condições variadas','Nenhuma observação conflitante com a lei','Uso obrigatório de grupo placebo'],c:3,e:'As três condições são: muitas observações, condições variadas e nenhuma observação conflitante. A falta de controle aparece como uma das falhas da indução, não como condição.'},
+ {q:'Na indução das academias com tapete de borracha, o que basta para conflitar com a lei universal?',a:['Visitar academias de uma só cidade','Encontrar uma única academia sem tapete de borracha','Visitar menos de 100 academias','Perguntar a opinião dos donos'],c:1,e:'Uma única observação contrária já conflita com a lei (3ª condição). É a mesma lógica do cisne negro.'},
+ {q:'"1. Todas as aulas do Gustavo são legais. 2. Esta é uma aula do Gustavo. 3. Logo, esta aula é legal." Os itens 1 e 2 são:',a:['Conclusões','Premissas','Hipóteses nulas','Falácias'],c:1,e:'1 e 2 são premissas; 3 é a conclusão, que deve concordar com elas.'},
+ {q:'Trocando "todas" por "algumas" no silogismo do Gustavo, o argumento passa a ser:',a:['Válido e sólido','Inválido, mesmo com premissas verdadeiras','Indutivo','Válido, mas com premissa falsa'],c:1,e:'As premissas podem ser verdadeiras, mas não garantem a conclusão: esta aula pode estar entre as que não são legais.'},
+ {q:'O exemplo do leite ("o leite induz inflamação; essa pessoa vai tomar leite; logo, terá inflamação") ilustra que:',a:['A dedução é sempre falsa','A lógica pode ser válida mesmo com uma premissa falsa','A indução é superior à dedução','Toda conclusão dedutiva é verdadeira'],c:1,e:'É o "problema" da dedução apontado na aula: a forma é perfeita, mas uma premissa falsa compromete a conclusão.'},
+ {q:'Sobre validade e verdade, é correto afirmar:',a:['Todo argumento válido tem conclusão verdadeira','Validade diz respeito à forma; verdade, ao conteúdo das premissas','Argumento inválido sempre tem premissas falsas','São sinônimos em lógica'],c:1,e:'Um argumento válido só garante a conclusão se as premissas forem verdadeiras. São perguntas diferentes.'},
+ {q:'Por que, segundo a aula, aprender por indução "não é ciência"?',a:['Porque a indução usa matemática demais','Porque é um hábito psicológico gerado pela repetição e não prova o futuro','Porque só serve para fenômenos físicos','Porque exige um laboratório'],c:1,e:'Repetidas observações criam um hábito, mas não permitem provar o futuro a partir do passado (o problema da indução).'},
+ {q:'O falsificacionismo afirma que a ciência progride:',a:['Acumulando confirmações até provar a teoria','Por tentativa e erro, com hipóteses testáveis e potencialmente refutáveis','Pela opinião de especialistas','Eliminando a estatística'],c:1,e:'Hipóteses testáveis, tentativas de refutação e caráter provisório: tentativa e erro.'},
+ {q:'No falsificacionismo, o conhecimento científico é:',a:['Definitivo após 3 estudos','Provisório: nenhuma teoria é definitiva','Inútil, pois tudo pode ser refutado','Igual à opinião'],c:1,e:'Provisório não é inútil: é o melhor que temos até que um teste o derrube.'},
+ {q:'"Esse treino funciona para todos; se não funcionou, você executou com a energia errada." Esse discurso falha principalmente em:',a:['Reprodutibilidade','Falseabilidade','Estatística descritiva','Randomização'],c:1,e:'Qualquer resultado negativo é explicado de antemão. Não existe teste que possa refutá-lo.'},
+ {q:'Um estudo encontrou um efeito enorme de um suplemento, mas outros grupos repetiram e não encontraram nada. Qual sinal de pseudociência aparece se a marca segue anunciando o efeito?',a:['Ausência de reprodutibilidade','Excesso de parcimônia','Uso de dedução','Falsificacionismo'],c:0,e:'Resultados semelhantes não aparecem em outros estudos: falta reprodutibilidade.'},
+ {q:'Falácias são:',a:['Raciocínios corretos com aparência de errados','Raciocínios errados com aparência de corretos, intencionais ou por equívoco','Sempre mentiras deliberadas','Hipóteses ainda não testadas'],c:1,e:'A definição da aula: raciocínios errados que parecem corretos, por manipulação intencional ou por equívoco.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=idx[k];idx[k]=idx[r];idx[r]=t}q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ var sc=document.createElement('p');sc.className='qscore';box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>

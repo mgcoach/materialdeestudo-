@@ -207,9 +207,10 @@ const AREAS=[
  {id:'hor',name:'Hormônios e farmacologia',c:'#a78bfa',x:78,y:20,cover:'farmacologia-hormonal'},
  {id:'nut',name:'Nutrição e suplementação',c:'#4ade80',x:79,y:76,cover:'nutricao-haluch'},
  {id:'neu',name:'Neurociência',c:'#fbbf24',x:50,y:9,cover:'nootropicos'},
- {id:'gra',name:'Graduação',c:'#f472b6',x:50,y:90,cover:'tutorias-graduacao'}
+ {id:'gra',name:'Graduação',c:'#f472b6',x:50,y:90,cover:'tutorias-graduacao'},
+ {id:'cie',name:'Ciência e método',c:'#22d3ee',x:13,y:50,cover:'metodologia-cientifica'}
 ];
-const LINKS=[['fis','bio'],['fis','tre'],['fis','hor'],['fis','nut'],['fis','neu'],['fis','gra'],['bio','tre'],['hor','nut'],['bio','gra'],['tre','nut']];
+const LINKS=[['fis','bio'],['fis','tre'],['fis','hor'],['fis','nut'],['fis','neu'],['fis','gra'],['bio','tre'],['hor','nut'],['bio','gra'],['tre','nut'],['cie','fis'],['cie','tre'],['cie','gra']];
 const SERIE_INFO={
  'Farmacologia Hormonal':['hor','farmacologia-hormonal'],'Perfis dos Compostos':['hor','perfis-dos-compostos'],'Jornada Kaminski':['hor','jornada-kaminski'],
  'Fisiologia Endócrina (CBMF)':['fis','fisiologia-endocrina'],'Bioquímica do Exercício (CBMF)':['fis','bioquimica-do-exercicio'],'Fisiologia Metabólica':['fis','fisiologia-metabolica'],'Endurance (CBMF)':['fis','endurance'],
@@ -217,7 +218,8 @@ const SERIE_INFO={
  'Artigos Comentados':['tre','artigos-comentados'],'Glúteos':['tre','gluteos'],
  'Biomecânica e Dieta Feminina (Livro)':['nut','biomecanica-e-dieta-feminina'],'Nutrição Haluch':['nut','nutricao-haluch'],
  'Tutoria (Graduação)':['gra','tutorias-graduacao'],'Graduação':['gra','tutorias-graduacao'],
- 'Neurociência':['neu','nootropicos']
+ 'Neurociência':['neu','nootropicos'],
+ 'Metodologia Científica (CBMF)':['cie','metodologia-cientifica']
 };
 const AVULSO=[ // [regex no arquivo, área, capa]
  [/leitura-de-exames/,'fis','fisiologia-endocrina'],
@@ -280,7 +282,7 @@ fetch('estudos.json?v='+Date.now()).then(r=>r.json()).then(D=>{
  document.getElementById('shelves').innerHTML=AREAS.map(a=>{
    const ss=Object.keys(series).filter(s=>series[s][0]._a===a.id);
    const av=byA[a.id].filter(m=>!m.serie);
-   const posters=ss.map(s=>{const info=SERIE_INFO[s]||[a.id,a.cover];return `<a class="poster" href="#" data-serie="${esc(s)}" style="background-image:url('${cov(info[1])}')"><span class="n">${series[s].length} partes</span>${NEWS.has(s)?'<span class="new">NOVO</span>':''}<b>${esc(s.replace(/ \((CBMF|Livro|Graduação)\)/,''))}</b></a>`});
+   const posters=ss.map(s=>{const info=SERIE_INFO[s]||[a.id,a.cover];return `<a class="poster" href="#" data-serie="${esc(s)}" style="background-image:url('${cov(info[1])}')"><span class="n">${series[s].length} ${series[s].length===1?'parte':'partes'}</span>${NEWS.has(s)?'<span class="new">NOVO</span>':''}<b>${esc(s.replace(/ \((CBMF|Livro|Graduação)\)/,''))}</b></a>`});
    if(av.length)posters.push(`<a class="poster" href="#" data-avulsos="${a.id}" style="background-image:url('${cov(av[0]._c)}')"><span class="n">${av.length} ${av.length===1?'material':'materiais'}</span><b>${esc(a.name)}: avulsos</b></a>`);
    if(!posters.length)return '';
    return `<div class="area-row" id="area-${a.id}" style="--c:${a.c}"><h3><i></i>${esc(a.name)}</h3><div class="shelf">${posters.join('')}</div></div>`}).join('');
