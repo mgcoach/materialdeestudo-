@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Biomecânica (Hall) 1: Conceitos, Formas de Movimento, Planos e Análise Qualitativa",
+    "categoria": "biomecanica",
+    "serie": "Biomecânica (Hall)",
+    "data": "Dez · 2026",
+    "resumo": "Biomecânica Básica (Susan Hall), caps. 1 e 2 até a p. 36: o que é biomecânica; estática x dinâmica (velocidade constante = aceleração zero); cinemática x cinética; força ideal e economia de corrida (VO₂ submáximo, peso carregado, descalço x tênis); análise qualitativa x quantitativa e as 3 perguntas (força, arco, sequência); movimento linear (retilíneo e curvilíneo), angular e geral; planos sagital, frontal e transversal com seus eixos e o centro de massa; posição anatômica a 0°, abdução e adução horizontal; planos diagonais e circundação; coordenadas cartesianas 2D e 3D; causa x sintoma x idiossincrasia e a consistência do executor. Com simulador de economia de corrida, animação das formas de movimento, planos interativos, vista de cima do crucifixo, circundação, agachamento no plano cartesiano, 26 flashcards e 15 questões comentadas.",
+    "arquivo": "hall-1-conceitos-e-planos.html"
+  },
+  {
     "titulo": "Fisiologia (Guyton) 1: Meio Interno, Líquido Extracelular e Homeostase",
     "categoria": "fisiologia",
     "serie": "Fisiologia (Guyton)",

@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biomecânica (Hall) 1 &middot; Conceitos, formas de movimento e planos | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Biomecânica (Hall) · Parte 1 — Conceitos, formas de movimento, planos e análise qualitativa | MG COACH">
+    <meta property="og:description" content="Estática x dinâmica, cinemática x cinética, economia de corrida, movimento linear, angular e geral, planos e eixos, movimentos horizontais, circundação, coordenadas cartesianas e análise qualitativa (causa x sintoma) — com animações, simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/hall-1-conceitos-e-planos.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Biomecânica (Hall) · Parte 1 — Conceitos, formas de movimento e planos">
+    <meta name="twitter:description" content="Cinemática x cinética, economia de corrida, formas de movimento, planos e eixos e análise qualitativa — com animações, simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes desta parte (escopo hl-) ===== */
+.hl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.hl-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.hl-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.hl-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px}
+.hl-card .ic svg{width:26px;height:26px}
+.hl-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.hl-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.hl-grid{grid-template-columns:1fr}}
+
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.hl-svg{width:100%;height:auto;display:block}
+.hl-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:700;fill:var(--text)}
+.hl-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:800 14px Poppins,sans-serif;margin-bottom:6px}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No agachamento: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+/* economia */
+.eco-in{display:grid;gap:4px;margin:8px 0}
+.eco-in label{display:grid;grid-template-columns:150px 1fr 74px;gap:8px;align-items:center;font-size:13.5px;font-weight:600}
+.eco-in label span:last-child{font:800 14px Poppins,Inter,sans-serif;text-align:right}
+@media (max-width:520px){.eco-in label{grid-template-columns:1fr 74px}.eco-in label input{grid-column:1/3;grid-row:2}}
+input[type=range].hl-range{width:100%;accent-color:#ff6b1a;height:32px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi>div{border-radius:14px;background:var(--bg-card-2);padding:10px 12px;border-left:4px solid var(--c)}
+.kpi small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase}
+.kpi b{display:block;font:800 21px Poppins,Inter,sans-serif;margin:2px 0}
+.kpi span{font-size:13px;color:var(--text-dim)}
+.kpi .tk{height:10px;border-radius:999px;background:var(--bg-card);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.kpi .tk i{display:block;height:100%;background:var(--c);transition:width .25s}
+
+/* formas de movimento */
+#movSvg .trail{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mov-q{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px;margin-top:8px;align-items:start}
+.mov-q b{font-family:Poppins,Inter,sans-serif}
+
+/* planos */
+.pl-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media (max-width:760px){.pl-wrap{grid-template-columns:minmax(0,1fr)}}
+#bodySvg{max-width:340px;margin:0 auto}
+#bodySvg .pl,#bodySvg .ax{opacity:0;transition:opacity .35s}
+#bodySvg .pl.on{opacity:1}
+#bodySvg .ax.on{opacity:1}
+.pl-panel{border-radius:16px;padding:14px;background:var(--bg-card-2);animation:pop .3s ease}
+.pl-panel h4{font:800 20px Poppins,Inter,sans-serif;margin:0 0 8px;color:var(--c)}
+.pl-rows{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14.5px;margin-bottom:10px}
+.pl-rows span:nth-child(odd){font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--text-faint);text-transform:uppercase;padding-top:3px}
+.pl-demo{width:100%;max-width:240px;display:block;margin:6px auto}
+.pl-demo text{font:700 11.5px Inter,sans-serif;fill:var(--text-faint)}
+@keyframes hlSag{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}
+@keyframes hlFro{0%,100%{transform:rotate(0)}50%{transform:rotate(85deg)}}
+@keyframes hlTra{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(60deg)}}
+.pl-demo .mv{transform-box:view-box}
+
+/* movimentos horizontais */
+.hz-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#hzSvg text{font-family:Inter,sans-serif}
+
+/* coordenadas */
+.xy-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){.xy-wrap{grid-template-columns:minmax(0,1fr)}}
+#xySvg{max-width:360px;margin:0 auto}
+.xy-tab{min-width:0!important}
+.xy-tab td,.xy-tab th{text-align:center;padding:7px 8px}
+#cirSvg text{paint-order:stroke;stroke:var(--bg-card);stroke-width:5px;stroke-linejoin:round}
+#cirSvg text.act{fill:#ff6b1a!important;font-size:15px}
+.xy-ang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.xy-ang div{border-radius:12px;background:var(--bg-card-2);padding:8px;text-align:center}
+.xy-ang small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase}
+.xy-ang b{font:800 19px Poppins,Inter,sans-serif}
+
+/* jogos de classificação (usa .qz) */
+.qz button .kt{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;background:var(--bg-card);border:1px solid var(--line);color:var(--text-faint)}
+.qz button .kt.k-causa{background:rgba(22,163,74,.12);color:#15803d;border-color:rgba(22,163,74,.35)}
+.qz button .kt.k-sintoma{background:rgba(225,29,72,.10);color:#be123c;border-color:rgba(225,29,72,.3)}
+.qz button .kt.k-idio{background:rgba(99,102,241,.12);color:#4338ca;border-color:rgba(99,102,241,.3)}
+.qz .tg{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--orange-soft);margin-bottom:4px}
+.opts-row{display:flex;gap:6px;flex-wrap:wrap}
+.opts-row>button{flex:1 1 120px;text-align:center!important}
+
+/* variabilidade */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);border-radius:999px;padding:7px 12px}
+
+/* tabela resumo */
+.cmp td:first-child{font-weight:700}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 24px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1.05}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:170px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:170px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button,.opts-row>button,.opts-col>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}.pl-demo .mv{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da leitura</a>
+    <a href="#biomecanica">O que é biomecânica</a>
+    <a href="#estatica">Estática x dinâmica</a>
+    <a href="#cinematica">Cinemática x cinética</a>
+    <a href="#classifique">Classifique</a>
+    <a href="#economia">Força ideal e economia de corrida</a>
+    <a href="#analise">Qualitativa x quantitativa</a>
+    <a href="#formas">Formas de movimento</a>
+    <a href="#planos">Planos e eixos</a>
+    <a href="#exercicios">Em que plano?</a>
+    <a href="#horizontal">Movimentos horizontais</a>
+    <a href="#circundacao">Planos diagonais e circundação</a>
+    <a href="#coordenadas">Coordenadas cartesianas</a>
+    <a href="#causa">Causa x sintoma</a>
+    <a href="#executor">O executor e a consistência</a>
+    <a href="#treino">Do livro ao treino</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">BIOMECÂNICA &middot; HALL &nbsp;·&nbsp; <b>PARTE 1</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Biomecânica Básica &middot; Susan J. Hall &middot; Caps. 1 e 2 &middot; até a p. 36</div>
+  <h1>Biomecânica: <span class="em">a física olhando para o movimento</span></h1>
+  <p class="lede">O começo do livro monta o <b>vocabulário</b> que você vai usar o curso inteiro: estática e dinâmica, <b>cinemática e cinética</b>, as <b>três formas de movimento</b>, os <b>planos e eixos</b> e como fazer uma <b>análise qualitativa</b> que ache a <b>causa</b> do erro, não só o sintoma. Tudo ligado ao agachamento, à corrida e ao dia a dia da sala de musculação. Com animações, simuladores, <b>26 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA LEITURA</span>
+  <h2>Seis ideias para <span class="accent">guardar</span></h2>
+  <p class="sec-sub">Toque num cartão para ir direto ao assunto.</p>
+  <div class="hl-grid">
+    <a class="hl-card" href="#estatica" style="--c:#f97316"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.2"><path d="M3 18h18"/><rect x="8" y="9" width="8" height="9" rx="1.5"/><path d="M12 3v4" stroke-linecap="round"/></svg></span><b>Estática x dinâmica</b><p>Sem aceleração (parado ou velocidade constante) ou com aceleração.</p></a>
+    <a class="hl-card" href="#cinematica" style="--c:#2563eb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><b>Cinemática x cinética</b><p>O que a câmera vê (forma, técnica) x as forças que causam o movimento.</p></a>
+    <a class="hl-card" href="#economia" style="--c:#16a34a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><circle cx="14" cy="4.5" r="2"/><path d="M9 21l3-6-3-3 3-4 3 3h3M6 12l3-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Economia de corrida</b><p>Quanto O₂ você gasta numa mesma velocidade submáxima. Menos é melhor.</p></a>
+    <a class="hl-card" href="#formas" style="--c:#7c3aed"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><path d="M3 18h7"/><path d="M14 18a7 7 0 0 1 7-7"/><circle cx="14" cy="18" r="1.5" fill="#7c3aed"/></svg></span><b>Formas de movimento</b><p>Linear (translação), angular (rotação) e geral (as duas juntas).</p></a>
+    <a class="hl-card" href="#planos" style="--c:#e11d48"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><path d="M12 2v20M3 12h18"/><path d="M5 7l14 10" opacity=".6"/></svg></span><b>Planos e eixos</b><p>Sagital, frontal e transversal, cada um com seu eixo perpendicular.</p></a>
+    <a class="hl-card" href="#causa" style="--c:#0891b2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg></span><b>Análise qualitativa</b><p>Observar bem, achar a causa do erro e não se distrair com o sintoma.</p></a>
+  </div>
+</section>
+
+<!-- 02 BIOMECÂNICA -->
+<section id="biomecanica">
+  <span class="sec-num">02 &mdash; O QUE É BIOMECÂNICA</span>
+  <h2>A mecânica <span class="accent">aplicada ao corpo vivo</span></h2>
+  <p class="sec-sub">Bio (vida) + mecânica (a parte da física que estuda forças e movimento).</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p><b>Biomecânica</b> é o estudo dos <b>aspectos mecânicos dos organismos vivos</b>: as <b>forças produzidas pelos músculos</b> e as <b>forças que atuam sobre o corpo</b>. Usa as ferramentas da <b>mecânica</b> (física), que analisa as ações das forças, para estudar <b>aspectos anatômicos e funcionais</b> dos organismos vivos.</p>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#ff6b1a"><h4>Forças internas</h4><p>Produzidas pelo próprio corpo: os músculos puxam os ossos por meio dos tendões.</p><div class="ex">O quadríceps puxando a tíbia para estender o joelho na subida do agachamento.</div></div>
+    <div style="--c:#2563eb"><h4>Forças externas</h4><p>Vêm de fora e atuam sobre o corpo: gravidade, peso da barra, reação do solo, atrito, resistência do ar ou da água.</p><div class="ex">A barra nas costas e a gravidade empurrando você para baixo durante a descida.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que isso importa para quem treina gente</span>
+    <p>Quase toda pergunta de sala de musculação é uma pergunta biomecânica: "por que esse exercício pesa mais no fim do movimento?", "por que o joelho passa da ponta do pé?", "qual a melhor pegada?". A resposta sempre passa por <b>quais forças estão agindo</b> e <b>como o corpo se move</b> por causa delas. O livro começa dando nome a essas duas coisas.</p>
+  </div>
+</section>
+
+<!-- 03 ESTÁTICA X DINÂMICA -->
+<section id="estatica">
+  <span class="sec-num">03 &mdash; ESTÁTICA X DINÂMICA</span>
+  <h2>Tem aceleração <span class="accent">ou não tem?</span></h2>
+  <p class="sec-sub">A mecânica se divide pela presença de aceleração.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p><b>Estática</b>: estudo dos sistemas em <b>repouso</b> ou em <b>movimento constante</b> (velocidade constante).</p>
+    <p><b>Dinâmica</b>: estudo dos sistemas nos quais a <b>aceleração</b> está presente.</p>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#0891b2"><h4>Estática</h4><p>Aceleração <b>zero</b>. As forças estão equilibradas: o que empurra para um lado é igual ao que empurra para o outro.</p><div class="ex">Prancha, segurar a barra travada no topo do supino, isometria na parede.</div></div>
+    <div style="--c:#e11d48"><h4>Dinâmica</h4><p>A velocidade <b>muda</b>: acelera, freia ou muda de direção. As forças estão desequilibradas.</p><div class="ex">Saída do sprint, salto, frear a barra no fim da descida, mudar de direção no futebol.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "movimento constante" é o detalhe que pega</span>
+    <p>Estática não é só "parado". Pela <b>1ª lei de Newton</b>, um corpo com forças equilibradas fica parado <b>ou</b> segue em linha reta com a <b>mesma velocidade</b>. Por isso um corredor a 12 km/h cravados numa reta, olhado como um todo (o centro de massa), pode ser analisado pela estática. Repare que "velocidade constante" exige <b>mesmo valor e mesma direção</b>: numa curva, mesmo a 12 km/h, a direção muda, então já existe aceleração.</p>
+  </div>
+</section>
+
+<!-- 04 CINEMÁTICA X CINÉTICA -->
+<section id="cinematica">
+  <span class="sec-num">04 &mdash; CINEMÁTICA X CINÉTICA</span>
+  <h2>O que se vê <span class="accent">e o que causa</span></h2>
+  <p class="sec-sub">Dois jeitos de olhar o mesmo movimento.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p><b>Cinemática</b>: o que somos capazes de <b>visualizar</b> em um corpo em movimento. Em exercícios, é conhecida comumente como <b>forma ou técnica</b>. Descreve a <b>aparência do movimento</b>.</p>
+    <p><b>Cinética</b>: estuda as <b>forças associadas ao movimento</b>. Forças podem ser ações de <b>puxar ou empurrar</b> um corpo.</p>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#2563eb"><h4>Cinemática</h4><p>Posição, ângulo, deslocamento, velocidade, aceleração, tempo, sequência. Descreve <b>como</b> o corpo se move, sem perguntar por quê.</p><div class="ex">"No fundo do agachamento o joelho chegou a 120° de flexão e a barra desceu em 1,5 s."</div></div>
+    <div style="--c:#ff6b1a"><h4>Cinética</h4><p>Força, torque, pressão, impulso. Explica <b>por que</b> o corpo se move do jeito que se move.</p><div class="ex">"Para subir, o atleta empurrou o chão com uma força maior que o peso dele + o da barra."</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · cuidado com velocidade e aceleração</span>
+    <p>Velocidade e aceleração <b>são cinemática</b>, mesmo parecendo "coisa de força". Elas só descrevem o movimento. Quando um encoder mostra que a barra subiu a 0,5 m/s no supino, isso é um dado <b>cinemático</b>. Para virar cinética, você precisa falar da <b>força</b> (ou do torque) que produziu essa velocidade.</p>
+  </div>
+</section>
+
+<!-- 05 CLASSIFIQUE -->
+<section id="classifique">
+  <span class="sec-num">05 &mdash; CLASSIFIQUE</span>
+  <h2>Onze situações <span class="accent">da prática</span></h2>
+  <p class="sec-sub">Para cada uma, escolha a área. Tem pegadinha.</p>
+  <div id="clsGame"></div>
+  <p class="qscore" id="clsScore"></p>
+</section>
+
+<!-- 06 ECONOMIA -->
+<section id="economia">
+  <span class="sec-num">06 &mdash; FORÇA IDEAL E ECONOMIA DE CORRIDA</span>
+  <h2>Gastar menos <span class="accent">para correr igual</span></h2>
+  <p class="sec-sub">Biomecânica também mede: quanto de força, quanto de energia.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p>O estudo da biomecânica pode incluir <b>questões quantitativas sobre força</b>: se a quantidade de força produzida pelos músculos é <b>ideal para o propósito pretendido</b> do movimento.</p>
+    <p>O <b>gasto energético</b> de uma corrida <b>aumenta</b> de acordo com a <b>velocidade</b>, assim como com a <b>quantidade de peso carregada</b> pelo corredor.</p>
+    <p><b>Economia de corrida</b>: <b>consumo de oxigênio (VO₂)</b> a uma determinada <b>velocidade submáxima</b> de corrida. Mais VO₂ = mais gasto energético.</p>
+    <p>Pesquisadores demonstraram que correr <b>descalço</b> ou com <b>calçado minimalista</b> foi <b>mais econômico</b> do que correr com tênis de corrida, possivelmente graças ao <b>armazenamento e retorno de energia elástica nos pés</b> e à <b>diferença no peso do calçado</b>.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · economia é o "km por litro" do corredor</span>
+    <p>Pense em dois carros a 100 km/h: o que gasta menos combustível é o mais econômico. Com corredores é igual: na <b>mesma velocidade</b>, quem consome <b>menos O₂ por kg por minuto</b> é mais econômico. Por que "submáxima"? Porque é preciso uma velocidade em que o corpo ainda está em equilíbrio, com quase toda a energia vindo do metabolismo aeróbio. Aí o VO₂ representa bem o gasto total. Perto do máximo, parte da energia vem do metabolismo anaeróbio e o VO₂ deixa de contar a história inteira.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · dois corredores, mesmo VO₂máx</b><span class="muted">modelo simplificado (equação de corrida do ACSM)</span></div>
+    <svg viewBox="0 0 600 250" class="hl-svg" id="ecoSvg" role="img" aria-label="Gráfico de VO2 por velocidade"></svg>
+    <div class="eco-in">
+      <label><span>Velocidade</span><input type="range" class="hl-range" id="ecoV" min="8" max="16" step="0.5" value="12"><span id="ecoVv">12 km/h</span></label>
+      <label><span>Mochila / colete</span><input type="range" class="hl-range" id="ecoC" min="0" max="10" step="1" value="0"><span id="ecoCv">0 kg</span></label>
+      <label><span>Peso de cada tênis</span><input type="range" class="hl-range" id="ecoT" min="0" max="400" step="20" value="240"><span id="ecoTv">240 g</span></label>
+    </div>
+    <div class="kpi">
+      <div style="--c:#e11d48"><small>Corredor A</small><b id="ecoA">–</b><span id="ecoAp">–</span><div class="tk"><i id="ecoAb"></i></div></div>
+      <div style="--c:#16a34a"><small>Corredor B · 6% mais econômico</small><b id="ecoB">–</b><span id="ecoBp">–</span><div class="tk"><i id="ecoBb"></i></div></div>
+    </div>
+    <div id="ecoMsg"></div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">O que o simulador mostra</span>
+    <p>Os dois têm o <b>mesmo VO₂máx</b> (55 ml/kg/min), mas o B trabalha numa <b>fração menor</b> do máximo na mesma velocidade. Na prática ele cansa depois e sustenta um ritmo maior numa prova longa. Por isso a economia de corrida, junto com o VO₂máx e o limiar, é um dos grandes determinantes do desempenho de endurance. Veja também como peso extra (mochila, colete, tênis pesado) sobe o custo em qualquer velocidade.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Aprofundamento · e o tênis, afinal?</span>
+    <p>O achado do livro tem dois ingredientes: <b>mola</b> (o arco do pé e o tendão do calcâneo armazenam energia elástica na aterrissagem e a devolvem no impulso) e <b>massa</b> (peso no pé custa caro, porque a perna acelera e freia esse peso a cada passada; a estimativa usual é perto de <b>1% a mais de gasto para cada 100 g a mais em cada pé</b>). Estudos posteriores que igualaram a massa mostraram que um tênis <b>leve e com amortecimento</b> pode ser tão ou mais econômico que o pé descalço, e os tênis de corrida com placa e espuma muito elástica chegaram a melhorar a economia em cerca de 4%. A mensagem que fica: <b>peso e elasticidade</b> são o que pesa, não "tênis x descalço" em si.</p>
+  </div>
+</section>
+
+<!-- 07 ANÁLISE -->
+<section id="analise">
+  <span class="sec-num">07 &mdash; QUALITATIVA X QUANTITATIVA</span>
+  <h2>Descrever ou <span class="accent">medir</span></h2>
+  <p class="sec-sub">E três perguntas que servem para qualquer exercício.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p>A análise do movimento humano pode ser feita de forma <b>qualitativa</b> e <b>quantitativa</b>.</p>
+    <p><b>Perguntas interessantes ao analisar um movimento:</b> (1) o movimento está sendo realizado com <b>força adequada</b> (ou ideal)? (2) está sendo realizado com um <b>arco apropriado de movimento</b>? (3) a <b>sequência</b> de movimentos corporais é apropriada (ou ideal) para a execução da habilidade?</p>
+    <p><b>Coleta de dados</b>: a <b>observação qualitativa</b> é a mais comum.</p>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#7c3aed"><h4>Qualitativa</h4><p>Descreve a qualidade do movimento <b>sem números</b>: olho treinado, vídeo no celular, comparação com o modelo ideal.</p><div class="ex">"Ele desce pouco e o joelho direito entra mais que o esquerdo."</div></div>
+    <div style="--c:#0891b2"><h4>Quantitativa</h4><p>Mede e expressa em <b>números</b>: ângulos, velocidades, forças, tempos. Exige instrumento (câmeras, plataforma, encoder, apps).</p><div class="ex">"Flexão do joelho de 95° e velocidade média de subida de 0,62 m/s."</div></div>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#ff6b1a"><span class="n">1</span><h4>Força adequada?</h4><p>A força é suficiente, e não exagerada, para o objetivo?</p><div class="ex">A carga permite subir sem "balançar" o tronco? Está leve demais para gerar estímulo?</div></div>
+    <div style="--c:#2563eb"><span class="n">2</span><h4>Arco apropriado?</h4><p>A amplitude de movimento é a que a habilidade pede?</p><div class="ex">Desce até a profundidade planejada? Para no meio por falta de mobilidade de tornozelo?</div></div>
+    <div style="--c:#16a34a"><span class="n">3</span><h4>Sequência ideal?</h4><p>As articulações entram na ordem e no tempo certos?</p><div class="ex">Quadril e joelho começam a subir juntos, ou o quadril sobe primeiro e o tronco "despenca" para a frente?</div></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que a qualitativa é a mais comum</span>
+    <p>Porque é <b>rápida, barata e acontece em tempo real</b>: o professor olha e corrige na mesma série. A quantitativa é mais precisa, mas pede equipamento e tempo de análise, por isso aparece mais em laboratório e no alto rendimento. As duas se completam: a qualitativa levanta a suspeita, a quantitativa confirma e mede o tamanho do problema.</p>
+  </div>
+</section>
+
+<!-- 08 FORMAS -->
+<section id="formas">
+  <span class="sec-num">08 &mdash; FORMAS DE MOVIMENTO</span>
+  <h2>Linear, angular <span class="accent">e geral</span></h2>
+  <p class="sec-sub">Todo movimento humano é uma mistura de duas formas "puras".</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p>A maioria dos movimentos humanos é um <b>movimento geral</b>, uma combinação complexa de componentes <b>lineares</b> e <b>angulares</b>. Movimentos angulares e lineares são formas <b>"puras"</b> de movimento, por isso em certas ocasiões é útil <b>decompor</b> movimentos complexos em seus componentes lineares e angulares durante uma análise.</p>
+    <p><b>Movimento linear</b>: movimento uniforme do sistema de interesse; <b>todas as partes se movem na mesma direção e na mesma velocidade</b>. Também conhecido como <b>translação</b>. Ex.: um passageiro dormindo em um voo sem turbulência: o corpo se move como uma unidade e as porções do corpo <b>não se movem em relação às outras</b>.</p>
+    <p>O movimento linear pode ser ao longo de uma linha <b>reta (retilíneo)</b> ou <b>curva (curvilíneo)</b>. Um motociclista que mantém a postura enquanto a moto anda em linha reta está em movimento linear retilíneo. Se ele salta com a moto e a estrutura não roda, motociclista e moto (exceto as rodas, que giram) se movem de modo <b>curvilíneo</b> no ar.</p>
+    <p><b>Movimento angular</b>: <b>rotação</b> ao redor de uma linha central imaginária, o <b>eixo de rotação</b>, orientado <b>perpendicularmente ao plano</b> em que ocorre a rotação. Quando há rotação, as porções do corpo <b>se movem constantemente em relação às outras</b>.</p>
+    <p><b>Movimento geral</b>: combinação de <b>translação com rotação</b> (a maior parte das atividades humanas). Ex.: uma bola chutada faz translação pelo ar e ao mesmo tempo gira ao redor do seu eixo; um corredor é <b>transladado</b> por meio de movimentos <b>angulares</b> do quadril, joelho e tornozelo.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Animação · siga os dois pontos</b><span class="muted">Se os rastros têm o mesmo formato, é translação.</span></div>
+    <div class="seg" id="movSeg"></div>
+    <svg viewBox="0 0 600 270" class="hl-svg" id="movSvg" role="img" aria-label="Animação das formas de movimento" style="margin-top:8px"></svg>
+    <div id="movTxt" class="mc-v mid"></div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · decompor ajuda a enxergar</span>
+    <p>No agachamento, a <b>barra</b> faz praticamente uma <b>translação</b> vertical (sobe e desce em linha), enquanto <b>quadril, joelho e tornozelo</b> fazem movimentos <b>angulares</b>. É a mesma lógica do corredor do livro: rotações das articulações produzem a translação do corpo ou da carga. Quando você analisa, olha as duas coisas: a trajetória da barra (linear) e os ângulos das articulações (angular).</p>
+  </div>
+</section>
+
+<!-- 09 PLANOS -->
+<section id="planos">
+  <span class="sec-num">09 &mdash; PLANOS E EIXOS</span>
+  <h2>Três planos, <span class="accent">três eixos</span></h2>
+  <p class="sec-sub">O eixo atravessa o plano como um espeto: sempre perpendicular a ele.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p><b>Plano sagital</b>: divide o corpo em <b>direita/esquerda</b> · eixo <b>látero-lateral</b> · <b>flexão, extensão e hiperextensão</b>.</p>
+    <p><b>Plano frontal</b>: divide em <b>anterior/posterior</b> · eixo <b>ântero-posterior</b> · <b>abdução e adução</b>.</p>
+    <p><b>Plano transversal</b>: divide em <b>superior/inferior</b> · eixo <b>longitudinal</b> · <b>rotações interna e externa</b>.</p>
+    <p><b>Centro de massa (centro de gravidade)</b> do corpo: o ponto de <b>interseção dos 3 planos</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Toque num plano</b><span class="muted">figura em posição anatômica · o painel mostra o movimento típico</span></div>
+    <div class="seg" id="plSeg"></div>
+    <div class="pl-wrap" style="margin-top:10px">
+      <svg viewBox="0 0 360 450" class="hl-svg" id="bodySvg" role="img" aria-label="Figura humana com os planos anatômicos">
+        <g fill="#cbd5e1" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round">
+          <circle cx="180" cy="52" r="24"/>
+          <rect x="172" y="74" width="16" height="14" rx="3"/>
+          <path d="M138 90 Q180 82 222 90 L214 160 Q212 196 210 216 L150 216 Q148 196 146 160 Z"/>
+          <path d="M138 92 Q126 96 124 112 L114 222 Q114 232 122 232 Q128 232 128 222 L138 128 Z"/>
+          <path d="M222 92 Q234 96 236 112 L246 222 Q246 232 238 232 Q232 232 232 222 L222 128 Z"/>
+          <path d="M150 214 L178 214 L176 300 L172 396 Q172 404 164 404 L150 404 Q144 400 152 394 L154 300 Z"/>
+          <path d="M182 214 L210 214 L206 300 L208 394 Q216 400 210 404 L196 404 Q188 404 188 396 L184 300 Z"/>
+        </g>
+        <polygon class="pl" data-p="sag" points="140,18 220,50 220,440 140,408" fill="#e11d48" fill-opacity=".22" stroke="#e11d48" stroke-width="2"/>
+        <polygon class="pl" data-p="fro" points="52,26 308,26 308,428 52,428" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-width="2"/>
+        <polygon class="pl" data-p="tra" points="40,196 286,196 322,240 76,240" fill="#16a34a" fill-opacity=".26" stroke="#16a34a" stroke-width="2"/>
+        <g class="ax" data-a="sag"><line x1="22" y1="216" x2="338" y2="216" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="9 6"/><path d="M22 216l12-7v14zM338 216l-12-7v14z" fill="#e11d48"/><text x="24" y="206" style="fill:#e11d48;font-size:12px">eixo látero-lateral</text></g>
+        <g class="ax" data-a="fro"><line x1="140" y1="262" x2="222" y2="172" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="9 6"/><circle cx="180" cy="216" r="10" fill="#fff" stroke="#2563eb" stroke-width="3"/><circle cx="180" cy="216" r="3.5" fill="#2563eb"/><text x="226" y="170" style="fill:#2563eb;font-size:12px">eixo ântero-</text><text x="226" y="185" style="fill:#2563eb;font-size:12px">-posterior</text></g>
+        <g class="ax" data-a="tra"><line x1="180" y1="6" x2="180" y2="444" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="9 6"/><path d="M180 4l-7 12h14zM180 446l-7-12h14z" fill="#16a34a"/><text x="188" y="22" style="fill:#16a34a;font-size:12px">eixo longitudinal</text></g>
+        <g class="ax" data-a="cm"><circle cx="180" cy="216" r="9" fill="#ff6b1a" stroke="#fff" stroke-width="2.5"/><text x="194" y="262" style="fill:#c2410c;font-size:12.5px">centro de massa</text><path d="M192 252 L184 224" stroke="#c2410c" stroke-width="2"/></g>
+      </svg>
+      <div id="plPanel"></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o centro de massa se move</span>
+    <p>O centro de massa é o <b>ponto de equilíbrio</b> do corpo, onde podemos imaginar todo o peso concentrado. Na <b>posição anatômica</b> ele fica mais ou menos na altura da pelve (por volta de 55% da altura a partir do chão) e é ali que os três planos <b>cardinais</b> se cruzam. Mas ele <b>muda de lugar</b> quando a postura muda: erguer os braços sobe o centro de massa; flexionar o tronco o leva para a frente e, numa postura bem curvada, ele pode até ficar <b>fora do corpo</b>. É por isso que, no agachamento, o tronco e os joelhos se ajustam para manter o centro de massa (corpo + barra) sobre o meio do pé.</p>
+  </div>
+</section>
+
+<!-- 10 EXERCÍCIOS -->
+<section id="exercicios">
+  <span class="sec-num">10 &mdash; EM QUE PLANO?</span>
+  <h2>Doze exercícios <span class="accent">da academia</span></h2>
+  <p class="sec-sub">Olhe para a articulação que mais se move. Cuidado com a cadeira abdutora.</p>
+  <div id="plGame"></div>
+  <p class="qscore" id="plScore"></p>
+</section>
+
+<!-- 11 HORIZONTAL -->
+<section id="horizontal">
+  <span class="sec-num">11 &mdash; POSIÇÃO ANATÔMICA E MOVIMENTOS HORIZONTAIS</span>
+  <h2>Quando a abdução <span class="accent">muda de plano</span></h2>
+  <p class="sec-sub">O ponto zero e uma exceção importante para ombro e quadril.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p>Quando o corpo humano está na <b>posição anatômica</b>, todos os segmentos corporais são considerados na posição de <b>0° (zero grau)</b>.</p>
+    <p>Embora a abdução e a adução sejam movimentos do <b>plano frontal</b>, quando o braço ou a coxa estão <b>flexionados</b>, o movimento desses segmentos no <b>plano transverso</b> de uma posição <b>anterior para lateral</b> é chamado de <b>abdução horizontal</b> ou <b>extensão horizontal</b>. De <b>lateral para anterior</b>, é chamado de <b>adução horizontal</b> ou <b>flexão horizontal</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Vista de cima · ombro direito</b><span class="muted">arraste o controle ou toque num exercício</span></div>
+    <svg viewBox="0 0 360 260" class="hl-svg" id="hzSvg" role="img" aria-label="Vista superior do ombro em abdução e adução horizontal" style="max-width:460px;margin:0 auto"></svg>
+    <input type="range" class="hl-range" id="hzR" min="-30" max="120" value="0" aria-label="Posição do braço no plano transverso">
+    <div class="hz-btns"><button class="play" type="button" id="hzAd">Crucifixo / voador</button><button class="play ghost" type="button" id="hzAb">Crucifixo inverso</button></div>
+    <div id="hzTxt" class="mc-v mid"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que dois nomes para cada um</span>
+    <p>Com o braço já flexionado a 90° (apontando para a frente), levar o braço para o lado <b>afasta</b> o braço da linha média, como uma abdução, mas também o leva <b>para trás</b>, como uma extensão. Por isso "abdução horizontal" e "extensão horizontal" são sinônimos. O mesmo raciocínio vale para o caminho de volta. E o zero continua sendo a posição anatômica: os ângulos de qualquer articulação são medidos a partir dela.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · a cadeira abdutora</span>
+    <p>Sentado, o quadril está <b>flexionado</b> a cerca de 90°. Abrir as pernas nessa posição é, pela definição do livro, <b>abdução horizontal do quadril</b>, no plano transverso. Em pé (abdução de quadril no cabo ou deitado de lado), a abdução volta a ser no <b>plano frontal</b>. A mudança de posição muda o plano, e também muda a participação dos músculos: com o quadril flexionado, o glúteo máximo tende a contribuir mais para abrir a perna.</p>
+  </div>
+</section>
+
+<!-- 12 CIRCUNDAÇÃO -->
+<section id="circundacao">
+  <span class="sec-num">12 &mdash; PLANOS DIAGONAIS E CIRCUNDAÇÃO</span>
+  <h2>O corpo não vive <span class="accent">só em três planos</span></h2>
+  <p class="sec-sub">Os planos cardinais são uma referência, não uma regra.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p>Muitos movimentos dos membros ocorrem em <b>planos orientados diagonalmente</b> em relação aos 3 planos cardinais tradicionais. Como os movimentos humanos são complexos, <b>dar nome a cada plano</b> de movimento é <b>inviável</b>.</p>
+    <p><b>Caso especial: circundação</b>. Combina <b>flexão, extensão, abdução e adução</b>, resultando em uma <b>trajetória cônica</b> de um segmento corporal.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Circundação do ombro</b><button class="play ghost" type="button" id="cirBtn" style="min-height:34px;padding:6px 12px">Pausar</button></div>
+    <svg viewBox="0 0 320 290" class="hl-svg" id="cirSvg" role="img" aria-label="Braço desenhando um cone na circundação" style="max-width:420px;margin:0 auto"></svg>
+    <div id="cirTxt" class="mc-v mid" style="text-align:center"></div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · exemplos de planos diagonais</span>
+    <p>O <b>lenhador no cabo</b> (de cima para baixo cruzando o corpo), o <b>arremesso</b>, o <b>chute</b>, o golpe de tênis e o soco de baixo para cima acontecem em diagonais. Isso não é "técnica errada": é o padrão natural do esporte. Na musculação, exercícios em plano diagonal servem para treinar a força nas direções que o esporte pede. A circundação aparece no aquecimento de ombro e quadril (círculos com o braço ou com a perna).</p>
+  </div>
+</section>
+
+<!-- 13 COORDENADAS -->
+<section id="coordenadas">
+  <span class="sec-num">13 &mdash; COORDENADAS CARTESIANAS</span>
+  <h2>Transformar o corpo <span class="accent">em números</span></h2>
+  <p class="sec-sub">É assim que câmeras e apps medem os ângulos das articulações.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p><b>Sistema bidimensional de coordenadas cartesianas</b>: eixo <b>x (horizontal)</b> e eixo <b>y (vertical)</b>. O centro de cada articulação vira um par <b>(x, y)</b>: <b>x</b> é o número de unidades <b>horizontais</b> de distância do eixo y, e <b>y</b> é o número de unidades <b>verticais</b> de distância do eixo x.</p>
+    <p>Quando o movimento de interesse é <b>tridimensional</b>, adicionamos um eixo <b>z</b>, perpendicular a x e y. O eixo <b>z</b> vira o <b>vertical</b>, e x e y representam as <b>duas direções horizontais</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Agachamento no plano cartesiano</b><span class="muted">cada quadradinho = 1 unidade</span></div>
+    <div class="xy-wrap">
+      <svg viewBox="0 0 300 330" class="hl-svg" id="xySvg" role="img" aria-label="Agachamento com coordenadas das articulações"></svg>
+      <div>
+        <label style="font-weight:700;font-size:14px">Profundidade do agachamento <input type="range" class="hl-range" id="xyR" min="0" max="100" value="55"></label>
+        <div class="table-wrap"><table class="xy-tab"><thead><tr><th>Articulação</th><th>x</th><th>y</th></tr></thead><tbody id="xyT"></tbody></table></div>
+        <div class="xy-ang" id="xyA"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · como o software chega no ângulo</span>
+    <p>Com as coordenadas do quadril, do joelho e do tornozelo, a matemática calcula o ângulo entre a coxa e a perna: é a <b>flexão do joelho</b>. Repare que, em pé, os ângulos marcam <b>0°</b>: é a posição anatômica servindo de ponto zero. Sobre o eixo vertical no 3D: o livro usa <b>z</b> como vertical, mas a convenção <b>muda conforme o laboratório ou o software</b> (vários sistemas de captura usam y como vertical). Na prática, sempre confira qual eixo é o vertical antes de ler um relatório.</p>
+  </div>
+</section>
+
+<!-- 14 CAUSA -->
+<section id="causa">
+  <span class="sec-num">14 &mdash; CAUSA X SINTOMA</span>
+  <h2>Corrigir a fumaça <span class="accent">ou apagar o fogo</span></h2>
+  <p class="sec-sub">A diferença entre o analista iniciante e o experiente.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p><b>Análise qualitativa do movimento</b>, fontes principais de informação: (1) <b>cinemática / técnica</b>; (2) <b>resultado do desempenho</b> (a base do desempenho ideal é a biomecânica adequada).</p>
+    <p>Para analisar de fato uma habilidade motora, o analista precisa ser capaz de identificar a <b>causa</b> de um erro de técnica, em vez do <b>sintoma</b> do erro ou de uma <b>idiossincrasia</b> do executor.</p>
+    <p>Treinadores de tênis ou golfe inexperientes podem focar o treinamento em fazer o atleta demonstrar uma <b>finalização</b> apropriada depois de atingir a bola. Mas a finalização inadequada é <b>apenas um sintoma</b>. A causa pode ser uma falha em <b>iniciar o golpe com rotação suficiente do tronco</b> e inclinação do corpo para trás, ou em <b>movimentar a raquete ou o taco com velocidade suficiente</b>. A capacidade de identificar um erro de desempenho <b>depende da compreensão da biomecânica</b> da habilidade.</p>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#16a34a"><h4>Causa</h4><p>A origem mecânica do problema. Corrigida, o resto se ajeita.</p><div class="ex">Quadril sobe antes do tronco no início da subida.</div></div>
+    <div style="--c:#e11d48"><h4>Sintoma</h4><p>O que aparece como consequência. Corrigir só ele não resolve.</p><div class="ex">Tronco "cai" para a frente e a barra vai para a frente.</div></div>
+    <div style="--c:#6366f1"><h4>Idiossincrasia</h4><p>Jeito pessoal do executor que não atrapalha o desempenho.</p><div class="ex">Olhar para um ponto fixo no chão, respirar de um jeito próprio.</div></div>
+  </div>
+
+  <p style="font-weight:700;margin-top:24px">Seis casos: onde você focaria a correção?</p>
+  <div id="cauGame"></div>
+  <p class="qscore" id="cauScore"></p>
+</section>
+
+<!-- 15 EXECUTOR -->
+<section id="executor">
+  <span class="sec-num">15 &mdash; O EXECUTOR E A CONSISTÊNCIA</span>
+  <h2>Quantas vezes <span class="accent">observar?</span></h2>
+  <p class="sec-sub">Ninguém repete o mesmo movimento duas vezes igual.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Hall) · suas anotações</span>
+    <p>A <b>experiência</b> no desempenho da habilidade é uma <b>fonte potencial</b> de conhecimento biomecânico sobre ela.</p>
+    <p>Quanto <b>maior a inconsistência da cinemática</b> do executor, <b>maior o número de observações</b> que devem ser feitas.</p>
+    <p>Cada execução de uma habilidade motora é afetada pelas <b>características do executor</b>: idade, gênero, antropometria, desenvolvimento, nível de habilidade etc.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>10 repetições de agachamento · flexão do joelho no fundo</b></div>
+    <div class="seg" id="varSeg"></div>
+    <svg viewBox="0 0 600 170" class="hl-svg" id="varSvg" role="img" aria-label="Dispersão das repetições" style="margin-top:8px"></svg>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="play" type="button" id="varNew">Nova série de 10</button></div>
+    <div id="varTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que "potencial"</span>
+    <p>Ter feito muito agachamento ajuda a entender o agachamento, mas <b>não garante</b> saber analisá-lo. Muita gente executa muito bem sem saber explicar o que faz, e alguns erros que o executor repete há anos ele nem percebe mais. A experiência vira conhecimento útil quando se junta à <b>compreensão biomecânica</b>.</p>
+  </div>
+  <div class="chips"><span>Idade</span><span>Gênero</span><span>Antropometria</span><span>Desenvolvimento</span><span>Nível de habilidade</span><span>Mobilidade</span><span>Fadiga</span></div>
+  <div class="callout ok">
+    <span class="tag">No treino · antropometria não é erro</span>
+    <p>Um aluno com <b>fêmur longo</b> em relação ao tronco precisa inclinar mais o tronco para manter o centro de massa sobre o pé no agachamento. Isso <b>não é erro de técnica</b>: é a característica do executor mudando a cinemática. Corrigir para o "tronco reto do aluno ao lado" seria tratar uma característica como erro. É exatamente o cuidado que o livro pede ao separar causa, sintoma e idiossincrasia.</p>
+  </div>
+</section>
+
+<!-- 16 RESUMO -->
+<section id="treino">
+  <span class="sec-num">16 &mdash; DO LIVRO AO TREINO</span>
+  <h2>A leitura em <span class="accent">uma tabela</span></h2>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Do livro</th><th>Na sala de musculação / no esporte</th></tr></thead>
+      <tbody>
+        <tr><td>Estática</td><td>Isometrias, prancha, sustentar a barra travada; corredor em velocidade constante numa reta.</td></tr>
+        <tr><td>Dinâmica</td><td>Saída de sprint, saltos, frear a barra, mudar de direção.</td></tr>
+        <tr><td>Cinemática</td><td>Técnica: ângulos, profundidade, trajetória e velocidade da barra.</td></tr>
+        <tr><td>Cinética</td><td>Forças e torques: reação do solo, força muscular, carga.</td></tr>
+        <tr><td>Economia de corrida</td><td>Menos VO₂ no mesmo ritmo = cansa depois. Peso extra (colete, tênis pesado) encarece cada passo.</td></tr>
+        <tr><td>3 perguntas</td><td>Força, amplitude e sequência: checklist rápido para qualquer exercício.</td></tr>
+        <tr><td>Linear, angular, geral</td><td>A barra translada; as articulações rotacionam. Analise as duas coisas.</td></tr>
+        <tr><td>Planos e eixos</td><td>Rosca e agachamento (sagital), elevação lateral (frontal), rotações e crucifixo (transversal).</td></tr>
+        <tr><td>Movimentos horizontais</td><td>Crucifixo = adução horizontal; crucifixo inverso = abdução horizontal; cadeira abdutora sentado = abdução horizontal do quadril.</td></tr>
+        <tr><td>Coordenadas</td><td>Base dos apps e câmeras que medem ângulo de joelho e trajetória da barra.</td></tr>
+        <tr><td>Causa x sintoma</td><td>Ache a origem do erro antes de corrigir. Não confunda estilo pessoal ou antropometria com erro.</td></tr>
+        <tr><td>Inconsistência</td><td>Iniciante varia muito: observe várias repetições antes de concluir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;margin-top:14px">Para revisar planos e cinemática com outra abordagem, veja também <a href="biomecanica1-1-planos-cinematica.html" style="color:var(--orange-soft);font-weight:700">Biomecânica 1 (CBMF) · Planos e cinemática</a>.</p>
+</section>
+
+<!-- 17 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">17 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>A leitura em <span class="accent">sete ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k" style="font-size:18px">a = 0</span><div><b>ESTÁTICA não acelera · DINÂMICA acelera</b><p>Parado ou velocidade constante (mesmo valor e mesma direção) = estática.</p></div></div>
+    <div class="mn"><span class="k">🎥</span><div><b>CINEMÁtica = CINEMA</b><p>É o que a câmera mostra: forma, técnica, ângulos, velocidade. CinéTICA é a força que explica.</p></div></div>
+    <div class="mn"><span class="k">⛽</span><div><b>Economia = km por litro</b><p>Mesma velocidade submáxima, menos O₂ = mais econômico. Velocidade e peso extra aumentam o gasto.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:20px">F·A·S</span><div><b>Força · Amplitude · Sequência</b><p>As 3 perguntas da análise. "FAS certo?"</p></div></div>
+    <div class="mn"><span class="k">✈️</span><div><b>Avião, porta, bola</b><p>Linear: o avião leva todos juntos. Angular: a porta gira na dobradiça. Geral: a bola chutada voa girando.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:15px">S-L<br>F-AP<br>T-Lo</span><div><b>Plano e seu espeto</b><p><b>S</b>agital + <b>L</b>átero-lateral (flexão/extensão) · <b>F</b>rontal + <b>A</b>ntero-<b>P</b>osterior (abdução/adução) · <b>T</b>ransversal + <b>Lo</b>ngitudinal (rotações).</p></div></div>
+    <div class="mn"><span class="k">🔥</span><div><b>Sintoma é a fumaça, causa é o fogo</b><p>Finalização curta é fumaça; pouca rotação de tronco é o fogo.</p></div></div>
+  </div>
+</section>
+
+<!-- 18 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">18 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 19 TESTE -->
+<section id="teste">
+  <span class="sec-num">19 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 20 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">20 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da parte 1</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Biomecânica</td><td>Estudo dos aspectos mecânicos dos organismos vivos, com as ferramentas da mecânica.</td></tr>
+        <tr><td>Estática</td><td>Ramo da mecânica dos sistemas em repouso ou em velocidade constante (aceleração zero).</td></tr>
+        <tr><td>Dinâmica</td><td>Ramo da mecânica dos sistemas com aceleração.</td></tr>
+        <tr><td>Cinemática</td><td>Descrição do movimento (aparência, forma, técnica): posição, ângulo, velocidade, aceleração, tempo.</td></tr>
+        <tr><td>Cinética</td><td>Estudo das forças associadas ao movimento.</td></tr>
+        <tr><td>Força</td><td>Ação de puxar ou empurrar um corpo.</td></tr>
+        <tr><td>Economia de corrida</td><td>VO₂ numa determinada velocidade submáxima de corrida.</td></tr>
+        <tr><td>VO₂</td><td>Volume de oxigênio consumido por minuto, geralmente em ml/kg/min.</td></tr>
+        <tr><td>Análise qualitativa</td><td>Descrição da qualidade do movimento sem números.</td></tr>
+        <tr><td>Análise quantitativa</td><td>Análise que mede e expressa o movimento em números.</td></tr>
+        <tr><td>Movimento linear (translação)</td><td>Todas as partes do sistema se movem na mesma direção e velocidade; pode ser retilíneo ou curvilíneo.</td></tr>
+        <tr><td>Movimento angular (rotação)</td><td>Movimento ao redor de um eixo de rotação perpendicular ao plano do movimento.</td></tr>
+        <tr><td>Movimento geral</td><td>Combinação de translação e rotação.</td></tr>
+        <tr><td>Eixo de rotação</td><td>Linha imaginária ao redor da qual ocorre a rotação, perpendicular ao plano.</td></tr>
+        <tr><td>Plano sagital</td><td>Divide o corpo em direita e esquerda; eixo látero-lateral; flexão, extensão, hiperextensão.</td></tr>
+        <tr><td>Plano frontal</td><td>Divide em anterior e posterior; eixo ântero-posterior; abdução, adução.</td></tr>
+        <tr><td>Plano transversal</td><td>Divide em superior e inferior; eixo longitudinal; rotações interna e externa.</td></tr>
+        <tr><td>Planos cardinais</td><td>Os três planos que se cruzam no centro de massa do corpo.</td></tr>
+        <tr><td>Centro de massa (de gravidade)</td><td>Ponto de equilíbrio do corpo; muda de lugar com a postura.</td></tr>
+        <tr><td>Posição anatômica</td><td>Postura de referência em que todos os segmentos estão a 0°.</td></tr>
+        <tr><td>Abdução horizontal (extensão horizontal)</td><td>Com braço ou coxa flexionados, movimento no plano transverso de anterior para lateral.</td></tr>
+        <tr><td>Adução horizontal (flexão horizontal)</td><td>Com braço ou coxa flexionados, movimento no plano transverso de lateral para anterior.</td></tr>
+        <tr><td>Circundação</td><td>Combinação de flexão, extensão, abdução e adução que faz o segmento desenhar um cone.</td></tr>
+        <tr><td>Coordenadas cartesianas</td><td>Sistema de eixos x, y (e z) para localizar pontos, como o centro das articulações.</td></tr>
+        <tr><td>Idiossincrasia</td><td>Característica pessoal de execução que não prejudica o desempenho.</td></tr>
+        <tr><td>Antropometria</td><td>Medidas do corpo: estatura, massa, comprimento dos segmentos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Voltar</span><span class="ttl">Biblioteca de estudos</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Biomecânica (Hall) &middot; Parte 1 &middot; Conceitos, formas de movimento e planos</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações de leitura de <i>Biomecânica Básica</i>, de Susan J. Hall (caps. 1 e 2, até a p. 36), organizado de forma didática e complementado com aprofundamentos e aplicação ao treino. As ilustrações foram feitas para este material. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function f1(n){return n.toFixed(1).replace('.',',')}
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- jogo genérico (classificação / casos) ---------- */
+function game(boxId,scId,items,row,shuf){
+ var box=$(boxId),sc=$(scId);if(!box)return;var ok=0,n=0;
+ var KC={'Causa':'k-causa','Sintoma':'k-sintoma','Idiossincrasia':'k-idio'};
+ items.forEach(function(it,i){
+  var o=it.o.map(function(x,k){return {t:typeof x==='string'?x:x.t,k:typeof x==='string'?'':x.k,ok:k===it.c}});if(shuf)shuffle(o);
+  var d=document.createElement('div');d.className='qz';
+  d.innerHTML=(it.tg?'<span class="tg">'+it.tg+'</span>':'')+'<p class="q">'+(i+1)+'. '+it.q+'</p><div class="'+(row?'opts-row':'opts-col')+'"></div><p class="ex">'+it.e+'</p>';
+  var wrap=d.querySelector('div');
+  o.forEach(function(x){var b=document.createElement('button');b.type='button';b.innerHTML=x.t;b.onclick=function(){
+   if(d.classList.contains('done'))return;d.classList.add('done');n++;if(x.ok)ok++;
+   wrap.querySelectorAll('button').forEach(function(bb,k){if(o[k].ok)bb.classList.add('ok');if(o[k].k)bb.insertAdjacentHTML('beforeend','<span class="kt '+(KC[o[k].k]||'')+'">'+o[k].k+'</span>')});
+   if(!x.ok)b.classList.add('no');
+   sc.textContent=ok+' de '+n+' certas'+(n===items.length?(ok===n?' · perfeito!':(ok>=items.length*0.75?' · muito bem!':' · releia as seções e tente de novo')):'')};
+   wrap.appendChild(b)});
+  box.appendChild(d)});
+}
+
+game('clsGame','clsScore',[
+ {tg:'Cinemática ou cinética?',q:'O professor mede o ângulo de flexão do joelho no fundo do agachamento.',o:['Cinemática','Cinética'],c:0,e:'Ângulo é <b>posição</b>: descreve a aparência do movimento. Cinemática.'},
+ {tg:'Cinemática ou cinética?',q:'Uma plataforma de força registra quanto o atleta empurra o chão ao aterrissar de um salto.',o:['Cinemática','Cinética'],c:1,e:'Força de reação do solo é <b>força</b>: cinética.'},
+ {tg:'Cinemática ou cinética?',q:'Um vídeo da corrida é usado para medir o comprimento da passada.',o:['Cinemática','Cinética'],c:0,e:'Comprimento de passada é <b>deslocamento</b>. Cinemática.'},
+ {tg:'Cinemática ou cinética?',q:'Calcular o torque que o quadríceps produz na cadeira extensora.',o:['Cinemática','Cinética'],c:1,e:'Torque é o efeito de rotação de uma <b>força</b>. Cinética.'},
+ {tg:'Pegadinha · cinemática ou cinética?',q:'Um encoder mostra que a barra subiu a 0,45 m/s no supino.',o:['Cinemática','Cinética'],c:0,e:'<b>Velocidade é cinemática</b>, mesmo sendo usada para controlar a intensidade do treino. Ela descreve o movimento, não a força que o causou.'},
+ {tg:'Cinemática ou cinética?',q:'Medir quanto peso o aluno empurra no leg press para levantar a plataforma.',o:['Cinemática','Cinética'],c:1,e:'Está falando da <b>força</b> necessária para mover a carga. Cinética.'},
+ {tg:'Estática ou dinâmica?',q:'Segurar a prancha abdominal por 60 segundos.',o:['Estática','Dinâmica'],c:0,e:'Corpo parado, forças equilibradas, aceleração zero: estática.'},
+ {tg:'Estática ou dinâmica?',q:'A saída do bloco numa prova de 100 m.',o:['Estática','Dinâmica'],c:1,e:'O atleta sai do zero para alta velocidade: <b>aceleração</b>. Dinâmica.'},
+ {tg:'Pegadinha · estática ou dinâmica?',q:'Um corredor mantém exatamente 12 km/h numa reta, olhando o corpo como um todo (o centro de massa).',o:['Estática','Dinâmica'],c:0,e:'Velocidade <b>constante</b> em linha reta = aceleração zero. Pela definição do livro, é caso de <b>estática</b>, mesmo com o corpo em movimento.'},
+ {tg:'Estática ou dinâmica?',q:'Frear a barra no fim da descida do supino, logo antes de tocar o peito.',o:['Estática','Dinâmica'],c:1,e:'Frear é mudar a velocidade: é uma aceleração (no sentido contrário ao movimento). Dinâmica.'},
+ {tg:'Pegadinha · estática ou dinâmica?',q:'Correr a 12 km/h constantes numa pista, mas fazendo a curva.',o:['Estática','Dinâmica'],c:1,e:'O valor da velocidade é constante, mas a <b>direção muda</b> na curva. Mudança de direção também é aceleração: dinâmica.'}
+],true,false);
+
+/* ---------- economia de corrida ---------- */
+(function(){
+ var svg=$('ecoSvg');if(!svg)return;
+ var X0=62,X1=580,Y0=212,Y1=18,VMAX=55,MASS=70;
+ function sx(v){return X0+(v-8)/8*(X1-X0)}
+ function sy(o){return Y0-(o-20)/(80-20)*(Y0-Y1)}
+ function vo2(v,c,t){var m=v*1000/60;return (0.2*m+3.5)*((MASS+c)/MASS)*(1+0.01*(t-240)/100)}
+ function draw(){
+  var v=+$('ecoV').value,c=+$('ecoC').value,t=+$('ecoT').value;
+  $('ecoVv').textContent=f1(v).replace(',0','')+' km/h';$('ecoCv').textContent=c+' kg';$('ecoTv').textContent=t?t+' g':'descalço';
+  var o='';
+  for(var g=20;g<=80;g+=10){o+='<line x1="'+X0+'" x2="'+X1+'" y1="'+sy(g)+'" y2="'+sy(g)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-8)+'" y="'+(sy(g)+4)+'" text-anchor="end" class="sm">'+g+'</text>'}
+  for(var s=8;s<=16;s+=2){o+='<text x="'+sx(s)+'" y="'+(Y0+18)+'" text-anchor="middle" class="sm">'+s+'</text>'}
+  o+='<text x="'+((X0+X1)/2)+'" y="248" text-anchor="middle" class="sm">velocidade (km/h)</text><text x="14" y="'+((Y0+Y1)/2)+'" class="sm" transform="rotate(-90 14 '+((Y0+Y1)/2)+')" text-anchor="middle">VO₂ (ml/kg/min)</text>';
+  o+='<line x1="'+X0+'" x2="'+X1+'" y1="'+sy(VMAX)+'" y2="'+sy(VMAX)+'" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/><text x="'+(X0+6)+'" y="'+(sy(VMAX)-6)+'" style="fill:#7c3aed;font-size:12px">VO₂máx dos dois (55)</text>';
+  var pa='',pb='';for(var w=8;w<=16.01;w+=0.25){var A=vo2(w,c,t),B=A*0.94;pa+=sx(w)+','+sy(Math.min(A,80))+' ';pb+=sx(w)+','+sy(Math.min(B,80))+' '}
+  o+='<polyline points="'+pa+'" fill="none" stroke="#e11d48" stroke-width="3.5"/><polyline points="'+pb+'" fill="none" stroke="#16a34a" stroke-width="3.5"/>';
+  var A=vo2(v,c,t),B=A*0.94;
+  o+='<line x1="'+sx(v)+'" x2="'+sx(v)+'" y1="'+Y1+'" y2="'+Y0+'" stroke="#ff6b1a" stroke-width="2"/>';
+  o+='<circle cx="'+sx(v)+'" cy="'+sy(Math.min(A,80))+'" r="7" fill="#e11d48" stroke="#fff" stroke-width="2"/><circle cx="'+sx(v)+'" cy="'+sy(Math.min(B,80))+'" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>';
+  svg.innerHTML=o;
+  var pA=A/VMAX*100,pB=B/VMAX*100;
+  $('ecoA').textContent=f1(A)+' ml/kg/min';$('ecoB').textContent=f1(B)+' ml/kg/min';
+  $('ecoAp').textContent=Math.round(pA)+'% do VO₂máx · ≈ '+f1(A*MASS/1000*5)+' kcal/min';
+  $('ecoBp').textContent=Math.round(pB)+'% do VO₂máx · ≈ '+f1(B*MASS/1000*5)+' kcal/min';
+  $('ecoAb').style.width=Math.min(100,pA)+'%';$('ecoBb').style.width=Math.min(100,pB)+'%';
+  var m;
+  if(pA>=100)m='<div class="mc-v no"><b>O corredor A passou do VO₂máx.</b> Nessa combinação de velocidade e peso ele não sustenta o ritmo de forma aeróbia; o B ainda está em '+Math.round(pB)+'%'+(pB>=100?', e também não sustenta.':'.')+'</div>';
+  else m='<div class="mc-v ok"><b>Mesma velocidade, esforço diferente.</b> O B usa '+f1(A-B)+' ml/kg/min a menos e trabalha '+Math.round(pA-pB)+' pontos percentuais mais longe do próprio máximo. '+(c>0?'Os '+c+' kg extras subiram o custo dos dois. ':'')+(t>240?'O tênis mais pesado também encareceu cada passada. ':'')+'</div>';
+  $('ecoMsg').innerHTML=m;
+ }
+ ['ecoV','ecoC','ecoT'].forEach(function(id){$(id).addEventListener('input',draw)});
+ draw();
+})();
+
+/* ---------- formas de movimento ---------- */
+(function(){
+ var svg=$('movSvg');if(!svg)return;
+ var moto='<g class="wh" data-c="-30,22"><circle cx="-30" cy="22" r="15" fill="#334155" stroke="#0f172a" stroke-width="3"/><path class="sp" d="M-30 8v28M-44 22h28" stroke="#cbd5e1" stroke-width="2"/></g><g class="wh" data-c="32,22"><circle cx="32" cy="22" r="15" fill="#334155" stroke="#0f172a" stroke-width="3"/><path class="sp" d="M32 8v28M18 22h28" stroke="#cbd5e1" stroke-width="2"/></g><path d="M-36 14 L-8 0 L24 0 L40 14 Z" fill="#ff6b1a" stroke="#9a3412" stroke-width="2.5"/><path d="M-8 0 L-14 -22 L4 -30 L14 -6" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="-44" r="11" fill="#1e293b"/>';
+ var M={
+  ret:{lab:'Linear retilíneo',shape:moto,p:[[38,4],[2,-44]],pose:function(t){return [80+440*t,190,0]},
+   txt:'<b>Translação retilínea.</b> Moto e motociclista andam juntos em linha reta: o farol e o capacete desenham <b>retas paralelas</b>, com o mesmo formato e a mesma distância percorrida. Nenhuma parte se move em relação às outras (as rodas são a exceção: elas giram).<br><b style="color:var(--orange-soft)">No treino:</b> a barra no agachamento ou no desenvolvimento, quando sobe e desce em linha.'},
+  cur:{lab:'Linear curvilíneo',shape:moto,p:[[38,4],[2,-44]],pose:function(t){return [80+440*t,200-4*140*t*(1-t),0]},
+   txt:'<b>Translação curvilínea.</b> No salto, a moto não roda no ar: os dois pontos desenham <b>curvas iguais</b>, só deslocadas uma da outra. Continua sendo translação, porque o corpo inteiro se move como uma unidade, só que numa trajetória curva.<br><b style="color:var(--orange-soft)">No treino:</b> o centro de massa num salto em distância segue uma curva assim (uma parábola).'},
+  ang:{lab:'Angular',shape:'<rect x="-15" y="-6" width="30" height="182" rx="14" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/><circle r="11" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>',p:[[0,80],[0,166]],pose:function(t){return [300,40,(-55+110*t)*Math.PI/180]},
+   txt:'<b>Rotação.</b> O segmento gira ao redor do <b>eixo</b> (o círculo branco, que aponta para fora da tela, perpendicular ao plano). Os pontos desenham <b>arcos de tamanhos diferentes</b>: quem está mais longe do eixo anda mais no mesmo tempo. As partes se movem umas em relação às outras.<br><b style="color:var(--orange-soft)">No treino:</b> a perna na cadeira extensora girando ao redor do joelho.'},
+  ger:{lab:'Geral',shape:'<circle r="26" fill="#fff" stroke="#0f172a" stroke-width="3"/><path d="M0 -10 l9.5 7 -3.6 11 h-11.8 l-3.6 -11z" fill="#0f172a"/><path d="M0 -10V-26M9.5 -3L24 -9M5.9 8L14 21M-5.9 8L-14 21M-9.5 -3L-24 -9" stroke="#0f172a" stroke-width="2"/>',p:[[0,0],[0,-24]],pose:function(t){return [70+460*t,214-4*160*t*(1-t),t*Math.PI*10]},
+   txt:'<b>Translação + rotação.</b> O centro da bola desenha uma curva lisa (translação), enquanto um ponto da borda faz <b>laços</b>, porque a bola também gira ao redor do próprio eixo. É o caso mais comum no movimento humano.<br><b style="color:var(--orange-soft)">No treino:</b> o corredor: o corpo translada para a frente graças às rotações do quadril, do joelho e do tornozelo.'}
+ };
+ var seg=$('movSeg'),cur='ret',raf=null,t0=null,tr=[[],[]],tm=null;
+ Object.keys(M).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=M[k].lab;b.dataset.k=k;b.onclick=function(){start(k)};seg.appendChild(b)});
+ function base(){return '<line x1="0" y1="252" x2="600" y2="252" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><polyline id="tr0" class="trail" stroke="#16a34a"/><polyline id="tr1" class="trail" stroke="#e11d48"/><g id="obj"></g><circle id="pt0" r="6" fill="#16a34a" stroke="#fff" stroke-width="2"/><circle id="pt1" r="6" fill="#e11d48" stroke="#fff" stroke-width="2"/>'}
+ function frame(t){var m=M[cur],p=m.pose(t),x=p[0],y=p[1],r=p[2];
+  $('obj').setAttribute('transform','translate('+x+' '+y+') rotate('+(r*180/Math.PI)+')');
+  if(cur==='ret'||cur==='cur'){$('obj').querySelectorAll('.wh').forEach(function(w){var c=w.dataset.c;w.querySelector('.sp').setAttribute('transform','rotate('+(t*900)+' '+c.replace(',',' ')+')')})}
+  m.p.forEach(function(q,i){var gx=x+q[0]*Math.cos(r)-q[1]*Math.sin(r),gy=y+q[0]*Math.sin(r)+q[1]*Math.cos(r);tr[i].push(gx.toFixed(1)+','+gy.toFixed(1));$('tr'+i).setAttribute('points',tr[i].join(' '));$('pt'+i).setAttribute('cx',gx);$('pt'+i).setAttribute('cy',gy)})}
+ function start(k){cur=k;if(raf)cancelAnimationFrame(raf);clearTimeout(tm);
+  seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+  svg.innerHTML=base();$('obj').innerHTML=M[k].shape;tr=[[],[]];$('movTxt').innerHTML=M[k].txt;
+  if(k==='ang')svg.insertAdjacentHTML('beforeend','<text x="318" y="36" style="fill:#1d4ed8;font-size:12px">eixo de rotação</text>');
+  if(RM){for(var i=0;i<=60;i++)frame(i/60);return}
+  t0=null;function loop(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/2600);frame(t);if(t<1)raf=requestAnimationFrame(loop);else tm=setTimeout(function(){if(cur===k)start(k)},1400)}
+  raf=requestAnimationFrame(loop)}
+ start('ret');
+})();
+
+/* ---------- planos ---------- */
+(function(){
+ var svg=$('bodySvg');if(!svg)return;
+ var P={
+  sag:{n:'Sagital',c:'#e11d48',d:'direita e esquerda',e:'látero-lateral (atravessa de um lado ao outro)',m:'flexão, extensão e hiperextensão',x:'rosca direta, agachamento, afundo, stiff, elevação frontal, remada',
+   demo:'<svg viewBox="0 0 240 222" class="pl-demo"><text x="8" y="16">vista lateral · olhando para a direita</text><circle cx="100" cy="40" r="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/><path d="M115 38l7 4-7 3" fill="#64748b"/><line x1="100" y1="58" x2="100" y2="124" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/><line x1="100" y1="124" x2="96" y2="190" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="100" y1="124" x2="106" y2="190" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><g class="mv" style="transform-origin:100px 64px;animation:hlSag 3.2s ease-in-out infinite"><line x1="100" y1="64" x2="100" y2="124" stroke="#e11d48" stroke-width="9" stroke-linecap="round"/></g><circle cx="100" cy="64" r="5" fill="#fff" stroke="#e11d48" stroke-width="2.5"/><text x="120" y="214" text-anchor="middle">flexão ↔ extensão</text></svg>'},
+  fro:{n:'Frontal',c:'#2563eb',d:'anterior (frente) e posterior (trás)',e:'ântero-posterior (atravessa da frente para trás)',m:'abdução e adução',x:'elevação lateral, puxada aberta, polichinelo, abdução de quadril em pé, flexão lateral do tronco',
+   demo:'<svg viewBox="0 0 240 222" class="pl-demo"><text x="8" y="16">vista de frente</text><circle cx="120" cy="40" r="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/><rect x="104" y="58" width="32" height="66" rx="9" fill="#94a3b8"/><line x1="136" y1="64" x2="140" y2="124" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/><line x1="112" y1="124" x2="110" y2="190" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="128" y1="124" x2="130" y2="190" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><g class="mv" style="transform-origin:104px 64px;animation:hlFro 3.2s ease-in-out infinite"><line x1="104" y1="64" x2="100" y2="124" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/></g><circle cx="104" cy="64" r="5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><text x="120" y="214" text-anchor="middle">abdução ↔ adução</text></svg>'},
+  tra:{n:'Transversal',c:'#16a34a',d:'superior e inferior',e:'longitudinal (atravessa de cima para baixo)',m:'rotação interna e externa',x:'rotação externa com elástico, rotação de tronco no cabo, crucifixo e crucifixo inverso (movimentos horizontais)',
+   demo:'<svg viewBox="0 0 240 200" class="pl-demo"><text x="8" y="16">vista de cima · frente ↑</text><ellipse cx="96" cy="120" rx="62" ry="22" fill="#94a3b8"/><circle cx="96" cy="120" r="18" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/><path d="M90 102l6-9 6 9" fill="#64748b"/><circle cx="166" cy="122" r="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><g class="mv" style="transform-origin:166px 122px;animation:hlTra 3.2s ease-in-out infinite"><line x1="166" y1="122" x2="166" y2="58" stroke="#16a34a" stroke-width="9" stroke-linecap="round"/></g><circle cx="166" cy="122" r="5" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><text x="20" y="178">antebraço girando com o cotovelo a 90°:</text><text x="20" y="194">rotação externa ↔ interna do ombro</text></svg>'},
+  cm:{n:'Os três juntos',c:'#ff6b1a'}
+ };
+ var seg=$('plSeg');
+ Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=P[k].n;b.dataset.k=k;b.onclick=function(){show(k)};seg.appendChild(b)});
+ function show(k){seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+  svg.querySelectorAll('.pl').forEach(function(p){p.classList.toggle('on',k==='cm'||p.dataset.p===k)});
+  svg.querySelectorAll('.ax').forEach(function(a){a.classList.toggle('on',a.dataset.a===k||(k==='cm'&&a.dataset.a==='cm'))});
+  var p=P[k],h;
+  if(k==='cm')h='<div class="pl-panel" style="--c:#ff6b1a"><h4>Os planos cardinais</h4><p style="font-size:15px;line-height:1.55;margin:0 0 8px">Os três planos se cruzam num <b>único ponto</b>: o <b>centro de massa</b> (centro de gravidade) do corpo. Quando passam por ele, recebem o nome de <b>planos cardinais</b>.</p><p style="font-size:14.5px;line-height:1.55;margin:0;color:var(--text-dim)">Cada plano tem um eixo perpendicular. Movimento num plano = rotação ao redor do eixo que o atravessa.</p></div>';
+  else h='<div class="pl-panel" style="--c:'+p.c+'"><h4>Plano '+p.n.toLowerCase()+'</h4><div class="pl-rows"><span>Divide em</span><span>'+p.d+'</span><span>Eixo</span><span>'+p.e+'</span><span>Movimentos</span><span><b>'+p.m+'</b></span><span>Exemplos</span><span>'+p.x+'</span></div>'+p.demo+'</div>';
+  $('plPanel').innerHTML=h}
+ show('sag');
+})();
+
+game('plGame','plScore',[
+ {q:'Rosca direta (cotovelo).',o:['Sagital','Frontal','Transversal'],c:0,e:'Flexão do cotovelo: <b>sagital</b>, eixo látero-lateral.'},
+ {q:'Elevação lateral.',o:['Sagital','Frontal','Transversal'],c:1,e:'Abdução do ombro: <b>frontal</b>, eixo ântero-posterior.'},
+ {q:'Crucifixo no banco (ou voador).',o:['Sagital','Frontal','Transversal'],c:2,e:'Com o braço flexionado, trazer do lateral para a frente é <b>adução horizontal</b>: plano <b>transverso</b>.'},
+ {q:'Agachamento livre (joelho e quadril).',o:['Sagital','Frontal','Transversal'],c:0,e:'Flexão e extensão de quadril e joelho, dorsiflexão do tornozelo: <b>sagital</b>.'},
+ {q:'Rotação externa do ombro com elástico, cotovelo colado ao corpo.',o:['Sagital','Frontal','Transversal'],c:2,e:'Rotação ao redor do eixo longitudinal do úmero: <b>transversal</b>.'},
+ {q:'Puxada alta pela frente, pegada aberta (ombro).',o:['Sagital','Frontal','Transversal'],c:1,e:'O braço desce pela lateral, em <b>adução</b>: plano <b>frontal</b>.'},
+ {q:'Afundo (avanço) à frente.',o:['Sagital','Frontal','Transversal'],c:0,e:'Flexão e extensão de quadril e joelho: <b>sagital</b>.'},
+ {q:'Pegadinha: cadeira abdutora, sentado.',o:['Sagital','Frontal','Transversal'],c:2,e:'Sentado, a coxa já está <b>flexionada</b>. Abrir as pernas nessa posição é <b>abdução horizontal do quadril</b>, no plano <b>transverso</b>, exatamente o caso que o livro descreve. Em pé, a abdução seria frontal.'},
+ {q:'Polichinelo (ombros e quadris).',o:['Sagital','Frontal','Transversal'],c:1,e:'Abrir e fechar braços e pernas pela lateral: abdução e adução, plano <b>frontal</b>.'},
+ {q:'Rotação de tronco no cabo, braços estendidos à frente.',o:['Sagital','Frontal','Transversal'],c:2,e:'O tronco gira ao redor do eixo longitudinal: <b>transversal</b>.'},
+ {q:'Elevação frontal com halter.',o:['Sagital','Frontal','Transversal'],c:0,e:'Flexão do ombro: <b>sagital</b>. Muita gente confunde com frontal por causa do nome.'},
+ {q:'Crucifixo inverso (peck deck invertido).',o:['Sagital','Frontal','Transversal'],c:2,e:'Do anterior para o lateral com o braço flexionado: <b>abdução horizontal</b> (extensão horizontal), plano <b>transverso</b>.'}
+],true,false);
+
+/* ---------- abdução / adução horizontal ---------- */
+(function(){
+ var svg=$('hzSvg');if(!svg)return;
+ var S=[236,160],L=104,last=0,anim=null;
+ function rad(d){return d*Math.PI/180}
+ function draw(th,dir){
+  var hx=S[0]+L*Math.sin(rad(th)),hy=S[1]-L*Math.cos(rad(th));
+  var o='<text x="14" y="24" style="font:800 12px Inter,sans-serif;fill:#c2410c">FRENTE ↑</text>';
+  o+='<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+S[0]+'" y2="'+(S[1]-122)+'" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(S[0]-6)+'" y="'+(S[1]-126)+'" text-anchor="end" class="sm">anterior</text>';
+  o+='<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+(S[0]+118)+'" y2="'+S[1]+'" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(S[0]+118)+'" y="'+(S[1]-8)+'" text-anchor="end" class="sm">lateral</text>';
+  var a0=0,a1=th,R=44,big=Math.abs(a1-a0)>180?1:0,sw=a1>a0?1:0;
+  if(Math.abs(th)>1)o+='<path d="M'+S[0]+' '+(S[1]-R)+' A'+R+' '+R+' 0 '+big+' '+sw+' '+(S[0]+R*Math.sin(rad(th)))+' '+(S[1]-R*Math.cos(rad(th)))+'" fill="none" stroke="#ff6b1a" stroke-width="3"/>';
+  o+='<ellipse cx="160" cy="160" rx="80" ry="30" fill="#94a3b8" stroke="#64748b" stroke-width="2.5"/><circle cx="160" cy="160" r="22" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/><path d="M153 139l7-11 7 11" fill="#64748b"/>';
+  o+='<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+hx+'" y2="'+hy+'" stroke="#ff6b1a" stroke-width="17" stroke-linecap="round"/><circle cx="'+hx+'" cy="'+hy+'" r="11" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/><circle cx="'+S[0]+'" cy="'+S[1]+'" r="7" fill="#fff" stroke="#c2410c" stroke-width="3"/>';
+  o+='<text x="'+S[0]+'" y="'+(S[1]+48)+'" text-anchor="middle" class="sm">ombro direito · eixo longitudinal ⊙</text>';
+  svg.innerHTML=o;
+  var pos=th<-3?'cruzando à frente do peito':th<10?'à frente (anterior), ombro flexionado a 90°':th<80?'entre a frente e o lado':th<=100?'ao lado (lateral)':'atrás da linha dos ombros';
+  var mv=dir>0?'<b>Abdução horizontal</b> (extensão horizontal): de anterior para lateral.':dir<0?'<b>Adução horizontal</b> (flexão horizontal): de lateral para anterior.':'Mova o braço para ver o nome do movimento.';
+  $('hzTxt').innerHTML='Braço '+pos+' · '+Math.round(th)+'° a partir da frente.<br>'+mv;
+ }
+ var r=$('hzR');
+ r.addEventListener('input',function(){if(anim)cancelAnimationFrame(anim);var v=+r.value;draw(v,v>last?1:v<last?-1:0);last=v});
+ function go(a,b){if(anim)cancelAnimationFrame(anim);var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,v=a+(b-a)*e;r.value=Math.round(v);draw(v,b>a?1:-1);last=v;if(p<1)anim=requestAnimationFrame(f)}anim=requestAnimationFrame(f)}
+ $('hzAd').onclick=function(){go(90,0)};$('hzAb').onclick=function(){go(0,90)};
+ draw(0,0);
+})();
+
+/* ---------- circundação ---------- */
+(function(){
+ var svg=$('cirSvg');if(!svg)return;
+ var S=[160,46],C=[160,222],RX=96,RY=28,a=Math.PI/2,on=!RM,raf=null,lt=null;
+ var base='<ellipse cx="'+C[0]+'" cy="'+C[1]+'" rx="'+RX+'" ry="'+RY+'" fill="#ff6b1a" fill-opacity=".08" stroke="#ff6b1a" stroke-width="2.5" stroke-dasharray="7 5"/>'+
+  '<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+(C[0]-RX)+'" y2="'+C[1]+'" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+(C[0]+RX)+'" y2="'+C[1]+'" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>'+
+  '<text data-n="2" x="'+(C[0]-RX-6)+'" y="'+(C[1]+4)+'" text-anchor="end" style="fill:#2563eb">abdução</text><text data-n="0" x="'+(C[0]+RX+6)+'" y="'+(C[1]+4)+'" style="fill:#2563eb">adução</text>'+
+  '<text data-n="1" x="'+C[0]+'" y="'+(C[1]+RY+22)+'" text-anchor="middle" style="fill:#e11d48">flexão (frente)</text><text data-n="3" x="'+C[0]+'" y="'+(C[1]-RY-8)+'" text-anchor="middle" style="fill:#e11d48">extensão (atrás)</text>'+
+  '<text x="12" y="20" class="sm">vista de frente e de cima · braço direito</text>';
+ function draw(){var hx=C[0]+RX*Math.cos(a),hy=C[1]+RY*Math.sin(a),front=Math.sin(a)>0;
+  svg.innerHTML='<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+hx+'" y2="'+hy+'" stroke="#ff6b1a" stroke-width="'+(front?14:10)+'" stroke-linecap="round" stroke-opacity="'+(front?1:.7)+'"/><circle cx="'+hx+'" cy="'+hy+'" r="'+(front?11:8)+'" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/><circle cx="'+S[0]+'" cy="'+S[1]+'" r="9" fill="#fff" stroke="#c2410c" stroke-width="3"/><text x="'+(S[0]+16)+'" y="'+(S[1]+4)+'" class="sm">ombro</text>'+base;
+  var d=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI),k=Math.round(d/(Math.PI/2))%4;
+  var N=['adução','flexão','abdução','extensão'];svg.querySelectorAll('text[data-n]').forEach(function(t){t.classList.toggle('act',+t.dataset.n===k)});
+  $('cirTxt').innerHTML='Agora: <b>'+N[k]+'</b> → depois: '+N[(k+1)%4]+' · a mão desenha a <b>base de um cone</b>, com o ombro no vértice.'}
+ function loop(ts){if(lt===null)lt=ts;a+=(ts-lt)/1000*1.6;lt=ts;draw();if(on)raf=requestAnimationFrame(loop)}
+ $('cirBtn').onclick=function(){on=!on;this.textContent=on?'Pausar':'Continuar';if(on){lt=null;raf=requestAnimationFrame(loop)}};
+ if(!on)$('cirBtn').textContent='Continuar';
+ draw();if(on)raf=requestAnimationFrame(loop);
+})();
+
+/* ---------- coordenadas ---------- */
+(function(){
+ var svg=$('xySvg');if(!svg)return;
+ var OX=40,OY=300,U=20,A=[3,0.8],L1=3.6,L2=3.8,L3=4.2;
+ function px(x){return OX+x*U}function py(y){return OY-y*U}
+ function rad(d){return d*Math.PI/180}
+ function draw(){
+  var d=+$('xyR').value/100,ph=38*d,th=100*d,be=40*d;
+  var K=[A[0]+L1*Math.sin(rad(ph)),A[1]+L1*Math.cos(rad(ph))];
+  var H=[K[0]-L2*Math.sin(rad(th)),K[1]+L2*Math.cos(rad(th))];
+  var Sh=[H[0]+L3*Math.sin(rad(be)),H[1]+L3*Math.cos(rad(be))];
+  var Hd=[Sh[0]+1.2*Math.sin(rad(be)),Sh[1]+1.2*Math.cos(rad(be))];
+  var o='';
+  for(var i=0;i<=12;i++)o+='<line x1="'+px(i)+'" y1="'+py(0)+'" x2="'+px(i)+'" y2="'+py(14)+'" stroke="currentColor" stroke-opacity="'+(i%2?.06:.13)+'"/>';
+  for(var j=0;j<=14;j++)o+='<line x1="'+px(0)+'" y1="'+py(j)+'" x2="'+px(12)+'" y2="'+py(j)+'" stroke="currentColor" stroke-opacity="'+(j%2?.06:.13)+'"/>';
+  for(i=0;i<=12;i+=2)o+='<text x="'+px(i)+'" y="'+(py(0)+16)+'" text-anchor="middle" class="sm">'+i+'</text>';
+  for(j=2;j<=14;j+=2)o+='<text x="'+(px(0)-8)+'" y="'+(py(j)+4)+'" text-anchor="end" class="sm">'+j+'</text>';
+  o+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(12.4)+'" y2="'+py(0)+'" stroke="currentColor" stroke-width="2"/><line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(0)+'" y2="'+py(14.4)+'" stroke="currentColor" stroke-width="2"/>';
+  o+='<text x="'+px(12.2)+'" y="'+(py(0)-6)+'" style="font-weight:800">x</text><text x="'+(px(0)+6)+'" y="'+(py(14)+4)+'" style="font-weight:800">y</text>';
+  o+='<line x1="'+px(K[0])+'" y1="'+py(K[1])+'" x2="'+px(K[0])+'" y2="'+py(0)+'" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="'+px(K[0])+'" y1="'+py(K[1])+'" x2="'+px(0)+'" y2="'+py(K[1])+'" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 4"/>';
+  o+='<path d="M'+px(2.3)+' '+py(0.35)+' L'+px(4.9)+' '+py(0.35)+'" stroke="#475569" stroke-width="8" stroke-linecap="round"/>';
+  o+='<polyline points="'+[A,K,H,Sh].map(function(p){return px(p[0])+','+py(p[1])}).join(' ')+'" fill="none" stroke="#94a3b8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>';
+  o+='<line x1="'+(px(Sh[0])-36)+'" y1="'+py(Sh[1])+'" x2="'+(px(Sh[0])+36)+'" y2="'+py(Sh[1])+'" stroke="#334155" stroke-width="6" stroke-linecap="round"/><circle cx="'+(px(Sh[0])-36)+'" cy="'+py(Sh[1])+'" r="9" fill="#334155"/><circle cx="'+(px(Sh[0])+36)+'" cy="'+py(Sh[1])+'" r="9" fill="#334155"/>';
+  o+='<circle cx="'+px(Hd[0])+'" cy="'+py(Hd[1])+'" r="12" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>';
+  var J=[['O',Sh,'#7c3aed'],['Q',H,'#e11d48'],['J',K,'#2563eb'],['T',A,'#16a34a']];
+  J.forEach(function(q){o+='<circle cx="'+px(q[1][0])+'" cy="'+py(q[1][1])+'" r="8" fill="'+q[2]+'" stroke="#fff" stroke-width="2.5"/><text x="'+(px(q[1][0])+12)+'" y="'+(py(q[1][1])-8)+'" style="fill:'+q[2]+';font-weight:800">'+q[0]+'</text>'});
+  svg.innerHTML=o;
+  var N={O:'Ombro (O)',Q:'Quadril (Q)',J:'Joelho (J)',T:'Tornozelo (T)'};
+  $('xyT').innerHTML=J.map(function(q){return '<tr><td style="color:'+q[2]+';font-weight:800">'+N[q[0]]+'</td><td>'+f1(q[1][0])+'</td><td>'+f1(q[1][1])+'</td></tr>'}).join('');
+  $('xyA').innerHTML='<div><small>Flexão do joelho</small><b>'+Math.round(ph+th)+'°</b></div><div><small>Flexão do quadril</small><b>'+Math.round(th+be)+'°</b></div><div><small>Dorsiflexão</small><b>'+Math.round(ph)+'°</b></div>';
+ }
+ $('xyR').addEventListener('input',draw);draw();
+})();
+
+/* ---------- causa x sintoma ---------- */
+game('cauGame','cauScore',[
+ {tg:'Tênis',q:'A finalização do golpe de direita sai curta: o braço para logo depois de bater na bola.',o:[{t:'A finalização curta',k:'Sintoma'},{t:'Pouca rotação do tronco e o corpo sem inclinar para trás no início do golpe',k:'Causa'},{t:'Quicar a bola três vezes antes de cada saque',k:'Idiossincrasia'}],c:1,e:'É o exemplo do livro. Treinar só a finalização ataca o <b>sintoma</b>; a origem está no <b>início</b> do golpe.'},
+ {tg:'Golfe',q:'A bola sai fraca e cai curta.',o:[{t:'A distância curta da tacada',k:'Sintoma'},{t:'O taco chega lento à bola porque o movimento começa só pelos braços',k:'Causa'},{t:'Balançar o taco duas vezes antes de cada tacada',k:'Idiossincrasia'}],c:1,e:'Distância curta é o <b>resultado do desempenho</b>, uma das fontes de informação, mas não a causa. A causa é mecânica: <b>velocidade insuficiente do taco</b>, que vem de uma sequência que não usa o tronco.'},
+ {tg:'Agachamento',q:'Na subida, o tronco "cai" para a frente e a barra vai para a frente do pé.',o:[{t:'O tronco inclinando para a frente na subida',k:'Sintoma'},{t:'O quadril subindo antes do tronco no começo da subida',k:'Causa'},{t:'Olhar para um ponto fixo no chão, uns 2 metros à frente',k:'Idiossincrasia'}],c:1,e:'É a pergunta 3 (sequência). Se o quadril sobe primeiro, o tronco inclina por consequência. E vale investigar a pergunta 1: se a carga está acima do que os extensores do joelho aguentam, o corpo "foge" para o quadril.'},
+ {tg:'Corrida',q:'Cada passada faz um som alto de "pancada" e o corredor sente que freia a cada passo.',o:[{t:'O barulho e a sensação de freio',k:'Sintoma'},{t:'O pé tocando o solo muito à frente do corpo (passada longa demais)',k:'Causa'},{t:'Os braços balançando um pouco mais abertos que o comum',k:'Idiossincrasia'}],c:1,e:'Quando o pé aterrissa muito à frente do centro de massa, a força do solo aponta para trás e freia o corredor. Diminuir o comprimento e aumentar a frequência da passada costuma resolver o barulho sem pedir isso diretamente.'},
+ {tg:'Arremesso',q:'A bola sai sem velocidade, mesmo com o atleta fazendo muita força com o braço.',o:[{t:'A pouca velocidade da bola',k:'Sintoma'},{t:'Pisar com a perna do mesmo lado do braço que arremessa, sem girar quadril e tronco',k:'Causa'},{t:'Ajustar o boné antes de cada arremesso',k:'Idiossincrasia'}],c:1,e:'O braço sozinho não gera a velocidade: ela vem da <b>sequência</b> pernas → quadril → tronco → ombro → cotovelo → punho. Sem o passo cruzado e a rotação, a cadeia começa no meio.'},
+ {tg:'Puxada alta',q:'O aluno joga o tronco para trás e dá um tranco a cada repetição.',o:[{t:'O balanço do tronco',k:'Sintoma'},{t:'Carga acima do que ele consegue mover com as costas e os braços',k:'Causa'},{t:'Soltar o ar com um som forte na descida da barra',k:'Idiossincrasia'}],c:1,e:'É a pergunta 1 (força adequada para o objetivo). Pedir só "não balança" sem ajustar a carga não resolve: o corpo vai achar outro jeito de compensar.'}
+],false,true);
+
+/* ---------- variabilidade ---------- */
+(function(){
+ var svg=$('varSvg');if(!svg)return;
+ var mode='ini',seg=$('varSeg'),MO={ini:{n:'Iniciante',m:100,s:13},ava:{n:'Avançado',m:112,s:3}};
+ function rn(){var u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+ function sx(a){return 50+(a-60)/80*520}
+ Object.keys(MO).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=MO[k].n;b.dataset.k=k;b.onclick=function(){mode=k;run()};seg.appendChild(b)});
+ function run(){seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===mode)});
+  var m=MO[mode],V=[];for(var i=0;i<10;i++)V.push(Math.max(62,Math.min(138,m.m+m.s*rn())));
+  var mn=Math.min.apply(null,V),mx=Math.max.apply(null,V),av=V.reduce(function(a,b){return a+b},0)/10,a3=(V[0]+V[1]+V[2])/3;
+  var o='<rect x="'+sx(mn)+'" y="22" width="'+Math.max(2,sx(mx)-sx(mn))+'" height="108" rx="8" fill="#ff6b1a" fill-opacity=".10"/>';
+  for(var g=60;g<=140;g+=10)o+='<line x1="'+sx(g)+'" y1="20" x2="'+sx(g)+'" y2="134" stroke="currentColor" stroke-opacity=".1"/><text x="'+sx(g)+'" y="152" text-anchor="middle" class="sm">'+g+'°</text>';
+  o+='<line x1="'+sx(av)+'" y1="16" x2="'+sx(av)+'" y2="138" stroke="#ff6b1a" stroke-width="2.5"/><text x="'+sx(av)+'" y="12" text-anchor="middle" style="fill:#c2410c;font-size:11.5px">média '+Math.round(av)+'°</text>';
+  V.forEach(function(v,i){o+='<circle cx="'+sx(v)+'" cy="'+(34+(i%5)*22)+'" r="'+(i<3?9:7)+'" fill="'+(i<3?'#7c3aed':'#2563eb')+'" stroke="#fff" stroke-width="2"><title>Rep '+(i+1)+': '+Math.round(v)+'°</title></circle>'});
+  o+='<text x="590" y="166" text-anchor="end" class="sm">roxo = 3 primeiras reps</text>';
+  svg.innerHTML=o;
+  var big=mx-mn>15;
+  $('varTxt').innerHTML='<div class="mc-v '+(big?'no':'ok')+'"><b>Variação de '+Math.round(mx-mn)+'°</b> entre a repetição mais rasa e a mais funda. Média das 3 primeiras: '+Math.round(a3)+'° · média das 10: '+Math.round(av)+'°.<br>'+(big?'Com tanta inconsistência, olhar 1 ou 2 repetições pode enganar: o analista precisa de <b>mais observações</b> (mais repetições, mais séries, outros dias) antes de concluir.':'Execução <b>consistente</b>: poucas observações já representam bem o padrão do executor.')+'</div>'}
+ $('varNew').onclick=run;run();
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Conceito','O que é biomecânica?','Estudo dos <b>aspectos mecânicos dos organismos vivos</b>: forças produzidas pelos músculos e forças que atuam sobre o corpo, com as ferramentas da <b>mecânica</b>.'],
+  ['Conceito','Estática estuda o quê?','Sistemas em <b>repouso</b> ou em <b>velocidade constante</b>: aceleração zero.'],
+  ['Conceito','Dinâmica estuda o quê?','Sistemas em que há <b>aceleração</b> (a velocidade muda de valor ou de direção).'],
+  ['Conceito','O que é cinemática?','A <b>aparência</b> do movimento, o que dá para ver: posição, ângulo, velocidade. No treino: <b>forma ou técnica</b>.'],
+  ['Conceito','O que é cinética?','O estudo das <b>forças</b> associadas ao movimento. Força = <b>puxar ou empurrar</b>.'],
+  ['Pegadinha','Velocidade da barra medida no encoder: cinemática ou cinética?','<b>Cinemática</b>. Velocidade descreve o movimento; não diz qual força o causou.'],
+  ['Corrida','O gasto energético da corrida aumenta com o quê?','Com a <b>velocidade</b> e com o <b>peso carregado</b> pelo corredor.'],
+  ['Corrida','O que é economia de corrida?','O <b>VO₂</b> numa velocidade <b>submáxima</b>. Menos O₂ na mesma velocidade = mais econômico.'],
+  ['Corrida','Por que descalço/minimalista foi mais econômico nos estudos citados?','<b>Energia elástica</b> armazenada e devolvida pelos pés + <b>menor peso</b> do calçado.'],
+  ['Análise','Qualitativa x quantitativa?','<b>Qualitativa</b>: descreve sem números. <b>Quantitativa</b>: mede e expressa em números.'],
+  ['Análise','As 3 perguntas ao analisar um movimento?','<b>Força</b> adequada? <b>Arco</b> de movimento apropriado? <b>Sequência</b> ideal? (F·A·S)'],
+  ['Análise','Forma mais comum de coleta de dados?','A <b>observação qualitativa</b>.'],
+  ['Movimento','Movimento linear (translação)?','Todas as partes na <b>mesma direção e velocidade</b>; nenhuma se move em relação às outras. Pode ser <b>retilíneo</b> ou <b>curvilíneo</b>.'],
+  ['Movimento','Movimento angular?','<b>Rotação</b> ao redor de um eixo imaginário <b>perpendicular ao plano</b>; as partes se movem umas em relação às outras.'],
+  ['Movimento','Movimento geral?','<b>Translação + rotação</b>. Ex.: bola chutada; corredor transladado por rotações de quadril, joelho e tornozelo.'],
+  ['Planos','Plano sagital: divide, eixo, movimentos?','<b>Direita/esquerda</b> · eixo <b>látero-lateral</b> · flexão, extensão, hiperextensão.'],
+  ['Planos','Plano frontal: divide, eixo, movimentos?','<b>Anterior/posterior</b> · eixo <b>ântero-posterior</b> · abdução, adução.'],
+  ['Planos','Plano transversal: divide, eixo, movimentos?','<b>Superior/inferior</b> · eixo <b>longitudinal</b> · rotações interna e externa.'],
+  ['Planos','Onde os 3 planos cardinais se cruzam?','No <b>centro de massa</b> (centro de gravidade) do corpo.'],
+  ['Planos','Quanto vale a posição anatômica?','<b>0°</b> para todos os segmentos: é o ponto zero das medidas.'],
+  ['Horizontal','Abdução horizontal (extensão horizontal)?','Com braço ou coxa <b>flexionados</b>, no plano <b>transverso</b>, de <b>anterior para lateral</b>. Ex.: crucifixo inverso.'],
+  ['Horizontal','Adução horizontal (flexão horizontal)?','No plano transverso, de <b>lateral para anterior</b>. Ex.: crucifixo, voador.'],
+  ['Circundação','O que é circundação?','Combinação de <b>flexão, extensão, abdução e adução</b>: o segmento desenha um <b>cone</b>.'],
+  ['Coordenadas','O que são x e y de uma articulação no sistema 2D?','<b>x</b>: unidades horizontais de distância do eixo y. <b>y</b>: unidades verticais de distância do eixo x.'],
+  ['Análise','Causa x sintoma?','<b>Sintoma</b>: o que aparece (finalização curta). <b>Causa</b>: a origem (pouca rotação de tronco, taco lento). Corrija a causa.'],
+  ['Executor','Cinemática muito inconsistente pede o quê?','<b>Mais observações</b> antes de concluir. E lembre: idade, gênero, antropometria, desenvolvimento e habilidade afetam cada execução.']
+ ];
+ var KEY='hl1-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'A biomecânica estuda os organismos vivos usando as ferramentas de qual área?',a:['Mecânica (física)','Bioquímica','Genética','Farmacologia'],c:0,e:'Biomecânica = mecânica aplicada aos organismos vivos: analisa as ações das forças para entender aspectos anatômicos e funcionais.'},
+ {q:'Um corredor mantém 12 km/h constantes numa reta. Olhando o corpo como um todo, esse caso é estudado pela:',a:['Estática, porque a aceleração é zero','Dinâmica, porque o corpo está se movendo','Cinética, porque há forças','Dinâmica, porque toda corrida tem aceleração'],c:0,e:'A estática estuda sistemas em repouso <b>ou em velocidade constante</b>. Sem aceleração do conjunto, é estática. Dentro da passada, os segmentos aceleram, mas o centro de massa como um todo está em velocidade constante.'},
+ {q:'O professor filma o agachamento e mede, no vídeo, o ângulo do joelho no fundo. Que tipo de análise é essa?',a:['Cinemática quantitativa','Cinética quantitativa','Cinemática qualitativa','Cinética qualitativa'],c:0,e:'Ângulo é cinemática; como foi <b>medido em números</b>, é quantitativa. Se ele só olhasse e dissesse "desceu pouco", seria qualitativa.'},
+ {q:'Num sistema cartesiano 2D, o centro do joelho está em (4, 3). Isso significa que ele está:',a:['4 unidades horizontais do eixo y e 3 unidades verticais do eixo x','4 unidades verticais do eixo x e 3 horizontais do eixo y','a 4 graus de flexão e 3 de rotação','a 7 unidades da origem'],c:0,e:'x = distância horizontal até o eixo y; y = distância vertical até o eixo x. A distância até a origem seria 5 (triângulo 3-4-5), não 7.'},
+ {q:'A 12 km/h, o corredor A consome 42 ml/kg/min de O₂ e o corredor B, 38 ml/kg/min. Qual afirmação é correta?',a:['B é mais econômico','A é mais econômico','Os dois são igualmente econômicos, pois correm na mesma velocidade','Não dá para comparar economia sem saber o VO₂máx'],c:0,e:'Economia = VO₂ numa velocidade submáxima. Na mesma velocidade, quem consome menos O₂ é mais econômico. O VO₂máx diz o teto, não a economia.'},
+ {q:'Segundo o livro, o que explica correr descalço ou com calçado minimalista ter sido mais econômico?',a:['Energia elástica armazenada e devolvida pelos pés e menor peso do calçado','Maior amortecimento do impacto','Aumento do VO₂máx','Menor frequência de passada'],c:0,e:'Os dois fatores citados são o <b>retorno de energia elástica</b> nos pés e a <b>diferença de peso</b>. Estudos posteriores mostraram que, igualando o peso, um tênis leve com amortecimento pode empatar ou ganhar.'},
+ {q:'Qual destas NÃO é uma das três perguntas sugeridas ao analisar um movimento?',a:['O movimento está sendo feito na maior velocidade possível?','A força é adequada (ou ideal)?','O arco de movimento é apropriado?','A sequência dos movimentos é ideal para a habilidade?'],c:0,e:'As três são força, arco de movimento e sequência. Velocidade máxima nem sempre é o objetivo (pense numa descida controlada).'},
+ {q:'Um passageiro dormindo num voo sem turbulência é exemplo de:',a:['Movimento linear (translação)','Movimento angular','Movimento geral','Circundação'],c:0,e:'O corpo se move como uma unidade, na mesma direção e velocidade, sem partes se movendo em relação às outras.'},
+ {q:'Um motociclista salta com a moto e a estrutura não roda no ar. Moto e piloto (exceto as rodas) fazem:',a:['Movimento linear curvilíneo','Movimento linear retilíneo','Movimento angular','Movimento geral'],c:0,e:'Continua sendo translação (sem rotação do conjunto), só que numa trajetória curva.'},
+ {q:'Uma bola chutada que voa girando é exemplo de:',a:['Movimento geral','Movimento linear retilíneo','Movimento angular puro','Movimento estático'],c:0,e:'Translação pelo ar + rotação ao redor do próprio eixo = movimento geral.'},
+ {q:'A rosca direta acontece em qual plano e ao redor de qual eixo?',a:['Sagital, eixo látero-lateral','Frontal, eixo ântero-posterior','Transversal, eixo longitudinal','Sagital, eixo longitudinal'],c:0,e:'Flexão e extensão do cotovelo: plano sagital, com eixo látero-lateral atravessando o cotovelo de um lado ao outro.'},
+ {q:'Sentado na cadeira abdutora, o aluno abre as pernas. Pela definição do livro, o movimento do quadril é:',a:['Abdução horizontal, no plano transverso','Abdução, no plano frontal','Extensão, no plano sagital','Rotação interna, no plano frontal'],c:0,e:'Com a coxa flexionada, levar o segmento de anterior para lateral no plano transverso é abdução horizontal (ou extensão horizontal).'},
+ {q:'No crucifixo com halteres, o movimento do ombro na subida é:',a:['Adução horizontal (flexão horizontal)','Abdução horizontal (extensão horizontal)','Adução no plano frontal','Flexão no plano sagital'],c:0,e:'Os braços vão de lateral para anterior, com o ombro flexionado, no plano transverso: adução horizontal.'},
+ {q:'Um treinador de golfe vê a finalização curta do aluno e passa a semana pedindo "termine o movimento mais alto". Qual o problema?',a:['Está corrigindo um sintoma; a causa pode estar no início do movimento ou na velocidade do taco','Nenhum: a finalização é a causa do erro','Finalização é idiossincrasia e não deveria ser analisada','Deveria corrigir só pela distância que a bola alcança'],c:0,e:'É o exemplo do livro: a finalização inadequada é só sintoma. A causa pode ser pouca rotação de tronco no início ou taco lento.'},
+ {q:'Um iniciante varia muito a profundidade do agachamento de uma repetição para outra. O que o livro recomenda para a análise?',a:['Fazer mais observações antes de concluir','Analisar só a primeira repetição','Analisar só a melhor repetição','Ignorar a variação, pois é idiossincrasia'],c:0,e:'Quanto maior a inconsistência da cinemática do executor, maior o número de observações necessárias.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
