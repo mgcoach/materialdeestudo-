@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Fisiologia (Guyton) 1: Meio Interno, Líquido Extracelular e Homeostase",
+    "categoria": "fisiologia",
+    "serie": "Fisiologia (Guyton)",
+    "data": "Dez · 2026",
+    "resumo": "Capítulo 1 do Guyton até a p. 5: a célula como unidade viva; 60% do corpo é líquido (2/3 intracelular, 1/3 extracelular) e todas as células vivem no mesmo meio interno; o que predomina fora (sódio, cloro, bicarbonato) e dentro (potássio, magnésio, fosfato); homeostase e os controles nervoso, hormonal e local; doença como ruptura da homeostase e o ciclo rim-pressão arterial; os dois estágios de transporte e a troca capilar; as 4 origens dos nutrientes e a remoção pelos pulmões, rins, intestino e fígado; como o CO₂ é formado e o que são ureia, ácido úrico e creatinina. Com simulador da água corporal, jogo dentro x fora, perturbações da homeostase, leito capilar animado, mapa de entradas e saídas, rim, glicose virando 6 CO₂, 26 flashcards e 15 questões comentadas.",
+    "arquivo": "guyton-1-meio-interno-homeostase.html"
+  },
+  {
     "titulo": "Bioquímica (Lehninger) 1: A Célula — Membrana, Citoplasma, Núcleo e Organelas",
     "categoria": "fisiologia",
     "serie": "Bioquímica (Lehninger)",

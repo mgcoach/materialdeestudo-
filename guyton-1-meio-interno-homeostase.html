@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisiologia (Guyton) 1 &middot; Meio interno e homeostase | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Fisiologia (Guyton) · Parte 1 — Meio interno, líquido extracelular e homeostase | MG COACH">
+    <meta property="og:description" content="Líquido intracelular x extracelular, o que tem dentro e fora da célula, homeostase, doença e compensação, troca nos capilares, de onde vêm os nutrientes e como saem CO₂, ureia e ácido úrico — com simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/guyton-1-meio-interno-homeostase.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fisiologia (Guyton) · Parte 1 — Meio interno e homeostase">
+    <meta name="twitter:description" content="LIC x LEC, homeostase, troca capilar, entradas e saídas do meio interno, CO₂, ureia e ácido úrico — com simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}#cenSvg circle,#cenSvg rect.p{transition:none}}
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+#wtSvg rect{transition:width .35s,x .35s}
+#wtSvg text{transition:opacity .25s}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+/* dentro x fora */
+.ion-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ion-col{border-radius:16px;padding:10px 12px;min-height:96px;border:2px dashed var(--line)}
+.ion-col.fora{background:rgba(14,165,233,.07);border-color:rgba(14,165,233,.35)}
+.ion-col.dentro{background:rgba(99,102,241,.07);border-color:rgba(99,102,241,.35)}
+.ion-col h4{font:800 14px Poppins,Inter,sans-serif;margin:0 0 8px}
+.ion-col.fora h4{color:#0284c7}.ion-col.dentro h4{color:#4f46e5}
+.ion-col .placed{display:flex;flex-wrap:wrap;gap:5px}
+.ion-col .placed span{font:700 13px Inter,sans-serif;border-radius:999px;padding:5px 10px;background:var(--bg-card);border:1px solid var(--line);animation:pop .3s ease}
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+/* homeostase */
+.hg{display:grid;gap:12px;margin:12px 0}
+.hg-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.hg-row>b{font:700 13.5px Inter,sans-serif;line-height:1.25}
+.hg-tr{position:relative;height:26px;border-radius:999px;background:linear-gradient(90deg,rgba(225,29,72,.16),rgba(225,29,72,.05) 30%,rgba(22,163,74,.22) 38%,rgba(22,163,74,.22) 62%,rgba(225,29,72,.05) 70%,rgba(225,29,72,.16));border:1px solid var(--line)}
+.hg-tr::after{content:"normal";position:absolute;left:39%;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:700;letter-spacing:.5px;color:#15803d;text-transform:uppercase;opacity:.75;pointer-events:none}
+.hg-nd{position:absolute;top:-5px;width:6px;height:34px;border-radius:4px;background:#0a0a0a;left:50%;margin-left:-3px;transition:left 1s cubic-bezier(.4,0,.2,1),background .3s;box-shadow:0 0 0 2px #fff}
+[data-theme]:not([data-theme="light"]) .hg-nd{background:#fff;box-shadow:0 0 0 2px #0a0a0a}
+.hg-nd.out{background:#e11d48}
+@media (max-width:520px){.hg-row{grid-template-columns:1fr;gap:4px}}
+.hs-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.hs-btns button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:10px 8px;min-height:52px;cursor:pointer;line-height:1.3}
+.hs-btns button.on{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange-line)}
+.hs-btns button:disabled{opacity:.5;cursor:default}
+@media (max-width:640px){.hs-btns{grid-template-columns:1fr 1fr}}
+.orgchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.orgchips span{font:700 12.5px Inter,sans-serif;border-radius:999px;padding:5px 10px;background:rgba(22,163,74,.12);color:#15803d;border:1px solid rgba(22,163,74,.35);animation:pop .3s ease}
+
+/* ciclo doença */
+#dzSvg .nd rect{transition:fill .3s,stroke .3s,opacity .3s}
+#dzSvg .nd{transition:opacity .3s}
+#dzSvg .nd.off{opacity:.28}
+#dzSvg .ar{transition:opacity .3s}
+#dzSvg .nd text{font-size:12px;font-weight:700;fill:var(--text)}
+#dzSvg .nd text.l2{font-size:11.5px;font-weight:600;fill:var(--text-dim)}
+#dzSvg .nd.cur text{fill:#fff}
+#dzSvg .nd.cur text.l2{fill:#fff}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+/* capilar */
+#capSvg .wall{stroke:#e11d48;stroke-width:4;stroke-linecap:round}
+#capSvg .cellr{fill:rgba(99,102,241,.16);stroke:rgba(99,102,241,.55);stroke-width:1.5}
+#capSvg .intz{fill:rgba(14,165,233,.10)}
+#capSvg .vesz{fill:rgba(225,29,72,.07)}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px;margin-top:10px}
+.meter .tk{height:12px;border-radius:999px;background:var(--bg-card-2);overflow:hidden;border:1px solid var(--line)}
+.meter .tk span{display:block;height:100%;background:#0ea5e9;transition:width .4s}
+
+/* hub */
+#hubSvg .ar{stroke-width:3.2;fill:none;stroke-dasharray:7 6;animation:dash 1.2s linear infinite}
+#hubSvg .ar.in{stroke:#16a34a}
+#hubSvg .ar.out{stroke:#e11d48}
+#hubSvg .al{font-size:11px;font-weight:700}
+#hubSvg .al.in{fill:#15803d}
+#hubSvg .al.out{fill:#be123c}
+#hubSvg.m-in .out,#hubSvg.m-out .in{opacity:.08}
+#hubSvg .node{cursor:pointer}
+#hubSvg .node rect{transition:stroke-width .2s,filter .2s}
+#hubSvg .node.on rect{stroke:#ff6b1a;stroke-width:4;filter:drop-shadow(0 0 6px rgba(255,107,26,.7))}
+#hubSvg .node text{font-size:12.5px;font-weight:800;fill:#fff;pointer-events:none}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.hubpanel{border-radius:16px;padding:14px;background:var(--bg-card-2);margin-top:10px;animation:pop .3s ease}
+.hubpanel h4{font:800 18px Poppins,Inter,sans-serif;margin:0 0 8px}
+.hubpanel .row{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:14.5px;line-height:1.5;margin:6px 0}
+.hubpanel .row>span{font:800 11.5px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;border-radius:8px;padding:4px 6px;text-align:center;align-self:start}
+.hubpanel .r-in>span{background:rgba(22,163,74,.12);color:#15803d}
+.hubpanel .r-out>span{background:rgba(225,29,72,.10);color:#be123c}
+.hubpanel .r-tr>span{background:var(--orange-dim);color:var(--orange-soft)}
+@media (max-width:480px){.hubpanel .row{grid-template-columns:1fr;gap:3px}.hubpanel .row>span{justify-self:start}}
+
+/* rim */
+.kbars{display:grid;gap:8px;margin:12px 0}
+.kbar{display:grid;grid-template-columns:120px 1fr 120px;gap:8px;align-items:center;font-size:13.5px}
+.kbar .tk{height:20px;border-radius:8px;background:var(--bg-card-2);overflow:hidden;border:1px solid var(--line)}
+.kbar .tk span{display:block;height:100%;width:0;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.kbar b{font-family:Poppins,Inter,sans-serif}
+.kbar em{font-style:normal;text-align:right;font-weight:700}
+@media (max-width:520px){.kbar{grid-template-columns:86px 1fr 92px;font-size:12.5px}}
+.bigpct{font:800 34px Poppins,Inter,sans-serif;color:#16a34a;line-height:1}
+
+/* CO2 */
+#co2Svg .cb{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s}
+#co2Svg .cb .ox{transition:opacity .5s}
+#co2Svg .cb circle.c{fill:#334155;stroke:#fff;stroke-width:2}
+#co2Svg .cb text{font-size:11px;font-weight:800;fill:#fff;pointer-events:none}
+#co2Svg .zone{fill:var(--bg-card-2);stroke:var(--line);stroke-width:1.5}
+#co2Svg .mito{fill:rgba(249,115,22,.08);stroke:#f97316;stroke-width:2}
+#co2Svg .krebs{fill:none;stroke:#f97316;stroke-width:2.5;stroke-dasharray:6 5}
+#co2Svg .crbox rect{fill:rgba(14,165,233,.10);stroke:rgba(14,165,233,.5);transition:fill .4s,stroke .4s}
+#co2Svg .crbox.on rect{fill:#0ea5e9;stroke:#0284c7}
+#co2Svg .crbox.on text{fill:#fff}
+.co2count{display:flex;align-items:center;gap:10px;font:800 15px Poppins,Inter,sans-serif}
+.co2count .n{font-size:28px;color:#e11d48}
+.stackbar{display:flex;height:30px;border-radius:10px;overflow:hidden;margin:10px 0 6px;font:800 12px Inter,sans-serif;color:#fff}
+.stackbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+
+/* fluxos (ureia etc.) */
+.flow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.flow3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.flow3 h4{font:800 18px Poppins,Inter,sans-serif;margin:0 0 2px;color:var(--c)}
+.flow3 .sub{font-size:12.5px;color:var(--text-faint);font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-bottom:8px}
+.chain{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:8px 0}
+.chain span{font:700 13px Inter,sans-serif;background:var(--bg-card-2);border-radius:10px;padding:7px 10px;text-align:center}
+.chain span.k{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--text)}
+.chain i{display:block;text-align:center;font-style:normal;font-size:11.5px;color:var(--text-faint);line-height:1.2;padding:3px 0}
+.chain i::before{content:"↓ ";color:var(--c);font-weight:800}
+.flow3 p{font-size:14px;color:var(--text-dim);line-height:1.5;margin:6px 0}
+.flow3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.flow3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:820px){.flow3{grid-template-columns:1fr}}
+
+/* verdade ou mito */
+.tf{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--bg-card)}
+.tf p.q{font-weight:700;margin:0 0 8px;font-size:15px}
+.tf .seg button{min-width:96px}
+.tf .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim);line-height:1.5}
+.tf.done .ex{display:block}
+
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){#hubSvg .ar{animation:none}#co2Svg .cb{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da leitura</a>
+    <a href="#agua">A célula e a água do corpo</a>
+    <a href="#meio">O meio interno</a>
+    <a href="#dentrofora">Dentro x fora da célula</a>
+    <a href="#homeostase">Homeostase</a>
+    <a href="#doenca">Doença e compensação</a>
+    <a href="#transporte">Transporte e troca</a>
+    <a href="#origem">De onde vêm os nutrientes</a>
+    <a href="#remocao">Para onde vão os resíduos</a>
+    <a href="#hub">Mapa: entradas e saídas</a>
+    <a href="#rim">O rim filtra e devolve</a>
+    <a href="#co2">Como o CO₂ é formado</a>
+    <a href="#ureia">Ureia, ácido úrico e creatinina</a>
+    <a href="#treino">Da fisiologia ao treino</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">FISIOLOGIA &middot; GUYTON &nbsp;·&nbsp; <b>PARTE 1</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Tratado de Fisiologia Médica (Guyton &amp; Hall) &middot; Cap. 1 &middot; até a p. 5</div>
+  <h1>O meio interno: <span class="em">o mar onde as células vivem</span></h1>
+  <p class="lede">Toda célula do corpo, seja do bíceps, do fígado ou do cérebro, vive mergulhada no <b>mesmo líquido</b>. O Guyton abre o livro explicando <b>que líquido é esse</b>, <b>o que tem dentro e fora da célula</b>, como o corpo o mantém <b>quase constante</b> (homeostase), <b>como ele circula</b> e <b>quem abastece e quem limpa</b> esse meio. Pelo caminho, as duas perguntas do seu caderno: <b>como o CO₂ é formado</b> e <b>o que são ureia e ácido úrico</b>. Com simuladores, mapa interativo, <b>26 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA LEITURA</span>
+  <h2>Seis ideias para <span class="accent">guardar</span></h2>
+  <p class="sec-sub">Toque num cartão para ir direto ao assunto.</p>
+  <div class="gy-grid">
+    <a class="gy-card" href="#agua" style="--c:#0284c7"><span class="ic">60%</span><b>Água do corpo</b><p>Cerca de 60% do adulto é líquido: 2/3 dentro das células (LIC), 1/3 fora (LEC).</p></a>
+    <a class="gy-card" href="#dentrofora" style="--c:#4f46e5"><span class="ic">Na⁺</span><b>Dentro x fora</b><p>Fora tem sódio, cloro e bicarbonato. Dentro tem potássio, magnésio e fosfato.</p></a>
+    <a class="gy-card" href="#homeostase" style="--c:#16a34a"><span class="ic">≈</span><b>Homeostase</b><p>Manter o meio interno quase constante. Todos os órgãos trabalham para isso.</p></a>
+    <a class="gy-card" href="#doenca" style="--c:#e11d48"><span class="ic">!</span><b>Doença</b><p>Homeostase rompida. A compensação salva no curto prazo e pode virar problema no longo.</p></a>
+    <a class="gy-card" href="#transporte" style="--c:#0ea5e9"><span class="ic">2</span><b>Dois estágios</b><p>O sangue corre nos vasos; nos capilares, o plasma troca com o líquido intersticial.</p></a>
+    <a class="gy-card" href="#hub" style="--c:#f97316"><span class="ic">⇄</span><b>Entradas e saídas</b><p>Pulmões, tubo gastrointestinal, fígado e músculos abastecem; pulmões, rins, intestino e fígado limpam.</p></a>
+  </div>
+  <div class="callout">
+    <span class="tag">Como ler este material</span>
+    <p>Os blocos <b style="color:var(--blue)">azuis</b> são o conteúdo do Guyton, do jeito que está no seu caderno. Os blocos <b style="color:var(--orange-soft)">laranja</b> explicam ou aprofundam. Os <b style="color:var(--green)">verdes</b> levam para o treino. Os <b style="color:var(--red)">vermelhos</b> são ajustes em algum ponto da anotação.</p>
+  </div>
+</section>
+
+<!-- 02 ÁGUA -->
+<section id="agua">
+  <span class="sec-num">02 &mdash; A CÉLULA E A ÁGUA DO CORPO</span>
+  <h2>Um corpo feito de <span class="accent">células e de água</span></h2>
+  <p class="sec-sub">A maior parte da água está dentro das células; uma parte menor circula por fora.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>A <b>célula</b> é a <b>unidade viva básica do corpo</b>. Cada tecido ou órgão é um <b>agregado de células</b>.</p>
+    <p>Cerca de <b>60%</b> do corpo humano adulto é <b>líquido</b>, principalmente uma <b>solução aquosa de íons e outras substâncias</b>. Embora a maior parte desse líquido esteja <b>dentro das células</b> e seja chamada de <b>líquido intracelular</b>, cerca de <b>1/3</b> está no espaço <b>fora das células</b>, chamado de <b>líquido extracelular</b>.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">Ajuste no caderno · não é "citosol"</span>
+    <p>Ao lado de "solução aquosa de íons e outras substâncias" ficou anotado <b>(citosol?)</b>. Não é: <b>citosol</b> é só a parte líquida <b>de dentro</b> da célula (o que sobra do citoplasma quando se tiram as organelas). O Guyton está falando de <b>toda a água do corpo</b>, que inclui o líquido de dentro das células (onde está o citosol) <b>e</b> o de fora. Revise o citosol na <a href="lehninger-1-a-celula.html#citoplasma">Bioquímica (Lehninger) 1</a>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Quanto de você é água?</b><span class="muted">aprofundamento · proporções do Guyton (cap. 25)</span></div>
+    <label style="font-size:14px;font-weight:700">Peso corporal: <span id="wtKgV">70 kg</span></label>
+    <input type="range" class="gy-range" id="wtKg" min="40" max="130" step="1" value="70" aria-label="Peso corporal em quilos">
+    <div class="seg" id="wtPct" style="margin:4px 0 10px">
+      <button type="button" data-p="50">≈50% · mais gordura</button>
+      <button type="button" data-p="60" class="on">≈60% · adulto típico</button>
+      <button type="button" data-p="70">≈70% · mais massa magra</button>
+    </div>
+    <svg class="gy-svg" id="wtSvg" viewBox="0 0 640 120" role="img" aria-label="Barra com a divisão da água corporal">
+      <rect x="0" y="22" width="640" height="56" rx="12" style="fill:var(--bg-card-2);stroke:var(--line)"/>
+      <rect id="wtBody" x="0" y="22" width="345" height="56" rx="12" fill="#a1a1aa" opacity=".35"/>
+      <rect id="wtLic" x="0" y="22" width="138" height="56" fill="#6366f1"/>
+      <rect id="wtInt" x="138" y="22" width="52" height="56" fill="#0ea5e9"/>
+      <rect id="wtPla" x="190" y="22" width="17" height="56" fill="#e11d48"/>
+      <text id="wtTLic" x="69" y="55" text-anchor="middle" class="wt">LIC</text>
+      <text id="wtTInt" x="164" y="55" text-anchor="middle" class="wt">LEC</text>
+      <text id="wtTSol" x="270" y="55" text-anchor="middle" style="font-size:12px;fill:var(--text-dim)">sólidos</text>
+      <text x="0" y="14" class="sm">LARGURA = PESO DO CORPO</text>
+      <text x="0" y="100" class="sm" id="wtFoot">roxo: dentro · azul: intersticial · vermelho: plasma · cinza: sólidos</text>
+    </svg>
+    <div class="sz-out">
+      <div style="--c:var(--orange)"><small>Água total</small><b id="wtTot">42 L</b><span id="wtTotP">60% do peso</span></div>
+      <div style="--c:#6366f1"><small>Dentro · LIC</small><b id="wtLicV">28 L</b><span>2/3 da água</span></div>
+      <div style="--c:#0ea5e9"><small>Fora · LEC</small><b id="wtLecV">14 L</b><span id="wtLecS">≈ 10,5 L intersticial + 3,5 L plasma</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · a regra 60 · 40 · 20</span>
+    <p>Num adulto típico: <b>60%</b> do peso é água; <b>40%</b> do peso está <b>dentro</b> das células (LIC) e <b>20%</b> está <b>fora</b> (LEC). O LEC ainda se divide em <b>líquido intersticial</b> (o que banha as células, cerca de 3/4 do LEC) e <b>plasma</b> (a parte líquida do sangue, cerca de 1/4). Num homem de 70 kg isso dá ≈ 42 L de água: 28 L dentro, 14 L fora, dos quais só ≈ 3 L são plasma.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · por que a porcentagem muda</span>
+    <p>O <b>músculo</b> é cerca de <b>75% água</b>; o <b>tecido adiposo</b>, só uns <b>10 a 20%</b>. Por isso quem tem mais massa magra tem maior porcentagem de água corporal, e mulheres (que têm, em média, mais gordura essencial) e pessoas com mais gordura ficam perto dos 50%. É também por isso que a <b>bioimpedância</b> erra feio quando o aluno está desidratado ou retendo líquido: ela estima a composição corporal a partir da água.</p>
+  </div>
+</section>
+
+<!-- 03 MEIO INTERNO -->
+<section id="meio">
+  <span class="sec-num">03 &mdash; O MEIO INTERNO</span>
+  <h2>Todas as células no <span class="accent">mesmo ambiente</span></h2>
+  <p class="sec-sub">O líquido extracelular não fica parado: ele circula e se mistura o tempo todo.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>Esse <b>líquido extracelular está em movimento constante</b> por todo o corpo. Ele é <b>transportado rapidamente no sangue</b> circulante e, então, <b>misturado entre o sangue e os líquidos teciduais por difusão</b>, através das paredes dos capilares.</p>
+    <p>No líquido extracelular estão os <b>íons e os nutrientes</b> necessários às células para manter a vida. Assim, <b>todas as células vivem essencialmente no mesmo ambiente: o líquido extracelular</b>.</p>
+    <p>As células são capazes de viver e desempenhar suas funções especiais <b>desde que</b> as concentrações adequadas de <b>oxigênio, glicose, íons diferentes, aminoácidos, substâncias gordurosas</b> e outros componentes estejam disponíveis no <b>meio interno</b>.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "meio interno"</span>
+    <p>O nome vem do fisiologista francês <b>Claude Bernard</b> (século XIX), que chamou o líquido extracelular de <i>milieu intérieur</i>. A ideia é simples e poderosa: uma célula do seu quadríceps não "vê" o mundo lá fora, nem o almoço, nem o ar. Ela só enxerga o <b>líquido que a banha</b>. Se esse líquido tiver O₂, glicose, aminoácidos e íons na medida certa, ela funciona, esteja você na praia ou na neve. Pense nas células como <b>peixes num aquário</b>: o corpo inteiro trabalha para manter a água do aquário boa.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · o músculo depende do aquário</span>
+    <p>A fibra muscular não estoca tudo o que precisa. Ela tem um pouco de glicogênio e de fosfocreatina, mas o <b>O₂</b> chega a cada segundo pelo LEC, e boa parte da <b>glicose</b> e dos <b>aminoácidos</b> também. Por isso o desempenho cai quando o meio interno sai do lugar: <b>desidratação</b> (menos volume de plasma), <b>hipoglicemia</b> num treino longo em jejum, ou <b>acidez</b> acumulada num esforço máximo.</p>
+  </div>
+</section>
+
+<!-- 04 DENTRO X FORA -->
+<section id="dentrofora">
+  <span class="sec-num">04 &mdash; DENTRO X FORA DA CÉLULA</span>
+  <h2>Dois líquidos, <span class="accent">duas receitas</span></h2>
+  <p class="sec-sub">A membrana separa dois ambientes com composições bem diferentes.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>O <b>líquido extracelular</b> contém grandes quantidades de íons de <b>sódio, cloro e bicarbonato</b>, além de nutrientes para as células, como <b>oxigênio, glicose, ácidos graxos e aminoácidos</b>. Também contém <b>dióxido de carbono (CO₂)</b>, que está sendo transportado das células para os pulmões para ser excretado, além de outros <b>produtos residuais celulares</b> que estão sendo transportados para os rins para excreção.</p>
+    <p>O <b>líquido intracelular</b> contém grandes quantidades de íons de <b>potássio, magnésio e fosfato</b>. Os <b>mecanismos especiais para transportar íons através das membranas celulares</b> mantêm as diferenças de concentração de íons entre os líquidos extracelular e intracelular.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">Ajuste no caderno · fosfato, não "fósforo"</span>
+    <p>No caderno ficou "potássio, magnésio e <b>fósforo</b>". O livro fala em <b>fosfato</b> (PO₄³⁻ e suas formas). O fósforo existe no corpo justamente nessa forma de íon fosfato, que entra no ATP, na fosfocreatina e no DNA. Na prova, escreva <b>fosfato</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Mais fora ou mais dentro?</b><span class="muted" id="ionScore">0 de 10 acertos</span></div>
+    <p style="font-size:14px;margin:0 0 6px;color:var(--text-dim)">Toque numa substância e diga onde ela está em maior concentração. Os valores são aproximados (Guyton, cap. 4).</p>
+    <div class="molpick" id="ionPick"></div>
+    <p id="ionQ" style="font-weight:700;margin:6px 0 4px"></p>
+    <div class="seg" id="ionAns"></div>
+    <div id="ionV"></div>
+    <div class="ion-board">
+      <div class="ion-col fora"><h4>Fora · LEC</h4><div class="placed" id="ionFora"></div></div>
+      <div class="ion-col dentro"><h4>Dentro · LIC</h4><div class="placed" id="ionDentro"></div></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · quem mantém a diferença</span>
+    <p>Se a membrana deixasse tudo passar livremente, em pouco tempo dentro e fora ficariam iguais. Quem impede isso são os "mecanismos especiais de transporte" do seu caderno, e o principal deles é a <b>bomba de sódio e potássio</b>: a cada ATP gasto, ela joga <b>3 Na⁺ para fora</b> e traz <b>2 K⁺ para dentro</b>. Essa diferença é a "bateria" que permite ao nervo e à fibra muscular disparar o <b>potencial de ação</b>. Veja a bomba em ação no <a href="lehninger-1-a-celula.html#porteiro">porteiro da membrana</a>.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · o suor sai do lado de fora</span>
+    <p>O suor é feito a partir do <b>LEC</b>, por isso carrega principalmente <b>sódio e cloreto</b> (o gosto salgado). Num treino longo no calor, o aluno pode perder vários litros de suor. Repor só com água pura, em grande quantidade, dilui o sódio do LEC e pode causar <b>hiponatremia</b>, um risco real em provas longas. Já o <b>potássio</b>, por ser do lado de dentro, sai da fibra durante contrações intensas e se acumula no LEC: é uma das explicações para a <b>fadiga</b> no esforço máximo.</p>
+  </div>
+</section>
+
+<!-- 05 HOMEOSTASE -->
+<section id="homeostase">
+  <span class="sec-num">05 &mdash; HOMEOSTASE</span>
+  <h2>Quase constante, <span class="accent">nunca parado</span></h2>
+  <p class="sec-sub">Cada órgão tem um trabalho, e todos apontam para o mesmo objetivo.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Homeostase</b> é a <b>manutenção de condições quase constantes no meio interno</b>. Essencialmente, <b>todos os órgãos e tecidos</b> do corpo desempenham funções que ajudam a manter essas condições relativamente constantes.</p>
+    <p>Por exemplo: os <b>pulmões</b> fornecem O₂ ao líquido extracelular para repor o oxigênio usado pelas células; os <b>rins</b> mantêm concentrações constantes de íons; e o <b>sistema digestório</b> fornece nutrientes enquanto elimina resíduos do corpo.</p>
+    <p>As funções normais do corpo requerem <b>ações integradas</b> de células, tecidos, órgãos e vários <b>sistemas de controle: nervoso, hormonal e local</b>, que juntos contribuem para a homeostase e a boa saúde.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que "quase" constante</span>
+    <p>O termo <b>homeostase</b> foi cunhado por <b>Walter Cannon</b> (1926): <i>homeo</i> = semelhante, <i>stasis</i> = estado. Repare na palavra: <b>semelhante</b>, não "igual". A glicose, o pH, a temperatura e o sódio oscilam o tempo todo, mas dentro de uma <b>faixa estreita</b>. Funciona como o <b>ar-condicionado</b>: a temperatura da sala sobe um pouco, o aparelho liga; baixa um pouco, desliga. O corpo vive corrigindo pequenos desvios, e é essa correção contínua que mantém tudo "quase" constante.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Tire o meio interno do lugar</b><span class="muted">aprofundamento · exemplos do dia a dia do aluno</span></div>
+    <div class="hg" id="hgBox"></div>
+    <div class="hs-btns" id="hsBtns"></div>
+    <div id="hsTxt" class="mc-v mid">Escolha uma situação acima e veja quem tira o meio interno da faixa e quem o traz de volta.</div>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#4f46e5"><h4>Os 3 sistemas de controle</h4><ul><li><b>Nervoso</b>: rápido, por impulsos elétricos (ex.: o centro respiratório acelera a respiração quando o CO₂ sobe)</li><li><b>Hormonal</b>: mais lento e duradouro, pelo sangue (ex.: insulina e glucagon na glicemia)</li><li><b>Local</b>: o próprio tecido se ajusta (ex.: vasos do músculo se dilatam quando ele trabalha)</li></ul><div class="ex">os três atuam juntos durante um treino.</div></div>
+    <div style="--c:#16a34a"><h4>Treinar é perturbar</h4><p>Exercício é uma das maiores perturbações da homeostase que um corpo saudável enfrenta: o consumo de O₂ pode subir mais de 10 vezes, a temperatura sobe, o pH cai.</p><div class="ex">a adaptação ao treino é o corpo ficando melhor em devolver o meio interno à faixa, e mais rápido.</div></div>
+  </div>
+</section>
+
+<!-- 06 DOENÇA -->
+<section id="doenca">
+  <span class="sec-num">06 &mdash; DOENÇA E COMPENSAÇÃO</span>
+  <h2>Quando a correção <span class="accent">vira o problema</span></h2>
+  <p class="sec-sub">O exemplo do rim e da pressão arterial, passo a passo.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Doença</b> é o estado de <b>"ruptura" da homeostase</b>. No entanto, mesmo na doença, os mecanismos homeostáticos <b>continuam a operar</b> e a manter as funções vitais por meio de <b>múltiplas compensações</b>. Em alguns casos, essas compensações podem levar a grandes desvios das funções normais do corpo, tornando <b>difícil distinguir a causa primária da doença das respostas compensatórias</b>.</p>
+    <p>Por exemplo: doenças que prejudicam a capacidade dos rins de <b>excretar sal e água</b> podem levar à <b>hipertensão arterial</b>, o que inicialmente <b>ajuda a retornar a excreção normal</b>, para que um equilíbrio entre a ingestão e a excreção renal possa ser mantido. Esse equilíbrio é necessário para manter a vida, mas, durante longos períodos, a hipertensão arterial pode <b>danificar vários órgãos, incluindo os rins</b>, causando aumentos ainda maiores na pressão arterial e mais danos renais.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>O ciclo rim → pressão</b><span class="muted" id="dzStep">passo 1 de 6</span></div>
+    <svg class="gy-svg" id="dzSvg" viewBox="0 0 640 340" role="img" aria-label="Ciclo entre doença renal e hipertensão"></svg>
+    <div id="dzTxt" class="mc-v mid"></div>
+    <div class="btnrow"><button class="play ghost" type="button" id="dzPrev">&larr; Voltar</button><button class="play" type="button" id="dzNext">Próximo passo &rarr;</button></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · causa x compensação</span>
+    <p>Olhando de fora, o médico vê <b>pressão alta</b>. Mas a pressão alta aqui <b>não é a causa</b>: é a forma que o corpo encontrou de fazer um rim fraco continuar eliminando o sal e a água que você ingere (o rim excreta mais quando a pressão que chega nele é maior). É isso que o Guyton quer dizer com "difícil distinguir a causa primária da resposta compensatória". A compensação <b>salva no curto prazo</b> e <b>cobra no longo prazo</b>.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · o aluno hipertenso</span>
+    <p>Treino regular, aeróbio e de força, reduz a pressão arterial de repouso em alguns mmHg, e a queda costuma ser maior em quem já é hipertenso. Na prática com esse aluno: liberação médica, pressão controlada antes de treinar, evitar <b>apneia prolongada</b> (manobra de Valsalva) em cargas máximas, que dispara a pressão momentaneamente, e progressão de carga sem pressa.</p>
+  </div>
+</section>
+
+<!-- 07 TRANSPORTE -->
+<section id="transporte">
+  <span class="sec-num">07 &mdash; TRANSPORTE E TROCA</span>
+  <h2>A estrada e <span class="accent">o balcão de troca</span></h2>
+  <p class="sec-sub">Primeiro o sangue leva; depois, nos capilares, o plasma troca com o líquido que banha as células.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Sistema de transporte e de troca no líquido extracelular</b>: <b>1º estágio</b>: movimento do sangue através dos vasos sanguíneos. <b>2º estágio</b>: movimento do líquido entre os capilares sanguíneos e os espaços intercelulares entre as células dos tecidos.</p>
+    <p>Conforme o sangue passa pelos capilares, a <b>troca contínua</b> de líquido extracelular ocorre entre a <b>porção plasmática do sangue</b> e o <b>líquido intersticial</b> que preenche os espaços intercelulares. As paredes dos capilares são <b>permeáveis à maioria das moléculas do plasma</b>, com exceção das <b>proteínas plasmáticas</b>, que são muito grandes para passar facilmente.</p>
+    <p>Os líquidos se difundem num movimento de <b>vai e volta</b> entre o sangue e os espaços teciduais. O líquido e as moléculas dissolvidas estão constantemente se movendo e saltando em <b>todas as direções</b>, no plasma, nos espaços intercelulares e através dos <b>poros dos capilares</b>. Assim, o líquido extracelular de todo o corpo (<b>plasma e líquido intersticial</b>) está sendo continuamente misturado, mantendo a <b>homogeneidade</b> do líquido extracelular em todo o corpo.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Dentro de um leito capilar</b>
+      <div class="seg" id="capMode"><button type="button" class="on" data-m="0">Repouso</button><button type="button" data-m="1">Músculo treinando</button><button type="button" data-m="p">Pausar</button></div></div>
+    <svg class="gy-svg" id="capSvg" viewBox="0 0 700 300" role="img" aria-label="Animação de troca entre capilar e líquido intersticial"></svg>
+    <div class="legend-row"><span><i style="background:#0ea5e9"></i>água e moléculas pequenas</span><span><i style="background:#f97316"></i>glicose e aminoácidos</span><span><i style="background:#eab308;width:16px;height:16px"></i>proteínas plasmáticas</span><span><i style="background:#dc2626;border-radius:4px"></i>hemácias</span></div>
+    <div class="meter"><span>Moléculas pequenas no interstício</span><div class="tk"><span id="capBar" style="width:50%"></span></div><b id="capPct">50%</b></div>
+    <p class="muted" id="capNote" style="margin:8px 0 0;font-size:13.5px">Repare: as bolinhas pequenas atravessam os poros nos dois sentidos; as proteínas amarelas batem na parede e voltam.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que as proteínas ficam</span>
+    <p>Os poros do capilar são pequenos demais para a <b>albumina</b> e as outras proteínas do plasma. Esse detalhe é importantíssimo: como elas ficam presas dentro do vaso, "seguram" água ali (a chamada <b>pressão oncótica</b>, que o Guyton detalha mais à frente). É por isso que, quando a albumina cai muito (desnutrição grave, doença hepática), a água escapa para o interstício e aparece o <b>edema</b>.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · o "pump"</span>
+    <p>Quando o músculo trabalha, o fluxo de sangue para ele aumenta muito e mais líquido sai dos capilares do que volta. Esse líquido se acumula no interstício e dentro das fibras: é o <b>"pump"</b>, o inchaço da série com muitas repetições. Escolha <b>Músculo treinando</b> na animação e veja o medidor subir. Depois do treino, o sistema linfático e a reabsorção capilar devolvem esse líquido ao sangue, e o inchaço some em algumas horas.</p>
+  </div>
+</section>
+
+<!-- 08 ORIGEM -->
+<section id="origem">
+  <span class="sec-num">08 &mdash; DE ONDE VÊM OS NUTRIENTES</span>
+  <h2>Quatro fontes <span class="accent">abastecem o LEC</span></h2>
+  <p class="sec-sub">Os quatro itens circulados em vermelho no seu caderno.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Origem dos nutrientes do LEC (líquido extracelular)</b>:</p>
+    <p><b>1º Sistema respiratório</b>: o sangue capta O₂ nos alvéolos, adquirindo o O₂ necessário às células.</p>
+    <p><b>2º Trato gastrointestinal</b>: o sangue passa pelas paredes do tubo gastrointestinal. Aqui, diferentes nutrientes dissolvidos, inclusive <b>carboidratos, ácidos graxos e aminoácidos</b>, são absorvidos dos alimentos para o LEC do sangue.</p>
+    <p><b>3º Fígado e outros órgãos com funções metabólicas</b>: nem todas as substâncias absorvidas pelo tubo gastrointestinal podem ser utilizadas pelas células nas suas formas absorvidas. O <b>fígado muda a composição química</b> de muitas dessas substâncias para formas mais utilizáveis, e outros tecidos do corpo (<b>adipócitos, mucosa gastrointestinal, rins e glândulas endócrinas</b>) ajudam a modificar as substâncias absorvidas ou armazená-las. O fígado também <b>elimina certos produtos residuais</b> originados no corpo e <b>substâncias tóxicas</b> que são ingeridas.</p>
+    <p><b>4º Sistema musculoesquelético</b>: se não fosse pelos músculos, o corpo não se moveria para obter os alimentos necessários para a nutrição. Também fornece <b>motilidade para proteção</b> contra ambientes adversos.</p>
+  </div>
+
+  <div class="trio3 q4">
+    <div style="--c:#0284c7"><h4>1 · Pulmões</h4><p>Entregam o <b>O₂</b>.</p><div class="ex">o VO₂máx é, no fundo, quanto O₂ o pulmão, o sangue e o músculo conseguem levar e usar.</div></div>
+    <div style="--c:#f97316"><h4>2 · Tubo GI</h4><p>Absorve <b>carboidratos, ácidos graxos e aminoácidos</b>.</p><div class="ex">a refeição pré-treino é o tubo GI "carregando" o LEC.</div></div>
+    <div style="--c:#a16207"><h4>3 · Fígado e cia.</h4><p><b>Transforma</b> e <b>armazena</b>; também <b>destoxifica</b>.</p><div class="ex">o glicogênio do fígado segura a glicemia num treino longo.</div></div>
+    <div style="--c:#e11d48"><h4>4 · Músculos</h4><p>O <b>movimento</b> que busca o alimento e protege.</p><div class="ex">você fortalece justamente o sistema que, na origem, servia para buscar comida.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "formas mais utilizáveis"</span>
+    <p>Exemplos do que o fígado faz com o que chega do intestino: transforma <b>frutose e galactose</b> em glicose; guarda glicose como <b>glicogênio</b> e a solta de volta no jejum; usa aminoácidos para fabricar <b>albumina</b> e outras proteínas do plasma; e transforma o excesso de carboidrato em <b>gordura</b>, que vai para os adipócitos. O sangue do intestino passa <b>primeiro pelo fígado</b> (pela veia porta) antes de chegar ao resto do corpo, justamente para essa "triagem".</p>
+  </div>
+</section>
+
+<!-- 09 REMOÇÃO -->
+<section id="remocao">
+  <span class="sec-num">09 &mdash; PARA ONDE VÃO OS RESÍDUOS</span>
+  <h2>A coleta de lixo <span class="accent">do meio interno</span></h2>
+  <p class="sec-sub">O que as células jogam no LEC precisa sair, senão o aquário fica tóxico.</p>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Remoção dos produtos finais do metabolismo</b>:</p>
+    <p><b>Remoção de CO₂ pelos pulmões</b>: ao mesmo tempo que o sangue capta O₂ nos pulmões, o <b>CO₂ é liberado pelo sangue para os alvéolos</b> pulmonares. O CO₂ é o <b>mais abundante de todos os produtos do metabolismo</b>.</p>
+    <p><b>Rins</b>: a passagem do sangue pelos rins remove a maioria das <b>outras substâncias do plasma</b>, além do CO₂, que não são necessárias às células. Essas substâncias incluem diferentes produtos finais do metabolismo celular, como <b>ureia e ácido úrico</b>; também incluem <b>excessos de íons e água</b> dos alimentos que se acumulam no LEC. Os rins <b>filtram</b> grandes quantidades de plasma através dos <b>capilares glomerulares</b> para os <b>túbulos</b> e, em seguida, <b>reabsorvem</b> no sangue as substâncias necessárias ao corpo, como glicose, aminoácidos, quantidades adequadas de água e muitos dos íons. Outras substâncias que não são necessárias ao corpo são <b>excretadas pela urina</b>.</p>
+    <p><b>Tubo gastrointestinal</b>: material não digerido e produtos residuais são eliminados nas <b>fezes</b>.</p>
+    <p><b>Fígado</b>: <b>destoxificação</b> ou remoção de <b>fármacos e produtos químicos ingeridos</b>. O fígado secreta muitos desses resíduos na <b>bile</b>, para serem eventualmente eliminados nas fezes.</p>
+  </div>
+
+  <div class="trio3 q4" id="remCards">
+    <div style="--c:#0284c7"><h4>Pulmões</h4><p>Tiram o <b>CO₂</b>, o resíduo mais abundante.</p><div class="ex">respirar ofegante no tiro é, em grande parte, eliminar CO₂.</div></div>
+    <div style="--c:#7c3aed"><h4>Rins</h4><p><b>Ureia, ácido úrico</b>, excesso de <b>íons e água</b>.</p><div class="ex">urina escura depois do treino = rim economizando água.</div></div>
+    <div style="--c:#f97316"><h4>Tubo GI</h4><p>Material <b>não digerido</b> e resíduos, nas <b>fezes</b>.</p><div class="ex">dieta de cutting com pouca fibra costuma travar o intestino: a fibra é o "não digerido" que faz volume.</div></div>
+    <div style="--c:#a16207"><h4>Fígado</h4><p><b>Destoxifica</b> fármacos e químicos; manda para a <b>bile</b>.</p><div class="ex">medicamentos e esteroides orais passam por aqui.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Você pediu para explicar</span>
+    <p>As duas notas em vermelho do caderno ganharam seções próprias, com animação: <a href="#co2"><b>como o CO₂ é formado</b></a> e <a href="#ureia"><b>o que são ureia e ácido úrico</b></a>.</p>
+  </div>
+</section>
+
+<!-- 10 HUB -->
+<section id="hub">
+  <span class="sec-num">10 &mdash; MAPA: ENTRADAS E SAÍDAS</span>
+  <h2>O LEC no centro, <span class="accent">os órgãos em volta</span></h2>
+  <p class="sec-sub">Juntando as seções 08 e 09 num mapa só. Toque num órgão.</p>
+  <div class="sim">
+    <div class="sim-head"><b>Quem abastece e quem limpa o meio interno</b>
+      <div class="seg" id="hubMode"><button type="button" data-m="in">Entradas</button><button type="button" data-m="out">Saídas</button><button type="button" class="on" data-m="all">Tudo</button></div></div>
+    <svg class="gy-svg" id="hubSvg" viewBox="0 0 640 440" role="img" aria-label="Mapa dos órgãos que abastecem e limpam o líquido extracelular"></svg>
+    <div class="legend-row"><span><i style="background:#16a34a;border-radius:3px"></i>entra no LEC</span><span><i style="background:#e11d48;border-radius:3px"></i>sai do LEC</span></div>
+    <div id="hubPanel"></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · pulmão e fígado aparecem nas duas listas</span>
+    <p>Repare que o <b>pulmão</b> entrega O₂ e retira CO₂ <b>na mesma passagem</b> do sangue pelos alvéolos. E o <b>fígado</b> também trabalha nos dois sentidos: transforma o que foi absorvido em formas úteis e, ao mesmo tempo, retira fármacos e tóxicos. O <b>rim</b> é o contrário: não traz nada novo, mas devolve ao sangue o que ainda presta (seção 11).</p>
+  </div>
+</section>
+
+<!-- 11 RIM -->
+<section id="rim">
+  <span class="sec-num">11 &mdash; O RIM FILTRA E DEVOLVE</span>
+  <h2>Filtra quase tudo, <span class="accent">devolve o que presta</span></h2>
+  <p class="sec-sub">A estratégia do rim parece um desperdício, mas é genial.</p>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que filtrar tanto</span>
+    <p>O rim não "procura" o lixo para tirar. Ele faz o contrário: <b>filtra uma enorme quantidade de plasma</b> nos glomérulos, cerca de <b>180 litros por dia</b> (o plasma inteiro passa pelo filtro umas 60 vezes por dia), e depois <b>reabsorve</b> nos túbulos o que o corpo quer manter. O que não é reabsorvido vira urina, perto de <b>1,5 litro por dia</b>. Assim, qualquer coisa que o corpo não reconheça como útil sai automaticamente. Escolha uma substância:</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Por dia, num adulto</b><span class="muted">aprofundamento · Guyton, cap. 28 (valores aproximados)</span></div>
+    <div class="seg" id="kSel"></div>
+    <div class="kbars">
+      <div class="kbar"><b>Filtrado</b><div class="tk"><span id="kF" style="background:#0ea5e9"></span></div><em id="kFv"></em></div>
+      <div class="kbar"><b>Reabsorvido</b><div class="tk"><span id="kR" style="background:#16a34a"></span></div><em id="kRv"></em></div>
+      <div class="kbar"><b>Vai para a urina</b><div class="tk"><span id="kE" style="background:#e11d48"></span></div><em id="kEv"></em></div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div><div class="bigpct" id="kPct">100%</div><div class="muted">reabsorvido</div></div><div id="kTxt" style="flex:1;min-width:220px;font-size:14.5px;line-height:1.55"></div></div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · glicose na urina e creatinina</span>
+    <p>Em pessoa saudável, <b>glicose na urina é zero</b>: tudo volta. Glicose aparecendo no exame de urina é sinal de glicemia tão alta que os transportadores do túbulo saturaram, típico do diabetes descompensado (ou de remédios que bloqueiam essa reabsorção de propósito). Já a <b>creatinina</b>, por quase não ser reabsorvida, virou o marcador clássico de quanto o rim está filtrando, e por isso o exame "creatinina" aparece em todo check-up.</p>
+  </div>
+</section>
+
+<!-- 12 CO2 -->
+<section id="co2">
+  <span class="sec-num">12 &mdash; COMO O CO₂ É FORMADO</span>
+  <h2>De onde vem <span class="accent">o que você expira</span></h2>
+  <p class="sec-sub">Sua nota em vermelho: "explicar como o CO₂ é formado dentro do organismo". Avance a animação.</p>
+
+  <div class="callout">
+    <span class="tag">Aprofundamento · a resposta curta</span>
+    <p>O CO₂ é o que sobra dos <b>átomos de carbono dos alimentos</b> depois que a célula arranca deles a energia. Glicose, gordura e aminoácidos são esqueletos de carbono. Para fabricar ATP, a mitocôndria desmonta esses esqueletos <b>carbono por carbono</b>, e cada carbono solto sai na forma de <b>CO₂</b>. Isso acontece em duas etapas: na entrada da mitocôndria (piruvato → acetil-CoA) e no <b>ciclo de Krebs</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Uma glicose virando 6 CO₂</b><div class="co2count">CO₂ liberado <span class="n" id="co2N">0</span></div></div>
+    <svg class="gy-svg" id="co2Svg" viewBox="0 0 640 300" role="img" aria-label="Animação da glicose sendo desmontada em CO2"></svg>
+    <div id="co2Txt" class="mc-v mid"></div>
+    <div class="btnrow"><button class="play ghost" type="button" id="co2Prev">&larr; Voltar</button><button class="play" type="button" id="co2Next">Próxima etapa &rarr;</button></div>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#e11d48"><h4>Por que é o resíduo mais abundante</h4><p>Todo carbono que você queima vira CO₂, e você queima combustível o tempo todo. Em repouso, um adulto produz cerca de <b>200 mL de CO₂ por minuto</b>, perto de <b>1 kg de CO₂ por dia</b>. Ureia e ácido úrico, em comparação, são gramas.</p><div class="ex">gordura também: um ácido graxo de 16 carbonos (palmitato) sai como 16 CO₂.</div></div>
+    <div style="--c:#0ea5e9"><h4>Como ele viaja até o pulmão</h4><p>O CO₂ sai da célula por <b>difusão</b> (é pequeno e apolar) e cai no LEC. No sangue, viaja de três formas:</p>
+      <div class="stackbar"><div style="width:70%;background:#0ea5e9">≈70% bicarbonato</div><div style="width:23%;background:#7c3aed">≈23%</div><div style="width:7%;background:#64748b">7</div></div>
+      <p style="font-size:13px">Azul: vira <b>bicarbonato</b> (HCO₃⁻) dentro das hemácias, graças à enzima <b>anidrase carbônica</b>. Roxo: preso à <b>hemoglobina</b>. Cinza: <b>dissolvido</b> no plasma.</p></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">Pegadinha clássica · o O₂ não vira CO₂</span>
+    <p>É comum pensar que "a gente inspira O₂ e ele sai como CO₂". Não sai. O <b>carbono</b> do CO₂ vem do alimento, e o oxigênio do CO₂ vem do próprio alimento e da água. O <b>O₂ que você respira</b> é usado no fim da <b>cadeia respiratória</b>, onde recebe os elétrons arrancados do alimento e vira <b>água</b>. Veja a etapa 4 da animação.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · duas consequências diretas</span>
+    <p><b>1. Para onde vai a gordura que o aluno perde?</b> Principalmente pela <b>respiração</b>. Um cálculo publicado no BMJ em 2014 (Meerman e Brown) mostrou que cerca de <b>84%</b> da massa de gordura oxidada sai como <b>CO₂ expirado</b> e 16% como água. A gordura não "vira músculo" nem "sai no suor".</p>
+    <p><b>2. Por que você fica ofegante num tiro?</b> No esforço intenso, o H⁺ produzido pelo músculo é tamponado pelo <b>bicarbonato</b> do LEC, e essa reação gera CO₂ <b>extra</b>, além do CO₂ do metabolismo. O centro respiratório percebe o CO₂ subindo e manda respirar muito mais: é o <b>limiar ventilatório</b>, usado para prescrever zonas de treino. Mais em <a href="endurance-1-fisiologia.html">Endurance 1</a> e em <a href="bioquimica-3-bioenergetica.html">Bioquímica do Exercício 3</a>.</p>
+  </div>
+</section>
+
+<!-- 13 UREIA -->
+<section id="ureia">
+  <span class="sec-num">13 &mdash; UREIA, ÁCIDO ÚRICO E CREATININA</span>
+  <h2>Os resíduos <span class="accent">que saem na urina</span></h2>
+  <p class="sec-sub">Sua outra nota em vermelho: "explicar ureia e ácido úrico". A creatinina entrou de bônus, porque cai em todo exame de aluno.</p>
+
+  <div class="flow3">
+    <div style="--c:#7c3aed"><h4>Ureia</h4><div class="sub">o lixo do nitrogênio das proteínas</div>
+      <div class="chain"><span>Proteína</span><i>digestão e renovação muscular</i><span>Aminoácidos</span><i>retirada do grupo amino</i><span class="k">Amônia (NH₃): tóxica</span><i>ciclo da ureia, no fígado</i><span class="k">Ureia</span><i>rins</i><span>Urina</span></div>
+      <p>Quando o corpo usa aminoácidos como energia ou recicla proteínas, sobra o <b>nitrogênio</b>. Ele sai como <b>amônia</b>, que é tóxica para o cérebro. O <b>fígado</b> junta essa amônia com CO₂ e a transforma em <b>ureia</b>, bem menos tóxica e solúvel em água, que o rim elimina.</p>
+      <div class="ex">Dieta com mais proteína = mais ureia no sangue e na urina = mais água necessária para eliminá-la.</div></div>
+    <div style="--c:#d97706"><h4>Ácido úrico</h4><div class="sub">o lixo das purinas (DNA, RNA e ATP)</div>
+      <div class="chain"><span>DNA, RNA e ATP</span><i>quebra das bases adenina e guanina</i><span>Purinas</span><i>hipoxantina → xantina</i><span class="k">Ácido úrico</span><i>rins</i><span>Urina</span></div>
+      <p>As <b>purinas</b> vêm do DNA e RNA das células que se renovam, dos alimentos (carnes, vísceras, frutos do mar) e da quebra do <b>ATP</b>. Humanos não têm a enzima que desmontaria o ácido úrico, então ele é o produto final. Em excesso, forma <b>cristais</b> nas articulações: é a <b>gota</b>, clássica no dedão do pé.</p>
+      <div class="ex">Treinos muito intensos gastam ATP rápido demais; parte dele vira hipoxantina e o ácido úrico sobe transitoriamente.</div></div>
+    <div style="--c:#e11d48"><h4>Creatinina</h4><div class="sub">o lixo da creatina (bônus)</div>
+      <div class="chain"><span>Creatina e fosfocreatina</span><i>~1,5 a 2% por dia, sozinha, sem enzima</i><span class="k">Creatinina</span><i>rins (filtrada, não reabsorvida)</i><span>Urina</span></div>
+      <p>A creatina do músculo se converte espontaneamente em <b>creatinina</b> num ritmo quase fixo. Como o rim filtra e não reabsorve, a creatinina no sangue serve para estimar a <b>filtração renal</b>.</p>
+      <div class="ex">Mais músculo e suplementação de creatina elevam a creatinina sem que isso, por si só, signifique rim doente.</div></div>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>O exame do aluno: verdade ou mito?</b><span class="muted" id="tfScore">0 de 5</span></div>
+    <div id="tfBox"></div>
+  </div>
+</section>
+
+<!-- 14 TREINO -->
+<section id="treino">
+  <span class="sec-num">14 &mdash; DA FISIOLOGIA AO TREINO</span>
+  <h2>O capítulo 1 <span class="accent">na academia</span></h2>
+  <p class="sec-sub">Cada ideia do Guyton e onde ela aparece com o seu aluno.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Conceito do Guyton</th><th>Onde aparece na prática</th></tr></thead>
+      <tbody>
+        <tr><td>60% do corpo é água</td><td>Bioimpedância depende da hidratação; músculo tem muito mais água que gordura.</td></tr>
+        <tr><td>LEC rico em Na⁺ e Cl⁻</td><td>O suor tira sódio; reposição só com muita água pura em prova longa pode causar hiponatremia.</td></tr>
+        <tr><td>LIC rico em K⁺</td><td>K⁺ sai da fibra em contrações intensas e contribui para a fadiga.</td></tr>
+        <tr><td>Homeostase</td><td>Treinar é perturbar o meio interno; adaptar-se é corrigir mais rápido.</td></tr>
+        <tr><td>Doença e compensação</td><td>Aluno hipertenso: liberação médica, sem apneia prolongada em cargas máximas.</td></tr>
+        <tr><td>Proteínas não passam no capilar</td><td>Base do "pump" e do edema; albumina baixa = líquido no interstício.</td></tr>
+        <tr><td>Fígado transforma e destoxifica</td><td>Glicogênio hepático no treino longo; fármacos e esteroides orais sobrecarregam o fígado.</td></tr>
+        <tr><td>Rim filtra e reabsorve</td><td>Urina escura = rim economizando água; creatinina e ureia no exame pedem contexto.</td></tr>
+        <tr><td>CO₂, o resíduo mais abundante</td><td>Gordura perdida sai pela respiração; limiar ventilatório para zonas de treino.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 15 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">15 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O capítulo em <span class="accent">oito ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k" style="font-size:17px">60·40·20</span><div><b>ÁGUA · DENTRO · FORA</b><p>60% do peso é água, 40% está dentro das células, 20% está fora. O LEC é 1/3 da água.</p></div></div>
+    <div class="mn"><span class="k">🌊🍌</span><div><b>FORA É MAR, DENTRO É BANANA</b><p>Fora: sal (Na⁺ e Cl⁻) e bicarbonato. Dentro: potássio (a banana), magnésio e fosfato.</p></div></div>
+    <div class="mn"><span class="k">🐟</span><div><b>CÉLULAS SÃO PEIXES NUM AQUÁRIO</b><p>Todas vivem no mesmo líquido, o meio interno. O corpo cuida da água do aquário.</p></div></div>
+    <div class="mn"><span class="k">❄️</span><div><b>HOMEOSTASE = AR-CONDICIONADO</b><p>"Quase" constante: oscila, corrige, oscila, corrige. Controle nervoso, hormonal e local.</p></div></div>
+    <div class="mn"><span class="k">🩺</span><div><b>DOENÇA = HOMEOSTASE ROMPIDA, MAS LUTANDO</b><p>Rim fraco → pressão sobe para excretar sal → pressão lesa o rim → ciclo vicioso.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:18px">🛣️ 🏪</span><div><b>ESTRADA E BALCÃO</b><p>1º estágio: sangue nos vasos (estrada). 2º: troca no capilar (balcão). Proteína não passa no balcão.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:17px">P·T·F·M</span><div><b>"PARA TREINAR, FAÇA MUSCULAÇÃO"</b><p>As 4 origens dos nutrientes: Pulmões, Tubo GI, Fígado, Músculos.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:17px">6C → 6CO₂</span><div><b>O CARBONO SAI, O O₂ VIRA ÁGUA</b><p>Ureia = lixo do nitrogênio; ácido úrico = lixo das purinas; creatinina = lixo da creatina.</p></div></div>
+  </div>
+</section>
+
+<!-- 16 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">16 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 17 TESTE -->
+<section id="teste">
+  <span class="sec-num">17 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 18 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">18 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da parte 1</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Célula</td><td>Unidade viva básica do corpo; tecidos e órgãos são agregados de células.</td></tr>
+        <tr><td>Líquido intracelular (LIC)</td><td>Líquido de dentro das células, cerca de 2/3 da água do corpo; rico em K⁺, Mg²⁺ e fosfato.</td></tr>
+        <tr><td>Líquido extracelular (LEC)</td><td>Líquido de fora das células, cerca de 1/3 da água; rico em Na⁺, Cl⁻ e HCO₃⁻; inclui plasma e líquido intersticial.</td></tr>
+        <tr><td>Meio interno</td><td>O líquido extracelular, ambiente comum a todas as células (termo de Claude Bernard).</td></tr>
+        <tr><td>Líquido intersticial</td><td>Parte do LEC que preenche os espaços entre as células dos tecidos.</td></tr>
+        <tr><td>Plasma</td><td>Parte líquida do sangue; a porção do LEC que circula dentro dos vasos.</td></tr>
+        <tr><td>Homeostase</td><td>Manutenção de condições quase constantes no meio interno.</td></tr>
+        <tr><td>Doença</td><td>Estado de ruptura da homeostase, no qual os mecanismos de compensação continuam operando.</td></tr>
+        <tr><td>Compensação</td><td>Resposta do corpo que tenta restaurar o equilíbrio; pode causar desvios e lesões no longo prazo.</td></tr>
+        <tr><td>Capilar</td><td>Vaso mais fino, cuja parede tem poros que permitem a troca entre plasma e líquido intersticial.</td></tr>
+        <tr><td>Proteínas plasmáticas</td><td>Proteínas do plasma (como a albumina), grandes demais para atravessar os poros capilares.</td></tr>
+        <tr><td>Difusão</td><td>Movimento espontâneo de moléculas em todas as direções, de onde há mais para onde há menos.</td></tr>
+        <tr><td>Alvéolos</td><td>Pequenos sacos dos pulmões onde o sangue capta O₂ e libera CO₂.</td></tr>
+        <tr><td>Destoxificação</td><td>Transformação de fármacos e substâncias tóxicas pelo fígado para que sejam eliminadas.</td></tr>
+        <tr><td>Bile</td><td>Secreção do fígado que leva resíduos para o intestino, eliminados nas fezes.</td></tr>
+        <tr><td>Capilares glomerulares</td><td>Capilares do rim onde o plasma é filtrado para os túbulos.</td></tr>
+        <tr><td>Reabsorção</td><td>Retorno ao sangue, nos túbulos renais, das substâncias filtradas que o corpo quer manter.</td></tr>
+        <tr><td>Ciclo de Krebs</td><td>Sequência de reações na mitocôndria que desmonta o acetil-CoA e libera CO₂.</td></tr>
+        <tr><td>Anidrase carbônica</td><td>Enzima que transforma CO₂ e água em ácido carbônico, que vira bicarbonato e H⁺.</td></tr>
+        <tr><td>Ureia</td><td>Produto final do nitrogênio dos aminoácidos, fabricado no fígado a partir da amônia.</td></tr>
+        <tr><td>Ácido úrico</td><td>Produto final da degradação das purinas (adenina e guanina) do DNA, RNA e ATP.</td></tr>
+        <tr><td>Creatinina</td><td>Produto da degradação espontânea da creatina; marcador da filtração renal.</td></tr>
+        <tr><td>Gota</td><td>Inflamação causada por cristais de ácido úrico nas articulações.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="lehninger-1-a-celula.html">Bioquímica (Lehninger) 1 · A célula</a><a class="xlink" href="bioquimica-3-bioenergetica.html">Bioquímica do Exercício 3 · Bioenergética</a><a class="xlink" href="endurance-1-fisiologia.html">Endurance 1 · Fisiologia</a><a class="xlink" href="anatomia-8-sistemas-viscerais.html">Anatomia 8 · Sistemas viscerais</a></p>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Próxima parte</span><span class="ttl">Em breve &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Fisiologia (Guyton) &middot; Parte 1 &middot; Meio interno e homeostase</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações de leitura do capítulo 1 do <i>Tratado de Fisiologia Médica</i> de Guyton &amp; Hall (até a p. 5), organizado de forma didática e complementado com aprofundamentos e aplicação ao treino. As ilustrações foram feitas para este material. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function responsive(svg,build){var cur=null;function go(){var w=svg.parentNode.getBoundingClientRect().width;if(!w)return;var n=w<560;if(n!==cur){cur=n;build(n)}}go();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120)})}
+function fmt(n,d){return n.toFixed(d===undefined?1:d).replace('.',',')}
+
+/* ---------- água corporal ---------- */
+(function(){
+ var r=$('wtKg');if(!r)return;var pct=60;
+ function upd(){
+  var kg=+r.value,tot=kg*pct/100,lic=tot*2/3,lec=tot/3,it=lec*.75,pl=lec*.25;
+  $('wtKgV').textContent=kg+' kg';
+  var W=640*kg/130,wl=W*pct/100*(2/3),wi=W*pct/100*(1/3)*.75,wp=W*pct/100*(1/3)*.25;
+  $('wtBody').setAttribute('width',W.toFixed(1));
+  $('wtLic').setAttribute('width',wl.toFixed(1));
+  $('wtInt').setAttribute('x',wl.toFixed(1));$('wtInt').setAttribute('width',wi.toFixed(1));
+  $('wtPla').setAttribute('x',(wl+wi).toFixed(1));$('wtPla').setAttribute('width',wp.toFixed(1));
+  $('wtTLic').setAttribute('x',(wl/2).toFixed(1));$('wtTInt').setAttribute('x',(wl+(wi+wp)/2).toFixed(1));
+  $('wtTInt').style.opacity=(wi+wp)>34?1:0;
+  var sw=W-(wl+wi+wp);$('wtTSol').setAttribute('x',(wl+wi+wp+sw/2).toFixed(1));$('wtTSol').style.opacity=sw>58?1:0;
+  $('wtTot').textContent=fmt(tot,0)+' L';$('wtTotP').textContent=pct+'% do peso';
+  $('wtLicV').textContent=fmt(lic,0)+' L';$('wtLecV').textContent=fmt(lec,0)+' L';
+  $('wtLecS').textContent='≈ '+fmt(it)+' L intersticial + '+fmt(pl)+' L plasma';
+ }
+ r.addEventListener('input',upd);
+ $('wtPct').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pct=+b.dataset.p;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});upd()});
+ upd();
+})();
+
+/* ---------- dentro x fora ---------- */
+(function(){
+ var pick=$('ionPick');if(!pick)return;
+ var I=[
+  {n:'Sódio (Na⁺)',w:0,f:142,d:10,u:'mEq/L',e:'O íon mais abundante do LEC, citado nas suas anotações. É ele que "segura" a água do lado de fora e dá o gosto salgado ao suor.'},
+  {n:'Potássio (K⁺)',w:1,f:4,d:140,u:'mEq/L',e:'O íon dominante do LIC, nas suas anotações. A bomba de Na⁺/K⁺ o mantém dentro: cerca de 35 vezes mais concentrado que fora.'},
+  {n:'Cloreto (Cl⁻)',w:0,f:103,d:4,u:'mEq/L',e:'Faz par com o sódio no LEC (o "sal" do meio interno). Também sai no suor.'},
+  {n:'Bicarbonato (HCO₃⁻)',w:0,f:28,d:10,u:'mEq/L',e:'Mais fora, como está no caderno. É o principal tampão do LEC: segura o H⁺ produzido no esforço intenso.'},
+  {n:'Magnésio (Mg²⁺)',w:1,f:1.2,d:58,u:'mEq/L',e:'Mais dentro, como está no caderno. Participa de centenas de reações, inclusive as que usam ATP (que circula na célula ligado ao Mg²⁺).'},
+  {n:'Fosfatos',w:1,f:4,d:75,u:'mEq/L',e:'Mais dentro: o fosfato está no ATP, na fosfocreatina, no DNA e em muitas moléculas de energia da célula.'},
+  {n:'Glicose',w:0,f:90,d:10,u:'mg/dL',e:'Mais fora. Ela chega pelo LEC e, assim que entra na célula, é usada ou transformada; por isso fica baixa lá dentro (0 a 20 mg/dL).'},
+  {n:'Oxigênio (O₂)',w:0,f:35,d:20,u:'mmHg',e:'Mais fora: o O₂ vem do pulmão pelo LEC e é consumido dentro da célula, nas mitocôndrias. Essa diferença é o que faz ele entrar por difusão.'},
+  {n:'Proteínas',w:1,f:2,d:16,u:'g/dL',e:'Mais dentro: a célula é cheia de enzimas e proteínas estruturais (no músculo, actina e miosina). No LEC, quase toda proteína está no plasma.'},
+  {n:'CO₂',w:1,f:46,d:50,u:'mmHg',e:'Pegadinha: um pouco mais <b>dentro</b>, porque é lá que ele é produzido. A diferença pequena basta para empurrá-lo para fora. O LEC é a estrada que o leva até os pulmões, como diz o caderno.'}
+ ];
+ var cur=-1,done={},ok=0;
+ I.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){cur=i;var x=I[i];pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $('ionQ').innerHTML=x.n+': onde a concentração é maior?';var a=$('ionAns');a.innerHTML='';$('ionV').innerHTML='';
+  ['Mais fora (LEC)','Mais dentro (LIC)'].forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.w;a.querySelectorAll('button')[x.w].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss');
+     var s=document.createElement('span');s.textContent=x.n.replace(/ \(.*\)/,'');$(x.w?'ionDentro':'ionFora').appendChild(s)}
+    $('ionScore').textContent=ok+' de '+I.length+' acertos';
+    var m=Math.max(x.f,x.d);
+    $('ionV').innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+
+     '<div class="cmpbar"><span>Fora</span><div class="tk"><span style="background:#0ea5e9" data-w="'+(x.f/m*100)+'"></span></div><b>'+fmt(x.f,x.f%1?1:0)+' '+x.u+'</b></div>'+
+     '<div class="cmpbar"><span>Dentro</span><div class="tk"><span style="background:#6366f1" data-w="'+(x.d/m*100)+'"></span></div><b>'+fmt(x.d,0)+' '+x.u+'</b></div></div>';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){$('ionV').querySelectorAll('[data-w]').forEach(function(s){s.style.width=Math.max(1.5,+s.dataset.w)+'%'})})});
+   };a.appendChild(b)});a.dataset.d='0'}
+ sel(0);
+})();
+
+/* ---------- homeostase ---------- */
+(function(){
+ var box=$('hgBox');if(!box)return;
+ var G=[['o2','O₂ no LEC'],['co2','CO₂ e acidez no LEC'],['gli','Glicose no LEC'],['agua','Água no LEC']];
+ var nd={};
+ G.forEach(function(g){var r=document.createElement('div');r.className='hg-row';r.innerHTML='<b>'+g[1]+'</b><div class="hg-tr"><span class="hg-nd" id="nd-'+g[0]+'"></span></div>';box.appendChild(r);nd[g[0]]=r.querySelector('.hg-nd')});
+ var P=[
+  {n:'Tiro de 30 s na bike',ch:{co2:90,o2:24},w:'Os músculos queimam combustível muito rápido: <b>consomem O₂</b> e despejam <b>CO₂ e H⁺</b> no LEC.',fx:['Pulmões','Centro respiratório','Coração','Bicarbonato'],f:'O centro respiratório (controle <b>nervoso</b>) percebe o CO₂ alto e acelera a respiração: os <b>pulmões</b> eliminam CO₂ e repõem O₂. O <b>coração</b> bate mais rápido. O <b>bicarbonato</b> do LEC tampona parte do H⁺.'},
+  {n:'Almoço reforçado',ch:{gli:86},w:'O <b>tubo gastrointestinal</b> absorve a glicose do almoço e ela sobe no LEC.',fx:['Pâncreas (insulina)','Fígado','Músculos','Adipócitos'],f:'O <b>pâncreas</b> libera insulina (controle <b>hormonal</b>). <b>Fígado</b> e <b>músculos</b> captam glicose e guardam como glicogênio; o excesso pode virar gordura nos <b>adipócitos</b>. A glicemia volta à faixa em cerca de 2 horas.'},
+  {n:'2 h de treino no calor',ch:{agua:16},w:'O suor tira <b>água e sódio do LEC</b>; o volume do plasma e do líquido intersticial cai.',fx:['Rins','Sede','Hidratação'],f:'Os <b>rins</b> passam a reabsorver mais água e sódio (urina pouca e escura) e aparece a <b>sede</b>. Mas repare: o rim <b>economiza</b>, não <b>fabrica</b> água. A correção só fecha com a <b>hidratação</b>.'},
+  {n:'Jejum de 16 h',ch:{gli:20},w:'Sem comida chegando, a <b>glicose do LEC</b> começa a cair.',fx:['Pâncreas (glucagon)','Fígado','Adipócitos'],f:'O <b>pâncreas</b> libera glucagon. O <b>fígado</b> solta glicose do glicogênio e fabrica glicose nova; os <b>adipócitos</b> liberam ácidos graxos para os músculos pouparem glicose. É o "3º item" do caderno trabalhando.'}
+ ];
+ var btns=$('hsBtns'),busy=false;
+ function setv(k,v){nd[k].style.left=v+'%';nd[k].classList.toggle('out',v<36||v>64)}
+ G.forEach(function(g){setv(g[0],50)});
+ P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p.n;b.onclick=function(){run(i,b)};btns.appendChild(b)});
+ function run(i,b){if(busy)return;busy=true;var p=P[i];
+  btns.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.disabled=true});
+  G.forEach(function(g){setv(g[0],50)});
+  for(var k in p.ch)setv(k,p.ch[k]);
+  $('hsTxt').className='mc-v no';$('hsTxt').innerHTML='<b>1 · A perturbação.</b> '+p.w;
+  setTimeout(function(){
+   $('hsTxt').className='mc-v ok';$('hsTxt').innerHTML='<b>1 · A perturbação.</b> '+p.w+'<div class="orgchips">'+p.fx.map(function(o){return '<span>'+o+'</span>'}).join('')+'</div><b>2 · A correção.</b> '+p.f;
+   for(var k in p.ch)setv(k,k==='agua'?44:50);
+   setTimeout(function(){busy=false;btns.querySelectorAll('button').forEach(function(x){x.disabled=false})},1100);
+  },1900)}
+})();
+
+/* ---------- ciclo da doença ---------- */
+(function(){
+ var svg=$('dzSvg');if(!svg)return;
+ var N=[
+  {a:'Rim doente',b:'excreta pouco sal e água',c:'#f97316',t:'<b>1 · A causa primária.</b> Uma doença renal reduz a capacidade de excretar sal e água. Você continua comendo sal e bebendo água no mesmo ritmo.'},
+  {a:'Sal e água',b:'se acumulam no LEC',c:'#f97316',t:'<b>2 · O meio interno sai da faixa.</b> Entra mais do que sai: o volume do LEC e do sangue aumenta.'},
+  {a:'Pressão arterial',b:'sobe',c:'#f97316',t:'<b>3 · Mais volume, mais pressão.</b> Com mais sangue dentro dos vasos, a pressão arterial sobe.'},
+  {a:'Pressão alta força',b:'a excreção: equilíbrio',c:'#16a34a',t:'<b>4 · A compensação funciona.</b> Com mais pressão chegando, o rim doente consegue excretar mais sal e água. A ingestão volta a ser igual à excreção: o equilíbrio necessário para a vida foi mantido, só que com a pressão alta.'},
+  {a:'Anos de pressão alta',b:'lesam vasos e rins',c:'#e11d48',t:'<b>5 · O preço da compensação.</b> Pressão alta por longos períodos danifica vários órgãos: vasos, coração, cérebro e, de novo, os rins.'},
+  {a:'Rim ainda pior →',b:'pressão ainda maior',c:'#e11d48',t:'<b>6 · Ciclo vicioso.</b> O rim mais lesado excreta ainda menos, a pressão precisa subir mais para compensar, e isso causa mais dano renal. Agora é difícil saber o que é causa e o que é compensação, exatamente como diz o Guyton.'}
+ ];
+ var POS={w:[[320,46],[516,112],[516,228],[320,294],[124,228],[124,112]],n:[[90,45],[270,45],[270,175],[270,305],[90,305],[90,175]]};
+ var st=0,nds=[],ars=[],ctr=null;
+ function build(nar){
+  svg.innerHTML='';nds=[];ars=[];svg.setAttribute('viewBox',nar?'0 0 360 385':'0 0 640 340');
+  var W=nar?166:170,H=nar?60:54,P=POS[nar?'n':'w'];
+  var defs=el('defs',{},svg),mk=el('marker',{id:'dzArr',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:'#94a3b8'},mk);
+  function edge(p,q){var dx=q[0]-p[0],dy=q[1]-p[1],t=Math.min((W/2)/Math.abs(dx||1e-6),(H/2)/Math.abs(dy||1e-6));return [p[0]+dx*t,p[1]+dy*t]}
+  P.forEach(function(p,i){var q=P[(i+1)%P.length],a=edge(p,q),b=edge(q,p),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+   ars.push(el('line',{x1:a[0]+dx/L*5,y1:a[1]+dy/L*5,x2:b[0]-dx/L*7,y2:b[1]-dy/L*7,stroke:'#94a3b8','stroke-width':2.5,'marker-end':'url(#dzArr)',class:'ar'},svg))});
+  ctr=el('text',{x:nar?180:320,y:nar?374:176,'text-anchor':'middle',style:'font-size:16px;font-weight:800;fill:#e11d48;opacity:0;transition:opacity .4s'},svg);ctr.textContent='ciclo vicioso';
+  P.forEach(function(p,i){var g=el('g',{class:'nd'},svg);el('rect',{x:p[0]-W/2,y:p[1]-H/2,width:W,height:H,rx:14,style:'fill:var(--bg-card)',stroke:N[i].c,'stroke-width':2.5},g);
+   var t1=el('text',{x:p[0],y:p[1]-4,'text-anchor':'middle'},g);t1.textContent=N[i].a;var t2=el('text',{x:p[0],y:p[1]+15,'text-anchor':'middle',class:'l2'},g);t2.textContent=N[i].b;nds.push(g)});
+  show()}
+ function show(){nds.forEach(function(g,i){g.classList.toggle('off',i>st);g.classList.toggle('cur',i===st);g.querySelector('rect').style.fill=i===st?N[i].c:'var(--bg-card)'});
+  ars.forEach(function(a,i){a.style.opacity=(i<st||(st===5&&i===5))?1:.12});
+  ctr.style.opacity=st===5?1:0;$('dzTxt').className='mc-v '+(st===3?'ok':st>=4?'no':'mid');$('dzTxt').innerHTML=N[st].t;
+  $('dzStep').textContent='passo '+(st+1)+' de 6';$('dzPrev').disabled=st===0;$('dzNext').textContent=st===5?'Recomeçar ↺':'Próximo passo →'}
+ $('dzNext').onclick=function(){st=st===5?0:st+1;show()};$('dzPrev').onclick=function(){if(st>0){st--;show()}};
+ responsive(svg,build);
+})();
+
+/* ---------- leito capilar ---------- */
+(function(){
+ var svg=$('capSvg');if(!svg)return;
+ var VW=700,VT=120,VB=180,CT=80,CB=220,PG=60,PW=14,PO=26,P=[],mode=0,paused=false;
+ function inPore(x){var m=((x-PO)%PG+PG)%PG;return m<PW}
+ function build(nar){
+  VW=nar?380:700;svg.innerHTML='';P=[];svg.setAttribute('viewBox','0 0 '+VW+' 300');
+  el('rect',{x:0,y:CT,width:VW,height:VT-CT,class:'intz'},svg);el('rect',{x:0,y:VB,width:VW,height:CB-VB,class:'intz'},svg);
+  el('rect',{x:0,y:VT,width:VW,height:VB-VT,class:'vesz'},svg);
+  for(var c=0;c*116<VW;c++){el('rect',{x:8+c*116,y:8,width:104,height:CT-12,rx:16,class:'cellr'},svg);el('rect',{x:8+c*116,y:CB+4,width:104,height:CT-12,rx:16,class:'cellr'},svg)}
+  [VT,VB].forEach(function(wy){el('line',{x1:0,y1:wy,x2:PO,y2:wy,class:'wall'},svg);for(var x=PO+PW;x<VW;x+=PG){el('line',{x1:x,y1:wy,x2:Math.min(VW,x+PG-PW),y2:wy,class:'wall'},svg)}});
+  function lab(x,y,t,st){var e=el('text',{x:x,y:y,'text-anchor':'middle',class:'sm',style:st},svg);e.textContent=t}
+  var m=nar?182:350;
+  lab(nar?66:350,48,'CÉLULAS','fill:#4f46e5');lab(m,100,'LÍQUIDO INTERSTICIAL','fill:#0284c7');lab(m,154,'CAPILAR · PLASMA →','fill:#be123c;opacity:.75');lab(nar?66:350,268,'CÉLULAS','fill:#4f46e5');
+  var g=el('g',{},svg),k=VW/700,i;
+  for(i=0;i<Math.round(54*k);i++){var inside=i<Math.round(22*k),col=i%4===0?'#f97316':'#0ea5e9';
+   P.push({k:'s',x:Math.random()*VW,y:inside?VT+5+Math.random()*50:(Math.random()<.5?CT+4+Math.random()*34:VB+4+Math.random()*34),vx:0,vy:0,e:el('circle',{r:3.4,fill:col},g)})}
+  for(i=0;i<Math.round(7*k);i++)P.push({k:'p',x:i*100+Math.random()*60,y:VT+12+Math.random()*36,vx:0,vy:0,e:el('circle',{r:8,fill:'#eab308',stroke:'#a16207','stroke-width':1.5},g)});
+  for(i=0;i<Math.round(6*k);i++)P.push({k:'h',x:i*118+20,y:VT+18+Math.random()*24,vx:0,vy:0,e:el('ellipse',{rx:11,ry:6,fill:'#dc2626'},g)});
+  step()}
+ var bar=$('capBar'),pct=$('capPct'),frame=0,run=false,vis=false;
+ function step(){
+  var flow=mode?2.2:1,cnt=0,ns=0;
+  P.forEach(function(p){var inV=p.y>VT&&p.y<VB;
+   var j=p.k==='s'?(mode?1.2:.9):.35;
+   p.vx+=(Math.random()-.5)*j;p.vy+=(Math.random()-.5)*j;p.vx*=.86;p.vy*=.86;
+   if(p.k==='s'&&inV&&mode)p.vy+=(p.y<150?-1:1)*.045;
+   var nx=p.x+p.vx+(inV?flow*(p.k==='s'?.9:1):0),ny=p.y+p.vy;
+   if(p.k!=='s'){var r=p.k==='p'?9:7;if(ny<VT+r){ny=VT+r;p.vy=Math.abs(p.vy)}if(ny>VB-r){ny=VB-r;p.vy=-Math.abs(p.vy)}}
+   else{
+    var cross=(p.y>VT)!==(ny>VT)||(p.y<VB)!==(ny<VB);
+    if(cross&&!inPore(nx)){ny=p.y;p.vy=-p.vy}
+    if(ny<CT+3){ny=CT+3;p.vy=Math.abs(p.vy)}if(ny>CB-3){ny=CB-3;p.vy=-Math.abs(p.vy)}
+   }
+   if(nx>VW)nx-=VW;if(nx<0)nx+=VW;p.x=nx;p.y=ny;
+   if(p.k==='s'){ns++;if(p.y<VT||p.y>VB)cnt++}
+   p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',p.y.toFixed(1));
+  });
+  if(frame++%12===0&&ns){var v=Math.round(cnt/ns*100);bar.style.width=v+'%';pct.textContent=v+'%'}
+ }
+ function loop(){if(!vis||paused){run=false;return}step();requestAnimationFrame(loop)}
+ function start(){if(!run&&vis&&!paused){run=true;requestAnimationFrame(loop)}}
+ responsive(svg,build);
+ if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;start()}).observe(svg)}else{vis=true;start()}
+ $('capMode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;
+  if(m==='p'){paused=!paused;b.textContent=paused?'Continuar':'Pausar';b.classList.toggle('on',paused);start();return}
+  mode=+m;this.querySelectorAll('button[data-m="0"],button[data-m="1"]').forEach(function(x){x.classList.toggle('on',x===b)});
+  $('capNote').innerHTML=mode?'<b>Músculo treinando:</b> o fluxo acelera e sai mais líquido do capilar do que volta. O medidor sobe: é o "pump". As proteínas continuam presas no vaso.':'Repare: as bolinhas pequenas atravessam os poros nos dois sentidos; as proteínas amarelas batem na parede e voltam.';start()});
+})();
+
+/* ---------- mapa de entradas e saídas ---------- */
+(function(){
+ var svg=$('hubSvg');if(!svg)return;
+ var C,R,BW,BH,cur='pul',nodes={};
+ var POS={w:{pul:[320,42],gi:[548,124],fig:[548,318],rim:[320,400],mus:[92,318],out:[92,124]},n:{pul:[180,40],gi:[272,150],fig:[272,450],rim:[180,560],mus:[88,450],out:[88,150]}};
+ var O=[
+  {id:'pul',n:['Pulmões'],c:'#0284c7',i:'O₂',o:'CO₂',
+   tin:'<b>O₂</b>: o sangue capta nos alvéolos (1ª origem dos nutrientes).',tout:'<b>CO₂</b>: liberado do sangue para os alvéolos. É o produto do metabolismo mais abundante.',tr:'A ventilação sai de cerca de 6 L/min em repouso para mais de 100 L/min num esforço máximo, e boa parte desse aumento serve para tirar CO₂.'},
+  {id:'gi',n:['Tubo','gastrointestinal'],c:'#f97316',i:'nutrientes',o:'fezes',
+   tin:'<b>Carboidratos, ácidos graxos e aminoácidos</b> absorvidos dos alimentos (2ª origem).',tout:'<b>Material não digerido</b> e resíduos, eliminados nas <b>fezes</b>, junto com o que o fígado mandou pela bile.',tr:'Refeição grande colada no treino: o sangue vai para os músculos e sai do intestino, e a digestão fica lenta e desconfortável.'},
+  {id:'fig',n:['Fígado'],c:'#a16207',i:'formas úteis',o:'tóxicos → bile',
+   tin:'<b>Transforma</b> o que foi absorvido em formas mais utilizáveis e solta glicose no jejum (3ª origem).',tout:'<b>Destoxifica</b> fármacos e químicos ingeridos e secreta resíduos na <b>bile</b>.',tr:'Enzimas hepáticas (TGO/TGP) entram no monitoramento de quem usa fármacos. Atenção: treino pesado também eleva essas enzimas, porque elas existem no músculo.'},
+  {id:'rim',n:['Rins'],c:'#7c3aed',i:'',o:'ureia, ác. úrico',
+   tin:'Não trazem nada novo, mas <b>devolvem</b> ao sangue o que presta: glicose, aminoácidos, água e íons (reabsorção).',tout:'<b>Ureia, ácido úrico</b>, excesso de <b>íons e água</b>: tudo pela <b>urina</b>.',tr:'Dieta rica em proteína gera mais ureia; o rim precisa de mais água para eliminá-la. Hidratação acompanha a proteína.'},
+  {id:'mus',n:['Músculos'],c:'#e11d48',i:'movimento',o:'',
+   tin:'O <b>movimento</b> que busca o alimento e protege de ambientes adversos (4ª origem).',tout:'Não estão na lista de remoção do Guyton, mas no exercício são os <b>maiores produtores</b> de CO₂, calor e lactato que caem no LEC.',tr:'Músculo também é reserva: guarda glicogênio e é o maior depósito de aminoácidos do corpo.'},
+  {id:'out',n:['Outros','tecidos'],c:'#16a34a',i:'armazenam',o:'',
+   tin:'<b>Adipócitos, mucosa gastrointestinal, rins e glândulas endócrinas</b> modificam as substâncias absorvidas ou as armazenam (3ª origem).',tout:'Também retiram temporariamente do LEC o que guardam: o adipócito estoca gordura depois da refeição.',tr:'O adipócito é o grande estoque: libera ácidos graxos no jejum e no treino longo. Glândulas endócrinas comandam tudo isso por hormônios.'}
+ ];
+ function build(nar){
+  svg.innerHTML='';svg.setAttribute('viewBox',nar?'0 0 360 600':'0 0 640 440');
+  C=nar?{x:180,y:300}:{x:320,y:220};R=nar?62:70;BW=nar?136:142;BH=nar?52:54;
+  O.forEach(function(o){var q=POS[nar?'n':'w'][o.id];o.x=q[0];o.y=q[1]});
+   var defs=el('defs',{},svg);
+   [['hubIn','#16a34a'],['hubOut','#e11d48']].forEach(function(m){var k=el('marker',{id:m[0],viewBox:'0 0 10 10',refX:'7',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:m[1]},k)});
+   var gr=el('radialGradient',{id:'hubG'},defs);el('stop',{offset:'0','stop-color':'#7dd3fc'},gr);el('stop',{offset:'1','stop-color':'#0284c7'},gr);
+   var la=el('g',{},svg),ln=el('g',{},svg);
+   function lbl(s,e,nx,ny,sg,txt,cl,o){if(!(o.i&&o.o)&&(o.x-C.x)*nx*sg<0)sg=-sg;var f=nar?.16:.42,px=s[0]+(e[0]-s[0])*f+nx*sg*16,py=s[1]+(e[1]-s[1])*f+ny*sg*16,h=nx*sg;
+    var t=el('text',{x:px,y:py+4,'text-anchor':h>.35?'start':(h<-.35?'end':'middle'),class:'al '+cl},la);t.textContent=txt}
+   O.forEach(function(o){var dx=C.x-o.x,dy=C.y-o.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+    var t=Math.min((BW/2)/Math.abs(ux||1e-6),(BH/2)/Math.abs(uy||1e-6))+6;
+    var s=[o.x+ux*t,o.y+uy*t],e=[C.x-ux*(R+8),C.y-uy*(R+8)],off=8;
+    if(o.i){el('path',{d:'M'+(s[0]+nx*off)+' '+(s[1]+ny*off)+'L'+(e[0]+nx*off)+' '+(e[1]+ny*off),class:'ar in','marker-end':'url(#hubIn)'},la);
+     lbl(s,e,nx,ny,1,o.i,'in',o)}
+    if(o.o){el('path',{d:'M'+(e[0]-nx*off)+' '+(e[1]-ny*off)+'L'+(s[0]-nx*off)+' '+(s[1]-ny*off),class:'ar out','marker-end':'url(#hubOut)'},la);
+     lbl(s,e,nx,ny,-1,o.o,'out',o)}
+   });
+   el('circle',{cx:C.x,cy:C.y,r:R,fill:'url(#hubG)',stroke:'#0369a1','stroke-width':2},ln);
+   [['Líquido',-12,15],['extracelular',6,14],['(LEC)',24,13]].forEach(function(t){var e=el('text',{x:C.x,y:C.y+t[1],'text-anchor':'middle',style:'fill:#fff;font-weight:800;font-size:'+t[2]+'px'},ln);e.textContent=t[0]});
+   nodes={};
+   O.forEach(function(o){var g=el('g',{class:'node',tabindex:'0',role:'button','aria-label':o.n.join(' ')},ln);el('rect',{x:o.x-BW/2,y:o.y-BH/2,width:BW,height:BH,rx:16,fill:o.c,stroke:'#fff','stroke-width':2},g);
+    o.n.forEach(function(t,k){var e=el('text',{x:o.x,y:o.y+(o.n.length===1?5:(k?13:-3)),'text-anchor':'middle'},g);e.textContent=t});
+    g.addEventListener('click',function(){sel(o.id)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(o.id)}});nodes[o.id]=g});
+  sel(cur)}
+ function sel(id){cur=id;var o=O.filter(function(x){return x.id===id})[0];for(var k in nodes)nodes[k].classList.toggle('on',k===id);
+  $('hubPanel').innerHTML='<div class="hubpanel"><h4 style="color:'+o.c+'">'+o.n.join(' ')+'</h4><div class="row r-in"><span>Entra</span><div>'+o.tin+'</div></div><div class="row r-out"><span>Sai</span><div>'+o.tout+'</div></div><div class="row r-tr"><span>No treino</span><div>'+o.tr+'</div></div></div>'}
+ $('hubMode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});svg.classList.remove('m-in','m-out');if(b.dataset.m!=='all')svg.classList.add('m-'+b.dataset.m)});
+ responsive(svg,build);
+})();
+
+/* ---------- rim ---------- */
+(function(){
+ var s=$('kSel');if(!s)return;
+ var K=[
+  {n:'Glicose',f:180,e:0,u:'g',p:'100%',t:'<b>Tudo volta.</b> Transportadores do túbulo recolhem toda a glicose filtrada. Exatamente o que o caderno diz: glicose é reabsorvida porque é necessária ao corpo.'},
+  {n:'Água',f:180,e:1.5,u:'L',p:'≈99%',t:'<b>180 litros filtrados, cerca de 1,5 litro de urina.</b> O rim ajusta essa sobra: bebeu muito, sobra mais; suou muito, sobra menos (urina escura).'},
+  {n:'Sódio',f:25560,e:150,u:'mEq',p:'99,4%',t:'<b>Quase tudo volta,</b> e o pouco que sai é ajustado ao sal que você comeu. É assim que o rim mantém o sódio do LEC constante.'},
+  {n:'Cloreto',f:19440,e:180,u:'mEq',p:'99,1%',t:'Acompanha o sódio: quase todo reabsorvido, e o excesso da dieta sai na urina.'},
+  {n:'Bicarbonato',f:4320,e:2,u:'mEq',p:'>99,9%',t:'<b>Praticamente nada se perde.</b> O bicarbonato é o tampão do LEC, valioso demais para ir embora.'},
+  {n:'Potássio',f:756,e:92,u:'mEq',p:'87,8%',t:'Boa parte volta, mas o rim elimina o excesso de potássio dos alimentos para que ele não suba no LEC (potássio alto fora da célula atrapalha o coração).'},
+  {n:'Ureia',f:46.8,e:23.4,u:'g',p:'50%',t:'<b>Metade sai.</b> A ureia é resíduo do nitrogênio das proteínas (seção 13). Parte é reabsorvida porque ajuda o rim a concentrar a urina.'},
+  {n:'Creatinina',f:1.8,e:1.8,u:'g',p:'0%',t:'<b>Nada volta.</b> Tudo o que é filtrado sai. Por isso a creatinina no sangue serve de termômetro da filtração: se o rim filtra menos, ela se acumula.'}
+ ];
+ function f(v){return v>=100?Math.round(v).toLocaleString('pt-BR'):fmt(v)}
+ function show(i){var k=K[i];s.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  var r=k.f-k.e;$('kF').style.width='0';$('kR').style.width='0';$('kE').style.width='0';
+  $('kFv').textContent=f(k.f)+' '+k.u;$('kRv').textContent=f(r)+' '+k.u;$('kEv').textContent=f(k.e)+' '+k.u;
+  $('kPct').textContent=k.p;$('kPct').style.color=k.e/k.f>.9?'#e11d48':(k.e/k.f>.3?'#d97706':'#16a34a');$('kTxt').innerHTML=k.t;
+  setTimeout(function(){$('kF').style.width='100%';$('kR').style.width=(r/k.f*100)+'%';$('kE').style.width=Math.max(k.e>0?1.2:0,k.e/k.f*100)+'%'},60)}
+ K.forEach(function(k,i){var b=document.createElement('button');b.type='button';b.textContent=k.n;b.onclick=function(){show(i)};s.appendChild(b)});
+ show(0);
+})();
+
+/* ---------- CO2 ---------- */
+(function(){
+ var svg=$('co2Svg');if(!svg)return;
+ var TX=[
+  '<b>Etapa 0 · A glicose chega à célula.</b> Seis átomos de carbono, todos com energia guardada nas ligações. Ainda não saiu nenhum CO₂.',
+  '<b>Etapa 1 · Glicólise, no citosol.</b> A glicose é partida ao meio: 2 piruvatos de 3 carbonos. Gera um pouco de ATP, <b>não usa O₂ e não libera CO₂</b>.',
+  '<b>Etapa 2 · Entrada na mitocôndria.</b> Cada piruvato perde 1 carbono, que sai como <b>CO₂</b> (enzima piruvato desidrogenase). Sobra o acetil-CoA, de 2 carbonos. <b>2 CO₂ até aqui.</b>',
+  '<b>Etapa 3 · Ciclo de Krebs.</b> Cada acetil entra no ciclo e seus 2 carbonos saem como <b>CO₂</b>. Duas voltas (uma por acetil) = 4 CO₂. <b>Total: 6 CO₂, um para cada carbono da glicose.</b> Os elétrons arrancados vão para NADH e FADH₂.',
+  '<b>Etapa 4 · Cadeia respiratória.</b> Os elétrons do NADH e FADH₂ passam pela cadeia e fazem a maior parte do ATP. No final, quem os recebe é o <b>O₂, que vira água</b>. O O₂ que você inspira termina como H₂O, não como CO₂.',
+  '<b>Etapa 5 · Para fora.</b> O CO₂ atravessa a membrana por difusão, cai no LEC, viaja no sangue (a maior parte como bicarbonato) e sai nos alvéolos. Resumo: <b>C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energia (ATP)</b>.'
+ ];
+ var CO=[[],[],[2,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5]],NN=[0,0,2,6,6,6],CR=[0,0,0,0,1,1];
+ function hexAt(cx,cy){var h=[];for(var i=0;i<6;i++){var an=-Math.PI/2+i*Math.PI/3;h.push([cx+Math.cos(an)*36,cy+Math.sin(an)*36])}return h}
+ var L={
+  w:{vb:'0 0 640 300',zone:[8,26,220,266],zl:[22,48],mito:[244,26,282,266],ml:[264,52],kc:[420,158],cr:[300,236,200,40],ex:[540,26,94,266],exl:[[587,46,'SAI DA'],[587,60,'CÉLULA']],exf:[587,284],
+   P:function(){var ex=[[587,90],[587,118],[587,146],[587,174],[587,202],[587,230]];return {ex:ex,s:[hexAt(118,160),[[62,110],[98,110],[134,110],[62,210],[98,210],[134,210]],[[290,98],[326,98],ex[0],[290,212],[326,212],ex[1]],[ex[2],ex[3],ex[0],ex[4],ex[5],ex[1]],[ex[2],ex[3],ex[0],ex[4],ex[5],ex[1]],ex.map(function(p){return [612,p[1]]})],kp:[[400,108],[468,150],[372,170],[440,208]],lb:[[118,228,'Glicose (6 C)'],[118,166,'2 piruvato (3 C cada)'],[312,160,'2 acetil-CoA']]}}},
+  n:{vb:'0 0 360 520',zone:[8,8,344,146],zl:[22,30],mito:[8,166,344,256],ml:[22,190],kc:[238,282],cr:[80,374,200,38],ex:[8,434,344,80],exl:[[180,454,'SAI DA CÉLULA → LEC → PULMÕES']],exf:null,
+   P:function(){var ex=[[40,488],[96,488],[152,488],[208,488],[264,488],[320,488]];return {ex:ex,s:[hexAt(180,78),[[92,70],[128,70],[164,70],[200,100],[236,100],[272,100]],[[60,236],[96,236],ex[0],[60,320],[96,320],ex[1]],[ex[2],ex[3],ex[0],ex[4],ex[5],ex[1]],[ex[2],ex[3],ex[0],ex[4],ex[5],ex[1]],ex.map(function(p){return [p[0],p[1]+6]})],kp:[[218,232],[288,274],[190,294],[258,332]],lb:[[180,140,'Glicose (6 C)'],[180,140,'2 piruvato (3 C cada)'],[78,286,'2 acetil-CoA']]}}}
+ };
+ var st=0,tm=null,A=[],Q,lbl,crb;
+ function place(a,p){a.style.transform='translate('+p[0]+'px,'+p[1]+'px)'}
+ function build(nar){
+  var c=L[nar?'n':'w'];svg.innerHTML='';svg.setAttribute('viewBox',c.vb);Q=c.P();A=[];
+  el('rect',{class:'zone',x:c.zone[0],y:c.zone[1],width:c.zone[2],height:c.zone[3],rx:16},svg);
+  var t=el('text',{x:c.zl[0],y:c.zl[1],class:'sm'},svg);t.textContent='CITOSOL';
+  el('rect',{class:'mito',x:c.mito[0],y:c.mito[1],width:c.mito[2],height:c.mito[3],rx:40},svg);
+  t=el('text',{x:c.ml[0],y:c.ml[1],class:'sm',style:'fill:#c2410c'},svg);t.textContent='MITOCÔNDRIA';
+  el('circle',{class:'krebs',cx:c.kc[0],cy:c.kc[1],r:52},svg);
+  t=el('text',{x:c.kc[0],y:c.kc[1]-4,'text-anchor':'middle',style:'font-size:12px;fill:#c2410c;font-weight:800'},svg);t.textContent='Ciclo de';
+  t=el('text',{x:c.kc[0],y:c.kc[1]+12,'text-anchor':'middle',style:'font-size:12px;fill:#c2410c;font-weight:800'},svg);t.textContent='Krebs';
+  crb=el('g',{class:'crbox'},svg);el('rect',{x:c.cr[0],y:c.cr[1],width:c.cr[2],height:c.cr[3],rx:12},crb);t=el('text',{x:c.cr[0]+c.cr[2]/2,y:c.cr[1]+c.cr[3]/2+4,'text-anchor':'middle',style:'font-size:12.5px;font-weight:800'},crb);t.textContent='O₂ + elétrons → H₂O';
+  el('rect',{x:c.ex[0],y:c.ex[1],width:c.ex[2],height:c.ex[3],rx:16,fill:'rgba(225,29,72,.07)',stroke:'rgba(225,29,72,.35)','stroke-dasharray':'5 4'},svg);
+  c.exl.forEach(function(x){var e=el('text',{x:x[0],y:x[1],'text-anchor':'middle',class:'sm',style:'fill:#be123c'},svg);e.textContent=x[2]});
+  if(c.exf){t=el('text',{x:c.exf[0],y:c.exf[1],'text-anchor':'middle',style:'font-size:10.5px;fill:var(--text-faint)'},svg);t.textContent='→ LEC → pulmões'}
+  lbl=el('text',{x:0,y:0,'text-anchor':'middle',style:'font-size:12.5px;font-weight:800'},svg);
+  var g=el('g',{},svg);
+  for(var i=0;i<6;i++){var a=el('g',{class:'cb'},g);el('circle',{class:'ox',cx:-15,cy:0,r:7,fill:'#ef4444',opacity:0},a);el('circle',{class:'ox',cx:15,cy:0,r:7,fill:'#ef4444',opacity:0},a);el('circle',{class:'c',r:10},a);var tt=el('text',{y:4,'text-anchor':'middle'},a);tt.textContent='C';a.style.transition='none';A.push(a)}
+  draw();svg.getBoundingClientRect();A.forEach(function(a){a.style.transition=''})}
+ function ox(a,on){a.querySelectorAll('.ox').forEach(function(o){o.setAttribute('opacity',on?1:0)})}
+ function draw(){clearTimeout(tm);var P=Q.s[st];
+  if(st===3&&A[0].style.transition!=='none'){var idx=[0,1,3,4];
+   A.forEach(function(a,i){var k=idx.indexOf(i);place(a,k>=0?Q.kp[k]:P[i]);ox(a,i===2||i===5)});$('co2N').textContent=2;
+   tm=setTimeout(function(){A.forEach(function(a,i){place(a,P[i]);ox(a,1)});$('co2N').textContent=6},1000)}
+  else{A.forEach(function(a,i){place(a,P[i]);ox(a,CO[st].indexOf(i)>=0)});$('co2N').textContent=NN[st]}
+  var lb=Q.lb[st];lbl.textContent=lb?lb[2]:'';if(lb){lbl.setAttribute('x',lb[0]);lbl.setAttribute('y',lb[1])}
+  crb.classList.toggle('on',!!CR[st]);
+  $('co2Txt').innerHTML=TX[st];$('co2Prev').disabled=st===0;$('co2Next').textContent=st===5?'Recomeçar ↺':'Próxima etapa →'}
+ $('co2Next').onclick=function(){st=st===5?0:st+1;draw()};$('co2Prev').onclick=function(){if(st>0){st--;draw()}};
+ responsive(svg,build);
+})();
+
+/* ---------- verdade ou mito ---------- */
+(function(){
+ var box=$('tfBox');if(!box)return;
+ var T=[
+  {q:'"A ureia do meu aluno que come 2,5 g/kg de proteína veio acima da referência. O rim dele está lesionado."',a:1,e:'<b>Mito (na maioria das vezes).</b> Mais proteína na dieta = mais nitrogênio = mais ureia. Ureia isolada não diagnostica lesão renal: o médico avalia junto com creatinina, filtração estimada, hidratação e dieta.'},
+  {q:'"Creatinina alta em quem toma creatina sempre indica problema renal."',a:1,e:'<b>Mito.</b> A creatinina vem da creatina: mais creatina no músculo e mais massa muscular geram mais creatinina, sem lesão. Por isso é importante avisar o médico sobre a suplementação; ele pode usar outros marcadores, como a cistatina C.'},
+  {q:'"O ácido úrico pode subir depois de treinos muito intensos."',a:0,e:'<b>Verdade.</b> Esforços muito intensos quebram ATP mais rápido do que a célula o refaz; parte do AMP vira hipoxantina, que vira ácido úrico. Desidratação ajuda a concentrar. É transitório em pessoas saudáveis.'},
+  {q:'"O CO₂ que eu expiro é o O₂ que eu inspirei, transformado."',a:1,e:'<b>Mito.</b> O carbono do CO₂ vem do alimento (glicose, gordura, aminoácidos). O O₂ inspirado recebe elétrons no fim da cadeia respiratória e vira água.'},
+  {q:'"A maior parte da gordura que o aluno perde sai do corpo pela respiração."',a:0,e:'<b>Verdade.</b> Cerca de 84% da massa da gordura oxidada sai como CO₂ expirado e 16% como água (Meerman e Brown, BMJ, 2014).'}
+ ];
+ var ok=0,n=0;
+ T.forEach(function(t){var d=document.createElement('div');d.className='tf';d.innerHTML='<p class="q">'+t.q+'</p><div class="seg"><button type="button">Verdade</button><button type="button">Mito</button></div><p class="ex">'+t.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b,j){b.onclick=function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var bs=d.querySelectorAll('button');bs[t.a].classList.add('ok');if(j!==t.a)bs[j].classList.add('no');else ok++;bs.forEach(function(x){x.disabled=true});$('tfScore').textContent=ok+' de '+T.length+(n===T.length?' · '+(ok===T.length?'perfeito!':'releia a seção 13'):'')}})});
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Célula','O que é a célula, segundo o Guyton?','A <b>unidade viva básica do corpo</b>. Cada tecido ou órgão é um agregado de células.'],
+  ['Água','Quanto do corpo adulto é líquido?','Cerca de <b>60%</b>.'],
+  ['Água','Como a água se divide entre dentro e fora das células?','<b>2/3 dentro</b> (líquido intracelular) e <b>1/3 fora</b> (líquido extracelular).'],
+  ['Água','Quais são as duas partes do LEC?','<b>Líquido intersticial</b> (entre as células, ≈3/4) e <b>plasma</b> (no sangue, ≈1/4).'],
+  ['Meio interno','Por que se diz que todas as células vivem no mesmo ambiente?','Porque todas são banhadas pelo <b>líquido extracelular</b>, que circula e se mistura pelo corpo inteiro: o <b>meio interno</b>.'],
+  ['Meio interno','Do que as células precisam no meio interno?','Concentrações adequadas de <b>O₂, glicose, íons, aminoácidos, substâncias gordurosas</b> e outros componentes.'],
+  ['Composição','Quais íons predominam no LEC?','<b>Sódio, cloro e bicarbonato</b>.'],
+  ['Composição','Quais íons predominam no LIC?','<b>Potássio, magnésio e fosfato</b>.'],
+  ['Composição','Além de íons e nutrientes, o que o LEC transporta?','<b>CO₂</b> das células para os pulmões e <b>resíduos celulares</b> para os rins.'],
+  ['Composição','O que mantém as diferenças entre LIC e LEC?','<b>Mecanismos especiais de transporte de íons</b> nas membranas (ex.: bomba de Na⁺/K⁺).'],
+  ['Homeostase','Defina homeostase.','<b>Manutenção de condições quase constantes no meio interno.</b>'],
+  ['Homeostase','Cite 3 órgãos e sua contribuição à homeostase.','<b>Pulmões</b>: O₂. <b>Rins</b>: concentração de íons. <b>Sistema digestório</b>: nutrientes e eliminação de resíduos.'],
+  ['Homeostase','Quais são os 3 sistemas de controle?','<b>Nervoso, hormonal e local.</b>'],
+  ['Doença','Defina doença segundo o Guyton.','Estado de <b>ruptura da homeostase</b>, no qual os mecanismos homeostáticos continuam operando por <b>compensações</b>.'],
+  ['Doença','Por que é difícil separar causa e compensação?','Porque as compensações podem gerar <b>grandes desvios</b>, que parecem a própria doença.'],
+  ['Doença','Explique o exemplo do rim e da pressão.','Rim excreta pouco sal e água → <b>pressão sobe</b> e restaura a excreção → anos de pressão alta <b>lesam o rim</b> → pressão ainda maior.'],
+  ['Transporte','Quais são os 2 estágios do transporte do LEC?','<b>1º</b>: sangue nos vasos. <b>2º</b>: líquido entre os capilares e os espaços intercelulares.'],
+  ['Transporte','O que não atravessa a parede do capilar?','As <b>proteínas plasmáticas</b>, grandes demais para os poros.'],
+  ['Transporte','Como o LEC se mantém homogêneo?','Pelo movimento de <b>vai e volta</b> das moléculas entre plasma e interstício, através dos poros dos capilares.'],
+  ['Origem','Quais são as 4 origens dos nutrientes do LEC?','<b>Sistema respiratório, trato gastrointestinal, fígado (e órgãos metabólicos) e sistema musculoesquelético.</b>'],
+  ['Origem','Que tecidos ajudam o fígado a modificar ou armazenar nutrientes?','<b>Adipócitos, mucosa gastrointestinal, rins e glândulas endócrinas.</b>'],
+  ['Remoção','Qual o produto do metabolismo mais abundante e quem o elimina?','O <b>CO₂</b>, eliminado pelos <b>pulmões</b>.'],
+  ['Remoção','Como o rim trabalha?','<b>Filtra</b> grandes quantidades de plasma nos capilares glomerulares e <b>reabsorve</b> nos túbulos o que o corpo precisa; o resto vai para a urina.'],
+  ['Remoção','Como o fígado elimina fármacos e tóxicos?','<b>Destoxifica</b> e secreta os resíduos na <b>bile</b>, eliminados nas fezes.'],
+  ['CO₂','Como o CO₂ é formado?','Na mitocôndria, quando os carbonos dos alimentos são liberados: na conversão <b>piruvato → acetil-CoA</b> e no <b>ciclo de Krebs</b>. Glicose (6 C) → 6 CO₂.'],
+  ['Resíduos','Ureia x ácido úrico x creatinina?','<b>Ureia</b>: nitrogênio dos aminoácidos (feita no fígado). <b>Ácido úrico</b>: purinas do DNA, RNA e ATP. <b>Creatinina</b>: degradação da creatina.']
+ ];
+ var KEY='gy1-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'Segundo o Guyton, aproximadamente quanto do corpo humano adulto é líquido?',a:['Cerca de 30%','Cerca de 45%','Cerca de 60%','Cerca de 85%'],c:2,e:'Cerca de 60% do corpo adulto é líquido, principalmente uma solução aquosa de íons e outras substâncias.'},
+ {q:'Qual fração da água corporal está fora das células?',a:['Cerca de 1/3','Cerca de 2/3','Metade','Cerca de 1/10'],c:0,e:'A maior parte (2/3) é intracelular; cerca de 1/3 é extracelular.'},
+ {q:'O líquido extracelular é composto por:',a:['Citosol e plasma','Plasma e líquido intersticial','Líquido intersticial e citosol','Apenas o plasma'],c:1,e:'O LEC inclui o plasma (dentro dos vasos) e o líquido intersticial (entre as células). O citosol é intracelular.'},
+ {q:'Por que se diz que todas as células vivem essencialmente no mesmo ambiente?',a:['Porque todas têm o mesmo DNA','Porque todas são banhadas pelo líquido extracelular, continuamente misturado','Porque todas recebem o mesmo hormônio','Porque o líquido intracelular é igual em todas'],c:1,e:'O LEC circula no sangue e se mistura com os líquidos teciduais por difusão, formando um meio interno comum.'},
+ {q:'Quais íons estão em grande quantidade no líquido extracelular?',a:['Potássio, magnésio e fosfato','Sódio, cloro e bicarbonato','Cálcio, ferro e zinco','Potássio, sódio e magnésio'],c:1,e:'LEC: sódio, cloro e bicarbonato. Potássio, magnésio e fosfato predominam no LIC.'},
+ {q:'O que mantém a diferença de concentração de íons entre LIC e LEC?',a:['A gravidade','Os mecanismos especiais de transporte de íons nas membranas celulares','A pressão arterial','A digestão'],c:1,e:'Transportadores e bombas de membrana, como a bomba de Na⁺/K⁺, mantêm as diferenças.'},
+ {q:'Homeostase é definida como:',a:['Manutenção de condições absolutamente fixas no meio interno','Manutenção de condições quase constantes no meio interno','Ausência de qualquer variação no corpo','Capacidade do corpo de crescer'],c:1,e:'"Quase constantes": as variáveis oscilam dentro de faixas estreitas e são corrigidas continuamente.'},
+ {q:'Quais são os sistemas de controle citados como responsáveis pela homeostase?',a:['Nervoso, hormonal e local','Digestório, urinário e respiratório','Esquelético, muscular e articular','Imune, linfático e tegumentar'],c:0,e:'As funções normais requerem ações integradas, com controle nervoso, hormonal e local.'},
+ {q:'No exemplo do Guyton, a hipertensão em uma doença renal inicialmente:',a:['Piora imediatamente a excreção de sal e água','Ajuda a restaurar a excreção normal de sal e água','Não tem relação com o rim','Cura a doença renal'],c:1,e:'A pressão alta aumenta a excreção pelo rim doente e restaura o equilíbrio entre ingestão e excreção; no longo prazo, lesa os órgãos.'},
+ {q:'O 2º estágio do sistema de transporte e troca do LEC é:',a:['O bombeamento do coração','O movimento do sangue nos vasos','O movimento do líquido entre os capilares e os espaços intercelulares','A filtração no glomérulo'],c:2,e:'1º estágio: sangue nos vasos. 2º: troca entre capilares e espaços intercelulares.'},
+ {q:'Qual componente do plasma NÃO atravessa facilmente a parede dos capilares?',a:['Água','Glicose','Íons','Proteínas plasmáticas'],c:3,e:'As proteínas plasmáticas são grandes demais para os poros capilares; a maioria das outras moléculas passa.'},
+ {q:'Qual destes NÃO está entre as origens dos nutrientes do LEC citadas pelo Guyton?',a:['Sistema respiratório','Trato gastrointestinal','Sistema musculoesquelético','Sistema tegumentar (pele)'],c:3,e:'As origens citadas são: sistema respiratório, trato gastrointestinal, fígado e outros órgãos metabólicos, e sistema musculoesquelético.'},
+ {q:'Sobre o rim, é correto afirmar:',a:['Filtra apenas as substâncias tóxicas','Filtra grandes quantidades de plasma e reabsorve o que o corpo precisa','Elimina principalmente CO₂','Não reabsorve glicose'],c:1,e:'O rim filtra muito plasma nos capilares glomerulares e reabsorve glicose, aminoácidos, água e íons; o restante vai para a urina.'},
+ {q:'O CO₂ produzido na oxidação da glicose é liberado principalmente:',a:['Na glicólise, no citosol','Na conversão do piruvato em acetil-CoA e no ciclo de Krebs, na mitocôndria','Na cadeia respiratória, a partir do O₂','No fígado, junto com a ureia'],c:1,e:'A glicólise não libera CO₂. Os 6 CO₂ saem na piruvato desidrogenase (2) e no ciclo de Krebs (4). O O₂ vira água na cadeia respiratória.'},
+ {q:'Associe corretamente o resíduo à sua origem:',a:['Ureia: purinas do DNA','Ácido úrico: nitrogênio dos aminoácidos','Ureia: nitrogênio dos aminoácidos; ácido úrico: purinas','Creatinina: ácidos graxos'],c:2,e:'Ureia vem do nitrogênio dos aminoácidos (ciclo da ureia, no fígado); ácido úrico vem das purinas de DNA, RNA e ATP; creatinina vem da creatina.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
