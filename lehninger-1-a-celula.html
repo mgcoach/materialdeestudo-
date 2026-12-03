@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bioquímica (Lehninger) 1 &middot; A célula | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Bioquímica (Lehninger) · Parte 1 — A célula | MG COACH">
+    <meta property="og:description" content="Membrana plasmática, divisão celular, citoplasma e citosol, núcleo x nucleoide, o limite do tamanho celular e as organelas da célula eucariótica — com célula interativa, porteiro da membrana, centrífuga, simulador de tamanho, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/lehninger-1-a-celula.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bioquímica (Lehninger) · Parte 1 — A célula">
+    <meta name="twitter:description" content="Membrana, divisão celular, citoplasma, núcleo, tamanho celular e organelas — com célula interativa, simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes desta parte (escopo lh-) ===== */
+.lh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.lh-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.lh-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.lh-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px}
+.lh-card .ic svg{width:26px;height:26px}
+.lh-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.lh-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.lh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.lh-grid{grid-template-columns:1fr}}
+
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+/* svgs desta parte: tudo com escopo pela classe/id do próprio svg */
+.lh-svg{width:100%;height:auto;display:block}
+.lh-svg text{font-family:Inter,sans-serif;font-size:14px;font-weight:600;fill:var(--text)}
+.lh-svg .sm{font-size:12.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.5px}
+.lh-cell{width:100%;height:auto;display:block;touch-action:manipulation;scroll-margin-top:120px}
+.lh-cell .o{cursor:pointer;transition:opacity .25s,filter .25s}
+.lh-cell.sel .o{opacity:.22}
+.lh-cell.sel .o.hl{opacity:1;filter:drop-shadow(0 0 6px rgba(255,107,26,.95)) drop-shadow(0 0 2px rgba(255,107,26,.9))}
+.lh-cell.sel .o[data-o="citosol"]{opacity:.55}
+.lh-cell.sel .o[data-o="citosol"].hl{opacity:1;filter:none}
+
+/* célula interativa */
+.cellwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.cellwrap{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips button{font:600 12.5px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:999px;padding:7px 11px 7px 8px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button i{width:11px;height:11px;border-radius:50%;flex:none;border:1.5px solid rgba(0,0,0,.25)}
+.chips button.on{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange-line)}
+.chips button.ex{background:rgba(22,163,74,.10)}
+.chips button.exa{background:rgba(225,29,72,.08)}
+.opanel{border-radius:16px;padding:14px;background:var(--bg-card-2);min-height:200px;animation:pop .3s ease}
+.opanel h4{font:800 19px Poppins,Inter,sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.opanel h4 i{width:14px;height:14px;border-radius:50%;flex:none}
+.opanel .badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:3px 9px;margin:0 4px 8px 0}
+.badge.b-amb{background:var(--orange-dim);color:var(--orange-soft);border:1px solid var(--orange-line)}
+.badge.b-veg{background:rgba(22,163,74,.12);color:#15803d;border:1px solid rgba(22,163,74,.35)}
+.badge.b-ani{background:rgba(225,29,72,.10);color:#be123c;border:1px solid rgba(225,29,72,.3)}
+.badge.b-src{background:var(--bg-card);color:var(--text-faint);border:1px solid var(--line)}
+.opanel p{font-size:14.5px;line-height:1.55;margin:0 0 8px}
+.opanel .tr{font-size:14px;line-height:1.5;border-left:3px solid var(--orange);padding:6px 10px;background:var(--bg-card);border-radius:0 10px 10px 0}
+.opanel .tr::before{content:"No músculo / no treino: ";font-weight:800;color:var(--orange-soft)}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:4px}
+
+/* porteiro */
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.guess{display:grid;gap:6px;margin:8px 0}
+.guess button{text-align:left;font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+.guess button.ok{border:2px solid #16a34a;background:rgba(22,163,74,.12)}
+.guess button.no{border:2px solid #e11d48;background:rgba(225,29,72,.08)}
+
+/* trio de proteínas */
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* ciclo celular */
+.cyc{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center}
+@media (max-width:700px){.cyc{grid-template-columns:1fr}.cyc svg{max-width:320px;margin:0 auto}}
+#cycSvg .seg-a{cursor:pointer;transition:opacity .2s,transform .2s;transform-origin:150px 150px}
+#cycSvg .seg-a.dim{opacity:.35}
+#cycSvg text{font-family:Poppins,Inter,sans-serif;font-weight:800;pointer-events:none}
+
+/* centrífuga */
+.cent{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+@media (max-width:560px){.cent{grid-template-columns:110px 1fr}}
+#cenSvg circle,#cenSvg rect.p{transition:transform 1.1s cubic-bezier(.5,0,.3,1)}
+#cenSvg.spin{animation:shake .12s linear 8}
+@keyframes shake{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.frac{display:grid;gap:6px;margin-top:8px}
+.frac div{display:flex;gap:8px;align-items:center;font-size:14px;padding:7px 10px;border-radius:10px;background:var(--bg-card-2);opacity:.35;transition:opacity .3s}
+.frac div.on{opacity:1}
+.frac i{width:14px;height:14px;border-radius:50%;flex:none}
+
+/* tamanho */
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 20px Poppins,Inter,sans-serif;margin-top:2px}
+@media (max-width:480px){.sz-out b{font-size:16px}}
+input[type=range].lh-range{width:100%;accent-color:#ff6b1a;height:32px}
+.bar2{display:grid;grid-template-columns:96px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bar2 .tk{height:14px;border-radius:999px;background:var(--bg-card-2);overflow:hidden;border:1px solid var(--line)}
+.bar2 .tk span{display:block;height:100%;transition:width .25s}
+.cube-t td,.cube-t th{text-align:center}
+
+/* tabela resumo */
+.cmp td:first-child{font-weight:700}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}#cenSvg circle,#cenSvg rect.p{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa do capítulo</a>
+    <a href="#celula">A célula</a>
+    <a href="#membrana">Membrana plasmática</a>
+    <a href="#porteiro">O porteiro da membrana</a>
+    <a href="#crescer">Crescer sem rasgar</a>
+    <a href="#divisao">Divisão celular</a>
+    <a href="#citoplasma">Citoplasma e citosol</a>
+    <a href="#nucleo">Núcleo x nucleoide</a>
+    <a href="#tamanho">Limite do tamanho</a>
+    <a href="#organelas">Organelas (fig. 1-7)</a>
+    <a href="#jogo">Qual organela?</a>
+    <a href="#treino">Da célula ao treino</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">BIOQUÍMICA &middot; LEHNINGER &nbsp;·&nbsp; <b>PARTE 1</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Princípios de Bioquímica de Lehninger &middot; Cap. 1 &middot; até a p. 6 + fig. 1-7</div>
+  <h1>A célula: <span class="em">a menor unidade que vive</span></h1>
+  <p class="lede">Antes de falar de glicose, ATP ou síntese proteica, o Lehninger começa pelo <b>lugar onde tudo isso acontece</b>. Aqui você vê o que <b>toda célula tem em comum</b> (membrana, citoplasma, núcleo ou nucleoide), <b>por que uma célula não pode ser gigante</b> e <b>o que cada organela faz</b>, sempre puxando para a fibra muscular e o treino. Com célula interativa, porteiro da membrana, centrífuga, simulador de tamanho, <b>24 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DO CAPÍTULO</span>
+  <h2>Seis ideias para <span class="accent">guardar</span></h2>
+  <p class="sec-sub">Toque num cartão para ir direto ao assunto.</p>
+  <div class="lh-grid">
+    <a class="lh-card" href="#membrana" style="--c:#f97316"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.2"><ellipse cx="12" cy="12" rx="10" ry="8"/><ellipse cx="12" cy="12" rx="7.5" ry="5.6" stroke-dasharray="2 2"/></svg></span><b>Membrana</b><p>Barreira fina, flexível e hidrofóbica. Quem é polar ou tem carga precisa de proteína para passar.</p></a>
+    <a class="lh-card" href="#divisao" style="--c:#e11d48"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><circle cx="7.5" cy="12" r="5.5"/><circle cx="16.5" cy="12" r="5.5"/></svg></span><b>Divisão celular</b><p>Mitose faz cópias idênticas; meiose faz gametas com metade dos cromossomos.</p></a>
+    <a class="lh-card" href="#citoplasma" style="--c:#d97706"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><path d="M8 3h8M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/><path d="M6 15h12"/></svg></span><b>Citoplasma</b><p>Citosol (o líquido) + partículas. Centrifugue a 150.000 g e só o citosol fica por cima.</p></a>
+    <a class="lh-card" href="#nucleo" style="--c:#4f46e5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="5.5" stroke-width="1"/></svg></span><b>Núcleo x nucleoide</b><p>Eucarioto guarda o DNA atrás de dupla membrana; bactéria deixa o DNA solto no citoplasma.</p></a>
+    <a class="lh-card" href="#tamanho" style="--c:#0891b2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2.2"><circle cx="6" cy="16" r="3"/><circle cx="15" cy="11" r="7"/></svg></span><b>Limite de tamanho</b><p>Cresceu demais, a área não dá conta do volume e o O₂ não chega a tempo por difusão.</p></a>
+    <a class="lh-card" href="#organelas" style="--c:#16a34a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><ellipse cx="12" cy="12" rx="9" ry="5"/><path d="M5 12l2-3 2 6 2-6 2 6 2-6 2 6 2-3"/></svg></span><b>Organelas</b><p>Compartimentos com função própria: mitocôndria, RE, Golgi, peroxissomo, lisossomo.</p></a>
+  </div>
+</section>
+
+<!-- 02 CÉLULA -->
+<section id="celula">
+  <span class="sec-num">02 &mdash; A CÉLULA</span>
+  <h2>A unidade <span class="accent">estrutural e funcional</span></h2>
+  <p class="sec-sub">Todo ser vivo é feito de células, e toda célula compartilha uma "planta básica".</p>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>A <b>célula</b> é a <b>unidade estrutural e funcional</b> de todos os organismos vivos. Células de todos os tipos compartilham algumas <b>características estruturais comuns</b>: a <b>membrana plasmática</b>, o <b>citoplasma</b> e um <b>núcleo ou nucleoide</b>.</p>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#f97316"><h4>Membrana plasmática</h4><p>O contorno. Separa o "dentro" do "fora" e decide o que entra e o que sai.</p><div class="ex">Sarcolema: o nome da membrana plasmática da fibra muscular.</div></div>
+    <div style="--c:#d97706"><h4>Citoplasma</h4><p>Tudo o que fica dentro da membrana: o líquido (citosol) e as partículas suspensas nele.</p><div class="ex">Sarcoplasma: o citoplasma da fibra, onde fica o glicogênio muscular.</div></div>
+    <div style="--c:#4f46e5"><h4>Núcleo ou nucleoide</h4><p>Onde o genoma (DNA) é replicado e guardado com suas proteínas.</p><div class="ex">A fibra muscular tem centenas de núcleos (mionúcleos).</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · estrutural <i>e</i> funcional</span>
+    <p><b>Estrutural</b> porque é o "tijolo": músculo, osso, tendão e sangue são feitos de células (e do que elas produzem, como colágeno). <b>Funcional</b> porque é a menor unidade que <b>faz vida acontecer sozinha</b>: capta nutrientes, gera energia, se reproduz e responde a sinais. Uma mitocôndria isolada ou uma molécula de DNA não fazem isso. Por isso, quando o treino "muda o corpo", no fundo está mudando o que acontece <b>dentro de cada célula</b>.</p>
+  </div>
+</section>
+
+<!-- 03 MEMBRANA -->
+<section id="membrana">
+  <span class="sec-num">03 &mdash; MEMBRANA PLASMÁTICA</span>
+  <h2>A fronteira <span class="accent">que escolhe</span></h2>
+  <p class="sec-sub">Fina, resistente, flexível e hidrofóbica. E cheia de proteínas com trabalho a fazer.</p>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>A <b>membrana plasmática</b> define o contorno da célula, separando seu conteúdo do ambiente. É composta por <b>lipídeos e proteínas</b> que formam uma barreira <b>fina, resistente, flexível e hidrofóbica</b> ao redor da célula. Ela é uma barreira para a passagem livre de <b>íons inorgânicos</b> e da maioria dos outros compostos <b>carregados ou polares</b>.</p>
+    <p><b>Proteínas de transporte</b> permitem a passagem de determinados íons e moléculas. <b>Proteínas receptoras</b> transmitem sinais para o interior da célula. <b>Enzimas de membrana</b> participam de algumas rotas de reações.</p>
+  </div>
+
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que "hidrofóbica" barra íons</span>
+    <p>Os lipídeos da membrana se organizam em <b>duas camadas</b>: as cabeças, polares, ficam voltadas para a água de fora e de dentro; as caudas, apolares, se escondem no meio. Esse <b>miolo de gordura</b> é o filtro. Moléculas pequenas e apolares (O₂, CO₂, hormônios esteroides) se dissolvem nele e atravessam. Já um íon como o Na⁺ vive cercado por uma "capa" de moléculas de água; para entrar no miolo gorduroso ele teria que largar essa capa, o que custa energia demais. Resultado: <b>quem tem carga ou é polar só passa se houver uma proteína abrindo caminho</b>.</p>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#059669"><h4>Transporte</h4><p>Canais, carreadores e bombas que deixam passar íons e moléculas específicos.</p><div class="ex">O GLUT4 leva glicose para dentro da fibra; a contração muscular puxa o GLUT4 para a membrana mesmo sem insulina.</div></div>
+    <div style="--c:#2563eb"><h4>Receptoras</h4><p>Captam um sinal de fora (hormônio, neurotransmissor) e o transmitem para dentro, sem que a molécula precise entrar.</p><div class="ex">A adrenalina do treino intenso se liga a receptores β-adrenérgicos e manda a fibra quebrar glicogênio.</div></div>
+    <div style="--c:#7c3aed"><h4>Enzimas</h4><p>Ficam presas na membrana e catalisam reações de algumas rotas metabólicas.</p><div class="ex">A bomba de sódio e potássio é, ao mesmo tempo, transportador e enzima: ela quebra ATP para funcionar.</div></div>
+  </div>
+</section>
+
+<!-- 04 PORTEIRO -->
+<section id="porteiro">
+  <span class="sec-num">04 &mdash; O PORTEIRO DA MEMBRANA</span>
+  <h2>Quem entra, <span class="accent">e como?</span></h2>
+  <p class="sec-sub">Escolha uma molécula, dê seu palpite e veja o caminho que ela faz na bicamada.</p>
+  <div class="sim">
+    <div class="sim-head"><b>A bicamada e suas proteínas</b><span class="muted" id="porScore">0 de 11 acertos</span></div>
+    <svg viewBox="0 0 600 300" class="lh-svg" id="memSvg" role="img" aria-label="Bicamada lipídica com proteínas"><defs><marker id="lhArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker></defs><text x="14" y="30" class="sm">MEIO EXTERNO</text><text x="14" y="288" class="sm">CITOSOL (dentro da célula)</text><rect x="0" y="120" width="600" height="60" fill="#fde68a" opacity=".45"/><path d="M6 131 v16 M10 131 v16 M6 153 v16 M10 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M21 131 v16 M25 131 v16 M21 153 v16 M25 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M36 131 v16 M40 131 v16 M36 153 v16 M40 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M51 131 v16 M55 131 v16 M51 153 v16 M55 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M66 131 v16 M70 131 v16 M66 153 v16 M70 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M81 131 v16 M85 131 v16 M81 153 v16 M85 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M96 131 v16 M100 131 v16 M96 153 v16 M100 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M111 131 v16 M115 131 v16 M111 153 v16 M115 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M126 131 v16 M130 131 v16 M126 153 v16 M130 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M141 131 v16 M145 131 v16 M141 153 v16 M145 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M156 131 v16 M160 131 v16 M156 153 v16 M160 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M171 131 v16 M175 131 v16 M171 153 v16 M175 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M186 131 v16 M190 131 v16 M186 153 v16 M190 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M261 131 v16 M265 131 v16 M261 153 v16 M265 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M276 131 v16 M280 131 v16 M276 153 v16 M280 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M291 131 v16 M295 131 v16 M291 153 v16 M295 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M306 131 v16 M310 131 v16 M306 153 v16 M310 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M321 131 v16 M325 131 v16 M321 153 v16 M325 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M336 131 v16 M340 131 v16 M336 153 v16 M340 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M351 131 v16 M355 131 v16 M351 153 v16 M355 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M366 131 v16 M370 131 v16 M366 153 v16 M370 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M381 131 v16 M385 131 v16 M381 153 v16 M385 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M486 131 v16 M490 131 v16 M486 153 v16 M490 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M501 131 v16 M505 131 v16 M501 153 v16 M505 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M516 131 v16 M520 131 v16 M516 153 v16 M520 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M531 131 v16 M535 131 v16 M531 153 v16 M535 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M546 131 v16 M550 131 v16 M546 153 v16 M550 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M561 131 v16 M565 131 v16 M561 153 v16 M565 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M576 131 v16 M580 131 v16 M576 153 v16 M580 153 v16" stroke="#a16207" stroke-width="1.4"/><path d="M591 131 v16 M595 131 v16 M591 153 v16 M595 153 v16" stroke="#a16207" stroke-width="1.4"/><circle cx="8" cy="124" r="6.5" fill="#fb923c"/><circle cx="8" cy="176" r="6.5" fill="#fb923c"/><circle cx="23" cy="124" r="6.5" fill="#fb923c"/><circle cx="23" cy="176" r="6.5" fill="#fb923c"/><circle cx="38" cy="124" r="6.5" fill="#fb923c"/><circle cx="38" cy="176" r="6.5" fill="#fb923c"/><circle cx="53" cy="124" r="6.5" fill="#fb923c"/><circle cx="53" cy="176" r="6.5" fill="#fb923c"/><circle cx="68" cy="124" r="6.5" fill="#fb923c"/><circle cx="68" cy="176" r="6.5" fill="#fb923c"/><circle cx="83" cy="124" r="6.5" fill="#fb923c"/><circle cx="83" cy="176" r="6.5" fill="#fb923c"/><circle cx="98" cy="124" r="6.5" fill="#fb923c"/><circle cx="98" cy="176" r="6.5" fill="#fb923c"/><circle cx="113" cy="124" r="6.5" fill="#fb923c"/><circle cx="113" cy="176" r="6.5" fill="#fb923c"/><circle cx="128" cy="124" r="6.5" fill="#fb923c"/><circle cx="128" cy="176" r="6.5" fill="#fb923c"/><circle cx="143" cy="124" r="6.5" fill="#fb923c"/><circle cx="143" cy="176" r="6.5" fill="#fb923c"/><circle cx="158" cy="124" r="6.5" fill="#fb923c"/><circle cx="158" cy="176" r="6.5" fill="#fb923c"/><circle cx="173" cy="124" r="6.5" fill="#fb923c"/><circle cx="173" cy="176" r="6.5" fill="#fb923c"/><circle cx="188" cy="124" r="6.5" fill="#fb923c"/><circle cx="188" cy="176" r="6.5" fill="#fb923c"/><circle cx="263" cy="124" r="6.5" fill="#fb923c"/><circle cx="263" cy="176" r="6.5" fill="#fb923c"/><circle cx="278" cy="124" r="6.5" fill="#fb923c"/><circle cx="278" cy="176" r="6.5" fill="#fb923c"/><circle cx="293" cy="124" r="6.5" fill="#fb923c"/><circle cx="293" cy="176" r="6.5" fill="#fb923c"/><circle cx="308" cy="124" r="6.5" fill="#fb923c"/><circle cx="308" cy="176" r="6.5" fill="#fb923c"/><circle cx="323" cy="124" r="6.5" fill="#fb923c"/><circle cx="323" cy="176" r="6.5" fill="#fb923c"/><circle cx="338" cy="124" r="6.5" fill="#fb923c"/><circle cx="338" cy="176" r="6.5" fill="#fb923c"/><circle cx="353" cy="124" r="6.5" fill="#fb923c"/><circle cx="353" cy="176" r="6.5" fill="#fb923c"/><circle cx="368" cy="124" r="6.5" fill="#fb923c"/><circle cx="368" cy="176" r="6.5" fill="#fb923c"/><circle cx="383" cy="124" r="6.5" fill="#fb923c"/><circle cx="383" cy="176" r="6.5" fill="#fb923c"/><circle cx="488" cy="124" r="6.5" fill="#fb923c"/><circle cx="488" cy="176" r="6.5" fill="#fb923c"/><circle cx="503" cy="124" r="6.5" fill="#fb923c"/><circle cx="503" cy="176" r="6.5" fill="#fb923c"/><circle cx="518" cy="124" r="6.5" fill="#fb923c"/><circle cx="518" cy="176" r="6.5" fill="#fb923c"/><circle cx="533" cy="124" r="6.5" fill="#fb923c"/><circle cx="533" cy="176" r="6.5" fill="#fb923c"/><circle cx="548" cy="124" r="6.5" fill="#fb923c"/><circle cx="548" cy="176" r="6.5" fill="#fb923c"/><circle cx="563" cy="124" r="6.5" fill="#fb923c"/><circle cx="563" cy="176" r="6.5" fill="#fb923c"/><circle cx="578" cy="124" r="6.5" fill="#fb923c"/><circle cx="578" cy="176" r="6.5" fill="#fb923c"/><circle cx="593" cy="124" r="6.5" fill="#fb923c"/><circle cx="593" cy="176" r="6.5" fill="#fb923c"/><text x="14" y="106" style="font-size:12.5px;font-weight:800;fill:#92400e">▼ miolo hidrofóbico (caudas)</text><g><path d="M205 190 v-66 q0 -26 -10 -40 h18 q6 12 12 12 q6 0 12 -12 h18 q-10 14 -10 40 v66 z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/><text x="229" y="218" text-anchor="middle" style="font-size:12.5px;font-weight:800;fill:#1d4ed8">receptor</text></g><g id="lhSig" opacity="0"><path d="M229 196 v40" stroke="#ff6b1a" stroke-width="4" marker-end="url(#lhArr)"/><circle cx="229" cy="252" r="14" fill="none" stroke="#ff6b1a" stroke-width="3"><animate attributeName="r" values="6;18;6" dur="1.2s" repeatCount="indefinite"/></circle><text x="252" y="258" style="font-size:12.5px;font-weight:800;fill:#c2410c">sinal</text></g><g><rect x="394" y="98" width="28" height="104" rx="12" fill="#34d399" stroke="#047857" stroke-width="2.5"/><rect x="442" y="98" width="28" height="104" rx="12" fill="#34d399" stroke="#047857" stroke-width="2.5"/><text x="432" y="222" text-anchor="middle" style="font-size:12.5px;font-weight:800;fill:#047857">transportador</text></g><g><path d="M520 180 q-24 6 -22 30 q4 22 30 20 q26 -2 24 -26 q-2 -20 -32 -24 z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.5"/><text x="528" y="252" text-anchor="middle" style="font-size:12.5px;font-weight:800;fill:#6d28d9">enzima</text></g><g id="lhMol" transform="translate(320 50)"><circle r="21" fill="#0a0a0a" stroke="#ff6b1a" stroke-width="2"/><text id="lhMolT" y="4" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff">O₂</text></g></svg>
+    <div class="legend-row"><span><i style="background:#fb923c"></i>cabeça polar</span><span><i style="background:#a16207"></i>caudas apolares</span><span><i style="background:#34d399"></i>transporte</span><span><i style="background:#60a5fa"></i>receptora</span><span><i style="background:#c4b5fd"></i>enzima</span></div>
+    <div class="molpick" id="molPick" style="margin-top:12px"></div>
+    <p id="molQ" style="font-weight:700;margin:6px 0 2px"></p>
+    <div class="guess" id="molGuess"></div>
+    <div id="molV"></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">O que isso muda na prática</span>
+    <p>É por isso que <b>creatina</b>, <b>glicose</b> e <b>aminoácidos</b> dependem de transportadores: a quantidade que entra na fibra depende de quantos transportadores estão na membrana e de quanto estão trabalhando, não só de quanto está no sangue. E é por isso que <b>testosterona</b> (esteroide, lipossolúvel) entra na célula e age num receptor lá dentro, enquanto <b>insulina</b> (proteína grande) nunca entra: ela só "toca a campainha" do receptor.</p>
+  </div>
+</section>
+
+<!-- 05 CRESCER -->
+<section id="crescer">
+  <span class="sec-num">05 &mdash; CRESCER SEM RASGAR</span>
+  <h2>Uma membrana que <span class="accent">acompanha a célula</span></h2>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>Toda a estrutura é <b>muito flexível</b>, permitindo mudanças na forma e no tamanho da célula. À medida que a célula <b>cresce</b>, novas moléculas de proteínas e de lipídeos são <b>inseridas</b> na membrana plasmática; a <b>divisão celular</b> produz duas células, cada qual com sua própria membrana. O crescimento e a divisão celular (<b>fissão</b>) ocorrem <b>sem a perda da integridade da membrana</b>.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · fissão</span>
+    <p><b>Fissão</b> é o nome dado à divisão de bactérias (fissão binária): a célula duplica o DNA, cresce e se parte ao meio. O ponto do livro é que, mesmo nesse "rasgar ao meio", a membrana <b>nunca fica aberta</b>: ela se estrangula e se fecha em duas bolsas completas, como uma bolha de sabão que se divide em duas sem estourar.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · quando a integridade falha</span>
+    <p>Depois de um treino com muita fase <b>excêntrica</b> (descida lenta no agachamento, corrida em descida), parte das fibras sofre <b>microlesões</b>, incluindo pequenas rupturas no sarcolema. Proteínas que deveriam ficar só dentro da fibra, como a <b>creatina quinase (CK)</b>, vazam para o sangue. Por isso a CK sobe nos dias seguintes e é usada como <b>marcador indireto de dano muscular</b>. A membrana é reparada em seguida, e a fibra volta a funcionar.</p>
+  </div>
+</section>
+
+<!-- 06 DIVISÃO -->
+<section id="divisao">
+  <span class="sec-num">06 &mdash; DIVISÃO CELULAR</span>
+  <h2>De uma célula-mãe <span class="accent">a células-filhas</span></h2>
+  <p class="sec-sub">A nota em vermelho do seu caderno, organizada.</p>
+
+  <div class="aula">
+    <span class="tag">Suas anotações · nota em vermelho</span>
+    <p><b>Divisão celular</b> é o processo pelo qual uma <b>célula-mãe</b> se divide para originar <b>células-filhas</b>, permitindo o crescimento, a renovação de tecidos e a reprodução dos seres vivos. Existem dois tipos: <b>mitose</b> e <b>meiose</b>. Fases: <b>G1</b> (crescimento celular, intensa síntese de proteínas e RNA), <b>S</b> (duplicação do DNA) e <b>G2</b> (preparação final, reserva de energia e nova verificação antes da divisão).</p>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#16a34a"><h4>Mitose</h4><ul><li>Crescimento, cicatrização e renovação dos tecidos do corpo</li><li><b>1 divisão → 2 células</b></li><li>Filhas <b>geneticamente idênticas</b>, com o <b>mesmo número</b> de cromossomos (46 em humanos)</li></ul><div class="ex">Pele, osso em remodelação, células satélite do músculo depois do treino.</div></div>
+    <div style="--c:#7c3aed"><h4>Meiose</h4><ul><li>Reprodução sexuada: forma os <b>gametas</b></li><li><b>2 divisões seguidas → 4 células</b></li><li>Cada gameta tem <b>metade</b> dos cromossomos da espécie (23 em humanos) e combinações genéticas diferentes</li></ul><div class="ex">Só nas gônadas: espermatozoides e óvulos.</div></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">Ajuste no caderno · onde entram G1, S e G2</span>
+    <p>No caderno, as fases G1, S e G2 aparecem logo depois da meiose, como se fossem dela. Na verdade, elas são as fases da <b>interfase</b> do <b>ciclo celular</b>: a preparação que vem <b>antes</b> da divisão, seja ela mitose ou meiose. O ciclo completo é <b>G1 → S → G2 → M</b> (M = a divisão em si). Toque nas fatias abaixo.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>O ciclo celular</b><span class="muted">tamanho das fatias ≈ duração num ciclo típico de ~24 h</span></div>
+    <div class="cyc">
+      <svg viewBox="0 0 300 300" id="cycSvg" role="img" aria-label="Ciclo celular"></svg>
+      <div class="mc-v mid" id="cycTxt"></div>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · a fibra muscular não se divide</span>
+    <p>A fibra muscular adulta é <b>pós-mitótica</b>: saiu do ciclo de vez (G0 permanente). Então a hipertrofia <b>não</b> acontece porque as fibras se multiplicam, e sim porque <b>cada fibra fica maior</b>. Quem faz mitose são as <b>células satélite</b>, células-tronco que ficam "dormindo" (G0) encostadas na fibra. O treino as acorda: elas se dividem e parte delas se <b>funde à fibra, doando núcleos novos</b> para sustentar uma fibra maior.</p>
+  </div>
+</section>
+
+<!-- 07 CITOPLASMA -->
+<section id="citoplasma">
+  <span class="sec-num">07 &mdash; CITOPLASMA E CITOSOL</span>
+  <h2>Uma sopa <span class="accent">muito concentrada</span></h2>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>O <b>citoplasma</b> é o volume interno envolto pela membrana plasmática. É composto por uma solução aquosa, o <b>citosol</b>, e uma grande variedade de <b>partículas em suspensão</b> com funções específicas: <b>organelas envoltas por membrana</b> (como mitocôndrias e cloroplastos) e <b>estruturas supramoleculares</b> (como ribossomos e proteassomos, os locais de síntese e de degradação das proteínas).</p>
+    <p>Essas partículas <b>sedimentam</b> quando o citoplasma é centrifugado a <b>150.000 g</b> (g é a aceleração da gravidade na superfície da Terra). O que sobra como fluido é o <b>citosol</b>: uma solução aquosa <b>altamente concentrada</b> que contém <b>enzimas</b> e as <b>moléculas de RNA</b> que as codificam; os componentes que formam essas macromoléculas (<b>aminoácidos e nucleotídeos</b>); centenas de moléculas orgânicas pequenas chamadas <b>metabólitos</b>; <b>coenzimas</b>, compostos essenciais em muitas reações catalisadas por enzimas; e <b>íons inorgânicos</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Centrífuga do laboratório</b><span class="muted">aprofundamento · o livro mostra isso na fig. 1-8</span></div>
+    <div class="cent">
+      <svg viewBox="0 0 120 300" id="cenSvg" role="img" aria-label="Tubo de centrífuga"></svg>
+      <div>
+        <p style="font-size:14.5px;margin:0 0 6px">Aperte os botões em ordem. Cada rotação mais forte derruba partículas menores.</p>
+        <div class="steps" id="cenSteps"></div>
+        <div class="frac" id="cenFrac"></div>
+      </div>
+    </div>
+    <div class="mc-v" id="cenTxt">Tubo com o citoplasma homogeneizado: tudo misturado e em suspensão.</div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "150.000 g"</span>
+    <p>Significa uma força <b>150 mil vezes maior que a gravidade</b>. Quanto maior e mais densa a partícula, menor a força necessária para derrubá-la. Isso permite separar os componentes da célula em <b>frações</b>: primeiro os núcleos, depois mitocôndrias, lisossomos e peroxissomos, depois os fragmentos de membrana, e por último ribossomos e grandes complexos. O que nunca sedimenta é o <b>citosol</b>, a fração solúvel. Foi assim que a bioquímica descobriu <b>em qual compartimento</b> cada reação acontece.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · o citosol trabalha muito</span>
+    <p>A <b>glicólise</b> (quebra da glicose em piruvato) acontece no <b>citosol</b>, não na mitocôndria. É ela que sustenta o esforço intenso de curta duração, como uma série pesada de 8 a 12 repetições. As <b>coenzimas</b> citadas no livro, como o <b>NAD⁺</b>, vêm de vitaminas do complexo B (o NAD⁺ vem da niacina, B3) e são indispensáveis para essas reações.</p>
+  </div>
+</section>
+
+<!-- 08 NÚCLEO -->
+<section id="nucleo">
+  <span class="sec-num">08 &mdash; NÚCLEO X NUCLEOIDE</span>
+  <h2>Onde fica <span class="accent">o DNA</span></h2>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>Todas as células têm, pelo menos em algum momento da vida, um <b>nucleoide</b> ou um <b>núcleo</b>, onde o <b>genoma</b> (conjunto completo de genes, composto por DNA) é replicado e armazenado com suas proteínas associadas. Em <b>bactérias e arqueias</b>, o nucleoide <b>não é separado</b> do citoplasma. Nos <b>eucariotos</b> (célula ou organismo com núcleo bem definido, delimitado por membrana, a <b>carioteca</b>, e com organelas membranosas no citoplasma), o núcleo fica confinado dentro de uma <b>dupla membrana</b>, o <b>envelope nuclear</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Lado a lado</b><span class="muted">fora de escala: a célula eucariótica costuma ser ~10 vezes maior</span></div>
+    <svg viewBox="0 0 600 220" class="lh-svg" role="img" aria-label="Procarioto e eucarioto">
+      <g transform="translate(150 105)">
+        <rect x="-110" y="-55" width="220" height="110" rx="55" fill="#fef3c7" stroke="#f97316" stroke-width="5"/>
+        <path d="M-50 -5 q15 -30 35 -5 t35 5 t30 -15 q10 25 -20 30 t-40 5 t-40 -20" fill="none" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="-70" cy="25" r="3" fill="#1e293b"/><circle cx="60" cy="-30" r="3" fill="#1e293b"/><circle cx="75" cy="20" r="3" fill="#1e293b"/><circle cx="-40" cy="-35" r="3" fill="#1e293b"/>
+        <text x="0" y="82" text-anchor="middle" style="font-weight:800">Procarioto</text>
+        <text x="0" y="102" text-anchor="middle" class="sm">bactérias e arqueias</text>
+        <text x="0" y="-66" text-anchor="middle" style="font-size:12.5px;fill:#4f46e5;font-weight:800">nucleoide: DNA solto</text>
+      </g>
+      <g transform="translate(440 105)">
+        <ellipse rx="135" ry="78" fill="#fef3c7" stroke="#f97316" stroke-width="5"/>
+        <circle cx="-30" r="40" fill="#c7d2fe" stroke="#4f46e5" stroke-width="6"/><circle cx="-30" r="34" fill="none" stroke="#4f46e5" stroke-width="1.5"/><circle cx="-20" cy="-8" r="11" fill="#4338ca"/>
+        <g transform="translate(70 30) rotate(20)"><ellipse rx="26" ry="13" fill="#fcd34d" stroke="#d97706" stroke-width="3"/></g>
+        <path d="M45 -45 q15 -10 30 0 M48 -33 q15 -10 30 0" stroke="#a855f7" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text x="0" y="100" text-anchor="middle" style="font-weight:800">Eucarioto</text>
+        <text x="-30" y="-50" text-anchor="middle" style="font-size:12.5px;fill:#4f46e5;font-weight:800">envelope nuclear (dupla)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "pelo menos em algum momento"</span>
+    <p>Essa ressalva do livro tem um exemplo famoso no seu corpo: a <b>hemácia</b>. Ela nasce na medula com núcleo, mas o <b>expulsa ao amadurecer</b> (e perde também as mitocôndrias). Sobra mais espaço para hemoglobina, e como não tem mitocôndria, a hemácia faz ATP só pela glicólise: <b>ela não consome o oxigênio que carrega</b> até o músculo.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · uma célula com centenas de núcleos</span>
+    <p>A fibra muscular esquelética é <b>multinucleada</b>: surgiu da fusão de várias células na formação do músculo. Cada núcleo "cuida" de uma região da fibra (o <b>domínio mionuclear</b>), produzindo o RNA para as proteínas daquele trecho. É por isso que fibras muito hipertrofiadas dependem dos núcleos doados pelas células satélite (seção 06).</p>
+  </div>
+</section>
+
+<!-- 09 TAMANHO -->
+<section id="tamanho">
+  <span class="sec-num">09 &mdash; LIMITE DO TAMANHO CELULAR</span>
+  <h2>Por que não existe <span class="accent">célula do tamanho de uma bola</span></h2>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>O limite superior do tamanho celular provavelmente é determinado pela <b>taxa de difusão</b> das moléculas de soluto nos sistemas aquosos. Uma bactéria que depende de reações que consomem O₂ precisa obter esse oxigênio, <b>por difusão</b>, do ambiente através da membrana. Ela é tão pequena, e a <b>relação entre área de superfície e volume</b> é tão grande, que cada parte do citoplasma é facilmente alcançada pelo O₂.</p>
+    <p>Com o aumento do tamanho, porém, a relação <b>área/volume diminui</b>, até que o metabolismo consuma O₂ mais rápido do que a difusão consegue suprir. Assim, o metabolismo que requer O₂ torna-se impossível além de certo ponto, estabelecendo um <b>limite superior teórico</b>. E o O₂ é só uma entre muitas moléculas pequenas que precisam se difundir de fora para várias regiões do interior.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Simulador: aumente a célula</b><span class="muted">célula esférica · O₂ na água · barras em escala log</span></div>
+    <div class="seg" id="szPre"></div>
+    <input type="range" class="lh-range" id="szR" min="0" max="1000" value="250" aria-label="Raio da célula">
+    <div class="sz-out">
+      <div><small>Raio</small><b id="szRv">-</b></div>
+      <div><small>Área/volume (µm⁻¹)</small><b id="szSv">-</b></div>
+      <div><small>O₂ até o centro</small><b id="szT">-</b></div>
+    </div>
+    <div class="bar2"><span>Área / volume</span><div class="tk"><span id="szB1" style="background:#0891b2"></span></div><b id="szB1v" style="font-size:12.5px"></b></div>
+    <div class="bar2"><span>Tempo de difusão</span><div class="tk"><span id="szB2" style="background:#e11d48"></span></div><b id="szB2v" style="font-size:12.5px"></b></div>
+    <div class="mc-v" id="szTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · a matemática que barra o crescimento</span>
+    <p>A <b>área</b> cresce com o quadrado do raio (r²) e o <b>volume</b> com o cubo (r³). Dobrou o raio? A área fica 4 vezes maior, mas o volume fica <b>8 vezes</b> maior. A entrada de O₂ depende da área; o gasto depende do volume. E tem um segundo problema: o tempo de difusão cresce com o <b>quadrado da distância</b>. Uma distância 10 vezes maior leva cerca de <b>100 vezes mais tempo</b> para ser percorrida.</p>
+    <div class="table-wrap"><table class="cube-t">
+      <thead><tr><th>Mesmo volume (64 cm³)</th><th>Área total</th><th>Área / volume</th></tr></thead>
+      <tbody><tr><td>1 cubo de 4 cm</td><td>96 cm²</td><td>1,5</td></tr><tr><td>8 cubos de 2 cm</td><td>192 cm²</td><td>3</td></tr><tr><td>64 cubos de 1 cm</td><td>384 cm²</td><td>6</td></tr></tbody>
+    </table></div>
+    <p style="margin-top:8px">Picar em pedaços menores multiplica a superfície. É a mesma lógica de muitas células pequenas em vez de uma gigante.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">No treino · como a fibra muscular "dribla" o limite</span>
+    <p>A fibra muscular chega a <b>vários centímetros de comprimento</b>, mas é <b>fina</b> (cerca de 10 a 100 µm de diâmetro): nenhum ponto fica longe da superfície. Além disso, ela tem <b>mioglobina</b>, que ajuda a levar o O₂ para dentro; <b>capilares</b> encostados em toda a volta; e mitocôndrias logo abaixo do sarcolema. O treino aeróbio aumenta a <b>capilarização</b> e as mitocôndrias, encurtando o caminho do O₂. As fibras <b>tipo I</b> (oxidativas) costumam ser mais finas e mais capilarizadas que as <b>tipo II</b>, justamente porque dependem mais de O₂.</p>
+  </div>
+</section>
+
+<!-- 10 ORGANELAS -->
+<section id="organelas">
+  <span class="sec-num">10 &mdash; ORGANELAS · FIGURA 1-7</span>
+  <h2>A célula eucariótica <span class="accent">por dentro</span></h2>
+
+  <div class="aula">
+    <span class="tag">Do Lehninger · suas anotações</span>
+    <p>O que diferencia as células eucarióticas das bactérias são o <b>núcleo</b> e a <b>grande variedade de organelas envoltas por membrana</b>, com funções específicas: a <b>mitocôndria</b>, local da maior parte das reações que extraem energia; o <b>retículo endoplasmático</b> e o <b>aparelho de Golgi</b>, centrais na síntese e no processamento de lipídeos e proteínas de membrana; os <b>peroxissomos</b>, onde ácidos graxos de cadeia muito longa são oxidados; e os <b>lisossomos</b>, cheios de enzimas digestivas que degradam restos celulares que não servem mais.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Toque numa estrutura</b>
+      <div class="seg" id="cellMode"><button type="button" class="on" data-m="A">Célula animal</button><button type="button" data-m="V">Célula vegetal</button></div>
+    </div>
+    <div class="cellwrap">
+      <div>
+        <svg viewBox="0 0 600 380" class="lh-cell" id="cellA" role="img" aria-label="Célula animal interativa"><g class="o" data-o="citosol"><ellipse cx="300" cy="190" rx="285" ry="172" fill="#fef3c7"/></g><g class="o" data-o="citoesqueleto" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M40 200 Q150 120 300 150 T560 170"/><path d="M110 320 Q240 250 360 300 T520 290"/><path d="M150 50 Q230 170 290 340"/><path d="M450 45 Q400 160 470 330"/><path d="M40 200 Q150 120 300 150 T560 170" stroke="transparent" stroke-width="14"/><path d="M110 320 Q240 250 360 300 T520 290" stroke="transparent" stroke-width="14"/></g><g class="o" data-o="nucleo"><circle cx="215" cy="185" r="66" fill="#c7d2fe"/><path d="M180 160 q12 -14 24 0 t24 0 M175 205 q10 12 22 0 t22 0 M222 222 q8 -10 18 0 M190 185 q6 8 14 0" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/></g><g class="o" data-o="envelope"><circle cx="215" cy="185" r="70" fill="none" stroke="#4f46e5" stroke-width="7"/><circle cx="215" cy="185" r="64" fill="none" stroke="#4f46e5" stroke-width="1.6"/><circle cx="215" cy="185" r="70" fill="none" stroke="transparent" stroke-width="16"/></g><g class="o" data-o="nucleolo"><circle cx="232" cy="172" r="20" fill="#4338ca"/></g><g class="o" data-o="rer"><path d="M255.4 109.1 A86 86 0 0 1 255.4 260.9" stroke="#3b82f6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M261.5 97.6 A99 99 0 0 1 261.5 272.4" stroke="#3b82f6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M267.6 86.1 A112 112 0 0 1 267.6 283.9" stroke="#3b82f6" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="267.5" cy="110.0" r="2.3" fill="#1e3a8a"/><circle cx="280.8" cy="121.4" r="2.3" fill="#1e3a8a"/><circle cx="291.7" cy="135.2" r="2.3" fill="#1e3a8a"/><circle cx="299.8" cy="150.7" r="2.3" fill="#1e3a8a"/><circle cx="304.8" cy="167.5" r="2.3" fill="#1e3a8a"/><circle cx="306.5" cy="185.0" r="2.3" fill="#1e3a8a"/><circle cx="304.8" cy="202.5" r="2.3" fill="#1e3a8a"/><circle cx="299.8" cy="219.3" r="2.3" fill="#1e3a8a"/><circle cx="291.7" cy="234.8" r="2.3" fill="#1e3a8a"/><circle cx="280.8" cy="248.6" r="2.3" fill="#1e3a8a"/><circle cx="267.5" cy="260.0" r="2.3" fill="#1e3a8a"/><circle cx="274.9" cy="99.4" r="2.3" fill="#1e3a8a"/><circle cx="290.2" cy="112.4" r="2.3" fill="#1e3a8a"/><circle cx="302.6" cy="128.1" r="2.3" fill="#1e3a8a"/><circle cx="311.9" cy="145.9" r="2.3" fill="#1e3a8a"/><circle cx="317.6" cy="165.1" r="2.3" fill="#1e3a8a"/><circle cx="319.5" cy="185.0" r="2.3" fill="#1e3a8a"/><circle cx="317.6" cy="204.9" r="2.3" fill="#1e3a8a"/><circle cx="311.9" cy="224.1" r="2.3" fill="#1e3a8a"/><circle cx="302.6" cy="241.9" r="2.3" fill="#1e3a8a"/><circle cx="290.2" cy="257.6" r="2.3" fill="#1e3a8a"/><circle cx="274.9" cy="270.6" r="2.3" fill="#1e3a8a"/><circle cx="282.4" cy="88.7" r="2.3" fill="#1e3a8a"/><circle cx="299.5" cy="103.4" r="2.3" fill="#1e3a8a"/><circle cx="313.5" cy="121.0" r="2.3" fill="#1e3a8a"/><circle cx="323.9" cy="141.0" r="2.3" fill="#1e3a8a"/><circle cx="330.3" cy="162.6" r="2.3" fill="#1e3a8a"/><circle cx="332.5" cy="185.0" r="2.3" fill="#1e3a8a"/><circle cx="330.3" cy="207.4" r="2.3" fill="#1e3a8a"/><circle cx="323.9" cy="229.0" r="2.3" fill="#1e3a8a"/><circle cx="313.5" cy="249.0" r="2.3" fill="#1e3a8a"/><circle cx="299.5" cy="266.6" r="2.3" fill="#1e3a8a"/><circle cx="282.4" cy="281.3" r="2.3" fill="#1e3a8a"/><path d="M253 114 A100 100 0 0 1 253 256" stroke="transparent" stroke-width="44" fill="none"/></g><g class="o" data-o="rel" fill="none" stroke="#06b6d4" stroke-width="7" stroke-linecap="round"><path d="M318 300 q15 -18 30 0 t30 0 t30 0"/><path d="M330 326 q15 -18 30 0 t30 0 t30 0"/><path d="M312 274 q15 -16 30 0 t30 0"/><rect x="305" y="255" width="140" height="85" fill="transparent" stroke="none"/></g><g class="o" data-o="golgi"><path d="M385 104 Q425.0 88 465 104" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M385 115 Q425.0 99 465 115" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M385 126 Q425.0 110 465 126" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M385 137 Q425.0 121 465 137" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M385 148 Q425.0 132 465 148" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="379" y="84" width="92" height="73" fill="transparent"/></g><g class="o" data-o="vesiculas"><circle cx="482" cy="100" r="7" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/><circle cx="488" cy="136" r="6" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/><circle cx="372" cy="170" r="7" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/><circle cx="520" cy="118" r="6" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/><circle cx="482" cy="100" r="13" fill="transparent"/><circle cx="488" cy="136" r="13" fill="transparent"/><circle cx="372" cy="170" r="13" fill="transparent"/><circle cx="520" cy="118" r="13" fill="transparent"/></g><g class="o" data-o="mitocondria" transform="translate(105 262) rotate(-20)"><ellipse rx="36" ry="18" fill="#fcd34d" stroke="#d97706" stroke-width="3"/><path d="M-25.9 0 l6.5 19.8 l6.5 -19.8 l6.5 19.8 l6.5 -19.8 l6.5 19.8 l6.5 -19.8 l6.5 19.8 l6.5 -19.8" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" transform="scale(1 .5)"/></g><g class="o" data-o="mitocondria" transform="translate(478 252) rotate(28)"><ellipse rx="34" ry="17" fill="#fcd34d" stroke="#d97706" stroke-width="3"/><path d="M-24.5 0 l6.1 18.7 l6.1 -18.7 l6.1 18.7 l6.1 -18.7 l6.1 18.7 l6.1 -18.7 l6.1 18.7 l6.1 -18.7" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" transform="scale(1 .5)"/></g><g class="o" data-o="mitocondria" transform="translate(300 64) rotate(8)"><ellipse rx="32" ry="16" fill="#fcd34d" stroke="#d97706" stroke-width="3"/><path d="M-23.0 0 l5.8 17.6 l5.8 -17.6 l5.8 17.6 l5.8 -17.6 l5.8 17.6 l5.8 -17.6 l5.8 17.6 l5.8 -17.6" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" transform="scale(1 .5)"/></g><g class="o" data-o="mitocondria" transform="translate(212 320) rotate(-6)"><ellipse rx="30" ry="15" fill="#fcd34d" stroke="#d97706" stroke-width="3"/><path d="M-21.6 0 l5.4 16.5 l5.4 -16.5 l5.4 16.5 l5.4 -16.5 l5.4 16.5 l5.4 -16.5 l5.4 16.5 l5.4 -16.5" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" transform="scale(1 .5)"/></g><g class="o" data-o="lisossomo"><circle cx="530" cy="190" r="15" fill="#fb7185" stroke="#e11d48" stroke-width="3"/><circle cx="526" cy="186" r="2.5" fill="#9f1239"/><circle cx="534" cy="195" r="2.5" fill="#9f1239"/><circle cx="395" cy="232" r="12" fill="#fb7185" stroke="#e11d48" stroke-width="3"/><circle cx="395" cy="232" r="2.5" fill="#9f1239"/></g><g class="o" data-o="peroxissomo"><circle cx="118" cy="128" r="15" fill="#d9f99d" stroke="#65a30d" stroke-width="3"/><rect x="112" y="122" width="12" height="12" fill="#4d7c0f" transform="rotate(45 118 128)"/><circle cx="78" cy="185" r="11" fill="#d9f99d" stroke="#65a30d" stroke-width="3"/><rect x="74" y="181" width="8" height="8" fill="#4d7c0f" transform="rotate(45 78 185)"/></g><g class="o" data-o="ribossomos"><circle cx="60" cy="230" r="3.2" fill="#1e293b"/><circle cx="60" cy="230" r="9" fill="transparent"/><circle cx="70" cy="246" r="3.2" fill="#1e293b"/><circle cx="70" cy="246" r="9" fill="transparent"/><circle cx="160" cy="335" r="3.2" fill="#1e293b"/><circle cx="160" cy="335" r="9" fill="transparent"/><circle cx="176" cy="318" r="3.2" fill="#1e293b"/><circle cx="176" cy="318" r="9" fill="transparent"/><circle cx="300" cy="252" r="3.2" fill="#1e293b"/><circle cx="300" cy="252" r="9" fill="transparent"/><circle cx="282" cy="238" r="3.2" fill="#1e293b"/><circle cx="282" cy="238" r="9" fill="transparent"/><circle cx="440" cy="200" r="3.2" fill="#1e293b"/><circle cx="440" cy="200" r="9" fill="transparent"/><circle cx="456" cy="188" r="3.2" fill="#1e293b"/><circle cx="456" cy="188" r="9" fill="transparent"/><circle cx="560" cy="214" r="3.2" fill="#1e293b"/><circle cx="560" cy="214" r="9" fill="transparent"/><circle cx="262" cy="334" r="3.2" fill="#1e293b"/><circle cx="262" cy="334" r="9" fill="transparent"/><circle cx="150" cy="72" r="3.2" fill="#1e293b"/><circle cx="150" cy="72" r="9" fill="transparent"/><circle cx="166" cy="84" r="3.2" fill="#1e293b"/><circle cx="166" cy="84" r="9" fill="transparent"/><circle cx="420" cy="300" r="3.2" fill="#1e293b"/><circle cx="420" cy="300" r="9" fill="transparent"/><circle cx="520" cy="285" r="3.2" fill="#1e293b"/><circle cx="520" cy="285" r="9" fill="transparent"/><circle cx="350" cy="210" r="3.2" fill="#1e293b"/><circle cx="350" cy="210" r="9" fill="transparent"/><circle cx="245" cy="96" r="3.2" fill="#1e293b"/><circle cx="245" cy="96" r="9" fill="transparent"/></g><g class="o" data-o="membrana"><ellipse cx="300" cy="190" rx="285" ry="172" fill="none" stroke="#f97316" stroke-width="9"/><ellipse cx="300" cy="190" rx="279" ry="166" fill="none" stroke="#fdba74" stroke-width="2"/><ellipse cx="300" cy="190" rx="285" ry="172" fill="none" stroke="transparent" stroke-width="22"/></g></svg>
+        <svg viewBox="0 0 600 380" class="lh-cell" id="cellV" role="img" aria-label="Célula vegetal interativa" style="display:none"><g class="o" data-o="parede"><rect x="6" y="10" width="588" height="360" rx="24" fill="#e9c98f" stroke="#92400e" stroke-width="3"/></g><g class="o" data-o="citosol"><rect x="22" y="26" width="556" height="328" rx="16" fill="#fef3c7"/></g><g class="o" data-o="plasmodesma"><rect x="296" y="8" width="8" height="20" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><rect x="288" y="0" width="24" height="36" fill="transparent"/><rect x="4" y="186" width="20" height="8" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><rect x="-4" y="178" width="36" height="24" fill="transparent"/><rect x="576" y="140" width="20" height="8" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><rect x="568" y="132" width="36" height="24" fill="transparent"/><rect x="420" y="352" width="8" height="20" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><rect x="412" y="344" width="24" height="36" fill="transparent"/></g><g class="o" data-o="citoesqueleto" fill="none" stroke="#94a3b8" stroke-width="2" opacity=".8"><path d="M40 330 Q120 250 190 330"/><path d="M470 40 Q520 120 560 60"/><path d="M40 330 Q120 250 190 330" stroke="transparent" stroke-width="14"/></g><g class="o" data-o="vacuolo"><rect x="205" y="72" width="250" height="222" rx="60" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/><circle cx="290" cy="150" r="5" fill="#7dd3fc"/><circle cx="380" cy="220" r="7" fill="#7dd3fc"/><circle cx="330" cy="250" r="4" fill="#7dd3fc"/></g><g class="o" data-o="nucleo"><circle cx="112" cy="104" r="48" fill="#c7d2fe"/><path d="M90 92 q10 -12 20 0 t20 0 M92 122 q9 10 18 0" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/></g><g class="o" data-o="envelope"><circle cx="112" cy="104" r="52" fill="none" stroke="#4f46e5" stroke-width="6"/><circle cx="112" cy="104" r="47" fill="none" stroke="#4f46e5" stroke-width="1.5"/><circle cx="112" cy="104" r="52" fill="none" stroke="transparent" stroke-width="14"/></g><g class="o" data-o="nucleolo"><circle cx="124" cy="96" r="14" fill="#4338ca"/></g><g class="o" data-o="rer" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"><path d="M225 46 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M240 60 q20 -8 40 0 t40 0 t40 0 t40 0"/><circle cx="232" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="246" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="260" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="274" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="288" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="302" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="316" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="330" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="344" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="358" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="372" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="386" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="400" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="414" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><circle cx="428" cy="38" r="2.2" fill="#1e3a8a" stroke="none"/><rect x="220" y="30" width="210" height="38" fill="transparent" stroke="none"/></g><g class="o" data-o="golgi"><path d="M70 196 Q105.0 180 140 196" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 206 Q105.0 190 140 206" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 216 Q105.0 200 140 216" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 226 Q105.0 210 140 226" stroke="#a855f7" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="64" y="176" width="82" height="58" fill="transparent"/></g><g class="o" data-o="cloroplasto" transform="translate(105 300) rotate(12)"><ellipse rx="40" ry="20" fill="#4ade80" stroke="#15803d" stroke-width="3"/><rect x="-25.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="-5" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="15.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><ellipse cx="10" cy="9" rx="6" ry="3.5" fill="#fafaf9" opacity=".9"/></g><g class="o" data-o="cloroplasto" transform="translate(330 330) rotate(-4)"><ellipse rx="38" ry="17" fill="#4ade80" stroke="#15803d" stroke-width="3"/><rect x="-24.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="-5" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="14.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><ellipse cx="10" cy="8" rx="6" ry="3.5" fill="#fafaf9" opacity=".9"/></g><g class="o" data-o="cloroplasto" transform="translate(520 82) rotate(28)"><ellipse rx="38" ry="19" fill="#4ade80" stroke="#15803d" stroke-width="3"/><rect x="-24.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="-5" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="14.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><ellipse cx="10" cy="9" rx="6" ry="3.5" fill="#fafaf9" opacity=".9"/></g><g class="o" data-o="cloroplasto" transform="translate(522 292) rotate(-22)"><ellipse rx="38" ry="19" fill="#4ade80" stroke="#15803d" stroke-width="3"/><rect x="-24.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="-5" y="-7" width="10" height="14" rx="2" fill="#166534"/><rect x="14.0" y="-7" width="10" height="14" rx="2" fill="#166534"/><ellipse cx="10" cy="9" rx="6" ry="3.5" fill="#fafaf9" opacity=".9"/></g><g class="o" data-o="mitocondria" transform="translate(530 186) rotate(80)"><ellipse rx="28" ry="14" fill="#fcd34d" stroke="#d97706" stroke-width="3"/><path d="M-20.2 0 l5.0 15.4 l5.0 -15.4 l5.0 15.4 l5.0 -15.4 l5.0 15.4 l5.0 -15.4 l5.0 15.4 l5.0 -15.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" transform="scale(1 .5)"/></g><g class="o" data-o="mitocondria" transform="translate(178 236) rotate(-30)"><ellipse rx="24" ry="12" fill="#fcd34d" stroke="#d97706" stroke-width="3"/><path d="M-17.3 0 l4.3 13.2 l4.3 -13.2 l4.3 13.2 l4.3 -13.2 l4.3 13.2 l4.3 -13.2 l4.3 13.2 l4.3 -13.2" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" transform="scale(1 .5)"/></g><g class="o" data-o="glioxissomo"><circle cx="486" cy="228" r="12" fill="#99f6e4" stroke="#0d9488" stroke-width="3"/><circle cx="486" cy="228" r="3.5" fill="#115e59"/><circle cx="180" cy="160" r="10" fill="#99f6e4" stroke="#0d9488" stroke-width="3"/></g><g class="o" data-o="ribossomos"><circle cx="470" cy="130" r="3.2" fill="#1e293b"/><circle cx="470" cy="130" r="9" fill="transparent"/><circle cx="480" cy="146" r="3.2" fill="#1e293b"/><circle cx="480" cy="146" r="9" fill="transparent"/><circle cx="60" cy="160" r="3.2" fill="#1e293b"/><circle cx="60" cy="160" r="9" fill="transparent"/><circle cx="160" cy="340" r="3.2" fill="#1e293b"/><circle cx="160" cy="340" r="9" fill="transparent"/><circle cx="240" cy="320" r="3.2" fill="#1e293b"/><circle cx="240" cy="320" r="9" fill="transparent"/><circle cx="560" cy="240" r="3.2" fill="#1e293b"/><circle cx="560" cy="240" r="9" fill="transparent"/><circle cx="420" cy="330" r="3.2" fill="#1e293b"/><circle cx="420" cy="330" r="9" fill="transparent"/><circle cx="185" cy="60" r="3.2" fill="#1e293b"/><circle cx="185" cy="60" r="9" fill="transparent"/></g><g class="o" data-o="membrana"><rect x="22" y="26" width="556" height="328" rx="16" fill="none" stroke="#f97316" stroke-width="5"/><rect x="22" y="26" width="556" height="328" rx="16" fill="none" stroke="transparent" stroke-width="16"/></g></svg>
+        <div class="legend-row"><span><i style="background:rgba(225,29,72,.35)"></i>só na animal</span><span><i style="background:rgba(22,163,74,.35)"></i>só na vegetal</span><span>tamanho típico: animal 5–30 µm · vegetal 10–100 µm</span></div>
+      </div>
+      <div class="opanel" id="oPanel"></div>
+    </div>
+    <div class="chips" id="oChips"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que compartimentar?</span>
+    <p>Separar a célula em "salas" permite rodar reações incompatíveis ao mesmo tempo. O <b>lisossomo</b> é ácido (pH em torno de 5) e cheio de enzimas que digerem proteínas: se elas ficassem soltas no citosol, a célula se digeriria. A <b>mitocôndria</b> precisa acumular prótons de um lado da sua membrana interna para fabricar ATP, algo impossível sem uma membrana fechada. O <b>peroxissomo</b> produz peróxido de hidrogênio (H₂O₂) ao oxidar gorduras e o destrói ali mesmo com a catalase, sem espalhar dano.</p>
+  </div>
+</section>
+
+<!-- 11 JOGO -->
+<section id="jogo">
+  <span class="sec-num">11 &mdash; QUAL ORGANELA?</span>
+  <h2>Oito situações <span class="accent">de treino</span></h2>
+  <p class="sec-sub">Leia e escolha a organela (ou estrutura) responsável.</p>
+  <div id="orgGame"></div>
+  <p class="qscore" id="orgScore"></p>
+</section>
+
+<!-- 12 RESUMO -->
+<section id="treino">
+  <span class="sec-num">12 &mdash; DA CÉLULA AO TREINO</span>
+  <h2>O capítulo em <span class="accent">uma tabela</span></h2>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Do livro</th><th>Na fibra muscular / no treino</th></tr></thead>
+      <tbody>
+        <tr><td>Membrana plasmática</td><td>Sarcolema. Transportadores (GLUT4, transportador de creatina, MCT do lactato) e receptores (insulina, adrenalina) decidem o que entra e que sinal chega.</td></tr>
+        <tr><td>Integridade da membrana</td><td>Microlesões no treino excêntrico deixam a CK vazar para o sangue.</td></tr>
+        <tr><td>Divisão celular</td><td>Fibra é pós-mitótica (G0). Células satélite fazem mitose e doam núcleos.</td></tr>
+        <tr><td>Citoplasma / citosol</td><td>Sarcoplasma. Glicólise, glicogênio e coenzimas como o NAD⁺.</td></tr>
+        <tr><td>Núcleo</td><td>Fibra multinucleada; cada mionúcleo comanda o seu domínio.</td></tr>
+        <tr><td>Limite de tamanho</td><td>Fibra longa mas fina; mioglobina, capilares e mitocôndrias encurtam o caminho do O₂.</td></tr>
+        <tr><td>Mitocôndria</td><td>Treino aeróbio aumenta número e volume (biogênese mitocondrial).</td></tr>
+        <tr><td>Retículo endoplasmático</td><td>O retículo sarcoplasmático, uma versão especializada do RE liso, guarda e libera o cálcio da contração.</td></tr>
+        <tr><td>Ribossomos</td><td>Síntese das proteínas contráteis depois do treino de força.</td></tr>
+        <tr><td>Lisossomo / proteassomo</td><td>Degradam e reciclam proteínas danificadas, parte da remodelação muscular.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 13 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">13 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O capítulo em <span class="accent">sete ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k" style="font-size:17px">M·C·N</span><div><b>Membrana, Citoplasma, Núcleo (ou nucleoide)</b><p>O "kit básico" de qualquer célula. Frase-gancho: "<b>M</b>inha <b>C</b>élula <b>N</b>unca falta".</p></div></div>
+    <div class="mn"><span class="k">🧈</span><div><b>MIOLO DE GORDURA</b><p>Apolar passa sozinho (O₂, CO₂, esteroides). Íon ou polar só passa com proteína.</p></div></div>
+    <div class="mn"><span class="k">T·R·E</span><div><b>Transporte, Receptoras, Enzimas</b><p>Os três trabalhos das proteínas de membrana: deixar passar, avisar e catalisar.</p></div></div>
+    <div class="mn"><span class="k">2 × 4</span><div><b>MITOSE 2 iguais · MEIOSE 4 com metade</b><p>G1 cresce, S copia o DNA, G2 confere. Depois vem M, a divisão.</p></div></div>
+    <div class="mn"><span class="k">🌀</span><div><b>150.000 g: tudo cai, o citosol fica</b><p>Citosol = enzimas, RNA, aminoácidos, nucleotídeos, metabólitos, coenzimas e íons.</p></div></div>
+    <div class="mn"><span class="k">r² × r³</span><div><b>A ÁREA PERDE A CORRIDA</b><p>A superfície cresce ao quadrado e o volume ao cubo. Grande demais, o O₂ não chega.</p></div></div>
+    <div class="mn"><span class="k">🏭</span><div><b>MITO usina · RE e GOLGI fábrica e correio · PEROXI gordura longa · LISO lixeira</b><p>Uma palavra para cada organela do livro.</p></div></div>
+  </div>
+</section>
+
+<!-- 14 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">14 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 15 TESTE -->
+<section id="teste">
+  <span class="sec-num">15 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 16 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">16 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da parte 1</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Célula</td><td>Unidade estrutural e funcional de todos os organismos vivos.</td></tr>
+        <tr><td>Membrana plasmática</td><td>Barreira de lipídeos e proteínas, fina, resistente, flexível e hidrofóbica, que define o contorno da célula.</td></tr>
+        <tr><td>Hidrofóbico</td><td>Que repele a água; apolar.</td></tr>
+        <tr><td>Proteína de transporte</td><td>Proteína de membrana que permite a passagem de íons ou moléculas específicos.</td></tr>
+        <tr><td>Proteína receptora</td><td>Proteína que capta um sinal externo e o transmite para o interior da célula.</td></tr>
+        <tr><td>Fissão</td><td>Divisão de uma célula em duas, típica das bactérias (fissão binária).</td></tr>
+        <tr><td>Mitose</td><td>Divisão que gera 2 células geneticamente idênticas, com o mesmo número de cromossomos.</td></tr>
+        <tr><td>Meiose</td><td>Divisão que gera 4 gametas com metade do número de cromossomos da espécie.</td></tr>
+        <tr><td>Interfase (G1, S, G2)</td><td>Preparação para a divisão: crescimento e síntese (G1), duplicação do DNA (S), verificação final (G2).</td></tr>
+        <tr><td>G0</td><td>Estado fora do ciclo celular (quiescente ou definitivo).</td></tr>
+        <tr><td>Citoplasma</td><td>Todo o conteúdo dentro da membrana plasmática: citosol + partículas.</td></tr>
+        <tr><td>Citosol</td><td>A fração líquida e solúvel do citoplasma, que não sedimenta a 150.000 g.</td></tr>
+        <tr><td>Metabólitos</td><td>Moléculas orgânicas pequenas que participam do metabolismo.</td></tr>
+        <tr><td>Coenzima</td><td>Molécula orgânica essencial para muitas reações catalisadas por enzimas (ex.: NAD⁺).</td></tr>
+        <tr><td>Proteassomo</td><td>Complexo supramolecular que degrada proteínas.</td></tr>
+        <tr><td>Genoma</td><td>Conjunto completo de genes de um organismo, composto por DNA.</td></tr>
+        <tr><td>Nucleoide</td><td>Região do DNA em bactérias e arqueias, sem membrana separando-a do citoplasma.</td></tr>
+        <tr><td>Eucarioto</td><td>Célula ou organismo com núcleo delimitado por membrana e organelas membranosas.</td></tr>
+        <tr><td>Envelope nuclear (carioteca)</td><td>Dupla membrana que envolve o núcleo.</td></tr>
+        <tr><td>Relação área/volume</td><td>Quanto de superfície a célula tem para cada unidade de volume; cai quando a célula cresce.</td></tr>
+        <tr><td>Difusão</td><td>Movimento espontâneo de moléculas de onde estão mais concentradas para onde estão menos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Voltar</span><span class="ttl">Biblioteca de estudos</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Bioquímica (Lehninger) &middot; Parte 1 &middot; A célula</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações de leitura do capítulo 1 de <i>Princípios de Bioquímica de Lehninger</i> (até a p. 6) e na figura 1-7, organizado de forma didática e complementado com aprofundamentos e aplicação ao treino. As ilustrações foram redesenhadas, não copiadas do livro. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- porteiro da membrana ---------- */
+(function(){
+ var pick=$('molPick');if(!pick)return;
+ var G=['Atravessa a bicamada sozinha','Precisa de uma proteína de transporte','Não entra: entrega o sinal a um receptor'];
+ var M=[
+  {s:'O₂',n:'Oxigênio',c:0,e:'Pequeno e apolar: dissolve no miolo de gordura e atravessa por <b>difusão simples</b>, sem proteína.',t:'Chega às mitocôndrias da fibra por difusão; a mioglobina ajuda a puxá-lo para dentro.'},
+  {s:'CO₂',n:'Gás carbônico',c:0,e:'Também pequeno e apolar: atravessa a bicamada por difusão simples.',t:'Produzido no ciclo de Krebs, sai da fibra para o sangue e é eliminado na respiração.'},
+  {s:'Testo',n:'Testosterona',c:0,e:'Hormônio <b>esteroide</b>, derivado do colesterol e lipossolúvel: atravessa a membrana e se liga a um <b>receptor dentro da célula</b>.',t:'Dentro da fibra, o complexo hormônio-receptor vai ao núcleo e altera a leitura de genes ligados à síntese proteica.'},
+  {s:'Glic',n:'Glicose',c:1,e:'Polar demais para a bicamada. Entra por <b>transportadores GLUT</b>; no músculo, o principal é o <b>GLUT4</b>.',t:'Insulina e contração muscular levam o GLUT4 para o sarcolema. Por isso o exercício melhora a captação de glicose mesmo com pouca insulina.'},
+  {s:'Na⁺',n:'Sódio',c:1,e:'Íon com carga: barrado pela bicamada. Passa por <b>canais de sódio</b> e é bombeado para fora pela <b>bomba de Na⁺/K⁺</b>.',t:'A entrada de Na⁺ pelos canais dispara o potencial de ação que manda a fibra contrair.'},
+  {s:'K⁺',n:'Potássio',c:1,e:'Íon com carga: usa <b>canais de potássio</b> e a <b>bomba de Na⁺/K⁺</b>, que joga 3 Na⁺ para fora e traz 2 K⁺ para dentro gastando 1 ATP.',t:'Em esforço intenso, K⁺ se acumula fora da fibra, e esse acúmulo é uma das hipóteses para a fadiga.'},
+  {s:'Crea',n:'Creatina',c:1,e:'Molécula polar: entra pelo <b>transportador de creatina</b> (CreaT, também chamado SLC6A8), junto com sódio e cloreto.',t:'É por isso que a suplementação satura o músculo aos poucos: a entrada depende do transportador.'},
+  {s:'Lact',n:'Lactato',c:1,e:'Tem carga: atravessa por <b>transportadores de monocarboxilato (MCT)</b>, junto com um próton (H⁺).',t:'O MCT4 ajuda a fibra glicolítica a exportar lactato; o MCT1 ajuda fibras oxidativas e o coração a captá-lo e usá-lo como combustível.'},
+  {s:'Leu',n:'Leucina',c:1,e:'Aminoácido (polar, com cargas): entra por <b>transportadores de aminoácidos</b>, como o LAT1.',t:'Dentro da fibra, a leucina é um dos sinais que ativam a via mTOR e a síntese proteica.'},
+  {s:'Insul',n:'Insulina',c:2,e:'Proteína grande e polar: <b>não entra</b>. Liga-se ao <b>receptor de insulina</b> na superfície, que transmite o sinal para dentro.',t:'O sinal do receptor faz as vesículas com GLUT4 se fundirem ao sarcolema.'},
+  {s:'Adren',n:'Adrenalina',c:2,e:'Polar: <b>não atravessa</b> a bicamada. Ativa <b>receptores β-adrenérgicos</b> na superfície.',t:'No treino intenso, esse sinal acelera a quebra do glicogênio muscular.'}
+ ];
+ var g=$('lhMol'),gt=$('lhMolT'),sig=$('lhSig'),svg=$('memSvg'),cur=-1,done={},ok=0,anim=null;
+ function place(x,y){g.setAttribute('transform','translate('+x+' '+y+')')}
+ function run(pts,dur,cb){if(anim)cancelAnimationFrame(anim);var seg=[],tot=0;for(var i=1;i<pts.length;i++){var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}
+  var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),L=p*tot,k=0;while(k<seg.length-1&&L>seg[k]){L-=seg[k];k++}var q=seg[k]?L/seg[k]:1;q=Math.min(1,q);
+   place(pts[k][0]+(pts[k+1][0]-pts[k][0])*q,pts[k][1]+(pts[k+1][1]-pts[k][1])*q);if(p<1)anim=requestAnimationFrame(f);else if(cb)cb()}
+  anim=requestAnimationFrame(f)}
+ function go(c){sig.setAttribute('opacity','0');
+  if(c===0)run([[320,40],[320,262]],1700);
+  else if(c===1)run([[300,40],[432,58],[432,262]],1900);
+  else run([[180,40],[229,66]],1000,function(){sig.setAttribute('opacity','1')})}
+ M.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m.n;b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){cur=i;var m=M[i];pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  gt.textContent=m.s;sig.setAttribute('opacity','0');place(i===0?320:300,40);
+  $('molQ').textContent='Como a '+m.n.toLowerCase()+' chega ao lado de dentro?';if(m.n==='Oxigênio'||m.n==='Gás carbônico'||m.n==='Sódio'||m.n==='Potássio'||m.n==='Lactato')$('molQ').textContent='Como o '+m.n.toLowerCase()+' chega ao lado de dentro?';
+  var gb=$('molGuess');gb.innerHTML='';$('molV').innerHTML='';
+  G.forEach(function(x,k){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){if(gb.dataset.done==='1')return;gb.dataset.done='1';
+   gb.querySelectorAll('button')[m.c].classList.add('ok');var right=k===m.c;if(!right)b.classList.add('no');
+   if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+   $('porScore').textContent=ok+' de '+M.length+' acertos';
+   $('molV').innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+m.e+'<br><span style="display:block;margin-top:6px"><b style="color:var(--orange-soft)">No treino:</b> '+m.t+'</span></div>';
+   go(m.c)};gb.appendChild(b)});gb.dataset.done='0'}
+ sel(0);
+})();
+
+/* ---------- ciclo celular ---------- */
+(function(){
+ var svg=$('cycSvg');if(!svg)return;
+ var cx=150,cy=160,R=112,r=64;
+ var P=[
+  {k:'M',h:1,c:'#e11d48',d:'<b>M · Mitose (ou meiose) + citocinese.</b> A divisão em si: os cromossomos já duplicados se separam e o citoplasma se divide em dois. É a fase mais curta, cerca de 1 hora. <span style="color:var(--text-faint)">(aprofundamento)</span>'},
+  {k:'G1',h:11,c:'#16a34a',d:'<b>G1 · Crescimento.</b> Da sua anotação: <b>crescimento celular, intensa síntese de proteínas e RNA</b>. A célula aumenta de tamanho e produz organelas. No fim de G1 há um ponto de checagem: só segue para S se estiver tudo certo.'},
+  {k:'S',h:8,c:'#2563eb',d:'<b>S · Síntese de DNA.</b> Da sua anotação: <b>duplicação do DNA</b>. Cada cromossomo passa a ter duas cópias idênticas (cromátides-irmãs), que depois vão uma para cada célula-filha.'},
+  {k:'G2',h:4,c:'#7c3aed',d:'<b>G2 · Preparação final.</b> Da sua anotação: <b>reserva de energia e nova verificação antes da divisão</b>. Erros na cópia do DNA são checados aqui, antes de entrar em M.'}
+ ];
+ var G0={c:'#64748b',d:'<b>G0 · Fora do ciclo.</b> A célula para de se dividir. Pode ser temporário, como nas <b>células satélite</b>, que ficam quiescentes até o treino as acordar, ou definitivo, como nas <b>fibras musculares</b> e na maioria dos <b>neurônios</b>. <span style="color:var(--text-faint)">(aprofundamento)</span>'};
+ function pt(a,rr){return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)]}
+ var o='',a=-Math.PI/2-(Math.PI*2*1/24)/2;
+ P.forEach(function(p,i){var da=Math.PI*2*p.h/24,a2=a+da,big=da>Math.PI?1:0;
+  var p1=pt(a,R),p2=pt(a2,R),p3=pt(a2,r),p4=pt(a,r),m=pt(a+da/2,(R+r)/2);
+  o+='<g class="seg-a" data-i="'+i+'"><path d="M'+p1+'A'+R+' '+R+' 0 '+big+' 1 '+p2+'L'+p3+'A'+r+' '+r+' 0 '+big+' 0 '+p4+'Z" fill="'+p.c+'" stroke="#fff" stroke-width="3"/>'+(p.h>2?'<text x="'+m[0]+'" y="'+(m[1]+7)+'" text-anchor="middle" style="fill:#fff;font-size:20px">'+p.k+'</text>':'')+'</g>';
+  if(p.h<=2){var mo=pt(a+da/2,R+14);o+='<text x="'+mo[0]+'" y="'+(mo[1]+2)+'" text-anchor="middle" style="fill:'+p.c+';font-size:15px">M</text>'}
+  a=a2});
+ o+='<text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" style="font-size:13px;fill:var(--text-faint)">INTERFASE</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" style="font-size:12px;fill:var(--text-faint)">G1 + S + G2</text>';
+ var gp=pt(-0.55,R+2);
+ o+='<path d="M'+gp+' L262 46" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 4"/><g class="seg-a" data-i="g0"><circle cx="268" cy="34" r="24" fill="#64748b" stroke="#fff" stroke-width="3"/><text x="268" y="41" text-anchor="middle" style="fill:#fff;font-size:18px">G0</text></g>';
+ svg.innerHTML=o;
+ function show(i){svg.querySelectorAll('.seg-a').forEach(function(s){s.classList.toggle('dim',s.dataset.i!==String(i))});var d=i==='g0'?G0:P[i];$('cycTxt').innerHTML=d.d}
+ svg.addEventListener('click',function(e){var s=e.target.closest('.seg-a');if(s)show(s.dataset.i)});
+ show(1);
+})();
+
+/* ---------- centrífuga ---------- */
+(function(){
+ var svg=$('cenSvg');if(!svg)return;
+ var T=[
+  {g:'1.000 g',n:'Núcleos',c:'#818cf8',r:7,q:4,y:258},
+  {g:'20.000 g',n:'Mitocôndrias, lisossomos e peroxissomos',c:['#f59e0b','#e11d48','#84cc16'],r:4,q:12,y:247},
+  {g:'80.000 g',n:'Microssomos (fragmentos de RE e Golgi)',c:['#a855f7','#06b6d4'],r:2.6,q:14,y:238},
+  {g:'150.000 g',n:'Ribossomos e grandes complexos',c:'#1e293b',r:1.5,q:30,y:231}
+ ];
+ var parts=[],o='<path d="M28 18 V230 Q28 274 60 274 Q92 274 92 230 V18" fill="none" stroke="#94a3b8" stroke-width="4"/>';
+ o+='<path d="M31 50 V230 Q31 271 60 271 Q89 271 89 230 V50 Z" fill="#fef3c7" opacity=".9" id="cenLiq"/>';
+ o+='<text x="60" y="40" text-anchor="middle" id="cenLbl" style="font:700 11px Inter,sans-serif;fill:var(--text-faint)">homogeneizado</text>';
+ svg.innerHTML=o;
+ function rnd(a,b){return a+Math.random()*(b-a)}
+ T.forEach(function(t,s){for(var k=0;k<t.q;k++){var c=Array.isArray(t.c)?t.c[k%t.c.length]:t.c;var x=rnd(38,82),y=rnd(60,222);var e=document.createElementNS(NS,'circle');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',t.r);e.setAttribute('fill',c);svg.appendChild(e);parts.push({e:e,s:s,x:x,y:y})}});
+ var step=0,st=$('cenSteps'),fr=$('cenFrac');
+ T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='play'+(i?' ghost':'');b.textContent=t.g;b.disabled=i>0;b.onclick=function(){spin(i)};st.appendChild(b);
+  var d=document.createElement('div');var col=Array.isArray(t.c)?t.c[0]:t.c;d.innerHTML='<i style="background:'+col+'"></i><span><b>'+t.g+'</b> derruba: '+t.n+'</span>';fr.appendChild(d)});
+ var rb=document.createElement('button');rb.type='button';rb.className='play ghost';rb.textContent='Recomeçar';rb.onclick=reset;st.appendChild(rb);
+ var cyt=document.createElement('div');cyt.innerHTML='<i style="background:#fde68a;border:1px solid #d97706"></i><span><b>Sobra:</b> o citosol, fração solúvel</span>';fr.appendChild(cyt);
+ function spin(i){if(i!==step)return;svg.classList.remove('spin');void svg.getBoundingClientRect();svg.classList.add('spin');var t=T[i];
+  parts.forEach(function(p){if(p.s!==i)return;var ty=t.y+rnd(-3,3),half=ty>238?Math.sqrt(Math.max(0,1-Math.pow((ty-230)/42,2)))*26:26;var tx=60+rnd(-half+4,half-4);p.e.style.transform='translate('+(tx-p.x)+'px,'+(ty-p.y)+'px)'});
+  fr.children[i].classList.add('on');var bs=st.querySelectorAll('button');bs[i].disabled=true;bs[i].className='play ghost';step++;
+  if(step<T.length){bs[step].disabled=false;bs[step].className='play'}
+  var msg='<b>'+t.g+':</b> '+t.n+' foram para o fundo (o <i>precipitado</i>). ';
+  if(step<T.length)msg+='No laboratório, o líquido de cima passa para um tubo novo e gira mais forte.';
+  else{msg+='Pronto: tudo o que era partícula sedimentou. O líquido que ficou em cima é o <b>citosol</b>, a solução concentrada de enzimas, RNA, aminoácidos, nucleotídeos, metabólitos, coenzimas e íons.';cyt.classList.add('on');$('cenLbl').textContent='citosol';$('cenLiq').setAttribute('fill','#fde68a')}
+  $('cenTxt').innerHTML=msg}
+ function reset(){step=0;parts.forEach(function(p){p.e.style.transform=''});Array.prototype.forEach.call(fr.children,function(d){d.classList.remove('on')});var bs=st.querySelectorAll('button');T.forEach(function(_,i){bs[i].disabled=i>0;bs[i].className='play'+(i?' ghost':'')});$('cenLbl').textContent='homogeneizado';$('cenLiq').setAttribute('fill','#fef3c7');$('cenTxt').innerHTML='Tubo com o citoplasma homogeneizado: tudo misturado e em suspensão.'}
+})();
+
+/* ---------- tamanho celular ---------- */
+(function(){
+ var rg=$('szR');if(!rg)return;
+ var D=2000,LMIN=Math.log10(0.5),LMAX=Math.log10(1000);
+ var PRE=[['Bactéria · Ø 2 µm',1],['Célula animal · Ø 20 µm',10],['Célula vegetal · Ø 100 µm',50],['Hipotética · Ø 2 mm',1000]];
+ var ps=$('szPre');PRE.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=function(){rg.value=Math.round((Math.log10(p[1])-LMIN)/(LMAX-LMIN)*1000);upd()};ps.appendChild(b)});
+ function fmtT(t){if(t<1e-3)return (t*1e6).toFixed(0)+' µs';if(t<1)return (t*1e3).toFixed(t<0.01?1:0)+' ms';if(t<120)return t.toFixed(t<10?1:0)+' s';return (t/60).toFixed(0)+' min'}
+ function fmtR(r){return r<10?r.toFixed(1).replace('.',',')+' µm':r<1000?Math.round(r)+' µm':'1 mm'}
+ function upd(){var v=+rg.value,r=Math.pow(10,LMIN+(LMAX-LMIN)*v/1000),sv=3/r,t=r*r/(6*D);
+  $('szRv').textContent=fmtR(r);$('szSv').textContent=(sv>=1?sv.toFixed(1):sv>=0.1?sv.toFixed(2):sv.toFixed(3)).replace('.',',')+'';$('szT').textContent=fmtT(t);
+  var svmax=3/0.5,svmin=3/1000,tmin=0.25/(6*D),tmax=1e6/(6*D);
+  var w1=(Math.log10(sv)-Math.log10(svmin))/(Math.log10(svmax)-Math.log10(svmin))*100,w2=(Math.log10(t)-Math.log10(tmin))/(Math.log10(tmax)-Math.log10(tmin))*100;
+  $('szB1').style.width=Math.max(2,w1)+'%';$('szB2').style.width=Math.max(2,w2)+'%';$('szB1v').textContent=Math.round(w1)+'%';$('szB2v').textContent=fmtT(t);
+  ps.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',Math.abs(Math.log10(PRE[i][1])-Math.log10(r))<0.02)});
+  var x=$('szTxt'),m;
+  if(r<=2){m='<b>Tamanho de bactéria.</b> Muita superfície para pouco volume: o O₂ chega ao centro em frações de milissegundo. É o cenário que o livro descreve: todo o citoplasma é alcançado com facilidade.';x.className='mc-v ok'}
+  else if(r<=15){m='<b>Faixa da célula animal (5 a 30 µm de diâmetro).</b> A área por volume já caiu bastante, mas a difusão ainda dá conta em milissegundos. Mitocôndrias espalhadas e o transporte por proteínas ajudam.';x.className='mc-v ok'}
+  else if(r<=60){m='<b>Célula vegetal grande.</b> A área por volume é ~50 vezes menor que a da bactéria. A célula vegetal compensa com o <b>vacúolo</b>: ele ocupa o meio com água e o citoplasma ativo fica numa camada fina, perto da superfície.';x.className='mc-v mid'}
+  else{m='<b>Além do limite prático.</b> O O₂ leva de segundos a minutos para chegar ao centro, e a área disponível é mínima para tanto volume. Um metabolismo aeróbio intenso no meio desta célula seria impossível. Células grandes de verdade têm metabolismo lento (como o óvulo) ou forma <b>longa e fina</b> (como a fibra muscular).';x.className='mc-v no'}
+  x.innerHTML=m}
+ rg.addEventListener('input',upd);upd();
+})();
+
+/* ---------- célula interativa ---------- */
+(function(){
+ var A=$('cellA'),V=$('cellV');if(!A)return;
+ var I={
+  membrana:['Membrana plasmática','#f97316','amb','Fig. 1-7 + anotações','Separa a célula do meio e regula o movimento de materiais para dentro e para fora. Lipídeos e proteínas, barreira fina, flexível e hidrofóbica.','O sarcolema conduz o potencial de ação e abriga GLUT4, o transportador de creatina e os receptores de hormônios.'],
+  citosol:['Citosol','#fde68a','amb','anotações','A parte líquida do citoplasma: enzimas, RNA, aminoácidos, nucleotídeos, metabólitos, coenzimas e íons. As organelas ficam suspensas nele.','É no citosol (sarcoplasma) que acontece a glicólise e onde ficam os grânulos de glicogênio muscular.'],
+  nucleo:['Núcleo','#818cf8','amb','Fig. 1-7 + anotações','Contém os genes, na forma de cromatina (DNA + proteína). É onde o genoma é replicado e armazenado.','O treino muda quais genes são lidos nos mionúcleos: é assim que começa a adaptação ao estímulo.'],
+  envelope:['Envelope nuclear','#4f46e5','amb','Fig. 1-7 + anotações','Dupla membrana (carioteca) que separa a cromatina do citoplasma. Tem poros por onde o RNA sai do núcleo.','O RNA mensageiro das proteínas musculares sai pelos poros do envelope rumo aos ribossomos.'],
+  nucleolo:['Nucléolo','#4338ca','amb','Fig. 1-7','Região do núcleo onde é sintetizado o RNA dos ribossomos.','Mais ribossomos significam mais capacidade de fabricar proteína; o treino de força estimula a produção de ribossomos.'],
+  rer:['Retículo endoplasmático rugoso (RER)','#3b82f6','amb','Fig. 1-7 + anotações','Coberto de ribossomos: um local de muita síntese proteica, sobretudo de proteínas de membrana e de proteínas para exportação.','Fabrica proteínas que vão para o sarcolema, como transportadores e receptores.'],
+  rel:['Retículo endoplasmático liso (REL)','#06b6d4','amb','Fig. 1-7 + anotações','Local de síntese de lipídeos e de metabolismo de fármacos.','Na fibra muscular, o RE se especializa em retículo sarcoplasmático: guarda o cálcio e o libera a cada contração.'],
+  golgi:['Aparelho de Golgi','#a855f7','amb','Fig. 1-7 + anotações','Processa, empacota e envia proteínas para outras organelas ou para exportação. Junto com o RE, é central no processamento de lipídeos e proteínas de membrana.','Nas células do tendão, o Golgi trabalha pesado para secretar colágeno, que o treino estimula a produzir.'],
+  vesiculas:['Vesículas de transporte','#c084fc','amb','Fig. 1-7','Fazem o trânsito de proteínas e lipídeos entre o RE, o Golgi e a membrana plasmática.','O GLUT4 fica guardado em vesículas dentro da fibra; a contração e a insulina fazem essas vesículas se fundirem ao sarcolema.'],
+  mitocondria:['Mitocôndria','#f59e0b','amb','Fig. 1-7 + anotações','Oxida os combustíveis para produzir ATP. É o local da maior parte das reações que extraem energia da célula.','O treino aeróbio aumenta o número e o tamanho das mitocôndrias (biogênese mitocondrial) e, com isso, a capacidade de usar gordura e O₂.'],
+  lisossomo:['Lisossomo','#e11d48','ani','Fig. 1-7 + anotações','Cheio de enzimas digestivas: degrada restos intracelulares que a célula não usa mais. Na figura do livro, é marcado como exclusivo da célula animal.','Participa da autofagia, a reciclagem de proteínas e organelas danificadas, que faz parte da recuperação e da remodelação muscular.'],
+  peroxissomo:['Peroxissomo','#84cc16','amb','Fig. 1-7 + anotações','Oxida ácidos graxos, em especial os de cadeia muito longa, gerando H₂O₂, que ele mesmo destrói com a catalase.','Os ácidos graxos comuns da dieta são queimados na mitocôndria; os de cadeia muito longa começam a ser encurtados aqui.'],
+  ribossomos:['Ribossomos','#1e293b','amb','Fig. 1-7 + anotações','Máquinas de sintetizar proteínas. Ficam livres no citosol ou presos ao RER. São estruturas supramoleculares, sem membrana.','É aqui que acontece a síntese proteica muscular depois do treino de força e da ingestão de proteína.'],
+  citoesqueleto:['Citoesqueleto','#94a3b8','amb','Fig. 1-7','Rede de filamentos de proteína que sustenta a célula e ajuda no movimento das organelas.','Na fibra, proteínas como a desmina e a distrofina ligam o aparelho contrátil ao sarcolema e protegem a membrana durante a contração.'],
+  parede:['Parede celular','#b45309','veg','Fig. 1-7','Dá forma e rigidez à célula vegetal, protegendo-a do inchaço causado pela entrada de água (intumescência osmótica).','Células animais não têm parede: é isso que permite à fibra muscular encurtar, alongar e mudar de tamanho.'],
+  plasmodesma:['Plasmodesma','#92400e','veg','Fig. 1-7','Canal que atravessa a parede e permite a comunicação entre duas células vegetais.','No coração, a comunicação direta entre células é feita por outros canais, as junções comunicantes, que espalham o impulso elétrico.'],
+  cloroplasto:['Cloroplasto','#16a34a','veg','Fig. 1-7','Absorve a luz solar e produz ATP e carboidratos (fotossíntese). Os tilacoides são o local de síntese de ATP movida pela luz; os grânulos de amido guardam temporariamente o carboidrato produzido.','É a origem do amido do arroz, da batata e da aveia: o carboidrato que vira o seu glicogênio muscular.'],
+  vacuolo:['Vacúolo','#0284c7','veg','Fig. 1-7','Degrada e recicla macromoléculas e armazena metabólitos. Ocupa boa parte do volume da célula vegetal.','Por encher o meio da célula com água, o vacúolo deixa o citoplasma numa camada fina perto da superfície: uma saída elegante para o limite de tamanho (seção 09).'],
+  glioxissomo:['Glioxissomo','#0d9488','veg','Fig. 1-7','Contém as enzimas do ciclo do glioxilato, que permite à planta (por exemplo, na semente germinando) transformar gordura em carboidrato.','Humanos não têm o ciclo do glioxilato: por isso não conseguimos produzir glicose a partir de ácidos graxos, só a partir do glicerol.']
+ };
+ var LA=['membrana','citosol','nucleo','envelope','nucleolo','rer','rel','golgi','vesiculas','mitocondria','lisossomo','peroxissomo','ribossomos','citoesqueleto'];
+ var LV=['parede','plasmodesma','cloroplasto','vacuolo','glioxissomo','membrana','citosol','nucleo','envelope','nucleolo','rer','golgi','mitocondria','ribossomos','citoesqueleto'];
+ var mode='A',cur=null,chips=$('oChips'),panel=$('oPanel');
+ function svgNow(){return mode==='A'?A:V}
+ function hint(){panel.innerHTML='<h4>Explore a célula '+(mode==='A'?'animal':'vegetal')+'</h4><p>Toque numa estrutura do desenho ou num dos nomes abaixo. A estrutura escolhida acende e as outras apagam.</p><p style="color:var(--text-faint);font-size:13.5px">'+(mode==='A'?'Na figura 1-7, o lisossomo aparece em vermelho: exclusivo da célula animal.':'Na figura 1-7, parede celular, cloroplasto, vacúolo, plasmodesma e glioxissomo aparecem em verde: exclusivos da célula vegetal.')+'</p>'}
+ function drawChips(){chips.innerHTML='';(mode==='A'?LA:LV).forEach(function(k){var d=I[k],b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<i style="background:'+d[1]+'"></i>'+d[0].replace(/ \(.*\)/,'');if(d[2]==='veg')b.classList.add('ex');if(d[2]==='ani')b.classList.add('exa');b.onclick=function(){sel(k);if(window.innerWidth<820){var s=svgNow();s.scrollIntoView({behavior:'smooth',block:'start'})}};chips.appendChild(b)})}
+ function sel(k){cur=k;var s=svgNow(),d=I[k];s.classList.add('sel');s.querySelectorAll('.o').forEach(function(o){o.classList.toggle('hl',o.dataset.o===k)});
+  chips.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+  var bd=d[2]==='amb'?'<span class="badge b-amb">animal e vegetal</span>':d[2]==='veg'?'<span class="badge b-veg">só na vegetal</span>':'<span class="badge b-ani">só na animal</span>';
+  panel.style.animation='none';void panel.offsetWidth;panel.style.animation='';
+  panel.innerHTML='<h4><i style="background:'+d[1]+'"></i>'+d[0]+'</h4>'+bd+'<span class="badge b-src">'+d[3]+'</span><p>'+d[4]+'</p><div class="tr">'+d[5]+'</div>'}
+ [A,V].forEach(function(s){s.addEventListener('click',function(e){var o=e.target.closest('.o');if(o)sel(o.dataset.o)})});
+ $('cellMode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('cellMode').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  A.style.display=mode==='A'?'':'none';V.style.display=mode==='V'?'':'none';[A,V].forEach(function(s){s.classList.remove('sel');s.querySelectorAll('.o').forEach(function(o){o.classList.remove('hl')})});drawChips();hint()});
+ drawChips();hint();
+})();
+
+/* ---------- qual organela ---------- */
+(function(){
+ var box=$('orgGame');if(!box)return;var ok=0,n=0;
+ var Q=[
+  ['Depois de 12 semanas de corrida, a biópsia mostra que a fibra tem <b>mais e maiores</b> destas estruturas, aumentando a capacidade de usar O₂.',['Lisossomo','Mitocôndria','Golgi','Peroxissomo'],1,'Biogênese mitocondrial: a adaptação clássica ao treino aeróbio. Mitocôndria = local da maior parte das reações que extraem energia.'],
+  ['A cada contração, o <b>cálcio</b> é liberado de dentro da fibra a partir desta rede de membranas.',['Retículo endoplasmático (versão especializada)','Núcleo','Vacúolo','Ribossomo'],0,'O retículo sarcoplasmático é um retículo endoplasmático liso especializado em guardar e liberar cálcio.'],
+  ['Nas horas após o treino de força com uma refeição proteica, as <b>novas proteínas contráteis</b> são montadas aqui.',['Peroxissomo','Mitocôndria','Ribossomos','Envelope nuclear'],2,'Ribossomos são as "máquinas de sintetizar proteínas" (fig. 1-7).'],
+  ['Proteínas danificadas pelo esforço são <b>digeridas e recicladas</b> por enzimas guardadas nesta organela ácida.',['Lisossomo','Golgi','Cloroplasto','Nucléolo'],0,'Lisossomos são cheios de enzimas digestivas que degradam o que a célula não usa mais (autofagia).'],
+  ['A <b>glicólise</b>, que sustenta uma série pesada de 30 a 60 segundos, acontece aqui.',['Mitocôndria','Citosol','Núcleo','Lisossomo'],1,'A glicólise é uma via do citosol. A mitocôndria entra depois, oxidando o piruvato quando há O₂.'],
+  ['Ácidos graxos de <b>cadeia muito longa</b> começam a ser oxidados nesta organela.',['Peroxissomo','Ribossomo','Golgi','Envelope nuclear'],0,'Direto das suas anotações: peroxissomos oxidam ácidos graxos de cadeia muito longa.'],
+  ['Nas células do tendão, esta estrutura <b>finaliza, empacota e envia</b> o colágeno para fora da célula.',['Lisossomo','Aparelho de Golgi','Mitocôndria','Citoesqueleto'],1,'O Golgi processa, empacota e envia proteínas para exportação.'],
+  ['A <b>distrofina e a desmina</b>, que protegem o sarcolema durante a contração, fazem parte desta rede.',['Citoesqueleto','Retículo rugoso','Vacúolo','Nucléolo'],0,'O citoesqueleto sustenta a célula; na fibra, liga o aparelho contrátil à membrana.']
+ ];
+ Q.forEach(function(x,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+x[0]+'</p>'+x[1].map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>'}).join('')+'<p class="ex">'+x[3]+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;d.querySelectorAll('button')[x[2]].classList.add('ok');if(j===x[2])ok++;else b.classList.add('no');
+   $('orgScore').textContent=ok+' de '+n+' certas'+(n===Q.length?(ok===n?' · você conhece a fibra por dentro!':' · reveja a célula interativa'):'')}})});
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Célula','O que é a célula, segundo o Lehninger?','A <b>unidade estrutural e funcional</b> de todos os organismos vivos.'],
+  ['Célula','Quais as 3 estruturas que toda célula compartilha?','<b>Membrana plasmática</b>, <b>citoplasma</b> e <b>núcleo ou nucleoide</b>.'],
+  ['Membrana','De que é feita a membrana plasmática?','De <b>lipídeos e proteínas</b>, formando uma barreira fina, resistente, flexível e hidrofóbica.'],
+  ['Membrana','Que compostos a membrana barra?','<b>Íons inorgânicos</b> e a maioria dos compostos <b>carregados ou polares</b>.'],
+  ['Membrana','Os 3 papéis das proteínas de membrana?','<b>Transporte</b> (passagem de íons e moléculas), <b>receptoras</b> (transmitem sinais) e <b>enzimas</b> (rotas de reações).'],
+  ['Membrana','Por que O₂ e testosterona atravessam sozinhos?','São <b>apolares/lipossolúveis</b>: dissolvem no miolo hidrofóbico da bicamada.'],
+  ['Membrana','Como a célula cresce sem perder a membrana?','Inserindo <b>novas proteínas e lipídeos</b> na membrana; crescimento e divisão ocorrem <b>sem perder a integridade</b>.'],
+  ['Treino','Por que a CK sobe no sangue após treino excêntrico?','Microlesões no <b>sarcolema</b> deixam a creatina quinase vazar da fibra.'],
+  ['Divisão','Mitose: quantas células e como elas são?','<b>2 células</b> geneticamente idênticas, com o <b>mesmo número</b> de cromossomos.'],
+  ['Divisão','Meiose: quantas células e como elas são?','<b>4 gametas</b> com <b>metade</b> dos cromossomos da espécie (23 em humanos).'],
+  ['Divisão','O que acontece em G1, S e G2?','<b>G1</b>: crescimento e síntese de proteínas e RNA · <b>S</b>: duplicação do DNA · <b>G2</b>: preparação final e verificação.'],
+  ['Treino','A fibra muscular faz mitose?','Não. É <b>pós-mitótica</b> (G0). Quem se divide são as <b>células satélite</b>, que doam núcleos à fibra.'],
+  ['Citoplasma','Citoplasma x citosol?','<b>Citoplasma</b>: tudo dentro da membrana. <b>Citosol</b>: só a parte líquida, que sobra depois de centrifugar a 150.000 g.'],
+  ['Citoplasma','O que tem no citosol?','<b>Enzimas</b>, os <b>RNAs</b> que as codificam, <b>aminoácidos e nucleotídeos</b>, <b>metabólitos</b>, <b>coenzimas</b> e <b>íons inorgânicos</b>.'],
+  ['Citoplasma','Ribossomos e proteassomos são o quê?','<b>Estruturas supramoleculares</b>: locais de <b>síntese</b> (ribossomo) e <b>degradação</b> (proteassomo) de proteínas.'],
+  ['Núcleo','Nucleoide x núcleo?','<b>Nucleoide</b> (bactérias e arqueias): DNA sem membrana separando. <b>Núcleo</b> (eucariotos): DNA dentro do <b>envelope nuclear</b>, uma dupla membrana.'],
+  ['Núcleo','O que é genoma?','O <b>conjunto completo de genes</b>, composto por DNA.'],
+  ['Tamanho','O que limita o tamanho máximo da célula?','A <b>taxa de difusão</b>: com o crescimento, a relação <b>área/volume cai</b> e o O₂ não chega rápido o bastante.'],
+  ['Tamanho','Dobrar o raio faz o quê com área e volume?','Área <b>×4</b>, volume <b>×8</b>. A área perde a corrida.'],
+  ['Organelas','O que diferencia eucariotos de bactérias?','O <b>núcleo</b> e a variedade de <b>organelas envoltas por membrana</b>.'],
+  ['Organelas','Função da mitocôndria?','Local da maior parte das reações que <b>extraem energia</b>: oxida combustíveis para produzir <b>ATP</b>.'],
+  ['Organelas','RE e Golgi fazem o quê?','<b>Síntese e processamento</b> de lipídeos e proteínas de membrana; o Golgi empacota e envia.'],
+  ['Organelas','Peroxissomo x lisossomo?','<b>Peroxissomo</b>: oxida ácidos graxos de cadeia muito longa. <b>Lisossomo</b>: enzimas digestivas que degradam restos celulares.'],
+  ['Organelas','Exclusivos da célula vegetal (fig. 1-7)?','<b>Parede celular, cloroplasto, vacúolo, plasmodesma e glioxissomo</b>. Exclusivo da animal: <b>lisossomo</b>.']
+ ];
+ var KEY='lh1-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'Segundo o Lehninger, a célula é:',a:['A menor molécula capaz de se replicar','A unidade estrutural e funcional de todos os organismos vivos','Uma estrutura presente apenas em organismos multicelulares','O conjunto de organelas envoltas por membrana'],c:1,e:'Definição literal do capítulo: unidade estrutural e funcional de todos os seres vivos, inclusive os unicelulares.'},
+ {q:'Qual característica NÃO descreve a membrana plasmática?',a:['Fina','Flexível','Hidrofóbica','Livremente permeável a íons inorgânicos'],c:3,e:'A membrana é justamente uma barreira à passagem livre de íons inorgânicos e da maioria dos compostos carregados ou polares.'},
+ {q:'Um hormônio se liga à superfície da fibra e, sem entrar, dispara uma resposta lá dentro. Que tipo de proteína de membrana participou?',a:['Receptora','De transporte','Enzima digestiva','Ribossômica'],c:0,e:'Proteínas receptoras transmitem sinais para o interior da célula, sem que a molécula sinalizadora precise atravessar.'},
+ {q:'Por que a glicose precisa do GLUT4 para entrar na fibra muscular, enquanto o O₂ não precisa de proteína?',a:['A glicose é grande demais para qualquer membrana','A glicose é polar e a bicamada tem um miolo hidrofóbico','O O₂ entra por um canal específico','A glicose só entra durante a mitose'],c:1,e:'Moléculas polares não atravessam o miolo apolar da bicamada; O₂ é pequeno e apolar e passa por difusão simples.'},
+ {q:'Sobre o crescimento da célula, é correto afirmar:',a:['A membrana se rompe e é refeita a cada divisão','Novas proteínas e lipídeos são inseridos na membrana, sem perda da integridade','A membrana não muda de tamanho; só o citoplasma cresce','Apenas células vegetais conseguem crescer'],c:1,e:'O livro destaca que crescimento e divisão (fissão) acontecem sem que a membrana perca a integridade.'},
+ {q:'A mitose gera:',a:['4 células com metade dos cromossomos','2 células geneticamente idênticas, com o mesmo número de cromossomos','2 gametas','1 célula maior com dois núcleos'],c:1,e:'Mitose: crescimento, cicatrização e renovação de tecidos, com 2 células-filhas idênticas. Gametas com metade dos cromossomos vêm da meiose.'},
+ {q:'Em qual fase do ciclo celular o DNA é duplicado?',a:['G1','S','G2','G0'],c:1,e:'S de síntese: duplicação do DNA. G1 é crescimento e síntese de proteínas e RNA; G2, preparação e verificação.'},
+ {q:'A hipertrofia muscular acontece principalmente porque:',a:['As fibras musculares fazem mitose e se multiplicam','Cada fibra aumenta de tamanho, com núcleos extras doados pelas células satélite','As fibras fazem meiose','O citosol é substituído por mitocôndrias'],c:1,e:'A fibra adulta é pós-mitótica. Ela cresce em tamanho; as células satélite se dividem e podem se fundir a ela, doando mionúcleos.'},
+ {q:'Ao centrifugar o citoplasma a 150.000 g, o que permanece como fluido?',a:['O núcleo','As mitocôndrias','O citosol','Os ribossomos'],c:2,e:'As partículas (organelas, ribossomos, proteassomos) sedimentam; o que sobra como fluido é o citosol.'},
+ {q:'Qual destes itens NÃO está entre os componentes do citosol citados pelo livro?',a:['Enzimas','Metabólitos','Coenzimas','Envelope nuclear'],c:3,e:'O citosol contém enzimas, RNAs, aminoácidos, nucleotídeos, metabólitos, coenzimas e íons. O envelope nuclear é uma dupla membrana, não um soluto.'},
+ {q:'Em bactérias e arqueias, o material genético:',a:['Fica dentro de um envelope nuclear duplo','Fica no nucleoide, sem membrana separando-o do citoplasma','Fica nas mitocôndrias','Não existe'],c:1,e:'O nucleoide não é separado do citoplasma. O envelope nuclear é característico dos eucariotos.'},
+ {q:'Ao dobrar o raio de uma célula esférica, a relação área/volume:',a:['Dobra','Fica igual','Cai pela metade','Quadruplica'],c:2,e:'Área ×4 e volume ×8: a relação área/volume cai pela metade (para uma esfera, ela vale 3/r).'},
+ {q:'Segundo o livro, o que provavelmente determina o limite superior do tamanho celular?',a:['A quantidade de DNA','A taxa de difusão das moléculas nos sistemas aquosos','O número de ribossomos','A espessura da parede celular'],c:1,e:'Com o aumento do tamanho, a relação área/volume diminui até que o metabolismo consuma O₂ mais rápido do que a difusão consegue suprir.'},
+ {q:'Associe corretamente a organela à função:',a:['Peroxissomo: síntese de proteínas','Lisossomo: oxidação de ácidos graxos de cadeia muito longa','Mitocôndria: maior parte das reações que extraem energia','Golgi: armazenar o DNA'],c:2,e:'Mitocôndria = energia. Peroxissomo oxida ácidos graxos de cadeia muito longa; lisossomo degrada restos celulares; Golgi processa e envia proteínas.'},
+ {q:'Na figura 1-7, qual estrutura aparece como exclusiva da célula animal?',a:['Lisossomo','Cloroplasto','Vacúolo','Parede celular'],c:0,e:'Na figura, as estruturas em vermelho são exclusivas da célula animal (o lisossomo) e as em verde, da vegetal (cloroplasto, vacúolo, parede celular, plasmodesma, glioxissomo).'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+
+</script>
+</body>
+</html>

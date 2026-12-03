@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Bioquímica (Lehninger) 1: A Célula — Membrana, Citoplasma, Núcleo e Organelas",
+    "categoria": "fisiologia",
+    "serie": "Bioquímica (Lehninger)",
+    "data": "Dez · 2026",
+    "resumo": "Capítulo 1 do Lehninger até a p. 6 + figura 1-7: a célula como unidade estrutural e funcional; membrana plasmática (barreira hidrofóbica, proteínas de transporte, receptoras e enzimas) e por que creatina, glicose e insulina dependem delas; divisão celular (mitose x meiose, ciclo G1-S-G2-M, G0 e células satélite); citoplasma x citosol e a centrifugação a 150.000 g; núcleo x nucleoide; o limite do tamanho celular pela relação área/volume e a difusão de O₂; e as organelas eucarióticas ligadas à fibra muscular. Com célula animal e vegetal interativas, porteiro da membrana, centrífuga, simulador de tamanho, 24 flashcards e 15 questões comentadas.",
+    "arquivo": "lehninger-1-a-celula.html"
+  },
+  {
     "titulo": "Metodologia Científica 2: Tipos de Estudos I (Transversal, Longitudinal, Prospectivo e Retrospectivo)",
     "categoria": "fisiologia",
     "serie": "Metodologia Científica (CBMF)",
