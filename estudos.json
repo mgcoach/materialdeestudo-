@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Cinesiologia (Neumann) 1: Cinemática, Osteocinemática, Cadeias e Artrocinemática",
+    "categoria": "biomecanica",
+    "serie": "Cinesiologia (Neumann)",
+    "data": "Dez · 2026",
+    "resumo": "Cinesiologia do Aparelho Musculoesquelético (Neumann), cap. 1 até a p. 10: cinemática e suas variáveis (posição, velocidade, aceleração); translação (reta ou curva) x rotação; o centro de massa à frente do sacro, que translada porque os músculos giram os membros; movimento ativo x passivo; osteocinemática nos planos sagital, frontal e horizontal e os 3 eixos do ombro (médio-lateral, anteroposterior, vertical); graus de liberdade (ombro 3, cotovelo 1); movimentos acessórios e o que translação excessiva ou reduzida indica; perspectiva distal sobre proximal x proximal sobre distal (cadeira extensora x agachamento, membros superiores x marcha); cadeia aberta x fechada (barra fixa x puxada, búlgaro); artrocinemática: rolar, deslizar e girar, o pneu no gelo e a cabeça do úmero, a regra convexo-côncavo, exemplos de giro e o mecanismo de parafuso do joelho. Com animações de translação e marcha, eixos do ombro, seletor de graus de liberdade, simulador de movimentos acessórios, joelho em duas perspectivas, jogos de cadeia e da regra, simulador de rolar/deslizar/girar, ombro com e sem deslizamento, 28 flashcards e 16 questões comentadas.",
+    "arquivo": "neumann-1-cinematica-artrocinematica.html"
+  },
+  {
     "titulo": "Biomecânica (Hall) 1: Conceitos, Formas de Movimento, Planos e Análise Qualitativa",
     "categoria": "biomecanica",
     "serie": "Biomecânica (Hall)",

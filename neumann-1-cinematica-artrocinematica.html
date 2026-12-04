@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinesiologia (Neumann) 1 &middot; Cinemática, osteocinemática, cadeias e artrocinemática | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Cinesiologia (Neumann) · Parte 1 — Cinemática, osteocinemática, cadeias e artrocinemática | MG COACH">
+    <meta property="og:description" content="Translação x rotação, centro de massa, movimento ativo e passivo, planos e eixos, graus de liberdade, movimentos acessórios, perspectiva proximal x distal, cadeia aberta x fechada e os movimentos de rolar, deslizar e girar — com animações, simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/neumann-1-cinematica-artrocinematica.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cinesiologia (Neumann) · Parte 1 — Cinemática, cadeias e artrocinemática">
+    <meta name="twitter:description" content="Osteocinemática, graus de liberdade, cadeia aberta x fechada e rolar, deslizar e girar — com animações, simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes desta parte (escopo nm-) ===== */
+.nm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.nm-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.nm-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.nm-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px}
+.nm-card .ic svg{width:26px;height:26px}
+.nm-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.nm-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.nm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.nm-grid{grid-template-columns:1fr}}
+
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.nm-svg{width:100%;height:auto;display:block}
+.nm-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:700;fill:var(--text)}
+.nm-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.nm-svg .lbl{paint-order:stroke;stroke:var(--bg-card);stroke-width:5px;stroke-linejoin:round}
+.nm-svg .bone{fill:#f3e3c0;stroke:#8a6d3b;stroke-width:2}
+html:not([data-theme="light"]) .nm-svg .bone{fill:#d9c39a;stroke:#f3e3c0}
+.nm-svg .fix{fill:#cbd5e1;stroke:#64748b;stroke-width:2}
+html:not([data-theme="light"]) .nm-svg .fix{fill:#475569;stroke:#94a3b8}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:800 14px Poppins,sans-serif;margin-bottom:6px}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex b{color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+/* leitura ao vivo */
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi>div{border-radius:14px;background:var(--bg-card-2);padding:10px 12px;border-left:4px solid var(--c)}
+.kpi small{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase}
+.kpi b{display:block;font:800 19px Poppins,Inter,sans-serif;margin:2px 0}
+.kpi span{font-size:12.5px;color:var(--text-dim)}
+@media (max-width:560px){.kpi{grid-template-columns:1fr 1fr}.kpi>div:last-child{grid-column:1/3}}
+
+/* eixos do ombro */
+.ax-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.ax-wrap{grid-template-columns:minmax(0,1fr)}}
+.ax-panel{border-radius:16px;padding:14px;background:var(--bg-card-2);animation:pop .3s ease;border-top:4px solid var(--c)}
+.ax-panel h4{font:800 19px Poppins,Inter,sans-serif;margin:0 0 8px;color:var(--c)}
+.ax-rows{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14.5px;margin-bottom:8px}
+.ax-rows span:nth-child(odd){font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--text-faint);text-transform:uppercase;padding-top:3px}
+
+/* graus de liberdade */
+.gl-wrap{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-top:10px}
+@media (max-width:560px){.gl-wrap{grid-template-columns:1fr}}
+.gl-big{text-align:center;border-radius:18px;background:var(--bg-card-2);padding:16px 8px}
+.gl-big b{display:block;font:800 64px/1 Poppins,Inter,sans-serif;color:var(--orange)}
+.gl-big small{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--text-faint);text-transform:uppercase}
+.gl-planes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.gl-planes span{font:700 13px Inter,sans-serif;border-radius:999px;padding:7px 12px;border:1px solid var(--line);color:var(--text-faint);background:var(--bg-card);opacity:.5}
+.gl-planes span.on{opacity:1;color:#fff;background:var(--c);border-color:var(--c)}
+.gl-list{margin:0 0 8px;padding-left:18px;font-size:14.5px}
+.gl-list li{margin:3px 0}
+
+/* jogos */
+.qz button .kt{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;background:var(--bg-card);border:1px solid var(--line);color:var(--text-faint)}
+.qz .tg{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--orange-soft);margin-bottom:4px}
+.opts-row{display:flex;gap:6px;flex-wrap:wrap}
+.opts-row>button{flex:1 1 120px;text-align:center!important}
+
+/* artrocinemática */
+.ar-count{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ar-count>div{border-radius:12px;background:var(--bg-card-2);padding:9px 12px;border-left:4px solid var(--c)}
+.ar-count small{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase}
+.ar-count b{font:800 17px Poppins,Inter,sans-serif}
+.rule2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.rule2>div{border-radius:16px;border:1px solid var(--line);background:var(--bg-card);padding:12px 14px;border-top:4px solid var(--c)}
+.rule2 h4{font:800 17px Poppins,Inter,sans-serif;color:var(--c);margin:0 0 4px}
+.rule2 p{font-size:14px;color:var(--text-dim);margin:6px 0 0;line-height:1.5}
+@media (max-width:640px){.rule2{grid-template-columns:1fr}}
+
+/* slider */
+input[type=range].nm-range{width:100%;accent-color:#ff6b1a;height:32px}
+.rg-row{display:grid;grid-template-columns:auto 1fr 64px;gap:10px;align-items:center;font-size:13.5px;font-weight:600;margin:6px 0}
+.rg-row span:last-child{font:800 14px Poppins,Inter,sans-serif;text-align:right}
+
+/* tabela resumo */
+.cmp td:first-child{font-weight:700}
+.cmp td.ab{color:#2563eb;font-weight:700}
+.cmp td.fe{color:#16a34a;font-weight:700}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 24px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1.05}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:170px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:170px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button,.opts-row>button,.opts-col>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da leitura</a>
+    <a href="#cinematica">Cinesiologia e cinemática</a>
+    <a href="#translacao">Translação x rotação</a>
+    <a href="#centro">O centro de massa</a>
+    <a href="#ativo">Ativo x passivo</a>
+    <a href="#osteo">Osteocinemática: planos e eixos</a>
+    <a href="#graus">Graus de liberdade</a>
+    <a href="#acessorios">Movimentos acessórios</a>
+    <a href="#perspectiva">Perspectiva: proximal x distal</a>
+    <a href="#membros">Membros superiores x inferiores</a>
+    <a href="#cadeias">Cadeia aberta x fechada</a>
+    <a href="#artro">Artrocinemática</a>
+    <a href="#pneu">Rolar e deslizar juntos</a>
+    <a href="#regra">A regra convexo-côncavo</a>
+    <a href="#giro">O giro</a>
+    <a href="#joelho">Movimento combinado: o joelho</a>
+    <a href="#treino">Do livro ao treino</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">CINESIOLOGIA &middot; NEUMANN &nbsp;·&nbsp; <b>PARTE 1</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Cinesiologia do Aparelho Musculoesquelético &middot; Donald A. Neumann &middot; Cap. 1 &middot; até a p. 10</div>
+  <h1>Cinesiologia: <span class="em">como os ossos se movem e como as articulações deixam</span></h1>
+  <p class="lede">O primeiro capítulo do Neumann olha o movimento em <b>dois níveis</b>. De fora, a <b>osteocinemática</b>: o osso girando nos planos e eixos do corpo. De dentro, a <b>artrocinemática</b>: o que as superfícies articulares fazem uma sobre a outra (<b>rolar, deslizar e girar</b>). No meio do caminho, conceitos que você usa todo dia na sala de musculação: <b>graus de liberdade</b>, <b>movimentos acessórios</b>, <b>quem se move sobre quem</b> e <b>cadeia aberta x fechada</b>. Com animações, simuladores, <b>28 flashcards</b> e <b>16 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA LEITURA</span>
+  <h2>Seis ideias para <span class="accent">guardar</span></h2>
+  <p class="sec-sub">Toque num cartão para ir direto ao assunto.</p>
+  <div class="nm-grid">
+    <a class="nm-card" href="#translacao" style="--c:#f97316"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.2"><path d="M3 17h11" stroke-linecap="round"/><path d="M11 14l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4a6 6 0 0 1 5 6" stroke-linecap="round"/><circle cx="16" cy="10" r="1.6" fill="#f97316"/></svg></span><b>Translação x rotação</b><p>Os dois tipos de movimento. O corpo translada, mas porque os membros giram.</p></a>
+    <a class="nm-card" href="#osteo" style="--c:#16a34a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><path d="M12 2v20M3 12h18"/><circle cx="12" cy="12" r="2.5" fill="#16a34a"/></svg></span><b>Osteocinemática</b><p>O osso nos 3 planos (sagital, frontal, horizontal), cada um com seu eixo.</p></a>
+    <a class="nm-card" href="#graus" style="--c:#7c3aed"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><path d="M5 19V9M12 19V5M19 19v-7" stroke-linecap="round"/></svg></span><b>Graus de liberdade</b><p>Quantas direções independentes a articulação permite. Ombro 3, cotovelo 1.</p></a>
+    <a class="nm-card" href="#perspectiva" style="--c:#2563eb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M4 8h9l6 9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="8" r="2" fill="#2563eb"/></svg></span><b>Quem se move sobre quem</b><p>Tíbia sobre fêmur (cadeira extensora) ou fêmur sobre tíbia (agachamento).</p></a>
+    <a class="nm-card" href="#cadeias" style="--c:#e11d48"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><rect x="3" y="9" width="7" height="6" rx="3"/><rect x="14" y="9" width="7" height="6" rx="3"/><path d="M10 12h4"/></svg></span><b>Cadeia aberta x fechada</b><p>O segmento distal está livre ou preso? Barra fixa x puxada alta.</p></a>
+    <a class="nm-card" href="#artro" style="--c:#0891b2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2.2"><circle cx="12" cy="9" r="5"/><path d="M4 16a8 5 0 0 0 16 0" stroke-linecap="round"/></svg></span><b>Rolar, deslizar, girar</b><p>O que as superfícies articulares fazem por dentro de cada movimento.</p></a>
+  </div>
+</section>
+
+<!-- 02 CINEMÁTICA -->
+<section id="cinematica">
+  <span class="sec-num">02 &mdash; CINESIOLOGIA E CINEMÁTICA</span>
+  <h2>Descrever o movimento <span class="accent">sem olhar as forças</span></h2>
+  <p class="sec-sub">Kinesis (movimento) + logos (estudo).</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Cinesiologia</b> é o <b>estudo do movimento</b>.</p>
+    <p><b>Cinemática</b> descreve o movimento do corpo <b>sem analisar as forças ou os torques</b> que o produzem. Existem <b>2 tipos de movimento</b>: <b>translação</b> e <b>rotação</b>.</p>
+    <p>As <b>variáveis primárias</b> da cinemática são <b>posição, velocidade e aceleração</b>.</p>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#16a34a"><span class="n">1</span><h4>Posição</h4><p>Onde o segmento está: ângulo do joelho, altura do quadril.</p><div class="ex"><b>Na sala:</b> "desça até a coxa ficar paralela ao chão" é uma instrução de posição.</div></div>
+    <div style="--c:#2563eb"><span class="n">2</span><h4>Velocidade</h4><p>Quanto a posição muda por segundo.</p><div class="ex"><b>Na sala:</b> cadência 3-0-1 ou a velocidade da barra medida no encoder.</div></div>
+    <div style="--c:#7c3aed"><span class="n">3</span><h4>Aceleração</h4><p>Quanto a velocidade muda por segundo (acelerar, frear, mudar de direção).</p><div class="ex"><b>Na sala:</b> a "freada" da barra no fim da descida do supino.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · cinemática é o "o quê", cinética é o "por quê"</span>
+    <p>Se você filmar um agachamento e medir ângulos, profundidade e velocidade da barra, está fazendo <b>cinemática</b>. Se quiser saber <b>quanto o quadríceps precisou produzir</b> para isso, entra a <b>cinética</b> (forças e torques), assunto dos próximos capítulos. Esse mesmo par aparece no começo do Hall: veja <a href="hall-1-conceitos-e-planos.html#cinematica" style="color:var(--orange-soft);font-weight:700">Biomecânica (Hall) 1 · Cinemática x cinética</a>.</p>
+  </div>
+</section>
+
+<!-- 03 TRANSLAÇÃO X ROTAÇÃO -->
+<section id="translacao">
+  <span class="sec-num">03 &mdash; TRANSLAÇÃO X ROTAÇÃO</span>
+  <h2>Andar junto <span class="accent">ou girar em volta</span></h2>
+  <p class="sec-sub">Os dois tipos de movimento de um corpo rígido.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Translação</b> descreve um movimento <b>linear</b> no qual todas as partes de um corpo rígido se movem <b>paralelas e na mesma direção</b> que todas as outras partes do corpo. Pode acontecer tanto em <b>linha reta</b> quanto em <b>linha curva</b>.</p>
+    <p><b>Rotação</b> descreve o movimento de um corpo rígido em <b>trajeto circular em torno de um ponto de fixação (eixo)</b>. Como resultado, todos os pontos do corpo giram <b>simultaneamente na mesma direção angular</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Veja os três pontos do bastão</b><div class="seg" id="trSeg"><button type="button" class="on" data-m="ret">Translação reta</button><button type="button" data-m="curv">Translação curva</button><button type="button" data-m="rot">Rotação</button></div></div>
+    <svg class="nm-svg" id="trSvg" viewBox="0 0 600 250" role="img" aria-label="Animação de translação e rotação de um bastão com três pontos"></svg>
+    <div id="trTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o teste dos três pontos</span>
+    <p>Para saber se é translação, acompanhe <b>dois pontos quaisquer</b> do objeto. Na translação eles fazem <b>caminhos iguais e paralelos</b> (mesmo na curva: o bastão não "vira", só desloca). Na rotação, cada ponto faz um <b>arco</b>; o ponto mais longe do eixo percorre um arco maior, mas <b>todos giram o mesmo ângulo</b>. É por isso que, na rosca direta, o halter (longe do cotovelo) anda muito mais que o antebraço perto da articulação, embora tudo gire os mesmos graus.</p>
+  </div>
+</section>
+
+<!-- 04 CENTRO DE MASSA -->
+<section id="centro">
+  <span class="sec-num">04 &mdash; O CENTRO DE MASSA</span>
+  <h2>O corpo translada <span class="accent">porque os membros giram</span></h2>
+  <p class="sec-sub">A frase que você circulou no caderno.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p>O movimento do corpo humano como um todo é frequentemente descrito como uma <b>translação do centro de massa</b>, geralmente localizado <b>imediatamente anterior ao sacro</b>. Embora o centro de massa sofra translação através do espaço, ele é <b>alimentado por músculos que GIRAM os membros</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Marcha: o ponto laranja translada, as pernas rotacionam</b><button class="play ghost" type="button" id="cmPause">Pausar</button></div>
+    <svg class="nm-svg" id="cmSvg" viewBox="0 0 600 300" role="img" aria-label="Animação de marcha mostrando a trajetória do centro de massa"></svg>
+    <div class="kpi">
+      <div style="--c:#ff6b1a"><small>Centro de massa</small><b>translação</b><span>quase em linha reta, sobe e desce um pouco</span></div>
+      <div style="--c:#16a34a"><small>Quadril · perna da frente</small><b id="cmHipA">0°</b><span>rotação da coxa</span></div>
+      <div style="--c:#2563eb"><small>Quadril · perna de trás</small><b id="cmHipB">0°</b><span>rotação da coxa</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Aprofundamento · onde fica e por que ele se move</span>
+    <p>Na posição anatômica, o centro de massa fica mais ou menos <b>à frente da 2ª vértebra sacral (S2)</b>, mais ou menos na altura do umbigo um pouco abaixo. Ele não é um ponto fixo do corpo: muda quando você levanta os braços, se inclina ou carrega peso. Na marcha, ele desenha uma <b>onda suave</b> (sobe no meio do apoio e desce no duplo apoio) e avança. Nenhum músculo "empurra o centro de massa" diretamente: o quadril, o joelho e o tornozelo <b>giram</b>, e a soma dessas rotações vira deslocamento linear.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · rotação vira translação o tempo todo</span>
+    <p>No <b>agachamento</b>, a barra sobe quase em linha reta (translação) porque quadril, joelho e tornozelo <b>estendem (rotações)</b> ao mesmo tempo. Se uma dessas rotações "atrasa", a barra sai da linha. Por isso quem avalia técnica olha a <b>barra</b> e as <b>articulações</b>.</p>
+  </div>
+</section>
+
+<!-- 05 ATIVO X PASSIVO -->
+<section id="ativo">
+  <span class="sec-num">05 &mdash; ATIVO X PASSIVO</span>
+  <h2>Quem fez <span class="accent">o movimento acontecer?</span></h2>
+  <p class="sec-sub">Músculo ou outra fonte.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p>O movimento do corpo pode ser descrito como <b>ativo</b> ou <b>passivo</b>.</p>
+    <ul class="clean">
+      <li><b>Ativo:</b> quando <b>músculos são estimulados</b>. Ex.: levar um copo d'água em direção à boca.</li>
+      <li><b>Passivo:</b> causado por <b>fontes diferentes do estímulo muscular</b>. Ex.: ser empurrado ou puxado.</li>
+    </ul>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Ativo ou passivo?</b><span class="muted" id="apScore">0 de 0 certas</span></div>
+    <div id="apGame"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · fontes de movimento passivo</span>
+    <p>As "outras fontes" são basicamente <b>gravidade</b>, <b>outra pessoa</b> (parceiro de alongamento, fisioterapeuta), <b>máquinas</b> e a <b>tensão de tecidos alongados</b> (um tendão ou cápsula esticados "devolvendo" o segmento). Repare na pegadinha do jogo: a <b>descida controlada</b> do agachamento parece "a gravidade fazendo", mas o músculo está ativo freando (ação excêntrica). Movimento passivo é quando o músculo <b>não</b> está comandando.</p>
+  </div>
+</section>
+
+<!-- 06 OSTEOCINEMÁTICA -->
+<section id="osteo">
+  <span class="sec-num">06 &mdash; OSTEOCINEMÁTICA: PLANOS E EIXOS</span>
+  <h2>O osso girando <span class="accent">no espaço</span></h2>
+  <p class="sec-sub">Cada plano tem seu eixo, sempre perpendicular a ele.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Osteocinemática</b> descreve o <b>movimento dos ossos em relação aos 3 planos cardinais</b> do corpo: <b>sagital, frontal e horizontal</b>.</p>
+    <ul class="clean">
+      <li><b>Sagital</b> → divide o corpo em <b>direita e esquerda</b>.</li>
+      <li><b>Frontal</b> → divide o corpo em <b>anterior e posterior</b>.</li>
+      <li><b>Horizontal</b> → divide o corpo em <b>superior e inferior</b>.</li>
+    </ul>
+    <p><b>Eixo de rotação:</b> os ossos giram em torno de um eixo que atravessa a articulação e é <b>perpendicular ao plano</b> do movimento. O <b>ombro</b>, por exemplo, permite movimento nos <b>3 planos</b> e, portanto, possui <b>3 eixos de rotação</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Os 3 eixos do ombro (articulação glenoumeral)</b><div class="seg" id="axSeg"><button type="button" class="on" data-m="ml">Eixo médio-lateral</button><button type="button" data-m="ap">Eixo anteroposterior</button><button type="button" data-m="v">Eixo vertical</button></div></div>
+    <div class="ax-wrap">
+      <svg class="nm-svg" id="axSvg" viewBox="0 0 400 300" role="img" aria-label="Animação dos três eixos de rotação do ombro"></svg>
+      <div id="axPanel"></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · as cores são as do livro</span>
+    <p>Na figura do ombro do Neumann, cada eixo tem uma cor: <b style="color:#16a34a">verde</b> para flexão e extensão (eixo médio-lateral), <b style="color:#7c3aed">roxo</b> para abdução e adução (eixo anteroposterior) e <b style="color:#2563eb">azul</b> para as rotações (eixo vertical). O simulador usa as mesmas cores para você associar com a página.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · "horizontal" no Neumann = "transversal" no Hall</span>
+    <p>São o mesmo plano com nomes diferentes. O Neumann chama o eixo de <b>médio-lateral</b> (o Hall diz látero-lateral) e de <b>vertical</b> ou longitudinal. Não estranhe na prova: <b>plano horizontal = transversal</b>.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Revisão da anotação · quem é perpendicular a quem</span>
+    <p>No caderno ficou "os ossos giram em torno de uma articulação que é perpendicular ao eixo de rotação". O certo é: o <b>eixo</b> atravessa a articulação e é <b>perpendicular ao plano</b> do movimento. Pense num espeto atravessando a folha: a folha é o plano, o espeto é o eixo, e o osso gira na folha em volta do espeto.</p>
+  </div>
+</section>
+
+<!-- 07 GRAUS DE LIBERDADE -->
+<section id="graus">
+  <span class="sec-num">07 &mdash; GRAUS DE LIBERDADE</span>
+  <h2>Quantas direções <span class="accent">a articulação libera?</span></h2>
+  <p class="sec-sub">Um grau de liberdade angular para cada plano em que ela gira.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Graus de liberdade</b> → número de <b>direções independentes</b> dos movimentos permitidos em uma articulação. Uma articulação pode ter <b>até 3 graus de liberdade angular</b>, correspondendo aos 3 planos cardinais.</p>
+    <p>Ex.: <b>ombro, 3 graus de liberdade</b>. <b>Cotovelo, apenas 1</b> (plano sagital).</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Escolha a articulação</b></div>
+    <div class="seg" id="glSeg"></div>
+    <div class="gl-wrap">
+      <div class="gl-big"><b id="glN">3</b><small>graus de liberdade angular</small></div>
+      <div id="glInfo"></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Aprofundamento · e o grau translacional?</span>
+    <p>A legenda da figura do ombro diz que ela mostra o grau de liberdade <b>angular</b> e o <b>translacional</b>. Além de girar nos 3 eixos, o úmero pode <b>deslizar um pouquinho</b> ao longo de cada um deles (as setinhas retas da figura). Em teoria, uma articulação teria até <b>3 graus angulares + 3 translacionais</b>. Na prática, quando o texto fala só em "graus de liberdade", ele está falando dos <b>angulares</b>. A translação aparece com outro nome: <b>movimentos acessórios</b> (próxima seção).</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · mais graus, mais opções (e mais controle)</span>
+    <p>Ombro e quadril têm 3 graus: dá para trabalhá-los em <b>muitos ângulos</b> (desenvolvimento, crucifixo, rotações, abdução), mas também exigem <b>mais estabilização</b>. Cotovelo e joelho, com poucos graus, são mais "trilho": rosca e extensora praticamente só flexionam e estendem. Variar o exercício de bíceps muda a <b>posição do ombro</b>, não o movimento do cotovelo.</p>
+  </div>
+</section>
+
+<!-- 08 MOVIMENTOS ACESSÓRIOS -->
+<section id="acessorios">
+  <span class="sec-num">08 &mdash; MOVIMENTOS ACESSÓRIOS</span>
+  <h2>A pequena folga <span class="accent">que toda articulação tem</span></h2>
+  <p class="sec-sub">Translação leve, passiva, que você não controla voluntariamente.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p>Todas as <b>articulações sinoviais</b> do corpo possuem <b>ao menos alguma translação</b>, de forma <b>ativa</b> (movida pelos músculos) ou <b>passiva</b> (relaxamento natural da própria estrutura articular). As translações <b>leves e passivas</b> que ocorrem na maioria das articulações são chamadas de <b>"movimentos acessórios"</b> e são comumente definidas em <b>3 direções lineares</b>.</p>
+    <p>A partir da posição anatômica, a orientação e a direção dos movimentos acessórios podem ser descritas em relação aos <b>3 eixos de rotação</b>. Na <b>glenoumeral</b>, o úmero pode ser ligeiramente transladado passivamente: <b>anteroposteriormente, mediolateralmente e superoinferiormente</b>.</p>
+    <p><b>Translação excessiva</b> ou frouxidão anormal pode indicar <b>lesão do ligamento</b>. Em contraste, a <b>redução significativa</b> da translação pode indicar <b>rigidez patológica</b> dentro dos tecidos conjuntivos.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Puxe a cabeça do úmero: quanto ela translada?</b><div class="seg" id="acSeg"><button type="button" class="on" data-m="ap">Anteroposterior</button><button type="button" data-m="ml">Mediolateral</button><button type="button" data-m="si">Superoinferior</button></div></div>
+    <svg class="nm-svg" id="acSvg" viewBox="0 0 600 260" role="img" aria-label="Simulador de translação da cabeça do úmero na cavidade glenoidal"></svg>
+    <div class="rg-row"><span>Folga da cápsula e dos ligamentos</span><input class="nm-range" type="range" id="acR" min="0" max="100" value="45" aria-label="Quantidade de translação"><span id="acV">45</span></div>
+    <div id="acTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "acessório" porque acompanha</span>
+    <p>Você não consegue fazer o úmero deslizar para a frente sozinho, isolado: esses movimentos <b>acompanham</b> o movimento principal ou são provocados por alguém de fora (por isso "acessórios"). É exatamente isso que os <b>testes clínicos</b> medem: no teste de gaveta anterior do joelho, o examinador puxa a tíbia para a frente; se ela translada <b>demais</b>, suspeita-se de lesão do <b>ligamento cruzado anterior</b>.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · as duas pontas do problema</span>
+    <p><b>Folga demais:</b> o aluno com ombro instável (já luxou, frouxidão) costuma ficar desconfortável no fim da abdução com rotação externa (desenvolvimento por trás da nuca, crucifixo muito aberto). <b>Folga de menos:</b> no ombro congelado (capsulite adesiva), a cápsula endurece e os movimentos travam. Nos dois casos, a leitura é clínica (médico e fisioterapeuta); seu papel é <b>reconhecer o sinal</b> e adaptar o treino.</p>
+  </div>
+</section>
+
+<!-- 09 PERSPECTIVA -->
+<section id="perspectiva">
+  <span class="sec-num">09 &mdash; PERSPECTIVA: PROXIMAL X DISTAL</span>
+  <h2>Mesma articulação, <span class="accent">osso diferente se movendo</span></h2>
+  <p class="sec-sub">A flexão do joelho é a mesma; quem gira é que muda.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Perspectiva:</b> o <b>segmento proximal</b> pode rodar em oposição ao <b>segmento distal</b> relativamente fixo, ou o contrário. As duas coisas também podem ocorrer <b>simultaneamente</b>.</p>
+    <p>Ex.: <b>cadeira extensora</b> = extensão do joelho com o <b>fêmur (proximal) fixo</b> e a <b>tíbia (distal) se movendo</b>. No <b>agachamento</b> é o contrário (ou ambos se movem).</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Quem está se movendo?</b><div class="seg" id="pkSeg"><button type="button" class="on" data-m="ext">Cadeira extensora</button><button type="button" data-m="sq">Agachamento</button></div></div>
+    <svg class="nm-svg" id="pkSvg" viewBox="0 0 600 300" role="img" aria-label="Animação do joelho na cadeira extensora e no agachamento"></svg>
+    <div class="kpi">
+      <div style="--c:#ff6b1a"><small>Flexão do joelho</small><b id="pkAng">0°</b><span>osteocinemática igual nos dois</span></div>
+      <div style="--c:#16a34a"><small>Segmento que gira</small><b id="pkMov">tíbia</b><span id="pkMovS">distal</span></div>
+      <div style="--c:#64748b"><small>Nome da perspectiva</small><b id="pkNome" style="font-size:16px">tíbia sobre fêmur</b><span id="pkNomeS">distal sobre proximal</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · como ler "X sobre Y"</span>
+    <p>O Neumann nomeia a perspectiva dizendo <b>primeiro quem se move</b>: na cadeira extensora, a cinemática é <b>tíbia sobre fêmur</b> (distal sobre proximal); no agachamento, <b>fêmur sobre tíbia</b> (proximal sobre distal). O ângulo de flexão do joelho pode ser idêntico nos dois. O que muda é <b>qual osso gira no espaço</b>, e isso muda a carga, a artrocinemática (seção 14) e os músculos que estabilizam.</p>
+  </div>
+</section>
+
+<!-- 10 MEMBROS -->
+<section id="membros">
+  <span class="sec-num">10 &mdash; MEMBROS SUPERIORES X INFERIORES</span>
+  <h2>O braço leva a mão; <span class="accent">a perna também carrega o corpo</span></h2>
+  <p class="sec-sub">Cada membro tem a sua perspectiva "de costume".</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p>A maioria dos movimentos rotineiros dos <b>membros superiores</b> envolve cinemática <b>distal sobre proximal</b>. O segmento proximal é geralmente <b>estabilizado</b> por músculos, pela gravidade ou pela sua inércia, enquanto o segmento distal, relativamente <b>livre</b>, sofre rotação.</p>
+    <p>Os <b>membros inferiores</b> realizam rotineiramente cinemática <b>proximal sobre distal</b> e <b>distal sobre proximal</b> (fases primárias da marcha).</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Marcha com cores por perspectiva</b><button class="play ghost" type="button" id="gpPause">Pausar</button></div>
+    <svg class="nm-svg" id="gpSvg" viewBox="0 0 600 300" role="img" aria-label="Marcha mostrando fase de apoio e fase de balanço"></svg>
+    <div class="duo" style="margin-top:8px">
+      <div style="--c:#2563eb"><h4>Fase de apoio</h4><p>O pé está no chão; a perna funciona como <b>apoio fixo</b> e o corpo (quadril, coxa) gira por cima dela: <b>proximal sobre distal</b>.</p><div class="ex">Igual ao agachamento, ao afundo e à subida no banco.</div></div>
+      <div style="--c:#ff6b1a"><h4>Fase de balanço</h4><p>O pé está no ar; a coxa e a perna balançam para a frente a partir do quadril: <b>distal sobre proximal</b>.</p><div class="ex">Igual à cadeira extensora, à mesa flexora e à elevação de perna.</div></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que o membro superior é "distal sobre proximal"</span>
+    <p>Pense em escovar os dentes, digitar, levar o garfo à boca: o tronco e a escápula ficam firmes, e o que se move é a parte de baixo (antebraço, mão). O membro superior foi feito para <b>levar a mão a algum lugar</b>. O inferior tem duas tarefas: <b>levar o pé</b> (balanço) e <b>carregar o corpo</b> sobre o pé (apoio).</p>
+  </div>
+</section>
+
+<!-- 11 CADEIAS -->
+<section id="cadeias">
+  <span class="sec-num">11 &mdash; CADEIA ABERTA X FECHADA</span>
+  <h2>O segmento distal <span class="accent">está livre ou preso?</span></h2>
+  <p class="sec-sub">A pergunta é sempre sobre a ponta (mão ou pé).</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <ul class="clean">
+      <li><b>Aberta</b> → o segmento distal <b>não está fixo</b> à terra ou a outro objeto imóvel. Ex.: cadeira extensora.</li>
+      <li><b>Fechada</b> → o segmento distal está <b>fixo a uma estrutura imóvel</b> → o segmento <b>proximal</b> é que se movimenta.</li>
+    </ul>
+    <p><b>Exemplos:</b> <b>barra fixa</b> = o segmento proximal se move → cadeia <b>fechada</b>. <b>Puxada alta</b> = o segmento distal se move → cadeia <b>aberta</b>.</p>
+    <p>Em <b>exercícios unilaterais</b>, classifique pelo <b>lado que está trabalhando</b>. Ex.: <b>búlgaro</b> → cadeia <b>fechada</b>.</p>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#2563eb"><h4>Cadeia aberta</h4><p>Mão ou pé livres no espaço; a ponta da corrente é que anda. Cinemática <b>distal sobre proximal</b>.</p><div class="ex">Cadeira extensora, mesa flexora, puxada alta, supino, rosca, elevação lateral.</div></div>
+    <div style="--c:#16a34a"><h4>Cadeia fechada</h4><p>Mão ou pé presos ao chão, à barra ou a algo que não sai do lugar; o corpo é que se move. Cinemática <b>proximal sobre distal</b>.</p><div class="ex">Agachamento, afundo, búlgaro, barra fixa, flexão de braço, paralelas.</div></div>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Classifique 12 exercícios</b><span class="muted" id="cdScore">0 de 0 certas</span></div>
+    <div id="cdGame"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · barra fixa e puxada alta fazem o mesmo movimento</span>
+    <p>Nos dois, o ombro faz <b>adução/extensão</b> e o cotovelo <b>flexiona</b>: a osteocinemática é parecida. A diferença é a <b>perspectiva</b>. Na puxada, o tronco fica parado e a barra (com as mãos) desce até você. Na barra fixa, as mãos ficam presas e é o <b>seu corpo</b> que sobe até a barra. Por isso a barra fixa exige mais do core e da estabilização da escápula, e a carga é o seu peso corporal.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · os casos ambíguos</span>
+    <p>Os termos "aberta" e "fechada" não são usados de forma idêntica por todos os autores. O <b>leg press</b> é o exemplo clássico: o pé fica apoiado na plataforma (parece fechada), mas a plataforma se move. A maioria classifica como <b>fechada</b>, porque o pé fica preso a ela e quadril, joelho e tornozelo se movem juntos. Por isso o Neumann insiste em descrever também a <b>perspectiva</b> (quem gira sobre quem): ela resolve dúvidas que o rótulo aberta/fechada deixa.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · nenhuma das duas é "melhor"</span>
+    <p>Cadeia fechada costuma envolver <b>várias articulações</b> ao mesmo tempo e mais <b>controle de equilíbrio</b>; cadeia aberta permite <b>isolar</b> um músculo e ajustar a carga com precisão (útil para fraqueza específica ou pós-lesão). Um bom programa usa as duas, conforme o objetivo. Para revisar com outra abordagem, veja <a href="biomecanica1-3-cadeia-contracao.html" style="color:var(--orange-soft);font-weight:700">Biomecânica 1 (CBMF) · Cadeia cinética e contração</a>.</p>
+  </div>
+</section>
+
+<!-- 12 ARTROCINEMÁTICA -->
+<section id="artro">
+  <span class="sec-num">12 &mdash; ARTROCINEMÁTICA</span>
+  <h2>Rolar, deslizar <span class="accent">e girar</span></h2>
+  <p class="sec-sub">O que acontece entre as superfícies articulares enquanto o osso se move.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Artrocinemática</b> → movimento <b>entre as superfícies articulares</b>. Movimentos: <b>rolar, deslizar e girar</b>. Eles ocorrem quando uma superfície <b>convexa</b> se move sobre uma <b>côncava</b>, e vice-versa.</p>
+    <ul class="clean">
+      <li><b>Rolamento</b> → <b>múltiplos pontos</b> ao longo de uma superfície articular rotativa contatam <b>múltiplos pontos</b> da outra superfície.</li>
+      <li><b>Deslizamento</b> → <b>um único ponto</b> contata <b>múltiplos pontos</b>.</li>
+      <li><b>Giro</b> → <b>um único ponto</b> gira sobre <b>um único ponto</b>.</li>
+    </ul>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Superfície convexa sobre côncava · observe as marcas de contato</b><div class="seg" id="arSeg"><button type="button" class="on" data-m="roll">Rolar</button><button type="button" data-m="slide">Deslizar</button><button type="button" data-m="combo">Rolar + deslizar</button><button type="button" data-m="spin">Girar</button></div></div>
+    <svg class="nm-svg" id="arSvg" viewBox="0 0 600 300" role="img" aria-label="Simulador de rolamento, deslizamento e giro entre superfícies articulares"></svg>
+    <div class="ar-count">
+      <div style="--c:#ff6b1a"><small>Pontos da superfície convexa que tocaram</small><b id="arCx">—</b></div>
+      <div style="--c:#2563eb"><small>Pontos da superfície côncava que tocaram</small><b id="arCc">—</b></div>
+    </div>
+    <div id="arTxt"></div>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#ff6b1a"><h4>Rolar</h4><p>Como uma roda andando no chão: cada ponto da roda encosta num ponto diferente do chão.</p><div class="ex"><b>Muitos → muitos.</b> O osso gira e o centro dele "anda" sobre a outra superfície.</div></div>
+    <div style="--c:#2563eb"><h4>Deslizar</h4><p>Como um patinador parado sobre o gelo sendo puxado: a mesma lâmina passa por todo o gelo.</p><div class="ex"><b>Um → muitos.</b> O mesmo ponto do osso arrasta sobre a outra superfície.</div></div>
+    <div style="--c:#7c3aed"><h4>Girar</h4><p>Como um pião: gira no lugar, sem sair do ponto de apoio.</p><div class="ex"><b>Um → um.</b> Rotação em torno de um eixo que atravessa o ponto de contato.</div></div>
+  </div>
+</section>
+
+<!-- 13 PNEU NO GELO -->
+<section id="pneu">
+  <span class="sec-num">13 &mdash; ROLAR E DESLIZAR JUNTOS</span>
+  <h2>O pneu no gelo <span class="accent">e o ombro</span></h2>
+  <p class="sec-sub">Por que a cabeça do úmero não "sai rolando" para cima.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p>Uma superfície <b>convexa</b> (arredondada para fora) que rola envolve, tipicamente, um <b>deslizamento em direção oposta</b>. O "rolar e deslizar" é análogo a um <b>pneu de carro girando numa lâmina de gelo</b>: o pneu gira para a frente, mas, no pavimento congelado, isso é compensado por um <b>deslizamento contínuo na direção oposta</b> à rotação.</p>
+    <p>Exemplo clássico de patologia de uma superfície convexa que <b>rola sem o deslizamento</b> de compensação: a <b>cabeça do úmero transladada para cima</b>, gerando <b>atrito com os tecidos subacromiais</b>.</p>
+    <p>O movimento simultâneo de rolar e deslizar <b>maximiza o deslocamento angular</b> na abdução do úmero e <b>minimiza a translação</b> entre as superfícies → particularmente importante onde a <b>área da superfície convexa excede a da côncava</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Abdução do ombro: com e sem o deslizamento</b><div class="seg" id="shSeg"><button type="button" class="on" data-m="ok">Rolar + deslizar para baixo</button><button type="button" data-m="bad">Só rolar</button></div></div>
+    <svg class="nm-svg" id="shSvg" viewBox="0 0 600 300" role="img" aria-label="Abdução do ombro com e sem deslizamento inferior da cabeça do úmero"></svg>
+    <div id="shTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Do livro (Neumann) · trecho da página</span>
+    <p>O texto do livro descreve o mecanismo assim: uma maneira primária pela qual um osso roda no espaço é pelo <b>rolamento</b> de sua superfície articular contra a do outro osso. Na glenoumeral, a contração do <b>supraespinal</b> rola a cabeça do úmero para cima durante a abdução.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · quem puxa a cabeça para baixo</span>
+    <p>A cavidade glenoidal é <b>rasa e pequena</b> perto da cabeça do úmero (a convexa é bem maior que a côncava). Se a cabeça só rolasse, depois de poucos graus ela subiria e bateria embaixo do <b>acrômio</b>. O deslizamento inferior é ajudado pelos outros músculos do <b>manguito rotador</b> (infraespinal, redondo menor e subescapular), cuja linha de tração tem um componente que puxa a cabeça para baixo e para dentro da glenoide, além das estruturas passivas (cápsula, ligamentos).</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · por que se fortalece o manguito</span>
+    <p>Quando o manguito está fraco ou cansado, o deltoide e o supraespinal elevam o braço com menos "freio" inferior, a cabeça tende a <b>subir</b> e o espaço embaixo do acrômio diminui. Esse é um dos motivos de o aluno sentir <b>dor no meio da elevação lateral ou do desenvolvimento</b>. Trabalhar rotadores externos e internos, e não só o deltoide, ajuda a manter a cabeça centrada.</p>
+  </div>
+</section>
+
+<!-- 14 REGRA -->
+<section id="regra">
+  <span class="sec-num">14 &mdash; A REGRA CONVEXO-CÔNCAVO</span>
+  <h2>Sentidos opostos <span class="accent">ou o mesmo sentido?</span></h2>
+  <p class="sec-sub">Depende de qual superfície está se movendo.</p>
+
+  <div class="callout">
+    <span class="tag">Aprofundamento · completa a Figura 1.8 (A e B)</span>
+    <p>A figura das três artrocinemáticas tem duas linhas: <b>A, convexo sobre côncavo</b> e <b>B, côncavo sobre convexo</b>. A diferença entre elas vira uma regra que vale para a maioria das articulações sinoviais:</p>
+  </div>
+
+  <div class="rule2">
+    <div style="--c:#ff6b1a">
+      <h4>Convexo sobre côncavo</h4>
+      <svg class="nm-svg" viewBox="0 0 280 190" aria-hidden="true">
+        <path d="M60 150 Q140 105 220 150 L220 178 L60 178 Z" class="fix"/>
+        <circle cx="140" cy="88" r="40" class="bone"/>
+        <rect x="128" y="8" width="24" height="70" rx="10" class="bone" transform="rotate(25 140 88)"/>
+        <path d="M95 60 A55 55 0 0 1 185 60" fill="none" stroke="#ff6b1a" stroke-width="4" stroke-linecap="round" marker-end="url(#arO)"/>
+        <path d="M175 140 L110 140" stroke="#2563eb" stroke-width="4" stroke-linecap="round" marker-end="url(#arB)"/>
+        <text x="140" y="24" text-anchor="middle" class="lbl" style="fill:#ff6b1a">rola →</text>
+        <text x="142" y="168" text-anchor="middle" class="lbl" style="fill:#2563eb">← desliza</text>
+        <defs><marker id="arO" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker><marker id="arB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>
+      </svg>
+      <p><b>Rola e desliza em sentidos opostos.</b> É o pneu no gelo. Ex.: cabeça do úmero na glenoide; côndilos do fêmur sobre a tíbia no agachamento.</p>
+    </div>
+    <div style="--c:#16a34a">
+      <h4>Côncavo sobre convexo</h4>
+      <svg class="nm-svg" viewBox="0 0 280 190" aria-hidden="true">
+        <circle cx="140" cy="132" r="42" class="fix"/>
+        <path d="M98 92 Q140 64 182 92 L172 30 L108 30 Z" class="bone" transform="rotate(-18 140 132)"/>
+        <path d="M95 40 A60 60 0 0 1 185 40" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" marker-end="url(#arG)"/>
+        <path d="M108 80 L172 80" stroke="#16a34a" stroke-width="4" stroke-linecap="round" marker-end="url(#arG)" opacity=".7"/>
+        <text x="140" y="20" text-anchor="middle" class="lbl" style="fill:#16a34a">rola →</text>
+        <text x="140" y="70" text-anchor="middle" class="lbl" style="fill:#16a34a">desliza →</text>
+        <defs><marker id="arG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker></defs>
+      </svg>
+      <p><b>Rola e desliza no mesmo sentido.</b> Ex.: platô (côncavo) da tíbia sobre o fêmur na cadeira extensora; falange sobre a cabeça do metacarpo ao fechar a mão.</p>
+    </div>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Aplique a regra</b><span class="muted" id="rgScore">0 de 0 certas</span></div>
+    <div id="rgGame"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · liga com a perspectiva</span>
+    <p>Repare que a mesma articulação muda de linha conforme <b>quem se move</b>. No joelho, a superfície do fêmur é convexa e a da tíbia é (quase) côncava. Na <b>cadeira extensora</b> (tíbia sobre fêmur), quem se move é a côncava: rola e desliza no <b>mesmo sentido</b>. No <b>agachamento</b> (fêmur sobre tíbia), quem se move é a convexa: <b>sentidos opostos</b>. É por isso que a seção de perspectiva importa tanto.</p>
+  </div>
+</section>
+
+<!-- 15 GIRO -->
+<section id="giro">
+  <span class="sec-num">15 &mdash; O GIRO</span>
+  <h2>Girar no lugar, <span class="accent">como um pião</span></h2>
+  <p class="sec-sub">Um ponto sobre um ponto.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Giro</b> → movimento giratório da superfície articular contra a superfície do outro osso.</p>
+    <p>Ex.: <b>rádio girando sobre o capítulo</b> durante a <b>pronação</b> do antebraço; <b>flexão/extensão do quadril</b>; <b>rotação interna/externa do ombro</b> a partir da abdução em 90°.</p>
+  </div>
+
+  <div class="trio3">
+    <div style="--c:#7c3aed"><span class="n">1</span><h4>Cabeça do rádio</h4><p>Na pronação e supinação, a cabeça do rádio gira sobre o capítulo do úmero como um pião.</p><div class="ex"><b>Na sala:</b> rosca martelo → rosca direta (girar a pegada).</div></div>
+    <div style="--c:#7c3aed"><span class="n">2</span><h4>Quadril em flexão/extensão</h4><p>A cabeça do fêmur gira dentro do acetábulo em volta do eixo médio-lateral que passa por ela.</p><div class="ex"><b>Na sala:</b> a subida da elevação pélvica e do stiff.</div></div>
+    <div style="--c:#7c3aed"><span class="n">3</span><h4>Ombro abduzido a 90°</h4><p>Com o braço a 90°, as rotações fazem a cabeça do úmero girar sobre o centro da glenoide.</p><div class="ex"><b>Na sala:</b> rotação externa com cabo ou halter, cotovelo na linha do ombro.</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · como reconhecer um giro</span>
+    <p>O giro acontece quando o <b>eixo do movimento atravessa as duas superfícies</b> perpendicularmente, bem no ponto de contato. Por isso o mesmo osso pode rolar e deslizar num movimento e girar em outro: com o braço ao lado do corpo, a rotação do ombro é rolar e deslizar; com o braço abduzido a 90°, o eixo da rotação passa pelo centro da glenoide e o movimento vira giro.</p>
+  </div>
+</section>
+
+<!-- 16 JOELHO -->
+<section id="joelho">
+  <span class="sec-num">16 &mdash; MOVIMENTO COMBINADO: O JOELHO</span>
+  <h2>Rolar, deslizar <span class="accent">e girar ao mesmo tempo</span></h2>
+  <p class="sec-sub">A maioria dos movimentos reais mistura as três artrocinemáticas.</p>
+
+  <div class="aula">
+    <span class="tag">Do livro (Neumann) · suas anotações</span>
+    <p><b>Movimentos que combinam rolamento-deslizamento e giro:</b></p>
+    <p><b>Flexão e extensão do joelho:</b> o fêmur <b>gira internamente, ligeiramente</b>, à medida que o côndilo femoral <b>rola e desliza</b> em relação à tíbia fixa.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Estenda o joelho e veja a rotação aparecer no fim</b><div class="seg" id="shKSeg"><button type="button" class="on" data-m="sq">Fêmur sobre tíbia (subir do agachamento)</button><button type="button" data-m="ext">Tíbia sobre fêmur (cadeira extensora)</button></div></div>
+    <svg class="nm-svg" id="skSvg" viewBox="0 0 600 260" role="img" aria-label="Rotação terminal do joelho no fim da extensão"></svg>
+    <div class="rg-row"><span>Flexão do joelho</span><input class="nm-range" type="range" id="skR" min="0" max="90" value="90" aria-label="Ângulo de flexão do joelho"><span id="skV">90°</span></div>
+    <div id="skTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Aprofundamento · o "mecanismo de parafuso"</span>
+    <p>Esse giro pequeno aparece principalmente nos <b>últimos ~30° de extensão</b> e chega a <b>cerca de 10°</b>. Ele "trava" o joelho em extensão, como apertar um parafuso, deixando a articulação mais estável em pé com pouco gasto muscular. Na cadeia fechada (agachamento, levantar da cadeira) quem gira é o <b>fêmur, internamente</b> sobre a tíbia fixa (é o que está na sua anotação). Na cadeia aberta (cadeira extensora) a rotação aparece como a <b>tíbia girando externamente</b> sobre o fêmur. Para "destravar" e começar a flexionar, o <b>poplíteo</b> desfaz essa rotação.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · por que isso importa</span>
+    <p>O joelho não é uma dobradiça perfeita de 1 grau: ele combina flexão/extensão com um pouco de rotação. Isso ajuda a entender por que forçar <b>rotação com o pé fixo</b> (girar o tronco com o joelho flexionado e o pé preso no chão) é uma situação de risco para ligamentos e meniscos, e por que a ponta do pé e o joelho devem apontar para o mesmo lado no agachamento e no afundo.</p>
+  </div>
+</section>
+
+<!-- 17 TREINO -->
+<section id="treino">
+  <span class="sec-num">17 &mdash; DO LIVRO AO TREINO</span>
+  <h2>A leitura em <span class="accent">uma tabela</span></h2>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Do livro</th><th>Na sala de musculação</th></tr></thead>
+      <tbody>
+        <tr><td>Translação x rotação</td><td>A barra translada; quadril, joelho e tornozelo rotacionam. Olhe as duas coisas.</td></tr>
+        <tr><td>Centro de massa</td><td>Fica à frente do sacro e se move com a postura e a carga; equilíbrio = manter ele sobre a base (os pés).</td></tr>
+        <tr><td>Ativo x passivo</td><td>Alongamento com parceiro = passivo; descida controlada = ativo (excêntrico).</td></tr>
+        <tr><td>Planos e eixos</td><td>Rosca e agachamento (sagital, eixo médio-lateral); elevação lateral (frontal, eixo anteroposterior); rotações e crucifixo (horizontal, eixo vertical).</td></tr>
+        <tr><td>Graus de liberdade</td><td>Ombro e quadril (3) aceitam muitos ângulos de exercício; cotovelo (1) praticamente só flexiona e estende.</td></tr>
+        <tr><td>Movimentos acessórios</td><td>Folga demais (instabilidade) ou de menos (rigidez): reconhecer o sinal e adaptar o treino.</td></tr>
+        <tr><td>Perspectiva</td><td>Cadeira extensora = tíbia sobre fêmur; agachamento = fêmur sobre tíbia.</td></tr>
+        <tr><td>Cadeia aberta</td><td>Cadeira extensora, mesa flexora, puxada alta, supino, rosca.</td></tr>
+        <tr><td>Cadeia fechada</td><td>Agachamento, afundo, búlgaro, barra fixa, flexão de braço, paralelas.</td></tr>
+        <tr><td>Rolar + deslizar no ombro</td><td>Manguito rotador forte mantém a cabeça do úmero centrada na elevação lateral e no desenvolvimento.</td></tr>
+        <tr><td>Regra convexo-côncavo</td><td>No joelho, muda conforme quem se move: extensora (mesmo sentido) x agachamento (sentidos opostos).</td></tr>
+        <tr><td>Giro</td><td>Trocar a pegada da rosca (pronação/supinação); rotação externa com o braço a 90°.</td></tr>
+        <tr><td>Parafuso do joelho</td><td>Pé e joelho alinhados; evitar girar o corpo com o pé preso e o joelho dobrado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;margin-top:14px">Para revisar planos com outra abordagem, veja também <a href="hall-1-conceitos-e-planos.html#planos" style="color:var(--orange-soft);font-weight:700">Biomecânica (Hall) 1 · Planos e eixos</a>.</p>
+</section>
+
+<!-- 18 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">18 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>A leitura em <span class="accent">oito ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k" style="font-size:18px">P·V·A</span><div><b>As variáveis da cinemática</b><p><b>P</b>osição, <b>V</b>elocidade, <b>A</b>celeração. Nenhuma força entra.</p></div></div>
+    <div class="mn"><span class="k">🚂</span><div><b>Translação = vagão; rotação = ponteiro do relógio</b><p>O vagão leva tudo junto, paralelo. O ponteiro gira em volta do eixo (o centro do relógio).</p></div></div>
+    <div class="mn"><span class="k">⭕</span><div><b>O corpo anda, as pernas giram</b><p>O centro de massa (à frente do sacro) translada graças a rotações. Você circulou "giram" por isso.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:15px">ML · AP<br>· V</span><div><b>Verde, roxo, azul</b><p><b style="color:#16a34a">Médio-lateral</b> = flexão/extensão · <b style="color:#7c3aed">Anteroposterior</b> = abdução/adução · <b style="color:#2563eb">Vertical</b> = rotações.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:20px">3 · 1</span><div><b>Ombro 3, cotovelo 1</b><p>Até 3 graus de liberdade angular (um por plano). Ombro e quadril têm os 3.</p></div></div>
+    <div class="mn"><span class="k">🔓</span><div><b>Ponta solta = aberta; ponta presa = fechada</b><p>Puxada alta: a barra vem até você (aberta). Barra fixa: você vai até a barra (fechada).</p></div></div>
+    <div class="mn"><span class="k" style="font-size:16px">M-M<br>1-M<br>1-1</span><div><b>Rolar, deslizar, girar</b><p>Rolar: muitos com muitos · Deslizar: um com muitos · Girar: um com um.</p></div></div>
+    <div class="mn"><span class="k">🛞</span><div><b>Convexo rola e escorrega ao contrário</b><p>Pneu no gelo: convexo sobre côncavo = sentidos opostos. Côncavo sobre convexo = mesmo sentido.</p></div></div>
+  </div>
+</section>
+
+<!-- 19 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">19 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 20 TESTE -->
+<section id="teste">
+  <span class="sec-num">20 &mdash; TESTE FINAL</span>
+  <h2>16 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 21 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">21 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da parte 1</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Cinesiologia</td><td>Estudo do movimento.</td></tr>
+        <tr><td>Cinemática</td><td>Descrição do movimento sem considerar forças ou torques; variáveis: posição, velocidade, aceleração.</td></tr>
+        <tr><td>Translação</td><td>Movimento linear em que todas as partes do corpo rígido se movem paralelas e na mesma direção; reta ou curva.</td></tr>
+        <tr><td>Rotação</td><td>Movimento em trajeto circular em torno de um eixo; todos os pontos giram o mesmo ângulo, na mesma direção angular.</td></tr>
+        <tr><td>Centro de massa</td><td>Ponto de equilíbrio do corpo; na posição anatômica, logo à frente do sacro (cerca de S2).</td></tr>
+        <tr><td>Movimento ativo</td><td>Produzido por músculos estimulados.</td></tr>
+        <tr><td>Movimento passivo</td><td>Produzido por outras fontes: gravidade, outra pessoa, máquina, tensão de tecidos alongados.</td></tr>
+        <tr><td>Osteocinemática</td><td>Movimento dos ossos em relação aos 3 planos cardinais.</td></tr>
+        <tr><td>Plano sagital</td><td>Divide em direita e esquerda; eixo médio-lateral; flexão e extensão.</td></tr>
+        <tr><td>Plano frontal</td><td>Divide em anterior e posterior; eixo anteroposterior; abdução e adução.</td></tr>
+        <tr><td>Plano horizontal (transversal)</td><td>Divide em superior e inferior; eixo vertical (longitudinal); rotações.</td></tr>
+        <tr><td>Eixo de rotação</td><td>Linha que atravessa a articulação, perpendicular ao plano do movimento, em volta da qual o osso gira.</td></tr>
+        <tr><td>Graus de liberdade</td><td>Número de direções independentes de movimento de uma articulação; até 3 angulares.</td></tr>
+        <tr><td>Movimentos acessórios</td><td>Translações leves e passivas entre as superfícies articulares, em 3 direções lineares.</td></tr>
+        <tr><td>Segmento proximal / distal</td><td>Osso mais perto / mais longe do tronco numa articulação (fêmur / tíbia no joelho).</td></tr>
+        <tr><td>Distal sobre proximal</td><td>O segmento distal gira sobre o proximal relativamente fixo (cadeira extensora).</td></tr>
+        <tr><td>Proximal sobre distal</td><td>O segmento proximal gira sobre o distal relativamente fixo (agachamento).</td></tr>
+        <tr><td>Cadeia aberta</td><td>Segmento distal livre, não fixo à terra ou a objeto imóvel.</td></tr>
+        <tr><td>Cadeia fechada</td><td>Segmento distal fixo a uma estrutura imóvel; o proximal se move.</td></tr>
+        <tr><td>Artrocinemática</td><td>Movimento entre as superfícies articulares: rolar, deslizar, girar.</td></tr>
+        <tr><td>Rolamento</td><td>Múltiplos pontos de uma superfície contatam múltiplos pontos da outra.</td></tr>
+        <tr><td>Deslizamento</td><td>Um único ponto de uma superfície contata múltiplos pontos da outra.</td></tr>
+        <tr><td>Giro</td><td>Um único ponto gira sobre um único ponto da outra superfície.</td></tr>
+        <tr><td>Regra convexo-côncavo</td><td>Convexo sobre côncavo: rola e desliza em sentidos opostos. Côncavo sobre convexo: mesmo sentido.</td></tr>
+        <tr><td>Mecanismo de parafuso</td><td>Rotação de cerca de 10° acoplada aos últimos graus de extensão do joelho, que o trava em extensão.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Voltar</span><span class="ttl">Biblioteca de estudos</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Cinesiologia (Neumann) &middot; Parte 1 &middot; Cinemática, osteocinemática, cadeias e artrocinemática</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações de leitura de <i>Cinesiologia do Aparelho Musculoesquelético</i>, de Donald A. Neumann (cap. 1, até a p. 10), organizado de forma didática e complementado com aprofundamentos e aplicação ao treino. As ilustrações foram feitas para este material. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var D2R=Math.PI/180;
+function segBind(id,fn){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});fn(b.dataset.m)})}
+/* loop único: só anima o que está visível */
+var LOOPS=[];
+function loop(el,fn){LOOPS.push({el:el,fn:fn,vis:false});}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){LOOPS.forEach(function(L){if(L.el===e.target)L.vis=e.isIntersecting})})},{rootMargin:'80px'});setTimeout(function(){LOOPS.forEach(function(L){io.observe(L.el)})},0)}else{setTimeout(function(){LOOPS.forEach(function(L){L.vis=true})},0)}
+var last=performance.now();
+function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;LOOPS.forEach(function(L){if(L.vis)L.fn(RM?0:dt)});requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function pp(t,T){var x=(t%(2*T))/T;return x<=1?x:2-x} /* vai e volta 0..1 */
+function ease(x){return (1-Math.cos(Math.PI*x))/2}
+
+/* ---------- jogo genérico ---------- */
+function game(boxId,scId,items,row){
+ var box=$(boxId),sc=$(scId);if(!box)return;var ok=0,n=0;
+ items.forEach(function(it,i){
+  var d=document.createElement('div');d.className='qz';
+  d.innerHTML=(it.tg?'<span class="tg">'+it.tg+'</span>':'')+'<p class="q">'+(i+1)+'. '+it.q+'</p><div class="'+(row?'opts-row':'opts-col')+'"></div><p class="ex">'+it.e+'</p>';
+  var wrap=d.querySelector('div');
+  it.o.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.innerHTML=t;b.onclick=function(){
+   if(d.classList.contains('done'))return;d.classList.add('done');n++;if(k===it.c)ok++;
+   wrap.children[it.c].classList.add('ok');if(k!==it.c)b.classList.add('no');
+   sc.textContent=ok+' de '+n+' certas'+(n===items.length?(ok===n?' · perfeito!':(ok>=items.length*0.75?' · muito bem!':' · releia a seção e tente de novo')):'')};
+   wrap.appendChild(b)});
+  box.appendChild(d)});
+}
+
+/* ---------- 03 translação x rotação ---------- */
+(function(){
+ var svg=$('trSvg');if(!svg)return;
+ var mode='ret',t=0,COL=['#e11d48','#ff6b1a','#2563eb'],OFF=[-55,0,55];
+ var TX={
+  ret:'<div class="mc-v ok"><b>Translação reta.</b> Os três pontos fazem linhas <b>paralelas e do mesmo tamanho</b>. O bastão não muda de orientação. Ex.: o corpo inteiro numa esteira rolante.</div>',
+  curv:'<div class="mc-v ok"><b>Translação curva.</b> A trajetória é curva, mas os três caminhos são <b>cópias paralelas</b> um do outro e o bastão <b>não vira</b>. Ainda é translação. Ex.: o centro de massa no salto em distância.</div>',
+  rot:'<div class="mc-v mid"><b>Rotação.</b> O bastão gira em volta do eixo (ponto preto). Cada ponto faz um <b>arco</b> (o mais longe faz o maior), mas <b>todos giram os mesmos graus</b>, na mesma direção angular. Ex.: o antebraço na rosca direta, girando em volta do cotovelo.</div>'};
+ function pos(m,u){ /* centro + ângulo */
+  if(m==='ret')return {x:120+360*u,y:125,a:0};
+  if(m==='curv')return {x:120+360*u,y:175-120*Math.sin(Math.PI*u),a:0};
+  return {x:200,y:200,a:-115*u,piv:true};
+ }
+ function draw(){
+  var u=ease(pp(t,2.2)),o='';
+  for(var g=0;g<=600;g+=50)o+='<line x1="'+g+'" x2="'+g+'" y1="10" y2="240" stroke="currentColor" stroke-opacity=".06"/>';
+  // trilhas completas
+  OFF.forEach(function(of,k){var d='';for(var s=0;s<=40;s++){var p=pos(mode,s/40),q=pt(p,of);d+=(s?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}o+='<path d="'+d+'" fill="none" stroke="'+COL[k]+'" stroke-width="2.5" stroke-dasharray="6 6" opacity=".55"/>'});
+  var p=pos(mode,u),a=pt(p,-75),b=pt(p,75);
+  o+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#8a6d3b" stroke-width="20" stroke-linecap="round" opacity=".9"/>';
+  o+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#f3e3c0" stroke-width="14" stroke-linecap="round"/>';
+  OFF.forEach(function(of,k){var q=pt(p,of);o+='<circle cx="'+q.x+'" cy="'+q.y+'" r="7.5" fill="'+COL[k]+'" stroke="#fff" stroke-width="2"/>'});
+  if(mode==='rot'){var pv=pt(p,-75);o+='<circle cx="200" cy="200" r="9" fill="#0a0a0a" stroke="#ff6b1a" stroke-width="3"/><text x="200" y="232" text-anchor="middle" class="sm">eixo</text><text x="'+(200+ (-115*u<-5?0:0))+'" y="30" class="sm">ângulo girado: '+Math.round(115*u)+'° (igual para os 3 pontos)</text>'}
+  else o+='<text x="20" y="30" class="sm">deslocamento: os 3 pontos andam a mesma distância, na mesma direção</text>';
+  svg.innerHTML=o;
+ }
+ function pt(p,of){if(!p.piv)return {x:p.x+of,y:p.y};var r=of+75+0,ang=p.a*D2R;return {x:p.x+r*Math.cos(ang),y:p.y+r*Math.sin(ang)}}
+ segBind('trSeg',function(m){mode=m;t=0;$('trTxt').innerHTML=TX[m];draw()});
+ $('trTxt').innerHTML=TX.ret;
+ loop(svg,function(dt){t+=dt;draw()});draw();
+})();
+
+/* ---------- marcha (04 e 10) ---------- */
+function gait(svgId,colorMode,pauseId,kA,kB){
+ var svg=$(svgId);if(!svg)return;
+ var G=268,L1=64,L2=64,LH=124,s=30,T=0.6,Fs,hip0=70,t=0,legStance=0,trail=[],paused=false,u=0;
+ Fs=hip0+s;
+ function ik(H,P,front){var dx=P.x-H.x,dy=P.y-H.y,d=Math.min(Math.hypot(dx,dy),L1+L2-0.5),a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),mx=H.x+a*dx/d,my=H.y+a*dy/d,nx=-dy/d,ny=dx/d;var k1={x:mx+h*nx,y:my+h*ny},k2={x:mx-h*nx,y:my-h*ny};return k1.x>k2.x?k1:k2}
+ function leg(H,P,col,w){var K=ik(H,P);return {K:K,s:'<path d="M'+H.x+' '+H.y+'L'+K.x+' '+K.y+'L'+P.x+' '+P.y+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><path d="M'+(P.x-4)+' '+P.y+'h18" stroke="'+col+'" stroke-width="'+(w-2)+'" stroke-linecap="round"/><circle cx="'+K.x+'" cy="'+K.y+'" r="4" fill="'+col+'"/>'}}
+ function draw(){
+  var hx=Fs-s+2*s*u,dxh=hx-Fs,hy=G-Math.sqrt(LH*LH-dxh*dxh);
+  var sw={x:Fs-2*s+4*s*ease(u),y:G-20*Math.sin(Math.PI*u)},st={x:Fs,y:G};
+  var H={x:hx,y:hy},cm={x:hx+7,y:hy-10};
+  trail.push(cm);if(trail.length>500)trail.shift();
+  var o='<line x1="0" x2="600" y1="'+(G+1)+'" y2="'+(G+1)+'" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>';
+  for(var g=0;g<600;g+=24)o+='<line x1="'+g+'" x2="'+(g-10)+'" y1="'+(G+2)+'" y2="'+(G+12)+'" stroke="currentColor" stroke-opacity=".15"/>';
+  if(trail.length>1)o+='<polyline points="'+trail.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1)}).join(' ')+'" fill="none" stroke="#ff6b1a" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>';
+  var cSt=colorMode?'#2563eb':'#16a34a',cSw=colorMode?'#ff6b1a':'#2563eb';
+  // braços (contra-rotação)
+  var sh={x:hx+3,y:hy-86},aa=0.45*Math.cos(Math.PI*u)*(legStance?1:-1);
+  var arm1={x:sh.x+70*Math.sin(aa),y:sh.y+70*Math.cos(aa)},arm2={x:sh.x-70*Math.sin(aa),y:sh.y+70*Math.cos(aa)};
+  o+='<line x1="'+sh.x+'" y1="'+sh.y+'" x2="'+arm2.x+'" y2="'+arm2.y+'" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" opacity=".6"/>';
+  // pernas: a de trás primeiro
+  var Ls=leg(H,st,cSt,9),Lw=leg(H,sw,cSw,9);
+  o+=Lw.s+Ls.s;
+  o+='<line x1="'+hx+'" y1="'+hy+'" x2="'+sh.x+'" y2="'+(sh.y-6)+'" stroke="#64748b" stroke-width="11" stroke-linecap="round"/>';
+  o+='<circle cx="'+(sh.x+3)+'" cy="'+(sh.y-26)+'" r="14" fill="#94a3b8"/>';
+  o+='<line x1="'+sh.x+'" y1="'+sh.y+'" x2="'+arm1.x+'" y2="'+arm1.y+'" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>';
+  o+='<circle cx="'+cm.x+'" cy="'+cm.y+'" r="8" fill="#ff6b1a" stroke="#fff" stroke-width="2.5"/>';
+  if(colorMode){o+='<text x="'+(st.x)+'" y="'+(G+26)+'" text-anchor="middle" class="sm lbl" style="fill:#2563eb">apoio</text><text x="'+(sw.x)+'" y="'+(sw.y-12)+'" text-anchor="middle" class="sm lbl" style="fill:#ff6b1a">balanço</text>'}
+  else o+='<text x="'+(cm.x+18)+'" y="'+(cm.y+4)+'" class="sm lbl" style="fill:#ff6b1a">centro de massa</text>';
+  svg.innerHTML=o;
+  if(kA){var th=function(K){return Math.round(Math.atan2(K.x-hx,K.y-hy)/D2R)};var a1=th(Lw.K),a2=th(Ls.K);
+   var fr=a1>a2?[a1,a2]:[a2,a1];$(kA).textContent=(fr[0]>0?'+':'')+fr[0]+'°';$(kB).textContent=(fr[1]>0?'+':'')+fr[1]+'°'}
+ }
+ loop(svg,function(dt){if(paused)return;u+=dt/T;if(u>=1){u-=1;Fs+=2*s;legStance=1-legStance;if(Fs-s>560){Fs=hip0+s;trail=[]}}draw()});
+ if(pauseId)$(pauseId).onclick=function(){paused=!paused;this.textContent=paused?'Continuar':'Pausar'};
+ draw();
+}
+gait('cmSvg',false,'cmPause','cmHipA','cmHipB');
+gait('gpSvg',true,'gpPause');
+
+/* ---------- 05 ativo x passivo ---------- */
+game('apGame','apScore',[
+ {q:'Levar um copo d\'água até a boca.',o:['Ativo','Passivo'],c:0,e:'O exemplo do livro: bíceps e outros flexores estimulados trazem a mão até a boca.'},
+ {q:'Ser empurrado por alguém na fila e dar um passo para trás.',o:['Ativo','Passivo'],c:1,e:'A fonte do deslocamento é <b>outra pessoa</b>, não o comando muscular.'},
+ {q:'O parceiro empurra sua perna estendida para cima num alongamento de posteriores, com você relaxado.',o:['Ativo','Passivo'],c:1,e:'Alongamento <b>passivo</b>: quem move o segmento é o parceiro.'},
+ {q:'Fazer uma rosca direta com halter.',o:['Ativo','Passivo'],c:0,e:'Flexores do cotovelo contraindo: ativo.'},
+ {tg:'Pegadinha',q:'Descer devagar no agachamento, controlando a barra.',o:['Ativo','Passivo'],c:0,e:'A gravidade puxa, mas os músculos estão <b>ativos freando</b> (ação excêntrica). Quem comanda a velocidade é o músculo, então é ativo.'},
+ {q:'Relaxar completamente e deixar o braço cair ao lado do corpo depois de uma elevação lateral.',o:['Ativo','Passivo'],c:1,e:'Sem comando muscular, só a <b>gravidade</b> movendo o braço: passivo.'},
+ {q:'O fisioterapeuta move o joelho do paciente recém-operado, que não contrai nada.',o:['Ativo','Passivo'],c:1,e:'Mobilização <b>passiva</b>: a força vem do terapeuta.'},
+ {tg:'Pegadinha',q:'Chutar uma bola.',o:['Ativo','Passivo'],c:0,e:'Mesmo que o fim do movimento seja embalo, ele começou e foi acelerado pelos músculos do quadril e do joelho: ativo.'}
+],true);
+
+/* ---------- 06 eixos do ombro ---------- */
+(function(){
+ var svg=$('axSvg');if(!svg)return;var mode='ml',t=0;
+ var INFO={
+  ml:{c:'#16a34a',h:'Eixo médio-lateral',pl:'Sagital (divide direita e esquerda)',mv:'Flexão e extensão',vi:'De lado',tr:'Elevação frontal, desenvolvimento (em parte), pullover, remada (extensão).'},
+  ap:{c:'#7c3aed',h:'Eixo anteroposterior',pl:'Frontal (divide anterior e posterior)',mv:'Abdução e adução',vi:'De frente',tr:'Elevação lateral (abdução); puxada alta pela frente (adução).'},
+  v:{c:'#2563eb',h:'Eixo vertical',pl:'Horizontal (divide superior e inferior)',mv:'Rotação interna e externa',vi:'De cima',tr:'Rotação externa e interna com cabo ou halter, cotovelo a 90°.'}};
+ function panel(){var I=INFO[mode];$('axPanel').innerHTML='<div class="ax-panel" style="--c:'+I.c+'"><h4>'+I.h+'</h4><div class="ax-rows"><span>Plano</span><span>'+I.pl+'</span><span>Movimento</span><span><b>'+I.mv+'</b></span><span>Vista</span><span>'+I.vi+'</span><span>No treino</span><span>'+I.tr+'</span></div><p style="font-size:13.5px;color:var(--text-faint);margin:0">O ponto com anel é o eixo "furando" a tela: o braço gira no plano da tela, em volta dele.</p></div>'}
+ function axisDot(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'}
+ function arm(x,y,ang,len,c){var ex=x+len*Math.sin(ang*D2R),ey=y+len*Math.cos(ang*D2R);return '<line x1="'+x+'" y1="'+y+'" x2="'+ex+'" y2="'+ey+'" stroke="#8a6d3b" stroke-width="20" stroke-linecap="round"/><line x1="'+x+'" y1="'+y+'" x2="'+ex+'" y2="'+ey+'" stroke="#f3e3c0" stroke-width="14" stroke-linecap="round"/><circle cx="'+ex+'" cy="'+ey+'" r="9" fill="'+c+'"/>'}
+ function draw(){
+  var I=INFO[mode],u=ease(pp(t,1.8)),o='';
+  o+='<rect x="10" y="10" width="380" height="280" rx="16" fill="'+I.c+'" opacity=".07"/><text x="22" y="32" class="sm" style="fill:'+I.c+'">plano '+I.pl.split(' ')[0].toLowerCase()+'</text>';
+  if(mode==='ml'){ // de lado, olhando para a direita
+   var a=-40+190*u;
+   o+='<circle cx="200" cy="62" r="24" fill="#94a3b8"/><path d="M214 58l12 5-12 4" fill="#94a3b8"/><rect x="182" y="90" width="36" height="140" rx="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><rect x="186" y="226" width="12" height="60" rx="6" fill="#cbd5e1"/><rect x="202" y="226" width="12" height="60" rx="6" fill="#cbd5e1"/>';
+   o+='<path d="M140 230 A95 95 0 0 1 290 100" fill="none" stroke="'+I.c+'" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>';
+   o+=arm(200,108,a,105,I.c)+axisDot(200,108,'#ff6b1a');
+   o+='<text x="296" y="120" class="sm lbl" style="fill:'+I.c+'">flexão</text><text x="60" y="238" class="sm lbl" style="fill:'+I.c+'">extensão</text>';
+  }else if(mode==='ap'){ // de frente
+   var b=8+152*u;
+   o+='<circle cx="190" cy="60" r="24" fill="#94a3b8"/><path d="M150 92 h80 a12 12 0 0 1 12 12 v100 h-104 v-100 a12 12 0 0 1 12 -12z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><rect x="172" y="204" width="14" height="80" rx="7" fill="#cbd5e1"/><rect x="194" y="204" width="14" height="80" rx="7" fill="#cbd5e1"/><line x1="138" y1="104" x2="128" y2="200" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>';
+   o+=arm(244,104,-b,105,I.c)+axisDot(244,104,'#ff6b1a');
+   o+='<text x="300" y="110" class="sm lbl" style="fill:'+I.c+'">abdução</text><text x="252" y="232" class="sm lbl" style="fill:'+I.c+'">adução</text>';
+  }else{ // de cima
+   var r=-65+145*u;
+   o+='<ellipse cx="190" cy="150" rx="120" ry="38" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><circle cx="190" cy="150" r="30" fill="#94a3b8"/><path d="M180 176 l10 14 l10 -14" fill="#94a3b8"/><text x="190" y="215" text-anchor="middle" class="sm">frente ↓</text>';
+   o+='<path d="M206 166 A95 95 0 0 0 386 190" fill="none" stroke="'+I.c+'" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/>';
+   o+=arm(300,150,-r,95,I.c)+axisDot(300,150,'#ff6b1a');
+   o+='<text x="340" y="268" class="sm lbl" style="fill:'+I.c+'">externa</text><text x="196" y="268" class="sm lbl" style="fill:'+I.c+'">interna</text><text x="300" y="120" text-anchor="middle" class="sm lbl">úmero visto de cima</text>';
+  }
+  o+='<text x="22" y="282" class="sm lbl" style="fill:#ff6b1a">● '+I.h.toLowerCase()+'</text>';
+  svg.innerHTML=o;
+ }
+ segBind('axSeg',function(m){mode=m;t=0;panel();draw()});panel();
+ loop(svg,function(dt){t+=dt;draw()});draw();
+})();
+
+/* ---------- 07 graus de liberdade ---------- */
+(function(){
+ var seg=$('glSeg');if(!seg)return;
+ var P={s:['Sagital','#16a34a'],f:['Frontal','#7c3aed'],h:['Horizontal','#2563eb']};
+ var J=[
+  {n:'Ombro',g:3,p:'sfh',m:['Flexão e extensão (sagital)','Abdução e adução (frontal)','Rotação interna e externa (horizontal)'],t:'Desenvolvimento, crucifixo, elevação lateral, rotações: o ombro aceita exercício em praticamente qualquer direção.'},
+  {n:'Quadril',g:3,p:'sfh',m:['Flexão e extensão (sagital)','Abdução e adução (frontal)','Rotação interna e externa (horizontal)'],t:'Por isso há exercício de glúteo em todos os planos: elevação pélvica, abdução na polia, rotação externa no elástico.'},
+  {n:'Punho',g:2,p:'sf',m:['Flexão e extensão (sagital)','Desvio radial e ulnar (frontal)'],t:'Rosca de punho e rosca inversa de punho; o desvio aparece ao segurar o martelo ou o taco.'},
+  {n:'Joelho',g:2,p:'sh',m:['Flexão e extensão (sagital)','Rotação interna e externa (horizontal), só com o joelho flexionado'],t:'Com o joelho estendido a rotação some: por isso a rotação "trava" no fim da extensão (seção 16).'},
+  {n:'Cotovelo',g:1,p:'s',m:['Flexão e extensão (sagital), articulação umeroulnar'],t:'Rosca e tríceps: só flexão e extensão. Pronação e supinação são de outra articulação (radioulnares).'},
+  {n:'Radioulnares',g:1,p:'h',m:['Pronação e supinação (giro do rádio em volta do seu eixo longitudinal)'],t:'Trocar a pegada da rosca (martelo → supinada) é este grau de liberdade, não o do cotovelo.'},
+  {n:'Tornozelo',g:1,p:'s',m:['Dorsiflexão e flexão plantar (sagital), articulação talocrural'],t:'Panturrilha em pé e a dorsiflexão do agachamento. Inversão e eversão acontecem mais abaixo (subtalar).'},
+  {n:'Dedos (interfalângicas)',g:1,p:'s',m:['Flexão e extensão'],t:'A pegada: só fechar e abrir.'}
+ ];
+ J.forEach(function(j,i){var b=document.createElement('button');b.type='button';b.textContent=j.n;if(!i)b.className='on';b.onclick=function(){seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show(j)};seg.appendChild(b)});
+ function show(j){$('glN').textContent=j.g;var h='<div class="gl-planes">';['s','f','h'].forEach(function(k){h+='<span class="'+(j.p.indexOf(k)>=0?'on':'')+'" style="--c:'+P[k][1]+'">'+P[k][0]+'</span>'});h+='</div><ul class="gl-list">'+j.m.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="mc-v mid" style="font-size:14px"><b>No treino:</b> '+j.t+'</div>';$('glInfo').innerHTML=h}
+ show(J[0]);
+})();
+
+/* ---------- 08 movimentos acessórios ---------- */
+(function(){
+ var svg=$('acSvg');if(!svg)return;var mode='ap',t=0;
+ var DIR={ap:{v:[0.72,0.55],a:'anterior ⇄ posterior',n:'(sai da tela / entra na tela)'},ml:{v:[1,0],a:'lateral ⇄ medial',n:''},si:{v:[0,-1],a:'superior ⇄ inferior',n:''}};
+ function draw(){
+  var val=+$('acR').value,amp=val*0.42,w=Math.sin(t*2.6),d=DIR[mode],dx=d.v[0]*amp*w,dy=d.v[1]*amp*w;
+  var hx=300+dx,hy=128+dy,o='';
+  var lig=val<20?'#64748b':(val>65?'#e11d48':'#16a34a'),lw=val<20?11:(val>65?3:6);
+  // escápula / glenoide (côncava, fixa)
+  o+='<path d="M150 40 L232 70 Q210 128 232 186 L150 222 Z" class="fix"/>';
+  o+='<path d="M232 70 Q210 128 232 186" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>';
+  o+='<text x="120" y="250" class="sm">glenoide (côncava, escápula fixa)</text>';
+  // cápsula/ligamentos
+  o+='<path d="M232 72 Q'+(hx-20)+' '+(hy-95)+' '+(hx+30)+' '+(hy-62)+'" fill="none" stroke="'+lig+'" stroke-width="'+lw+'" stroke-linecap="round" opacity=".85"/>';
+  o+='<path d="M232 184 Q'+(hx-20)+' '+(hy+95)+' '+(hx+30)+' '+(hy+62)+'" fill="none" stroke="'+lig+'" stroke-width="'+lw+'" stroke-linecap="round" opacity=".85"/>';
+  // úmero
+  o+='<path d="M'+(hx+30)+' '+(hy-40)+' L'+(hx+250)+' '+(hy+40)+' L'+(hx+240)+' '+(hy+70)+' L'+(hx+20)+' '+(hy+40)+' Z" class="bone"/>';
+  o+='<circle cx="'+hx+'" cy="'+hy+'" r="66" class="bone"/>';
+  o+='<text x="'+(hx+150)+'" y="'+(hy+48)+'" class="sm">úmero</text>';
+  // seta de direção
+  var ax=420,ay=36,L=26;o+='<line x1="'+(ax-d.v[0]*L)+'" y1="'+(ay-d.v[1]*L)+'" x2="'+(ax+d.v[0]*L)+'" y2="'+(ay+d.v[1]*L)+'" stroke="#ff6b1a" stroke-width="4" marker-start="url(#acA)" marker-end="url(#acA)"/><text x="'+ax+'" y="'+(ay+56)+'" text-anchor="middle" class="sm" style="fill:#ff6b1a">'+d.a+'</text>'+(d.n?'<text x="'+ax+'" y="'+(ay+72)+'" text-anchor="middle" class="sm">'+d.n+'</text>':'');
+  o+='<defs><marker id="acA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker></defs>';
+  svg.innerHTML=o;
+ }
+ function verdict(){var v=+$('acR').value;$('acV').textContent=v;var h;
+  if(v<20)h='<div class="mc-v no"><b>Translação muito reduzida → rigidez patológica.</b> Cápsula e ligamentos espessos, encurtados: a cabeça quase não se move. Ex.: ombro congelado (capsulite adesiva), imobilização longa após fratura.</div>';
+  else if(v<=65)h='<div class="mc-v ok"><b>Movimento acessório normal.</b> Uma pequena folga passiva, que deixa a cabeça se acomodar enquanto o braço se move.</div>';
+  else h='<div class="mc-v no"><b>Translação excessiva → frouxidão anormal.</b> Pode indicar lesão de ligamento ou da cápsula, como num ombro que já luxou (instabilidade).</div>';
+  $('acTxt').innerHTML=h}
+ $('acR').addEventListener('input',function(){verdict();draw()});
+ segBind('acSeg',function(m){mode=m;draw()});verdict();
+ loop(svg,function(dt){t+=dt;draw()});draw();
+})();
+
+/* ---------- 09 perspectiva joelho ---------- */
+(function(){
+ var svg=$('pkSvg');if(!svg)return;var mode='ext',t=0,LT=125,LF=125;
+ function seg(a,b,cls,w){return '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(cls==='mov'?'#c2410c':'#64748b')+'" stroke-width="'+(w+6)+'" stroke-linecap="round"/><line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(cls==='mov'?'#ff6b1a':'#cbd5e1')+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+ function lock(p){return '<g transform="translate('+(p.x-9)+' '+(p.y-9)+')"><rect x="0" y="7" width="18" height="13" rx="3" fill="#64748b"/><path d="M4 7V4a5 5 0 0 1 10 0v3" fill="none" stroke="#64748b" stroke-width="2.5"/></g>'}
+ function draw(){
+  var u=ease(pp(t,1.7)),o='',k;
+  if(mode==='ext'){
+   k=90-85*u;var H={x:170,y:140},K={x:300,y:140},a=k*D2R,A={x:K.x+LT*Math.cos(a),y:K.y+LT*Math.sin(a)};
+   o+='<rect x="120" y="150" width="200" height="22" rx="8" fill="#94a3b8" opacity=".5"/><rect x="118" y="40" width="22" height="130" rx="8" fill="#94a3b8" opacity=".5"/>';
+   o+='<path d="M'+(A.x-14*Math.sin(a))+' '+(A.y+14*Math.cos(a))+'" />';
+   o+='<circle cx="'+(A.x-18*Math.sin(a)+6*Math.cos(a))+'" cy="'+(A.y+18*Math.cos(a)+6*Math.sin(a))+'" r="12" fill="#94a3b8" opacity=".7"/>';
+   o+=seg(H,K,'fix',20)+seg(K,A,'mov',18)+'<circle cx="'+K.x+'" cy="'+K.y+'" r="13" fill="#fff" stroke="#0a0a0a" stroke-width="3"/>'+lock({x:230,y:112});
+   o+='<text x="235" y="100" text-anchor="middle" class="sm lbl">fêmur (proximal) fixo</text><text x="'+(A.x+16)+'" y="'+(A.y+4)+'" class="sm lbl" style="fill:#ff6b1a">tíbia (distal) gira</text>';
+   o+='<text x="20" y="282" class="sm">a carga (rolo) fica no tornozelo; o pé está livre: cadeia aberta</text>';
+  }else{
+   k=5+95*u;var A={x:330,y:265},lam=k*0.32*D2R,K={x:A.x+LT*Math.sin(lam),y:A.y-LT*Math.cos(lam)};
+   var uv={x:Math.sin(lam),y:-Math.cos(lam)},ang=-k*D2R,fv={x:uv.x*Math.cos(ang)-uv.y*Math.sin(ang),y:uv.x*Math.sin(ang)+uv.y*Math.cos(ang)};
+   var H={x:K.x+LF*fv.x,y:K.y+LF*fv.y},tr=(15+k*0.4)*D2R,S={x:H.x+95*Math.sin(tr),y:H.y-95*Math.cos(tr)};
+   o+='<line x1="200" x2="460" y1="274" y2="274" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>';
+   o+='<line x1="'+H.x+'" y1="'+H.y+'" x2="'+S.x+'" y2="'+S.y+'" stroke="#94a3b8" stroke-width="16" stroke-linecap="round" opacity=".7"/><circle cx="'+(S.x+6)+'" cy="'+(S.y-20)+'" r="15" fill="#94a3b8" opacity=".7"/>';
+   o+='<line x1="'+(S.x-60)+'" y1="'+(S.y+6)+'" x2="'+(S.x+60)+'" y2="'+(S.y+6)+'" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" opacity=".7"/>';
+   o+=seg(A,K,'fix',18)+seg(K,H,'mov',20)+'<path d="M'+(A.x-8)+' 268 h50" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><circle cx="'+K.x+'" cy="'+K.y+'" r="13" fill="#fff" stroke="#0a0a0a" stroke-width="3"/>'+lock({x:A.x+40,y:250});
+   o+='<text x="'+(A.x+54)+'" y="'+(K.y+70)+'" class="sm lbl">tíbia (distal) quase fixa</text><text x="'+(H.x-10)+'" y="'+(H.y-16)+'" text-anchor="end" class="sm lbl" style="fill:#ff6b1a">fêmur (proximal) gira</text>';
+   o+='<text x="20" y="282" class="sm">pé preso no chão: cadeia fechada</text>';
+  }
+  svg.innerHTML=o;
+  $('pkAng').textContent=Math.round(k)+'°';
+ }
+ function labels(){var e=mode==='ext';$('pkMov').textContent=e?'tíbia':'fêmur';$('pkMovS').textContent=e?'segmento distal':'segmento proximal';$('pkNome').textContent=e?'tíbia sobre fêmur':'fêmur sobre tíbia';$('pkNomeS').textContent=e?'distal sobre proximal · cadeia aberta':'proximal sobre distal · cadeia fechada'}
+ segBind('pkSeg',function(m){mode=m;t=0;labels();draw()});labels();
+ loop(svg,function(dt){t+=dt;draw()});draw();
+})();
+
+/* ---------- 11 cadeias ---------- */
+game('cdGame','cdScore',[
+ {q:'Cadeira extensora',o:['Aberta','Fechada'],c:0,e:'O pé está livre empurrando o rolo; a tíbia gira sobre o fêmur. Aberta (o exemplo do livro).'},
+ {q:'Barra fixa',o:['Aberta','Fechada'],c:1,e:'As mãos ficam presas na barra e o corpo sobe: o segmento proximal se move. Fechada.'},
+ {q:'Puxada alta na polia',o:['Aberta','Fechada'],c:0,e:'O tronco fica parado e a barra (com as mãos) desce: o distal se move. Aberta.'},
+ {q:'Agachamento livre',o:['Aberta','Fechada'],c:1,e:'Pés presos no chão, o corpo sobe e desce sobre eles. Fechada.'},
+ {q:'Búlgaro (perna da frente)',o:['Aberta','Fechada'],c:1,e:'Classifique pelo lado que trabalha: o pé da frente está preso no chão e o corpo se move sobre ele. Fechada.'},
+ {q:'Mesa flexora',o:['Aberta','Fechada'],c:0,e:'O pé se move com o rolo; a tíbia gira sobre o fêmur. Aberta.'},
+ {q:'Flexão de braço (apoio no solo)',o:['Aberta','Fechada'],c:1,e:'Mãos fixas no chão, o tronco se aproxima e se afasta delas. Fechada.'},
+ {q:'Supino reto com barra',o:['Aberta','Fechada'],c:0,e:'O banco segura o tronco e as mãos (com a barra) se movem no espaço. Aberta. Compare com a flexão de braço: movimento parecido, cadeia oposta.'},
+ {q:'Paralelas (mergulho)',o:['Aberta','Fechada'],c:1,e:'Mãos apoiadas nas barras fixas e o corpo desce e sobe. Fechada.'},
+ {q:'Elevação lateral com halteres',o:['Aberta','Fechada'],c:0,e:'A mão está livre no espaço. Aberta.'},
+ {tg:'Caso discutido',q:'Leg press 45°',o:['Aberta','Fechada'],c:1,e:'O pé fica preso à plataforma e quadril, joelho e tornozelo se movem juntos; a classificação mais usada é <b>fechada</b>, mesmo com a plataforma se movendo. É um dos casos ambíguos da seção.'},
+ {q:'Panturrilha em pé na máquina',o:['Aberta','Fechada'],c:1,e:'A ponta do pé está apoiada e o corpo sobe sobre ela. Fechada.'}
+],true);
+
+/* ---------- 12 artrocinemática ---------- */
+(function(){
+ var svg=$('arSvg');if(!svg)return;
+ var S={x:300,y:0},RB=240,R=70,EDGE=0.33,mode='roll',t=0,cx={},cc={};
+ var TX={
+  roll:'<div class="mc-v mid"><b>Rolar.</b> Vários pontos da cabeça tocam vários pontos da cavidade. O centro da cabeça <b>sai do lugar</b>: como a convexa é maior que a côncava, depois de poucos graus ela chega na borda (linha vermelha). Só rolar não serve para um movimento grande.</div>',
+  slide:'<div class="mc-v ok"><b>Deslizar.</b> O <b>mesmo ponto</b> da cabeça (marca laranja) passa por vários pontos da cavidade. O osso quase não muda de ângulo: ele translada.</div>',
+  combo:'<div class="mc-v ok"><b>Rolar + deslizar em sentidos opostos.</b> A cabeça gira um ângulo grande, mas o centro <b>fica no lugar</b>: o rolamento para um lado é cancelado pelo deslizamento para o outro. É o pneu no gelo, e é o que acontece na abdução do ombro.</div>',
+  spin:'<div class="mc-v ok"><b>Girar.</b> A cabeça gira em volta do próprio eixo (linha tracejada), como um pião: <b>um ponto</b> sobre <b>um ponto</b>. Ex.: a cabeça do rádio na pronação.</div>'};
+ function st(m,u){var w=2*u-1;
+  if(m==='roll'){var ph=0.42*w;return {ph:ph,ps:(RB-R)/R*ph}}
+  if(m==='slide'){var ph2=0.3*w;return {ph:ph2,ps:-ph2}}
+  if(m==='combo'){return {ph:0,ps:1.0*w}}
+  return {ph:0,ps:0,sp:w};
+ }
+ function draw(){
+  var u=ease(pp(t,2)),s=st(mode,u),C={x:S.x+(RB-R)*Math.sin(s.ph),y:S.y+(RB-R)*Math.cos(s.ph)},o='';
+  // cavidade côncava
+  var a0=-EDGE,a1=EDGE,P=function(a,r){return {x:S.x+r*Math.sin(a),y:S.y+r*Math.cos(a)}};
+  var p0=P(a0,RB),p1=P(a1,RB),q0=P(a0,RB+28),q1=P(a1,RB+28);
+  o+='<path d="M'+p0.x+' '+p0.y+' A'+RB+' '+RB+' 0 0 0 '+p1.x+' '+p1.y+' L'+q1.x+' '+q1.y+' L'+q0.x+' '+q0.y+' Z" class="fix"/>';
+  o+='<path d="M'+p0.x+' '+p0.y+' A'+RB+' '+RB+' 0 0 0 '+p1.x+' '+p1.y+'" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>';
+  [p0,p1].forEach(function(p){o+='<line x1="'+p.x+'" y1="'+(p.y-14)+'" x2="'+p.x+'" y2="'+(p.y+14)+'" stroke="#e11d48" stroke-width="3"/>'});
+  // contato
+  var touching=Math.abs(s.ph)<=EDGE+0.001;
+  if(mode!=='spin'&&touching){var key=Math.round(s.ph*40);cc[key]=1;var mat=-(s.ph)-s.ps;var km=Math.round(((mat%(2*Math.PI))+2*Math.PI)%(2*Math.PI)*12);cx[km]=1}
+  if(mode==='spin'){cc[0]=1;cx[0]=1}
+  Object.keys(cc).forEach(function(k){var p=P(k/40,RB);o+='<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>'});
+  // osso convexo
+  var ang=s.ps;
+  var sx=C.x+170*Math.sin(-ang+Math.PI),sy=C.y+170*Math.cos(-ang+Math.PI);
+  var dir={x:Math.sin(ang),y:-Math.cos(ang)};
+  var B=function(d,side){return {x:C.x+dir.x*d+side*(-dir.y),y:C.y+dir.y*d+side*dir.x}};
+  var b1=B(40,-24),b2=B(175,-22),b3=B(175,22),b4=B(40,24);
+  o+='<path d="M'+b1.x+' '+b1.y+'L'+b2.x+' '+b2.y+'L'+b3.x+' '+b3.y+'L'+b4.x+' '+b4.y+'Z" class="bone"/>';
+  o+='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" class="bone"/>';
+  // marcas na cabeça (giram junto)
+  Object.keys(cx).forEach(function(k){var a=k/12;var g=a+ang;var p={x:C.x+(R-2)*Math.cos(g),y:C.y+(R-2)*Math.sin(g)};o+='<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="#ff6b1a" stroke="#fff" stroke-width="1.5"/>'});
+  if(mode==='spin'){
+   o+='<line x1="'+C.x+'" y1="'+(C.y-190)+'" x2="'+C.x+'" y2="'+(C.y+90)+'" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 5"/>';
+   o+='<ellipse cx="'+C.x+'" cy="'+C.y+'" rx="'+R+'" ry="16" fill="none" stroke="#7c3aed" stroke-width="2" opacity=".6"/>';
+   var ph=t*3.2;for(var i=0;i<3;i++){var q=ph+i*2.094,ex=C.x+R*Math.cos(q),ey=C.y+16*Math.sin(q);o+='<circle cx="'+ex+'" cy="'+ey+'" r="'+(Math.sin(q)>0?7:4)+'" fill="#7c3aed" opacity="'+(Math.sin(q)>0?1:.4)+'"/>'}
+   o+='<text x="'+(C.x+R+12)+'" y="'+(C.y-30)+'" class="sm lbl" style="fill:#7c3aed">giro</text>';
+  }
+  o+='<circle cx="'+C.x+'" cy="'+C.y+'" r="4" fill="#0a0a0a"/>';
+  // centro de referência
+  o+='<line x1="300" y1="'+(S.y+RB-R-8)+'" x2="300" y2="'+(S.y+RB-R+8)+'" stroke="#0a0a0a" stroke-opacity=".4" stroke-width="2"/>';
+  if(!touching)o+='<text x="300" y="292" text-anchor="middle" class="sm lbl" style="fill:#e11d48">a cabeça rolou para fora da superfície côncava</text>';
+  else o+='<text x="300" y="292" text-anchor="middle" class="sm">azul: pontos tocados na côncava · laranja: pontos tocados na convexa</text>';
+  svg.innerHTML=o;
+  var nx=Object.keys(cx).length,nc=Object.keys(cc).length;
+  $('arCx').textContent=nx<=2?'um só ponto':'vários pontos';$('arCc').textContent=nc<=2?'um só ponto':'vários pontos';
+ }
+ segBind('arSeg',function(m){mode=m;t=0;cx={};cc={};$('arTxt').innerHTML=TX[m];draw()});
+ $('arTxt').innerHTML=TX.roll;
+ loop(svg,function(dt){t+=dt;draw()});draw();
+})();
+
+/* ---------- 13 ombro com e sem deslizamento ---------- */
+(function(){
+ var svg=$('shSvg');if(!svg)return;var mode='ok',t=0;
+ function draw(){
+  var u=ease(pp(t,2.2)),ab=u*110,o='';
+  var G={x:220,y:170},R=48,up=mode==='bad'?Math.min(26,u*60):0;
+  var C={x:G.x+46,y:G.y-up};
+  // escápula + acrômio
+  o+='<path d="M90 60 L200 80 Q182 170 200 260 L120 280 Z" class="fix"/>';
+  o+='<path d="M120 40 Q240 20 330 70 L322 92 Q236 52 140 66 Z" class="fix"/>';
+  o+='<text x="236" y="38" class="sm lbl">acrômio</text>';
+  o+='<path d="M200 125 Q188 170 200 215" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><text x="96" y="300" class="sm">cavidade glenoidal (côncava)</text>';
+  // tecidos subacromiais
+  var gap=(C.y-R)-92,squeeze=gap<12;
+  o+='<ellipse cx="'+(C.x+10)+'" cy="'+(92+Math.max(4,gap/2))+'" rx="34" ry="'+Math.max(3,Math.min(10,gap/2))+'" fill="'+(squeeze?'#e11d48':'#fbbf24')+'" opacity=".8"/>';
+  // úmero
+  var a=(ab)*D2R,dir={x:Math.cos(Math.PI/2-a)*1,y:Math.sin(Math.PI/2-a)};
+  dir={x:Math.sin(a),y:Math.cos(a)}; // 0° = para baixo, gira para a direita/cima
+  var nx=-dir.y,ny=dir.x;
+  var p1={x:C.x+dir.x*30+nx*20,y:C.y+dir.y*30+ny*20},p2={x:C.x+dir.x*210+nx*16,y:C.y+dir.y*210+ny*16},p3={x:C.x+dir.x*210-nx*16,y:C.y+dir.y*210-ny*16},p4={x:C.x+dir.x*30-nx*20,y:C.y+dir.y*30-ny*20};
+  o+='<path d="M'+p1.x+' '+p1.y+'L'+p2.x+' '+p2.y+'L'+p3.x+' '+p3.y+'L'+p4.x+' '+p4.y+'Z" class="bone"/>';
+  o+='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" class="bone"/>';
+  // setas
+  if(u>0.08){o+='<path d="M'+(C.x+R+14)+' '+(C.y+10)+' a'+(R+14)+' '+(R+14)+' 0 0 0 -30 -55" fill="none" stroke="#ff6b1a" stroke-width="3.5" marker-end="url(#shA)"/><text x="'+(C.x+R+18)+'" y="'+(C.y-30)+'" class="sm lbl" style="fill:#ff6b1a">rola ↑</text>';
+   if(mode==='ok')o+='<line x1="'+(C.x-R-12)+'" y1="'+(C.y-24)+'" x2="'+(C.x-R-12)+'" y2="'+(C.y+30)+'" stroke="#2563eb" stroke-width="3.5" marker-end="url(#shB)"/><text x="'+(C.x-R-18)+'" y="'+(C.y+50)+'" text-anchor="end" class="sm lbl" style="fill:#2563eb">desliza ↓</text>'}
+  o+='<defs><marker id="shA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker><marker id="shB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>';
+  o+='<text x="420" y="40" class="sm">abdução: '+Math.round(ab)+'°</text>';
+  svg.innerHTML=o;
+  $('shTxt').innerHTML=mode==='ok'?'<div class="mc-v ok"><b>Rolar para cima + deslizar para baixo.</b> A cabeça gira, mas continua <b>centrada</b> na glenoide e o espaço embaixo do acrômio (amarelo) é preservado.</div>':'<div class="mc-v no"><b>Só rolar.</b> Sem o deslizamento inferior, a cabeça <b>translada para cima</b>, o espaço some e os tecidos subacromiais (tendão do supraespinal, bursa) ficam <b>espremidos</b> (vermelho): atrito e dor.</div>';
+ }
+ segBind('shSeg',function(m){mode=m;t=0;draw()});
+ loop(svg,function(dt){t+=dt;draw()});draw();
+})();
+
+/* ---------- 14 regra ---------- */
+game('rgGame','rgScore',[
+ {q:'Abdução do ombro: a cabeça do úmero (convexa) se move sobre a glenoide (côncava). Rolamento e deslizamento vão em…',o:['Sentidos opostos','Mesmo sentido'],c:0,e:'Convexo sobre côncavo: rola para cima, desliza para baixo.'},
+ {q:'Cadeira extensora: o platô da tíbia (côncavo) se move sobre os côndilos do fêmur (convexos).',o:['Sentidos opostos','Mesmo sentido'],c:1,e:'Côncavo sobre convexo: a tíbia rola e desliza para a frente, no mesmo sentido.'},
+ {q:'Subida do agachamento: os côndilos do fêmur (convexos) se movem sobre a tíbia (côncava).',o:['Sentidos opostos','Mesmo sentido'],c:0,e:'Agora quem se move é a convexa: sentidos opostos (rola para a frente, desliza para trás).'},
+ {q:'Fechar a mão: a base da falange (côncava) se move sobre a cabeça do metacarpo (convexa).',o:['Sentidos opostos','Mesmo sentido'],c:1,e:'Côncavo sobre convexo: mesmo sentido.'},
+ {q:'Flexão do quadril numa elevação de perna: a cabeça do fêmur (convexa) se move no acetábulo (côncavo). Se houvesse rolamento, o deslizamento iria…',o:['No sentido oposto','No mesmo sentido'],c:0,e:'Convexo sobre côncavo: sempre opostos. (Na flexão/extensão do quadril o movimento é principalmente giro, mas a regra vale para o componente de rolamento.)'}
+],true);
+
+/* ---------- 16 joelho: parafuso ---------- */
+(function(){
+ var svg=$('skSvg');if(!svg)return;var mode='sq';
+ function draw(){
+  var k=+$('skR').value,rot=k>=30?0:10*(30-k)/30,o='';
+  $('skV').textContent=k+'°';
+  // vista lateral
+  var K={x:150,y:130},a1,a2;
+  if(mode==='ext'){var H={x:40,y:130};var aa=k*D2R;var A={x:K.x+110*Math.cos(Math.PI/2-aa+0- Math.PI/2+0),y:0};A={x:K.x+110*Math.cos(aa),y:K.y+110*Math.sin(aa)};
+   o+='<line x1="'+H.x+'" y1="'+H.y+'" x2="'+K.x+'" y2="'+K.y+'" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/><line x1="'+K.x+'" y1="'+K.y+'" x2="'+A.x+'" y2="'+A.y+'" stroke="#ff6b1a" stroke-width="16" stroke-linecap="round"/>';
+  }else{var A2={x:170,y:245},lam=k*0.3*D2R,K2={x:A2.x+105*Math.sin(lam),y:A2.y-105*Math.cos(lam)};var uv={x:Math.sin(lam),y:-Math.cos(lam)},ag=-k*D2R,fv={x:uv.x*Math.cos(ag)-uv.y*Math.sin(ag),y:uv.x*Math.sin(ag)+uv.y*Math.cos(ag)};var H2={x:K2.x+105*fv.x,y:K2.y+105*fv.y};K=K2;
+   o+='<line x1="60" x2="260" y1="252" y2="252" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><line x1="'+A2.x+'" y1="'+A2.y+'" x2="'+K2.x+'" y2="'+K2.y+'" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="'+K2.x+'" y1="'+K2.y+'" x2="'+H2.x+'" y2="'+H2.y+'" stroke="#ff6b1a" stroke-width="18" stroke-linecap="round"/>';}
+  o+='<circle cx="'+K.x+'" cy="'+K.y+'" r="11" fill="#fff" stroke="#0a0a0a" stroke-width="3"/><text x="40" y="24" class="sm">vista lateral</text>';
+  // zona final
+  o+='<rect x="300" y="14" width="1" height="230" fill="currentColor" opacity=".15"/>';
+  // vista de cima: anel do fêmur e da tíbia
+  var cx=450,cy=130;
+  o+='<text x="340" y="24" class="sm">vista de cima do joelho</text>';
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="78" fill="none" stroke="#cbd5e1" stroke-width="12"/>';
+  var mv=mode==='sq'?-rot:rot; // fêmur interna (anti-horário visto de cima) x tíbia externa
+  var r=mv*D2R;
+  o+='<g transform="rotate('+(mode==='sq'?-rot:rot)+' '+cx+' '+cy+')"><line x1="'+cx+'" y1="'+(cy-70)+'" x2="'+cx+'" y2="'+(cy+70)+'" stroke="#ff6b1a" stroke-width="6" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+(cy+70)+'" r="9" fill="#ff6b1a"/></g>';
+  o+='<line x1="'+cx+'" y1="'+(cy-70)+'" x2="'+cx+'" y2="'+(cy+70)+'" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5"/>';
+  o+='<text x="'+cx+'" y="'+(cy+108)+'" text-anchor="middle" class="sm lbl" style="fill:#ff6b1a">'+(mode==='sq'?'fêmur':'tíbia')+' girou '+rot.toFixed(1).replace('.',',')+'° '+(mode==='sq'?'internamente':'externamente')+'</text>';
+  o+='<text x="'+cx+'" y="'+(cy+124)+'" text-anchor="middle" class="sm">(tracejado = posição a 90° de flexão)</text>';
+  svg.innerHTML=o;
+  $('skTxt').innerHTML=k>=30?'<div class="mc-v mid"><b>Ainda sem rotação.</b> Entre 90° e 30° de flexão, a extensão é basicamente rolar e deslizar no plano sagital. Continue estendendo.</div>':'<div class="mc-v ok"><b>Fase de "aparafusar".</b> Nos últimos 30°, a extensão vem acompanhada de giro: '+(mode==='sq'?'o <b>fêmur gira internamente</b> sobre a tíbia presa no chão (sua anotação).':'a <b>tíbia gira externamente</b> sobre o fêmur parado.')+' Em 0° o joelho fica "travado".</div>';
+ }
+ $('skR').addEventListener('input',draw);
+ segBind('shKSeg',function(m){mode=m;draw()});draw();
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Conceito','O que é cinesiologia?','O <b>estudo do movimento</b>.'],
+  ['Conceito','O que a cinemática descreve?','O movimento <b>sem analisar forças ou torques</b>.'],
+  ['Conceito','Variáveis primárias da cinemática?','<b>Posição, velocidade e aceleração</b>.'],
+  ['Movimento','Translação?','Movimento linear: todas as partes do corpo rígido se movem <b>paralelas e na mesma direção</b>. Reta ou <b>curva</b>.'],
+  ['Movimento','Rotação?','Trajeto <b>circular em torno de um eixo</b>; todos os pontos giram ao mesmo tempo, na <b>mesma direção angular</b>.'],
+  ['Movimento','Onde fica o centro de massa?','<b>Imediatamente anterior ao sacro</b> (cerca de S2), na posição anatômica.'],
+  ['Movimento','Se o centro de massa translada, quem o move?','<b>Músculos que GIRAM os membros</b>: rotações viram translação.'],
+  ['Movimento','Ativo x passivo?','<b>Ativo</b>: músculos estimulados (copo à boca). <b>Passivo</b>: outras fontes (ser empurrado, gravidade, parceiro).'],
+  ['Osteocinemática','O que é osteocinemática?','O movimento dos <b>ossos</b> em relação aos <b>3 planos cardinais</b>: sagital, frontal, horizontal.'],
+  ['Planos','O que cada plano divide?','<b>Sagital</b>: direita/esquerda · <b>Frontal</b>: anterior/posterior · <b>Horizontal</b>: superior/inferior.'],
+  ['Eixos','Flexão e extensão do ombro: qual eixo?','<b>Médio-lateral</b> (plano sagital). Verde na figura.'],
+  ['Eixos','Abdução e adução do ombro: qual eixo?','<b>Anteroposterior</b> (plano frontal). Roxo na figura.'],
+  ['Eixos','Rotação interna e externa: qual eixo?','<b>Vertical</b> (plano horizontal). Azul na figura.'],
+  ['Eixos','Eixo é perpendicular a quê?','Ao <b>plano</b> do movimento. Atravessa a articulação como um espeto.'],
+  ['Graus','O que são graus de liberdade?','Número de <b>direções independentes</b> de movimento de uma articulação; <b>até 3 angulares</b>, um por plano.'],
+  ['Graus','Ombro e cotovelo: quantos graus?','Ombro <b>3</b>; cotovelo (umeroulnar) <b>1</b>, no plano sagital.'],
+  ['Acessórios','O que são movimentos acessórios?','Translações <b>leves e passivas</b> entre as superfícies articulares, em <b>3 direções lineares</b>.'],
+  ['Acessórios','Translação excessiva x reduzida indicam?','<b>Excessiva</b>: lesão de ligamento (frouxidão). <b>Reduzida</b>: rigidez patológica dos tecidos conjuntivos.'],
+  ['Perspectiva','Cadeira extensora: qual perspectiva?','<b>Tíbia sobre fêmur</b>: distal sobre proximal, fêmur fixo.'],
+  ['Perspectiva','Agachamento: qual perspectiva?','<b>Fêmur sobre tíbia</b>: proximal sobre distal (ou os dois se movendo).'],
+  ['Perspectiva','Perspectiva típica do membro superior?','<b>Distal sobre proximal</b>: o proximal é estabilizado e o distal gira livre.'],
+  ['Perspectiva','E a do membro inferior na marcha?','<b>Proximal sobre distal</b> no apoio e <b>distal sobre proximal</b> no balanço.'],
+  ['Cadeias','Cadeia aberta x fechada?','<b>Aberta</b>: segmento distal livre. <b>Fechada</b>: distal fixo a algo imóvel, o proximal se move.'],
+  ['Cadeias','Barra fixa x puxada alta?','<b>Barra fixa</b>: fechada (o corpo sobe). <b>Puxada</b>: aberta (a barra desce).'],
+  ['Artro','Rolar, deslizar, girar: quantos pontos?','<b>Rolar</b>: muitos com muitos · <b>Deslizar</b>: um com muitos · <b>Girar</b>: um com um.'],
+  ['Artro','O que é o "pneu no gelo"?','Rolar e <b>deslizar em sentido oposto</b>: o osso gira bastante sem sair do lugar. Ex.: abdução do ombro.'],
+  ['Artro','O que acontece se a cabeça do úmero só rolar?','Ela <b>translada para cima</b> e gera atrito nos tecidos <b>subacromiais</b>.'],
+  ['Artro','Exemplos de giro?','<b>Rádio sobre o capítulo</b> na pronação; flexão/extensão do <b>quadril</b>; rotações do <b>ombro a 90° de abdução</b>.']
+ ];
+ var KEY='nm1-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><label class="fc-mark"><input type="checkbox"'+(known[i]?' checked':'')+'> já sei</label></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'A cinemática descreve o movimento:',a:['Sem analisar as forças ou torques que o produzem','Analisando as forças musculares','Medindo apenas a força de reação do solo','Considerando só os movimentos passivos'],c:0,e:'Definição das anotações: cinemática descreve o movimento sem analisar forças ou torques. Forças e torques são cinética.'},
+ {q:'As variáveis primárias da cinemática são:',a:['Posição, velocidade e aceleração','Força, torque e massa','Posição, força e potência','Velocidade, torque e trabalho'],c:0,e:'Posição, velocidade e aceleração. Nenhuma delas é força.'},
+ {q:'Um bastão se move numa trajetória curva sem mudar de orientação. Esse movimento é:',a:['Translação curvilínea','Rotação','Movimento acessório','Giro'],c:0,e:'A translação pode ser reta ou curva: o que define é que todas as partes se movem paralelas e na mesma direção, sem o objeto girar.'},
+ {q:'Onde fica o centro de massa do corpo na posição anatômica, segundo o texto?',a:['Imediatamente anterior ao sacro','No centro do tórax','Na cabeça do fêmur','Atrás da coluna lombar'],c:0,e:'Logo à frente do sacro (cerca de S2). Ele translada graças a músculos que giram os membros.'},
+ {q:'O fisioterapeuta move o cotovelo do paciente, que permanece totalmente relaxado. O movimento é:',a:['Passivo','Ativo','Ativo excêntrico','Ativo concêntrico'],c:0,e:'A fonte do movimento não é o músculo do paciente, e sim outra pessoa: passivo.'},
+ {q:'O plano frontal divide o corpo em:',a:['Anterior e posterior','Direita e esquerda','Superior e inferior','Proximal e distal'],c:0,e:'Frontal: anterior/posterior. Sagital: direita/esquerda. Horizontal: superior/inferior.'},
+ {q:'A elevação lateral (abdução do ombro) ocorre em torno de qual eixo?',a:['Anteroposterior','Médio-lateral','Vertical','Longitudinal do rádio'],c:0,e:'Abdução e adução: plano frontal, eixo anteroposterior (roxo na Figura 1.5).'},
+ {q:'Quantos graus de liberdade angular tem a articulação umeroulnar (cotovelo)?',a:['1','2','3','6'],c:0,e:'Só flexão e extensão, no plano sagital. Pronação e supinação pertencem às radioulnares.'},
+ {q:'No exame, a tíbia translada para a frente muito mais que o normal. Isso sugere:',a:['Lesão de ligamento (frouxidão anormal)','Rigidez patológica','Movimento acessório normal','Aumento dos graus de liberdade angular'],c:0,e:'Translação excessiva (movimento acessório aumentado) pode indicar lesão ligamentar, como do LCA. Translação reduzida indicaria rigidez.'},
+ {q:'Na cadeira extensora, a perspectiva do movimento do joelho é:',a:['Tíbia sobre fêmur (distal sobre proximal)','Fêmur sobre tíbia (proximal sobre distal)','Giro puro','Translação do fêmur'],c:0,e:'O fêmur fica fixo no banco e a tíbia gira: distal sobre proximal, em cadeia aberta.'},
+ {q:'Na fase de apoio da marcha, o membro inferior realiza predominantemente cinemática:',a:['Proximal sobre distal','Distal sobre proximal','De cadeia aberta','Sem rotação'],c:0,e:'O pé está fixo no chão e o corpo gira por cima: proximal sobre distal. No balanço é o contrário.'},
+ {q:'Qual dos exercícios é de cadeia fechada?',a:['Barra fixa','Puxada alta','Mesa flexora','Elevação lateral'],c:0,e:'Na barra fixa as mãos ficam presas e o corpo (proximal) se move. Os outros têm o segmento distal livre.'},
+ {q:'"Um único ponto de uma superfície contata múltiplos pontos da outra" define:',a:['Deslizamento','Rolamento','Giro','Translação do centro de massa'],c:0,e:'Deslizar: um com muitos. Rolar: muitos com muitos. Girar: um com um.'},
+ {q:'Na abdução do ombro, se a cabeça do úmero apenas rolasse, sem deslizar, ocorreria:',a:['Translação superior da cabeça e atrito com os tecidos subacromiais','Maior estabilidade da articulação','Giro da cabeça do rádio','Aumento do espaço subacromial'],c:0,e:'É o exemplo de patologia citado: sem o deslizamento inferior, a cabeça sobe e comprime as estruturas abaixo do acrômio.'},
+ {q:'Qual é um exemplo de giro citado nas anotações?',a:['Rádio girando sobre o capítulo durante a pronação','Úmero rolando na glenoide na abdução','Tíbia transladando no teste de gaveta','Centro de massa avançando na marcha'],c:0,e:'Os exemplos de giro: rádio na pronação, flexão/extensão do quadril e rotações do ombro com 90° de abdução.'},
+ {q:'Na subida do agachamento, nos últimos graus de extensão, o que acontece no joelho?',a:['O fêmur gira ligeiramente para dentro enquanto o côndilo rola e desliza sobre a tíbia fixa','O joelho perde todos os graus de liberdade','A tíbia translada para trás sem rotação','Só ocorre giro, sem rolamento'],c:0,e:'É o movimento combinado da anotação: rolamento-deslizamento + giro (rotação interna do fêmur), o mecanismo que "trava" o joelho em extensão.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=13?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
