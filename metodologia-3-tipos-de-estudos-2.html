@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodologia Científica 3 &middot; Tipos de estudos II | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Metodologia Científica · Aula 3 — Tipos de estudos II | MG COACH">
+    <meta property="og:description" content="Estudo de caso, inter-relação, caso-controle, coorte, ex post facto, experimental, crossover, pré e quase experimental, validade interna e externa — cada tipo com um estudo real de treino ou saúde explicado.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/metodologia-3-tipos-de-estudos-2.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Metodologia Científica · Aula 3 — Tipos de estudos II">
+    <meta name="twitter:description" content="Estudo de caso, inter-relação, caso-controle, coorte, ex post facto, experimental, crossover, pré e quase experimental — cada tipo com um estudo real explicado.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes desta aula (escopo .mc-) ===== */
+.mc-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.mc-card{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:16px 16px 14px;position:relative;overflow:hidden}
+.mc-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,#ff6b1a)}
+.mc-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#ff6b1a) 14%,transparent);margin-bottom:10px}
+.mc-card .ic svg{width:26px;height:26px}
+.mc-card b.t{font:700 17px Poppins,Inter,sans-serif;display:block;margin-bottom:4px}
+.mc-card p{font-size:14.5px;line-height:1.55;color:var(--text-dim);margin:0}
+.mc-card .q{font-size:12.5px;font-weight:700;color:var(--c,#ff6b1a);margin-top:10px;display:block}
+@media (max-width:700px){.mc-trio{grid-template-columns:1fr}}
+
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.mc-svg{width:100%;height:auto;display:block}
+.mc-svg text{font-family:Inter,sans-serif;font-size:16px;font-weight:600;fill:var(--text)}
+.mc-svg .sm{font-size:13.5px;font-weight:500;fill:var(--text-dim)}
+.mc-svg .big{font:800 20px Poppins,Inter,sans-serif}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2)}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+
+/* academias */
+.gyms{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:12px 0;min-height:60px}
+.gym{border:1px solid var(--line);border-radius:12px;padding:8px 9px;font-size:12.5px;line-height:1.3;background:var(--bg-card-2);animation:pop .35s ease}
+.gym b{display:block;font-size:13px}
+.gym .st{font-weight:700;color:#16a34a}
+.gym.bad{border:2px solid #e11d48;background:rgba(225,29,72,.08)}
+.gym.bad .st{color:#e11d48}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.conds{display:grid;gap:6px;margin-top:8px}
+.cond{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--bg-card-2)}
+.cond i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--line);color:var(--text-faint)}
+.cond.on i{background:#16a34a;color:#fff}
+.cond.fail i{background:#e11d48;color:#fff}
+.meter{height:12px;border-radius:999px;background:var(--bg-card-2);overflow:hidden;margin:6px 0 2px;border:1px solid var(--line)}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb37f,#ff6b1a);transition:width .4s}
+.meter.broken span{background:#e11d48}
+
+/* setas indução x dedução */
+.updown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.ud{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--bg-card)}
+.ud h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:6px}
+.ud.ind h4{color:#2563eb}.ud.ded h4{color:#ea580c}
+.ud p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px}
+@media (max-width:700px){.updown{grid-template-columns:1fr}}
+
+/* matriz validade x verdade */
+.mtx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:18px 0;font-size:14px}
+.mtx div{border-radius:12px;padding:10px 12px;background:var(--bg-card-2);line-height:1.45}
+.mtx .h{background:transparent;font-weight:800;font-family:Poppins,Inter,sans-serif;font-size:13px;color:var(--text-dim);display:flex;align-items:flex-end}
+.mtx .rh{background:transparent;font-weight:800;font-family:Poppins,Inter,sans-serif;font-size:13px;color:var(--text-dim);display:flex;align-items:center}
+.mtx .g{background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.35)}
+.mtx .o{background:var(--orange-dim);border:1px solid var(--orange-line)}
+.mtx .r{background:rgba(225,29,72,.07);border:1px solid rgba(225,29,72,.3)}
+.mtx b{display:block;font-family:Poppins,Inter,sans-serif}
+
+/* popper */
+.swans{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.swans i{width:16px;height:16px;border-radius:50%;display:inline-block;background:#fff;border:2px solid #a1a1aa}
+.swans i.bk{width:26px;height:26px;background:#111;border:3px solid #e11d48;box-shadow:0 0 0 5px rgba(225,29,72,.18)}
+.swans i.fd{opacity:.35}
+.swans em{font-style:normal;font-weight:800;color:var(--text-faint);font-size:14px;align-self:center}
+.asym{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.asym>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card)}
+.asym>div>b{font:800 16px Poppins,Inter,sans-serif;display:block;margin-bottom:4px}
+@media (max-width:640px){.asym{grid-template-columns:1fr}}
+
+/* pseudociência */
+.rfp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.rfp div{border-radius:16px;padding:14px;background:var(--bg-card);border:1px solid var(--line);text-align:center}
+.rfp .L{font:800 40px Poppins,Inter,sans-serif;color:var(--orange);line-height:1}
+.rfp b{display:block;font-family:Poppins,Inter,sans-serif;margin:6px 0 2px}
+.rfp p{font-size:13.5px;color:var(--text-dim);margin:0;line-height:1.45}
+.rfp em{display:block;font-style:normal;font-weight:700;font-size:13px;margin-top:8px;color:var(--text)}
+@media (max-width:640px){.rfp{grid-template-columns:1fr}}
+
+/* falácias */
+.fals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.fal{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:var(--bg-card)}
+.fal b{font:700 15.5px Poppins,Inter,sans-serif;display:block}
+.fal .d{font-size:13.5px;color:var(--text-dim);margin:2px 0 8px;line-height:1.45}
+.fal .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.fal .ex::before{content:"No feed: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.fals{grid-template-columns:1fr}}
+.post{border:1px solid var(--line);border-radius:16px;margin:12px 0;background:var(--bg-card);overflow:hidden}
+.post .ph{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.post .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff6b1a,#fbbf24);flex:none}
+.post .pt{padding:12px 12px 4px;font-size:15.5px;line-height:1.5}
+.post .seg{padding:6px 12px 10px}
+.post .ex{display:none;font-size:14px;margin:0 12px 12px;color:var(--text-dim)}
+.post.done .ex{display:block}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:150px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qz .seg button{display:inline-flex;width:auto;margin:0;min-height:40px}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+.lede-mini{font-size:15px;color:var(--text-dim)}
+@media (max-width:520px){.sim{padding:12px 10px}.mtx{font-size:13px;grid-template-columns:62px 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}.gym{animation:none}}
+
+/* ===== componentes da aula 2 ===== */
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.axis{border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.axis .n{font:800 13px Poppins,Inter,sans-serif;color:var(--c);letter-spacing:.5px}
+.axis b.t{display:block;font:800 17px Poppins,Inter,sans-serif;margin:2px 0 8px}
+.axis .opt{display:block;font-size:13.5px;font-weight:600;border-radius:10px;padding:7px 9px;margin:5px 0;background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.axis .q{display:block;font-size:12.5px;color:var(--text-faint);margin-top:8px;line-height:1.4}
+@media (max-width:760px){.axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.axes{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"Exemplo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .lvl{display:flex;gap:3px;margin:6px 0 8px}.trio3 .lvl i{height:6px;flex:1;border-radius:4px;background:var(--line)}.trio3 .lvl i.on{background:var(--c)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+/* classificador */
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.pick button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:12px;padding:8px 12px;min-height:38px;cursor:pointer}
+.pick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.case{background:var(--bg-card-2);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55;margin-bottom:10px}
+.case b{font-family:Poppins,Inter,sans-serif}
+.axrow{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.axrow>span{font-weight:700;font-size:14px}
+.axrow .seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.axrow .seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.axrow .why{grid-column:2;font-size:13.5px;color:var(--text-dim);display:none}
+.axrow.done .why{display:block}
+@media (max-width:560px){.axrow{grid-template-columns:1fr}.axrow .why{grid-column:1}}
+
+/* árvore */
+.tree-step{background:var(--bg-card-2);border-radius:14px;padding:12px 14px;margin:8px 0;animation:pop .3s ease}
+.tree-step p{margin:0 0 8px;font-weight:700}
+.tree-path{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tree-path span{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--orange-dim);color:var(--orange-soft);border:1px solid var(--orange-line)}
+.tree-res{border-radius:14px;padding:14px;margin-top:8px;animation:pop .3s ease;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.tree-res b.t{display:block;font:800 19px Poppins,Inter,sans-serif;color:var(--c);margin-bottom:4px}
+.tree-res p{margin:0;font-size:14.5px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+/* prós e contras */
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.pc>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card)}
+.pc h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:8px}
+.pc ul{list-style:none;margin:0;padding:0}
+.pc li{position:relative;padding-left:24px;margin:7px 0;font-size:14.5px;line-height:1.45}
+.pc li::before{position:absolute;left:0;top:0;font-weight:800}
+.pc li.p::before{content:"+";color:#16a34a;font-size:17px}
+.pc li.m::before{content:"−";color:#e11d48;font-size:17px}
+.pc li.m{color:#be123c}
+[data-theme]:not([data-theme="light"]) .pc li.m{color:#fb7185}
+@media (max-width:640px){.pc{grid-template-columns:1fr}}
+
+/* tabela comparativa com destaque */
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td.win{background:rgba(22,163,74,.09)}
+
+/* ===== componentes da aula 3 ===== */
+.study{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);margin:18px 0;overflow:hidden}
+.study-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;background:color-mix(in srgb,var(--c) 10%,transparent);border-bottom:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.study-h .bd{font:800 12px Inter,sans-serif;letter-spacing:.4px;color:#fff;background:var(--c);border-radius:999px;padding:5px 11px}
+.study-h b{font:700 15.5px Poppins,Inter,sans-serif;line-height:1.35;flex:1 1 260px}
+.study-b{padding:12px 16px 14px}
+.study-b .ref{font-size:13px;color:var(--text-faint);margin:0 0 10px}
+.study-b .ref a{color:var(--orange-soft);font-weight:700;text-decoration:none}
+.study-b .ref a:hover{text-decoration:underline}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sg>div{border-radius:12px;background:var(--bg-card-2);padding:10px 12px;font-size:14px;line-height:1.5}
+.sg>div>i{display:block;font-style:normal;font:800 11.5px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;color:var(--c)}
+.sg .fit{background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 28%,transparent)}
+.sg .not i{color:#e11d48}
+@media (max-width:760px){.sg{grid-template-columns:1fr}}
+
+.calc{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin:10px 0;font-size:14px}
+.calc .h{font-weight:800;font-size:13px;color:var(--text-dim);text-align:center}
+.calc .rh{font-weight:800;font-size:13px;color:var(--text-dim)}
+.calc .cell{background:var(--bg-card-2);border-radius:12px;padding:8px 10px;text-align:center}
+.calc .cell b{display:block;font:800 22px Poppins,Inter,sans-serif}
+.calc input[type=range]{width:100%;accent-color:#ff6b1a;height:26px}
+.res{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.res .big{font:800 34px Poppins,Inter,sans-serif;color:var(--orange-soft);line-height:1}
+.res .lbl{font-size:13px;color:var(--text-dim);max-width:520px}
+
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.vt .tg{display:flex;flex-direction:column;gap:6px}
+.vt label{display:flex;gap:10px;align-items:center;font-size:14.5px;background:var(--bg-card-2);border-radius:10px;padding:9px 11px;cursor:pointer;min-height:42px}
+.vt input{width:18px;height:18px;accent-color:#ff6b1a;flex:none}
+.vbar{margin:6px 0 12px}
+.vbar span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.vbar .meter span{transition:width .35s}
+@media (max-width:640px){.vt{grid-template-columns:1fr}}
+
+.ladder{display:grid;gap:6px;margin:18px 0}
+.ladder>div{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;color:#0a0a0a;font-size:14.5px}
+.ladder>div b{font-family:Poppins,Inter,sans-serif}
+.ladder>div i{font-style:normal;font-weight:800;font-size:12px;background:rgba(255,255,255,.55);border-radius:999px;padding:3px 9px}
+.ladder .n{font:800 18px Poppins,Inter,sans-serif;text-align:center}
+.ladder>div i:empty{display:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da aula</a>
+    <a href="#caso">Estudo de caso</a>
+    <a href="#inter">Inter-relação</a>
+    <a href="#caso-controle">Caso-controle</a>
+    <a href="#coorte">Coorte</a>
+    <a href="#direcao">Coorte x caso-controle</a>
+    <a href="#expost">Ex post facto</a>
+    <a href="#validade">Validade interna e externa</a>
+    <a href="#experimental">Experimental verdadeiro</a>
+    <a href="#crossover">Crossover</a>
+    <a href="#pre-quase">Pré e quase experimental</a>
+    <a href="#escada">Escada do controle</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#treino">Que desenho é esse?</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+    <a href="#referencias">Estudos citados</a>
+  </nav>
+</header>
+
+<div class="parte-bar">METODOLOGIA CIENTÍFICA &middot; CBMF &nbsp;·&nbsp; <b>AULA 3</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Metodologia Científica &middot; CBMF &middot; Aula 3</div>
+  <h1>Tipos de estudos <span class="em">parte II</span></h1>
+  <p class="lede">Os desenhos que você mais vai encontrar nos artigos de treino e saúde, <b>cada um com um estudo real</b> explicado: o que os pesquisadores fizeram, <b>por que ele é desse tipo</b> e por que não é de outro. Com calculadora de chance e de risco, linha do tempo do crossover, termômetro de validade, <b>24 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA AULA</span>
+  <h2>Dois blocos, <span class="accent">nove desenhos</span></h2>
+  <p class="sec-sub">A Aula 2 separou descritiva de experimental. Agora abrimos cada caixa.</p>
+
+  <svg class="mc-svg" viewBox="0 0 760 300" role="img" aria-label="Mapa: pesquisa descritiva com estudo de caso, inter-relação, caso-controle, coorte e ex post facto; pesquisa experimental com experimental verdadeiro, crossover, pré e quase experimental">
+    <rect x="10" y="10" width="360" height="280" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="190" y="42" text-anchor="middle" style="font-weight:800;fill:#1d4ed8;font-size:18px">Descritiva</text>
+    <text x="190" y="62" text-anchor="middle" style="fill:#52525b;font-size:13px">observa, não manipula</text>
+    <g font-size="14.5">
+      <rect x="30" y="80" width="320" height="34" rx="10" fill="#fff" stroke="#93c5fd"/><text x="46" y="102" style="fill:#111">Estudo de caso</text><text x="334" y="102" text-anchor="end" style="fill:#52525b;font-size:12.5px">1 unidade a fundo</text>
+      <rect x="30" y="120" width="320" height="34" rx="10" fill="#fff" stroke="#93c5fd"/><text x="46" y="142" style="fill:#111">Inter-relação (analítico)</text><text x="334" y="142" text-anchor="end" style="fill:#52525b;font-size:12.5px">associação</text>
+      <rect x="44" y="160" width="306" height="34" rx="10" fill="#fff" stroke="#93c5fd"/><text x="60" y="182" style="fill:#111">↳ Caso-controle</text><text x="334" y="182" text-anchor="end" style="fill:#52525b;font-size:12.5px">desfecho → passado</text>
+      <rect x="30" y="200" width="320" height="34" rx="10" fill="#fff" stroke="#93c5fd"/><text x="46" y="222" style="fill:#111">Coorte</text><text x="334" y="222" text-anchor="end" style="fill:#52525b;font-size:12.5px">exposição → futuro</text>
+      <rect x="30" y="240" width="320" height="34" rx="10" fill="#fff" stroke="#93c5fd"/><text x="46" y="262" style="fill:#111">Ex post facto</text><text x="334" y="262" text-anchor="end" style="fill:#52525b;font-size:12.5px">após o fato</text>
+    </g>
+    <rect x="390" y="10" width="360" height="280" rx="18" fill="#fff1e8" stroke="#ea580c" stroke-width="2"/>
+    <text x="570" y="42" text-anchor="middle" style="font-weight:800;fill:#c2410c;font-size:18px">Experimental</text>
+    <text x="570" y="62" text-anchor="middle" style="fill:#52525b;font-size:13px">manipula e controla</text>
+    <g font-size="14.5">
+      <rect x="410" y="80" width="320" height="34" rx="10" fill="#fff" stroke="#fdba74"/><text x="426" y="102" style="fill:#111">Validade interna e externa</text><text x="714" y="102" text-anchor="end" style="fill:#52525b;font-size:12.5px">qualidade</text>
+      <rect x="410" y="120" width="320" height="34" rx="10" fill="#fff" stroke="#fdba74"/><text x="426" y="142" style="fill:#111">Experimental verdadeiro</text><text x="714" y="142" text-anchor="end" style="fill:#52525b;font-size:12.5px">com sorteio</text>
+      <rect x="410" y="160" width="320" height="34" rx="10" fill="#fff" stroke="#fdba74"/><text x="426" y="182" style="fill:#111">Crossover</text><text x="714" y="182" text-anchor="end" style="fill:#52525b;font-size:12.5px">todos fazem tudo</text>
+      <rect x="410" y="200" width="320" height="34" rx="10" fill="#fff" stroke="#fdba74"/><text x="426" y="222" style="fill:#111">Quase experimental</text><text x="714" y="222" text-anchor="end" style="fill:#52525b;font-size:12.5px">sem sorteio</text>
+      <rect x="410" y="240" width="320" height="34" rx="10" fill="#fff" stroke="#fdba74"/><text x="426" y="262" style="fill:#111">Pré-experimental</text><text x="714" y="262" text-anchor="end" style="fill:#52525b;font-size:12.5px">sem controle</text>
+    </g>
+  </svg>
+
+  <div class="callout">
+    <span class="tag">Como ler os estudos reais desta aula</span>
+    <p>Cada tipo vem com um <b>estudo publicado</b> da área de treino ou saúde, conferido no PubMed. O cartão mostra três coisas: <b>o que fizeram</b>, <b>por que é desse tipo</b> (em destaque) e <b>por que não é outro tipo</b>, que é onde a prova costuma pegar. O link do DOI leva ao artigo original.</p>
+  </div>
+</section>
+
+<!-- 02 ESTUDO DE CASO -->
+<section id="caso">
+  <span class="sec-num">02 &mdash; DESCRITIVA · ESTUDO DE CASO</span>
+  <h2>Um caso, <span class="accent">até o osso</span></h2>
+  <p class="sec-sub">Pouca gente, muita profundidade.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>O objeto de estudo é <b>uma unidade analisada de forma consistente</b>: um único caso estudado em profundidade para alcançar uma compreensão maior sobre <b>outros casos semelhantes</b>. Oferece <b>riqueza de informações descritivas</b> e pode examinar relações entre fenômenos diferentes ou tendências ao longo do tempo. Pode ser de <b>caso único</b> ou de <b>múltiplos casos</b>.</p>
+  </div>
+
+  <div class="study" style="--c:#2563eb">
+    <div class="study-h"><span class="bd">ESTUDO DE CASO</span><b>Preparação e recuperação de um fisiculturista natural: estudo de caso de 12 meses</b></div>
+    <div class="study-b">
+      <p class="ref">Rossow et al., 2013 · <i>Int J Sports Physiol Perform</i> · <a href="https://doi.org/10.1123/ijspp.8.5.582" target="_blank" rel="noopener">DOI 10.1123/ijspp.8.5.582</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>Acompanharam <b>um único fisiculturista natural</b> (26–27 anos) nos 6 meses antes e 6 meses depois de uma competição, medindo frequência cardíaca, pressão, composição corporal, força, hormônios e humor.</div>
+        <div class="fit"><i>Por que é estudo de caso</i>Uma <b>unidade</b> estudada em <b>profundidade</b> (dezenas de variáveis) e ao longo do tempo. Ajuda a entender outros atletas em preparação parecida. O percentual de gordura caiu de 14,8% para 4,5% e a testosterona de 9,22 para 2,27 ng/mL.</div>
+        <div class="not"><i>Por que não é outro tipo</i>Não é <b>experimental</b>: os pesquisadores não aplicaram a dieta, só registraram. Não é <b>coorte</b>: não há um grupo de expostos e não expostos.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · riqueza x generalização</span>
+    <p>O estudo de caso é imbatível em <b>detalhe</b>, mas fraco em <b>generalização</b>: um atleta não representa todos. Ele serve para gerar hipóteses ("será que a queda de testosterona acontece em todos os naturais em preparação?"), que depois são testadas em estudos com mais gente.</p>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">O que isso muda na prática</span>
+    <p>O acompanhamento detalhado de um aluno seu, com avaliações periódicas bem registradas, é na prática um estudo de caso em construção. Na consultoria, isso vale ouro para entender aquele aluno, mas cuidado ao transformar "funcionou com ele" em regra para todos (é a indução da Aula 1).</p>
+  </div>
+</section>
+
+<!-- 03 INTER-RELAÇÃO -->
+<section id="inter">
+  <span class="sec-num">03 &mdash; DESCRITIVA · INTER-RELAÇÃO</span>
+  <h2>Quem anda <span class="accent">junto de quem</span></h2>
+  <p class="sec-sub">Além do retrato: procurar associações.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Busca estabelecer <b>relação ou associação entre fatos e variáveis</b>, normalmente a partir de <b>cortes transversais</b>, com a intenção de encontrar esclarecimentos mais profundos sobre o comportamento do fenômeno. Também são conhecidos como <b>estudos analíticos</b>: não buscam apenas um diagnóstico da situação.</p>
+  </div>
+
+  <div class="study" style="--c:#2563eb">
+    <div class="study-h"><span class="bd">INTER-RELAÇÃO</span><b>Relação entre ecocardiograma e parâmetros físicos em praticantes experientes de musculação</b></div>
+    <div class="study-b">
+      <p class="ref">Hackett et al., 2021 · <i>J Sports Med Phys Fitness</i> · <a href="https://doi.org/10.23736/S0022-4707.20.11615-3" target="_blank" rel="noopener">DOI 10.23736/S0022-4707.20.11615-3</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>Mediram, num corte transversal, a composição corporal, o 1RM e o ecocardiograma de 25 fisiculturistas e powerlifters, e calcularam <b>correlações</b> entre as medidas.</div>
+        <div class="fit"><i>Por que é inter-relação</i>O objetivo não é só descrever o coração deles (diagnóstico), e sim <b>relacionar</b> variáveis: quem tinha mais massa livre de gordura e mais força no leg press tinha estruturas cardíacas maiores (r de 0,43 a 0,76).</div>
+        <div class="not"><i>Por que não é outro tipo</i>Não prova que a força <b>causou</b> o coração maior: tudo foi medido ao mesmo tempo. Os próprios autores lembram que o uso de substâncias pode interferir.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · o "r" da correlação</span>
+    <p>O coeficiente de correlação <b>r</b> vai de −1 a +1. Perto de <b>+1</b>: quando uma variável sobe, a outra sobe junto. Perto de <b>−1</b>: uma sobe, a outra desce. Perto de <b>0</b>: não andam juntas. Na Aula 1 você viu que relação não é causa, e o r mede exatamente a <b>relação</b>.</p>
+  </div>
+</section>
+
+<!-- 04 CASO-CONTROLE -->
+<section id="caso-controle">
+  <span class="sec-num">04 &mdash; INTER-RELAÇÃO · CASO-CONTROLE</span>
+  <h2>Começa pelo <span class="accent">problema</span></h2>
+  <p class="sec-sub">Quem tem x quem não tem, e o que cada um viveu antes.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Desenho <b>observacional</b> usado para investigar associações entre uma <b>exposição</b> (fator de risco) e um <b>desfecho</b> (resultado de interesse). Indivíduos de uma mesma população são divididos em dois grupos:</p>
+    <ul class="clean">
+      <li><b>Caso:</b> indivíduos que <b>têm</b> a característica de interesse (uma doença, por exemplo).</li>
+      <li><b>Controle:</b> indivíduos <b>sem</b> a doença.</li>
+    </ul>
+    <p>A investigação é <b>retrospectiva</b>: identifica a frequência das exposições em casos e controles, buscando fatores de risco. A <b>comparação das chances de exposição</b> entre os grupos é a forma de avaliar a associação.</p>
+    <p>Em resumo: começa olhando para quem <b>já tem</b> a patologia, compara com quem não tem e <b>olha para o passado</b> de ambos para entender o que pode ter causado o problema.</p>
+  </div>
+
+  <div class="study" style="--c:#7c3aed">
+    <div class="study-h"><span class="bd">CASO-CONTROLE</span><b>Fatores de risco para o uso de esteroides anabolizantes entre praticantes de musculação</b></div>
+    <div class="study-b">
+      <p class="ref">Kanayama et al., 2003 · <i>Drug Alcohol Depend</i> · <a href="https://doi.org/10.1016/s0376-8716(03)00069-3" target="_blank" rel="noopener">DOI 10.1016/s0376-8716(03)00069-3</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i><b>Casos:</b> 48 homens que usaram anabolizantes por pelo menos 2 meses. <b>Controles:</b> 45 que nunca usaram. Todos experientes na musculação. Entrevistas e questionários sobre infância, família e autoimagem.</div>
+        <div class="fit"><i>Por que é caso-controle</i>Os grupos foram formados <b>pelo desfecho</b> (usou ou não usou) e os pesquisadores <b>olharam para trás</b> procurando exposições. Usuários relataram mais insatisfação com o corpo quando começaram a treinar e mais uso prévio de outras drogas.</div>
+        <div class="not"><i>Por que não é coorte</i>Ninguém foi acompanhado do presente para o futuro. Como as informações vêm da <b>memória</b> dos participantes, há risco de <b>viés de memória</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que os controles também treinavam</span>
+    <p>Repare no detalhe esperto: todos eram praticantes de musculação. Assim, as diferenças encontradas tendem a estar ligadas ao <b>uso de anabolizantes</b>, e não ao fato de treinar. Escolher bem os controles é o coração do caso-controle.</p>
+  </div>
+
+  <h3>Calculadora da razão de chances</h3>
+  <p>A "comparação das chances de exposição" da aula vira um número: a <b>razão de chances</b> (em inglês, <i>odds ratio</i>, OR). Os números abaixo são <b>fictícios</b>: casos = alunos com tendinopatia patelar; controles = alunos sem; exposição = treino de saltos mais de 3x por semana.</p>
+  <div class="sim" id="orSim">
+    <div class="calc">
+      <div></div><div class="h">Expostos (saltos 3x+)</div><div class="h">Não expostos</div>
+      <div class="rh">Casos<br><span style="font-weight:500">com tendinopatia</span></div>
+      <div class="cell"><b id="orA">30</b><input type="range" id="rA" min="1" max="80" value="30" aria-label="Casos expostos"></div>
+      <div class="cell"><b id="orB">20</b><input type="range" id="rB" min="1" max="80" value="20" aria-label="Casos não expostos"></div>
+      <div class="rh">Controles<br><span style="font-weight:500">sem tendinopatia</span></div>
+      <div class="cell"><b id="orC">15</b><input type="range" id="rC" min="1" max="80" value="15" aria-label="Controles expostos"></div>
+      <div class="cell"><b id="orD">35</b><input type="range" id="rD" min="1" max="80" value="35" aria-label="Controles não expostos"></div>
+    </div>
+    <div class="res"><span class="big" id="orV">3,5</span><span class="lbl" id="orL"></span></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · por que "chance" e não "risco"</span>
+    <p>No caso-controle, é o <b>pesquisador</b> que decide quantos casos e quantos controles entram (por exemplo, 50 e 50). Por isso não dá para calcular quantas pessoas desenvolvem a doença (incidência), e o estudo compara <b>chances de exposição</b>. O risco de verdade é calculado na coorte, logo adiante.</p>
+  </div>
+</section>
+
+<!-- 05 COORTE -->
+<section id="coorte">
+  <span class="sec-num">05 &mdash; DESCRITIVA · COORTE</span>
+  <h2>Começa pela <span class="accent">exposição</span></h2>
+  <p class="sec-sub">Expostos e não expostos, acompanhados até ver quem adoece.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Grupo de indivíduos <b>acompanhados ao longo do tempo</b> (longitudinal), onde se observa, a partir das exposições, o desenvolvimento de eventos em saúde. A população é classificada em <b>exposta</b> e <b>não exposta</b> a um fator de interesse. Depois, os dois grupos são acompanhados para verificar a <b>incidência</b> da doença ou condição entre expostos e não expostos.</p>
+    <p>A <b>mensuração da exposição antecede</b> o desenvolvimento da doença, por isso <b>não está sujeita ao viés de memória</b> como nos estudos de caso-controle.</p>
+  </div>
+
+  <div class="study" style="--c:#16a34a">
+    <div class="study-h"><span class="bd">COORTE PROSPECTIVA</span><b>Medidas biomecânicas do controle neuromuscular e do valgo do joelho predizem o risco de lesão do LCA em atletas</b></div>
+    <div class="study-b">
+      <p class="ref">Hewett et al., 2005 · <i>Am J Sports Med</i> · <a href="https://doi.org/10.1177/0363546504269591" target="_blank" rel="noopener">DOI 10.1177/0363546504269591</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>Avaliaram 205 atletas de futebol, basquete e vôlei <b>antes da temporada</b>, com análise 3D de um salto com aterrissagem. Depois, acompanharam quem rompia o ligamento cruzado anterior (LCA).</div>
+        <div class="fit"><i>Por que é coorte</i>A <b>exposição</b> (como o joelho se comportava na aterrissagem) foi medida <b>antes</b> do desfecho. 9 atletas romperam o LCA, e elas aterrissavam com cerca de 8° a mais de abdução do joelho e um momento de abdução 2,5 vezes maior.</div>
+        <div class="not"><i>Por que não é caso-controle</i>Os grupos não foram formados por quem já tinha lesão. Ninguém precisou lembrar de nada: a medida estava registrada <b>antes</b>, sem viés de memória.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="study" style="--c:#16a34a">
+    <div class="study-h"><span class="bd">COORTE PROSPECTIVA</span><b>Associação entre força muscular e mortalidade em homens</b></div>
+    <div class="study-b">
+      <p class="ref">Ruiz et al., 2008 · <i>BMJ</i> · <a href="https://doi.org/10.1136/bmj.a439" target="_blank" rel="noopener">DOI 10.1136/bmj.a439</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>Mediram a força (1RM no leg press e no supino) de 8.762 homens de 20 a 80 anos e os acompanharam por, em média, <b>18,9 anos</b>, registrando os óbitos.</div>
+        <div class="fit"><i>Por que é coorte</i>Classificaram os homens em terços de força (a "exposição") e compararam a mortalidade entre os grupos. Os dois terços mais fortes tiveram menos mortes por todas as causas do que o terço mais fraco, mesmo após ajustar para idade, tabagismo, IMC e outros fatores.</div>
+        <div class="not"><i>Por que não é experimental</i>Ninguém foi sorteado para ficar forte. É uma <b>associação</b> muito sólida, mas ainda observacional: os autores ajustaram os fatores de confusão que mediram, não os que não mediram.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Calculadora do risco relativo</h3>
+  <p>Como a coorte acompanha as pessoas, ela mede a <b>incidência</b> em cada grupo e compara: é o <b>risco relativo</b> (RR). Números <b>fictícios</b>: exposição = valgo dinâmico na aterrissagem; desfecho = lesão do LCA em uma temporada.</p>
+  <div class="sim" id="rrSim">
+    <div class="calc" style="grid-template-columns:auto 1fr 1fr">
+      <div></div><div class="h">Quantas atletas</div><div class="h">Quantas lesionaram</div>
+      <div class="rh">Expostas<br><span style="font-weight:500">com valgo</span></div>
+      <div class="cell"><b id="rrNe">100</b><input type="range" id="rNe" min="20" max="300" value="100" aria-label="Total de expostas"></div>
+      <div class="cell"><b id="rrLe">8</b><input type="range" id="rLe" min="0" max="60" value="8" aria-label="Lesionadas entre expostas"></div>
+      <div class="rh">Não expostas<br><span style="font-weight:500">sem valgo</span></div>
+      <div class="cell"><b id="rrNn">100</b><input type="range" id="rNn" min="20" max="300" value="100" aria-label="Total de não expostas"></div>
+      <div class="cell"><b id="rrLn">2</b><input type="range" id="rLn" min="0" max="60" value="2" aria-label="Lesionadas entre não expostas"></div>
+    </div>
+    <div class="res"><span class="big" id="rrV">4,0</span><span class="lbl" id="rrL"></span></div>
+  </div>
+</section>
+
+<!-- 06 DIREÇÃO -->
+<section id="direcao">
+  <span class="sec-num">06 &mdash; COORTE X CASO-CONTROLE</span>
+  <h2>A mesma pergunta, <span class="accent">sentidos opostos</span></h2>
+  <p class="sec-sub">A dupla que mais confunde em prova.</p>
+
+  <div class="sim" id="dirSim">
+    <div class="sim-head"><b>De onde o estudo parte?</b><div class="seg" id="dirSeg"><button type="button" class="on" data-m="co">Coorte</button><button type="button" data-m="cc">Caso-controle</button></div></div>
+    <svg class="mc-svg" id="dirSvg" viewBox="0 0 640 230" aria-label="Direção do estudo de coorte e do caso-controle"></svg>
+    <div class="mc-v" id="dirTxt"></div>
+  </div>
+
+  <div class="table-wrap cmp">
+    <table>
+      <thead><tr><th>Aspecto</th><th>Caso-controle</th><th>Coorte</th></tr></thead>
+      <tbody>
+        <tr><td>Ponto de partida</td><td>O <b>desfecho</b> (tem ou não tem a doença)</td><td>A <b>exposição</b> (exposto ou não exposto)</td></tr>
+        <tr><td>Direção</td><td>Olha para o passado</td><td>Acompanha ao longo do tempo</td></tr>
+        <tr><td>Medida principal</td><td>Razão de chances (OR)</td><td>Incidência e risco relativo (RR)</td></tr>
+        <tr><td>Viés de memória</td><td>Sujeito</td><td class="win">Não sujeito: a exposição é medida antes</td></tr>
+        <tr><td>Tempo e custo</td><td class="win">Mais rápido e barato</td><td>Mais longo e caro</td></tr>
+        <tr><td>Bom para</td><td class="win">Doenças raras ou que demoram a aparecer</td><td class="win">Ver a sequência exposição → doença</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Lembra da Aula 2?</span>
+    <p>Na Aula 2, o "retrospectivo" foi definido como partir de um resultado que já aconteceu e analisar registros para entender as causas, e o material avisou que, nos livros de epidemiologia, essa lógica é a do <b>caso-controle</b>. Agora a aula fecha a questão: o caso-controle é exatamente isso, uma investigação retrospectiva que parte do desfecho.</p>
+  </div>
+</section>
+
+<!-- 07 EX POST FACTO -->
+<section id="expost">
+  <span class="sec-num">07 &mdash; DESCRITIVA · EX POST FACTO</span>
+  <h2>Depois que <span class="accent">já aconteceu</span></h2>
+  <p class="sec-sub">Quando não dá (ou não é ético) manipular.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Análise de um <b>acontecimento prévio</b>, que aconteceu no passado, e das causas que o desencadearam: os dados são coletados <b>após a ocorrência dos eventos</b>.</p>
+    <p><b>Exemplo:</b> relações entre lesões e desempenho físico, como as lesões sofridas por atletas durante a adolescência impactam seu desempenho esportivo na vida adulta.</p>
+  </div>
+
+  <div class="study" style="--c:#0891b2">
+    <div class="study-h"><span class="bd">EX POST FACTO</span><b>Toxicidade cardiovascular do uso ilícito de esteroides anabolizantes</b></div>
+    <div class="study-b">
+      <p class="ref">Baggish et al., 2017 · <i>Circulation</i> · <a href="https://doi.org/10.1161/CIRCULATIONAHA.116.026945" target="_blank" rel="noopener">DOI 10.1161/CIRCULATIONAHA.116.026945</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>Compararam 86 praticantes de musculação (34 a 54 anos) que usaram anabolizantes por 2 anos ou mais com 54 que não usaram, avaliando o coração por ecocardiograma e tomografia.</div>
+        <div class="fit"><i>Por que é ex post facto</i>O "tratamento" (anos de anabolizante) <b>já tinha acontecido</b> por escolha dos próprios participantes. Os pesquisadores só chegaram depois para medir as consequências: os usuários tinham função de bombeamento menor (fração de ejeção de 52% x 63%) e mais placa nas coronárias.</div>
+        <div class="not"><i>Por que não é experimental</i>Seria <b>antiético</b> sortear pessoas para usar anabolizante por anos. É justamente nesses casos que o ex post facto é a única saída.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · ex post facto é um "guarda-chuva"</span>
+    <p>Ex post facto descreve a <b>situação</b> dos dados: o fato já ocorreu e o pesquisador não controlou a variável. Por isso ele se sobrepõe a outros desenhos: o caso-controle (Kanayama) e a comparação de usuários e não usuários (Baggish) são, ambos, ex post facto. Em musculação, quando um estudo compara "quem já treina há anos" com "quem não treina", ele é descritivo ex post facto, como a Aula 2 mostrou.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · o problema da autosseleção</span>
+    <p>Quem escolhe usar anabolizantes pode ser diferente de quem não usa em muitas outras coisas (dieta, outras drogas, genética, intensidade de treino). No ex post facto, os grupos <b>se formaram sozinhos</b>, e essas diferenças podem explicar parte do resultado. É o preço de não poder sortear.</p>
+  </div>
+</section>
+
+<!-- 08 VALIDADE -->
+<section id="validade">
+  <span class="sec-num">08 &mdash; EXPERIMENTAL · VALIDADE INTERNA E EXTERNA</span>
+  <h2>Confiável <span class="accent">e</span> aplicável?</h2>
+  <p class="sec-sub">As duas réguas de qualidade de um experimento.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <ul class="clean">
+      <li><b>Validade interna:</b> estabelecer controles experimentais que permitam concluir que as diferenças ocorreram <b>como resultado do tratamento experimental</b>.</li>
+      <li><b>Validade externa:</b> relativa à possibilidade de <b>generalização dos resultados</b>. É a preocupação com a abrangência, não só em termos de população, mas também das variáveis independentes e das situações.</li>
+    </ul>
+  </div>
+
+  <div class="duo">
+    <div style="border-top:4px solid #2563eb"><h4 style="color:#2563eb">Validade interna</h4><p>"O efeito veio <b>mesmo</b> do tratamento?" Olha para <b>dentro</b> do estudo.</p><div class="ex">Se só o grupo da creatina recebeu incentivo verbal no teste de 1RM, a validade interna caiu.</div></div>
+    <div style="border-top:4px solid #ea580c"><h4 style="color:#ea580c">Validade externa</h4><p>"Isso vale <b>fora</b> do laboratório?" Olha para o mundo.</p><div class="ex">Um estudo só com homens jovens treinados não garante o mesmo efeito em idosas sedentárias.</div></div>
+  </div>
+
+  <div class="sim" id="valSim">
+    <div class="sim-head"><b>Termômetro de validade</b><span class="muted">Marque o que o estudo tem</span></div>
+    <div class="vt">
+      <div class="tg">
+        <label><input type="checkbox" data-i="3"> Tem grupo controle</label>
+        <label><input type="checkbox" data-i="3"> Participantes sorteados</label>
+        <label><input type="checkbox" data-i="2"> Cegamento (placebo)</label>
+        <label><input type="checkbox" data-i="2"> Mesmo protocolo para todos</label>
+      </div>
+      <div class="tg">
+        <label><input type="checkbox" data-e="3"> Amostra variada (sexo, idade, nível)</label>
+        <label><input type="checkbox" data-e="3"> Condições parecidas com a academia real</label>
+        <label><input type="checkbox" data-e="2"> Duração realista (meses, não dias)</label>
+        <label><input type="checkbox" data-e="2"> Resultado repetido em outros locais</label>
+      </div>
+    </div>
+    <div class="vbar"><span>Validade interna</span><div class="meter" id="vmI"><span></span></div></div>
+    <div class="vbar"><span>Validade externa</span><div class="meter" id="vmE"><span></span></div></div>
+    <div class="mc-v" id="valTxt"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · as ameaças à validade interna</span>
+    <p>O clássico de Campbell e Stanley lista o que pode imitar um efeito de tratamento. As mais comuns em treino:</p>
+    <ul class="clean">
+      <li><b>Maturação:</b> as pessoas mudam sozinhas com o tempo (adolescentes ficam mais fortes crescendo).</li>
+      <li><b>Testagem:</b> fazer o teste de 1RM duas vezes já melhora o resultado (aprendizado).</li>
+      <li><b>História:</b> algo acontece no meio do estudo (férias, uma competição, uma dieta da moda).</li>
+      <li><b>Regressão à média:</b> quem começa muito fraco tende a melhorar um pouco só por acaso.</li>
+      <li><b>Seleção:</b> os grupos já eram diferentes desde o início.</li>
+      <li><b>Mortalidade experimental:</b> desistências que deixam só "os que deram certo".</li>
+    </ul>
+    <p>O <b>grupo controle</b> neutraliza quase todas: se o controle também melhorou por maturação ou testagem, a diferença entre os grupos mostra o efeito real do tratamento.</p>
+  </div>
+</section>
+
+<!-- 09 EXPERIMENTAL -->
+<section id="experimental">
+  <span class="sec-num">09 &mdash; EXPERIMENTAL VERDADEIRO</span>
+  <h2>Sorteio + <span class="accent">controle</span></h2>
+  <p class="sec-sub">O ensaio clínico randomizado, topo da pesquisa primária.</p>
+
+  <div class="study" style="--c:#ea580c">
+    <div class="study-h"><span class="bd">EXPERIMENTAL (RANDOMIZADO)</span><b>O volume de treino aumenta a hipertrofia, mas não a força, em homens treinados</b></div>
+    <div class="study-b">
+      <p class="ref">Schoenfeld et al., 2019 · <i>Med Sci Sports Exerc</i> · <a href="https://doi.org/10.1249/MSS.0000000000001764" target="_blank" rel="noopener">DOI 10.1249/MSS.0000000000001764</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>34 homens treinados foram <b>sorteados</b> em 3 grupos: 1, 3 ou 5 séries por exercício, 3 vezes por semana, por 8 semanas. Mediram 1RM e espessura muscular por ultrassom.</div>
+        <div class="fit"><i>Por que é experimental verdadeiro</i>O pesquisador <b>manipulou</b> a variável (volume), <b>sorteou</b> os grupos e padronizou o resto. A força subiu de forma parecida nos três, e a hipertrofia foi maior nos volumes mais altos.</div>
+        <div class="not"><i>Validade externa</i>Alta validade interna, mas o resultado vale para <b>homens jovens treinados em 8 semanas</b>. Generalizar para mulheres, iniciantes ou idosos exige outros estudos.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <span class="tag">O que isso muda na prática</span>
+    <p>Repare que o grupo de 1 série não é um "grupo controle sem treino": ele é uma <b>comparação ativa</b>. Em musculação, é comum comparar dois ou mais protocolos em vez de "treino x nada", porque a pergunta prática é qual método funciona melhor.</p>
+  </div>
+</section>
+
+<!-- 10 CROSSOVER -->
+<section id="crossover">
+  <span class="sec-num">10 &mdash; DESIGN CROSSOVER</span>
+  <h2>Todo mundo é <span class="accent">os dois grupos</span></h2>
+  <p class="sec-sub">Cada pessoa é o próprio controle.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Indivíduos distribuídos de forma <b>aleatória</b>, com testagem <b>pré e pós intervenção</b>. Na sequência, há um <b>período de recuperação</b> (que depende de cada caso) e então os grupos se <b>invertem</b> (controle e treinamento), para nova testagem.</p>
+  </div>
+
+  <div class="sim" id="coSim">
+    <div class="sim-head"><b>Linha do tempo do crossover</b><div class="seg" id="coSeg"><button type="button" class="on" data-m="1">Com recuperação</button><button type="button" data-m="0">Sem recuperação</button></div></div>
+    <svg class="mc-svg" id="coSvg" viewBox="0 0 680 250" aria-label="Linha do tempo do design crossover"></svg>
+    <div class="mc-v" id="coTxt"></div>
+  </div>
+
+  <div class="study" style="--c:#ea580c">
+    <div class="study-h"><span class="bd">CROSSOVER RANDOMIZADO</span><b>Efeitos da cafeína na potência em um aparelho flywheel: estudo cruzado, randomizado e duplo-cego</b></div>
+    <div class="study-b">
+      <p class="ref">Castillo et al., 2019 · <i>Nutrients</i> · <a href="https://doi.org/10.3390/nu11020255" target="_blank" rel="noopener">DOI 10.3390/nu11020255</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>24 homens ativos fizeram meio-agachamento no flywheel em duas condições: após tomar <b>cafeína</b> (6 mg/kg) e após tomar <b>placebo</b>, em ordem sorteada, sem saber qual era qual.</div>
+        <div class="fit"><i>Por que é crossover</i>Cada participante passou pelas <b>duas condições</b>, em ordem aleatória. A potência média com cafeína foi cerca de 23 a 27% maior que com placebo.</div>
+        <div class="not"><i>Por que funciona aqui</i>A cafeína tem <b>efeito agudo</b> e some do corpo em pouco tempo: dá para "zerar" e testar de novo. Com 8 semanas de treino de hipertrofia, isso não seria possível.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div><h4 style="color:#16a34a">Crossover · vantagens</h4><ul>
+      <li class="p">Cada um é o próprio controle: genética, nível e rotina iguais nas duas condições</li>
+      <li class="p">Precisa de menos participantes</li>
+      <li class="p">Ideal para efeitos agudos (suplementos, aquecimento, música, técnicas de uma sessão)</li></ul></div>
+    <div><h4 style="color:#e11d48">Crossover · cuidados</h4><ul>
+      <li class="m">Efeito residual (<i>carryover</i>): se não houver recuperação suficiente, a 1ª condição contamina a 2ª</li>
+      <li class="m">Não serve para adaptações duradouras (hipertrofia, ganho de força em semanas)</li>
+      <li class="m">Mais tempo de participação para cada voluntário</li></ul></div>
+  </div>
+</section>
+
+<!-- 11 PRÉ E QUASE -->
+<section id="pre-quase">
+  <span class="sec-num">11 &mdash; PRÉ E QUASE EXPERIMENTAL</span>
+  <h2>Experimentos <span class="accent">incompletos</span></h2>
+  <p class="sec-sub">Têm intervenção, mas falta alguma peça.</p>
+
+  <div class="aula">
+    <span class="tag">Da aula</span>
+    <p>Não contemplam todas as características de um experimento verdadeiro. Têm um <b>mínimo de controle</b>, falhando em aspectos de <b>validade interna e externa</b>. Marcas: <b>inexistência de grupo controle</b> e/ou <b>não aleatoriedade</b> dos sujeitos.</p>
+  </div>
+
+  <div class="study" style="--c:#f59e0b">
+    <div class="study-h"><span class="bd">PRÉ-EXPERIMENTAL</span><b>Treino de força de alta intensidade em nonagenários: efeitos no músculo esquelético</b></div>
+    <div class="study-b">
+      <p class="ref">Fiatarone et al., 1990 · <i>JAMA</i> · <a href="https://pubmed.ncbi.nlm.nih.gov/2342214/" target="_blank" rel="noopener">PubMed 2342214</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>10 idosos frágeis de 90 anos (em média), moradores de casa de repouso, fizeram 8 semanas de treino de força intenso. Foram medidos antes e depois.</div>
+        <div class="fit"><i>Por que é pré-experimental</i>Houve intervenção, mas <b>um único grupo, sem controle</b>. A força subiu em média 174% nos 9 que completaram, e a velocidade de marcha melhorou 48%.</div>
+        <div class="not"><i>O que falta</i>Sem controle, não dá para descartar testagem ou atenção extra da equipe. Ainda assim, foi um estudo histórico: mostrou que dava para treinar forte aos 90 anos e abriu caminho para ensaios randomizados.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="study" style="--c:#f97316">
+    <div class="study-h"><span class="bd">QUASE EXPERIMENTAL</span><b>Efeito do treino resistido na qualidade de vida de idosos com obesidade sarcopênica em instituições de longa permanência</b></div>
+    <div class="study-b">
+      <p class="ref">Chang e Chiu, 2020 · <i>J Clin Nurs</i> · <a href="https://doi.org/10.1111/jocn.15277" target="_blank" rel="noopener">DOI 10.1111/jocn.15277</a></p>
+      <div class="sg">
+        <div><i>O que fizeram</i>123 idosos de 6 instituições: um grupo fez treino resistido com caneleiras e halteres 2x por semana por 3 meses; o grupo de comparação recebeu o cuidado habitual.</div>
+        <div class="fit"><i>Por que é quase experimental</i>Tem intervenção <b>e grupo de comparação</b>, mas os participantes <b>não foram sorteados</b> entre os grupos (os próprios autores classificam como quase experimento).</div>
+        <div class="not"><i>O que falta</i>Sem sorteio, os grupos podem ter começado diferentes (ameaça de <b>seleção</b>). É comum quando o sorteio é inviável dentro de instituições.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">⚖️ Leitura crítica · o nome no título nem sempre bate</span>
+    <p>Um estudo de 2021 com idosos sarcopênicos (<a href="https://doi.org/10.1123/japa.2020-0222" target="_blank" rel="noopener">Chen et al., <i>J Aging Phys Act</i></a>) se chama de "quase experimental", mas descreve um desenho de <b>grupo único, pré e pós-teste</b>. Pela classificação da aula (e de Campbell e Stanley), sem grupo controle ele seria <b>pré-experimental</b>. Moral: confira o método, não confie só no rótulo.</p>
+  </div>
+</section>
+
+<!-- 12 ESCADA -->
+<section id="escada">
+  <span class="sec-num">12 &mdash; A ESCADA DO CONTROLE</span>
+  <h2>Do menor ao maior <span class="accent">grau de certeza</span></h2>
+  <p class="sec-sub">Uma visão geral para pensar sobre causa e efeito. A Aula 4 trata dos níveis de evidência em detalhe.</p>
+  <div class="ladder">
+    <div style="background:#bbf7d0"><span class="n">↑</span><span><b>Experimental verdadeiro / crossover randomizado</b> · sorteio, controle, cegamento</span><i>maior controle</i></div>
+    <div style="background:#d9f99d"><span class="n"></span><span><b>Quase experimental</b> · intervenção e comparação, sem sorteio</span><i></i></div>
+    <div style="background:#fef08a"><span class="n"></span><span><b>Coorte</b> · observa, mas a exposição vem antes do desfecho</span><i></i></div>
+    <div style="background:#fed7aa"><span class="n"></span><span><b>Caso-controle / ex post facto</b> · olha para trás, risco de viés de memória e autosseleção</span><i></i></div>
+    <div style="background:#fecaca"><span class="n"></span><span><b>Pré-experimental / transversal de inter-relação</b> · sem controle ou sem sequência temporal</span><i></i></div>
+    <div style="background:#fbcfe8"><span class="n">↓</span><span><b>Estudo de caso</b> · riquíssimo, mas pouco generalizável</span><i>menor controle</i></div>
+  </div>
+  <p class="lede-mini">Isso não significa que o desenho de baixo seja "inútil": cada um responde a perguntas diferentes, e às vezes é o único possível (ético ou viável).</p>
+</section>
+
+<!-- 13 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">13 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>A aula em <span class="accent">oito ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k">🔍</span><div><b>ESTUDO DE CASO = LUPA</b><p>Uma unidade, muita profundidade. Ex.: o fisiculturista natural acompanhado por 12 meses.</p></div></div>
+    <div class="mn"><span class="k">r</span><div><b>INTER-RELAÇÃO = "ANDAM JUNTOS?"</b><p>Associação entre variáveis, quase sempre num corte transversal. Também chamado de estudo analítico.</p></div></div>
+    <div class="mn"><span class="k">←</span><div><b>CASO-CONTROLE começa no FIM</b><p>Parte de quem já tem o problema, compara com quem não tem e olha para trás. Mede a chance (OR). Sofre viés de memória.</p></div></div>
+    <div class="mn"><span class="k">→</span><div><b>COORTE começa no COMEÇO</b><p>Parte da exposição e espera o desfecho aparecer. Mede incidência e risco (RR). Sem viés de memória.</p></div></div>
+    <div class="mn"><span class="k">⌛</span><div><b>EX POST FACTO = "JÁ ERA"</b><p>O fato já aconteceu e não foi controlado. Única saída quando manipular seria antiético.</p></div></div>
+    <div class="mn"><span class="k">🎯</span><div><b>INTERNA = DENTRO · EXTERNA = FORA</b><p>Interna: o efeito veio do tratamento? Externa: vale para outras pessoas e situações?</p></div></div>
+    <div class="mn"><span class="k">⇄</span><div><b>CROSSOVER = TROCA DE LUGAR</b><p>Sorteia, testa, descansa (recuperação), inverte e testa de novo. Cada um é seu próprio controle.</p></div></div>
+    <div class="mn"><span class="k">½</span><div><b>PRÉ e QUASE = EXPERIMENTO PELA METADE</b><p>Pré: sem grupo controle. Quase: com controle, mas sem sorteio.</p></div></div>
+  </div>
+</section>
+
+<!-- 14 TREINO -->
+<section id="treino">
+  <span class="sec-num">14 &mdash; QUE DESENHO É ESSE?</span>
+  <h2>Dez resumos <span class="accent">para classificar</span></h2>
+  <p class="sec-sub">Cenários fictícios no estilo de prova.</p>
+  <div id="clsTipo"></div>
+  <p class="qscore" id="tipoScore"></p>
+</section>
+
+<!-- 15 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">15 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 16 TESTE -->
+<section id="teste">
+  <span class="sec-num">16 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 17 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">17 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da aula 3</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Estudo de caso</td><td>Uma unidade (ou poucas) estudada em profundidade para compreender casos semelhantes; único ou múltiplo.</td></tr>
+        <tr><td>Inter-relação</td><td>Busca relação ou associação entre variáveis, em geral em cortes transversais; também chamado de estudo analítico.</td></tr>
+        <tr><td>Caso-controle</td><td>Observacional; parte de casos (com o desfecho) e controles (sem) e investiga retrospectivamente as exposições.</td></tr>
+        <tr><td>Exposição</td><td>O fator de interesse ou de risco (treino, substância, postura, hábito).</td></tr>
+        <tr><td>Desfecho</td><td>O resultado de interesse (lesão, doença, ganho de força).</td></tr>
+        <tr><td>Razão de chances (OR)</td><td>Compara a chance de exposição entre casos e controles.</td></tr>
+        <tr><td>Coorte</td><td>Grupos expostos e não expostos acompanhados ao longo do tempo para comparar a incidência do desfecho.</td></tr>
+        <tr><td>Risco relativo (RR)</td><td>Incidência nos expostos dividida pela incidência nos não expostos.</td></tr>
+        <tr><td>Viés de memória</td><td>Erro causado pela lembrança imperfeita ou diferente dos participantes sobre o passado.</td></tr>
+        <tr><td>Ex post facto</td><td>Análise de um acontecimento prévio; dados coletados após a ocorrência dos eventos.</td></tr>
+        <tr><td>Validade interna</td><td>Grau em que se pode concluir que o efeito veio do tratamento experimental.</td></tr>
+        <tr><td>Validade externa</td><td>Grau em que os resultados podem ser generalizados para outras populações, variáveis e situações.</td></tr>
+        <tr><td>Crossover</td><td>Desenho em que os grupos sorteados trocam de condição após um período de recuperação.</td></tr>
+        <tr><td>Efeito residual (carryover)</td><td>Influência da primeira condição que contamina a segunda no crossover.</td></tr>
+        <tr><td>Pré-experimental</td><td>Intervenção sem grupo controle (ex.: grupo único pré e pós).</td></tr>
+        <tr><td>Quase experimental</td><td>Intervenção com grupo de comparação, mas sem distribuição aleatória.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 18 REFERÊNCIAS -->
+<section id="referencias">
+  <span class="sec-num">18 &mdash; ESTUDOS CITADOS</span>
+  <h2>Para ler <span class="accent">no original</span></h2>
+  <p class="sec-sub">Todos conferidos no PubMed.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Estudo</th></tr></thead>
+      <tbody>
+        <tr><td>Estudo de caso</td><td>Rossow LM et al. Natural bodybuilding competition preparation and recovery: a 12-month case study. <i>Int J Sports Physiol Perform</i>, 2013. <a href="https://doi.org/10.1123/ijspp.8.5.582" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Inter-relação</td><td>Hackett DA et al. Relationship between echocardiogram and physical parameters in experienced resistance trainers: a pilot study. <i>J Sports Med Phys Fitness</i>, 2021. <a href="https://doi.org/10.23736/S0022-4707.20.11615-3" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Caso-controle</td><td>Kanayama G et al. Risk factors for anabolic-androgenic steroid use among weightlifters: a case-control study. <i>Drug Alcohol Depend</i>, 2003. <a href="https://doi.org/10.1016/s0376-8716(03)00069-3" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Coorte</td><td>Hewett TE et al. Biomechanical measures of neuromuscular control and valgus loading of the knee predict anterior cruciate ligament injury risk in female athletes: a prospective study. <i>Am J Sports Med</i>, 2005. <a href="https://doi.org/10.1177/0363546504269591" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Coorte</td><td>Ruiz JR et al. Association between muscular strength and mortality in men: prospective cohort study. <i>BMJ</i>, 2008. <a href="https://doi.org/10.1136/bmj.a439" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Ex post facto</td><td>Baggish AL et al. Cardiovascular toxicity of illicit anabolic-androgenic steroid use. <i>Circulation</i>, 2017. <a href="https://doi.org/10.1161/CIRCULATIONAHA.116.026945" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Experimental</td><td>Schoenfeld BJ et al. Resistance training volume enhances muscle hypertrophy but not strength in trained men. <i>Med Sci Sports Exerc</i>, 2019. <a href="https://doi.org/10.1249/MSS.0000000000001764" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Crossover</td><td>Castillo D et al. Effects of caffeine supplementation on power performance in a flywheel device: a randomised, double-blind cross-over study. <i>Nutrients</i>, 2019. <a href="https://doi.org/10.3390/nu11020255" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Pré-experimental</td><td>Fiatarone MA et al. High-intensity strength training in nonagenarians. Effects on skeletal muscle. <i>JAMA</i>, 1990. <a href="https://pubmed.ncbi.nlm.nih.gov/2342214/" target="_blank" rel="noopener">PubMed</a></td></tr>
+        <tr><td>Quase experimental</td><td>Chang SF, Chiu SC. Effect of resistance training on quality of life in older people with sarcopenic obesity living in long-term care institutions: a quasi-experimental study. <i>J Clin Nurs</i>, 2020. <a href="https://doi.org/10.1111/jocn.15277" target="_blank" rel="noopener">DOI</a></td></tr>
+        <tr><td>Rótulo x método</td><td>Chen GB et al. Using virtual reality-based rehabilitation in sarcopenic older adults in rural health care facilities: a quasi-experimental study. <i>J Aging Phys Act</i>, 2021. <a href="https://doi.org/10.1123/japa.2020-0222" target="_blank" rel="noopener">DOI</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nav-next"><a href="metodologia-2-tipos-de-estudos-1.html"><span class="lbl">Aula anterior</span><span class="ttl">&larr; 2 · Tipos de estudos I</span></a><a href="index.html"><span class="lbl">Voltar</span><span class="ttl">Biblioteca de estudos</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Metodologia Científica &middot; Aula 3 &middot; Tipos de estudos II</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações da Aula 3 do módulo de Metodologia Científica do CBMF, organizado de forma didática e complementado com estudos reais (conferidos no PubMed), aprofundamentos e aplicação prática. Leitura de apoio: D. T. Campbell e J. C. Stanley, <i>Delineamentos experimentais e quase-experimentais de pesquisa</i>. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function segInit(id,cb){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cb(b.dataset.m)})}
+function fmt(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
+
+/* ---------- razão de chances ---------- */
+(function(){
+ if(!$('orSim'))return;
+ function upd(){var a=+$('rA').value,b=+$('rB').value,c=+$('rC').value,d=+$('rD').value;
+  $('orA').textContent=a;$('orB').textContent=b;$('orC').textContent=c;$('orD').textContent=d;
+  var orv=(a/b)/(c/d);$('orV').textContent=fmt(orv);
+  var t='Chance de exposição nos casos: '+a+'/'+b+' = '+fmt(a/b)+'. Nos controles: '+c+'/'+d+' = '+fmt(c/d)+'. ';
+  if(orv>1.2)t+='<b>OR &gt; 1:</b> quem tem tendinopatia teve <b>'+fmt(orv)+' vezes mais chance</b> de ter sido exposto aos saltos. A exposição aparece como possível <b>fator de risco</b>.';
+  else if(orv<0.83)t+='<b>OR &lt; 1:</b> os casos foram <b>menos</b> expostos que os controles. A exposição aparece como possível <b>fator de proteção</b>.';
+  else t+='<b>OR ≈ 1:</b> a chance de exposição é parecida nos dois grupos. <b>Sem associação</b> aparente.';
+  $('orL').innerHTML=t}
+ ['rA','rB','rC','rD'].forEach(function(id){$(id).addEventListener('input',upd)});upd();
+})();
+
+/* ---------- risco relativo ---------- */
+(function(){
+ if(!$('rrSim'))return;
+ function upd(){var ne=+$('rNe').value,le=Math.min(+$('rLe').value,ne),nn=+$('rNn').value,ln=Math.min(+$('rLn').value,nn);
+  $('rrNe').textContent=ne;$('rrLe').textContent=le;$('rrNn').textContent=nn;$('rrLn').textContent=ln;
+  var ie=le/ne,inn=ln/nn;var t='Incidência nas expostas: '+le+'/'+ne+' = '+fmt(ie*100)+'%. Nas não expostas: '+ln+'/'+nn+' = '+fmt(inn*100)+'%. ';
+  if(inn===0){$('rrV').textContent='—';t+='Sem nenhum caso entre as não expostas, o RR não pode ser calculado (divisão por zero).'}
+  else{var rr=ie/inn;$('rrV').textContent=fmt(rr);
+   if(rr>1.2)t+='<b>RR &gt; 1:</b> as expostas tiveram <b>'+fmt(rr)+' vezes o risco</b> de lesão das não expostas.';
+   else if(rr<0.83)t+='<b>RR &lt; 1:</b> as expostas tiveram <b>menos</b> lesões: a exposição parece proteger.';
+   else t+='<b>RR ≈ 1:</b> risco parecido nos dois grupos.'}
+  $('rrL').innerHTML=t}
+ ['rNe','rLe','rNn','rLn'].forEach(function(id){$(id).addEventListener('input',upd)});upd();
+})();
+
+/* ---------- direção coorte x caso-controle ---------- */
+(function(){
+ var svg=$('dirSvg');if(!svg)return;
+ function draw(m){var col=m==='co'?'#16a34a':'#7c3aed';
+  var o='<defs><marker id="dA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+col+'"/></marker></defs>';
+  o+='<rect x="20" y="70" width="190" height="90" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="115" y="108" text-anchor="middle" style="font-weight:800;fill:#1d4ed8">EXPOSIÇÃO</text><text x="115" y="132" text-anchor="middle" style="fill:#52525b;font-size:13px">ex.: valgo, anabolizante</text>';
+  o+='<rect x="430" y="70" width="190" height="90" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="525" y="108" text-anchor="middle" style="font-weight:800;fill:#be123c">DESFECHO</text><text x="525" y="132" text-anchor="middle" style="fill:#52525b;font-size:13px">ex.: lesão, doença</text>';
+  o+='<text x="320" y="210" text-anchor="middle" class="sm">tempo real dos acontecimentos →</text><line x1="40" y1="190" x2="600" y2="190" stroke="#9ca3af" stroke-width="2"/>';
+  if(m==='co'){o+='<path d="M220 115 L420 115" stroke="'+col+'" stroke-width="6" marker-end="url(#dA)"/><text x="320" y="64" text-anchor="middle" style="fill:'+col+';font-weight:800">o estudo segue o tempo →</text><circle cx="115" cy="34" r="14" fill="'+col+'"/><text x="115" y="40" text-anchor="middle" style="fill:#fff;font-weight:800">1</text><text x="136" y="39" style="fill:'+col+';font-weight:700;font-size:13.5px">começa aqui</text>';
+   $('dirTxt').innerHTML='<b>Coorte.</b> Começa separando <b>expostas e não expostas</b> (pelo jeito de aterrissar, por exemplo) e <b>acompanha</b> até ver quem desenvolve o desfecho. A seta do estudo segue a mesma direção da seta do tempo.';$('dirTxt').className='mc-v ok'}
+  else{o+='<path d="M420 115 L220 115" stroke="'+col+'" stroke-width="6" marker-end="url(#dA)"/><text x="320" y="64" text-anchor="middle" style="fill:'+col+';font-weight:800">← o estudo volta no tempo</text><circle cx="525" cy="34" r="14" fill="'+col+'"/><text x="525" y="40" text-anchor="middle" style="fill:#fff;font-weight:800">1</text><text x="504" y="39" text-anchor="end" style="fill:'+col+';font-weight:700;font-size:13.5px">começa aqui</text>';
+   $('dirTxt').innerHTML='<b>Caso-controle.</b> Começa por quem <b>já tem</b> o desfecho (casos) e quem não tem (controles) e <b>volta no tempo</b> para medir as exposições. A seta do estudo vai <b>contra</b> a seta do tempo, e é aí que mora o viés de memória.';$('dirTxt').className='mc-v mid'}
+  svg.innerHTML=o}
+ segInit('dirSeg',draw);draw('co');
+})();
+
+/* ---------- termômetro de validade ---------- */
+(function(){
+ var box=$('valSim');if(!box)return;
+ function upd(){var i=0,e=0;box.querySelectorAll('input').forEach(function(c){if(c.checked){if(c.dataset.i)i+=+c.dataset.i;if(c.dataset.e)e+=+c.dataset.e}});
+  var pi=Math.round(i/10*100),pe=Math.round(e/10*100);
+  $('vmI').querySelector('span').style.width=Math.max(4,pi)+'%';$('vmE').querySelector('span').style.width=Math.max(4,pe)+'%';
+  var t;
+  if(pi>=80&&pe>=60)t='<b>Excelente nas duas réguas.</b> Dá para confiar que o efeito veio do tratamento e que ele vale para além da amostra.';
+  else if(pi>=80)t='<b>Alta validade interna, externa limitada.</b> Como o estudo de volume do Schoenfeld: confiável, mas para um público específico.';
+  else if(pe>=60)t='<b>Parece realista, mas a causa está em dúvida.</b> Sem controle e sorteio, outras explicações competem com o tratamento.';
+  else if(pi===0&&pe===0)t='Marque as características para ver as duas réguas subirem.';
+  else t='<b>Validade baixa.</b> Faltam peças importantes: é o retrato dos estudos pré-experimentais.';
+  $('valTxt').innerHTML=t;$('valTxt').className='mc-v '+(pi>=80&&pe>=60?'ok':(pi===0&&pe===0?'':'mid'))}
+ box.querySelectorAll('input').forEach(function(c){c.addEventListener('change',upd)});upd();
+})();
+
+/* ---------- crossover ---------- */
+(function(){
+ var svg=$('coSvg');if(!svg)return;
+ function blk(x,w,y,fill,txt,tc){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="40" rx="10" fill="'+fill+'"/><text x="'+(x+w/2)+'" y="'+(y+25)+'" text-anchor="middle" style="fill:'+(tc||'#fff')+';font-weight:700;font-size:13.5px">'+txt+'</text>'}
+ function test(x,y){return '<rect x="'+x+'" y="'+y+'" width="44" height="40" rx="10" fill="#0a0a0a"/><text x="'+(x+22)+'" y="'+(y+25)+'" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:12px">teste</text>'}
+ function draw(m){var w=m==='1',o='';
+  o+='<text x="10" y="74" style="font-weight:800;font-size:14px">Grupo A</text><text x="10" y="164" style="font-weight:800;font-size:14px">Grupo B</text>';
+  o+='<text x="88" y="26" class="sm">sorteio</text><path d="M95 32 L95 210" stroke="#9ca3af" stroke-dasharray="4 4"/>';
+  var x=110;
+  o+=test(x,50)+test(x,140);x+=50;
+  o+=blk(x,130,50,'#ea580c','cafeína')+blk(x,130,140,'#71717a','placebo');x+=136;
+  o+=test(x,50)+test(x,140);x+=50;
+  if(w){o+=blk(x,110,50,'#e5e7eb','recuperação','#374151')+blk(x,110,140,'#e5e7eb','recuperação','#374151');x+=116}
+  else{o+='<path d="M'+(x+2)+' 70 L'+(x+2)+' 160" stroke="#e11d48" stroke-width="3"/><text x="'+(x+10)+'" y="118" style="fill:#e11d48;font-weight:800;font-size:13px">sem pausa!</text>';x+=12}
+  o+=blk(x,130,50,'#71717a','placebo')+blk(x,130,140,'#ea580c','cafeína');x+=136;
+  o+=test(x,50)+test(x,140);
+  o+='<text x="340" y="232" text-anchor="middle" class="sm">os grupos invertem as condições na segunda fase</text>';
+  if(!w)o+='<rect x="300" y="44" width="60" height="140" rx="10" fill="#e11d48" fill-opacity=".10"/>';
+  svg.innerHTML=o;
+  if(w){$('coTxt').innerHTML='<b>Com recuperação.</b> Depois da primeira fase, todos passam por um período sem intervenção, para que o efeito da primeira condição desapareça. Só então os grupos <b>invertem</b>. Ao final, cada pessoa foi testada com cafeína e com placebo.';$('coTxt').className='mc-v ok'}
+  else{$('coTxt').innerHTML='<b>Sem recuperação.</b> O grupo A ainda está sob efeito da cafeína quando começa o placebo. O resultado do placebo fica "inflado" e a comparação perde validade interna. É o <b>efeito residual</b> (carryover).';$('coTxt').className='mc-v no'}}
+ segInit('coSeg',draw);draw('1');
+})();
+
+/* ---------- que desenho é esse ---------- */
+(function(){
+ var box=$('clsTipo');if(!box)return;var ok=0,n=0;
+ var O=['Estudo de caso','Inter-relação','Caso-controle','Coorte','Experimental','Crossover','Quase experimental','Pré-experimental'];
+ var I=[
+  ['Uma atleta de CrossFit com histórico de rabdomiólise é acompanhada por 1 ano, com exames mensais, diário de treino e entrevistas.',0,'Uma única unidade estudada em profundidade e ao longo do tempo.'],
+  ['300 universitários fazem, num mesmo dia, teste de salto vertical e avaliação da composição corporal; os autores calculam a correlação entre percentual de gordura e altura do salto.',1,'Busca associação entre variáveis num corte transversal: inter-relação.'],
+  ['80 corredores com fratura por estresse e 80 corredores sem fratura respondem sobre volume de treino e dieta dos 12 meses anteriores.',2,'Grupos formados pelo desfecho (com e sem fratura) e investigação retrospectiva das exposições.'],
+  ['2.000 trabalhadores são classificados como praticantes ou não de musculação e acompanhados por 10 anos para registrar novos casos de hipertensão.',3,'Classificados pela exposição e acompanhados para medir a incidência: coorte.'],
+  ['40 mulheres sedentárias são sorteadas para treino de força ou caminhada por 12 semanas, com avaliadores que não sabem o grupo de cada uma.',4,'Manipulação, grupo de comparação e sorteio: experimental verdadeiro.'],
+  ['15 atletas fazem um teste de sprint após um aquecimento com saltos e, em outro dia sorteado, após aquecimento sem saltos, com 1 semana entre as sessões.',5,'Todos passam pelas duas condições em ordem sorteada, com recuperação entre elas.'],
+  ['A turma de musculação da manhã segue um programa novo e a da tarde mantém o programa antigo; ninguém foi sorteado.',6,'Tem grupo de comparação, mas sem distribuição aleatória.'],
+  ['12 idosos fazem 10 semanas de treino funcional e são avaliados antes e depois; não há outro grupo.',7,'Intervenção com grupo único, sem controle.'],
+  ['Pesquisadores comparam a densidade óssea de ex-ginastas de 40 anos com mulheres da mesma idade que nunca praticaram esporte.',1,'É ex post facto (o fato já aconteceu) e o objetivo é relacionar a prática passada com a densidade óssea atual: inter-relação. Não é caso-controle porque os grupos foram formados pela exposição, e não pelo desfecho.'],
+  ['Prontuários de 500 pessoas com hérnia de disco e 500 sem hérnia são analisados para comparar quantas carregavam peso no trabalho.',2,'Parte do desfecho (com e sem hérnia) e olha para a exposição no passado: caso-controle.']
+ ];
+ I.forEach(function(x){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+x[0]+'</p><div class="seg">'+O.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o+'</button>'}).join('')+'</div><p class="ex"></p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;d.querySelector('[data-i="'+x[1]+'"]').classList.add('on');var good=+b.dataset.i===x[1];if(good)ok++;else b.style.outline='2px solid #e11d48';d.querySelector('.ex').innerHTML=(good?'✔ ':'✘ Era: '+O[x[1]]+'. ')+x[2];$('tipoScore').textContent=ok+' de '+n+' certas'+(n===I.length?(ok===n?' · leitor de métodos nível avançado!':' · revise o mapa e a seção coorte x caso-controle'):'')}})});
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Estudo de caso','O que é um estudo de caso?','Uma <b>unidade</b> analisada em <b>profundidade</b> para compreender melhor <b>casos semelhantes</b>.'],
+  ['Estudo de caso','O estudo de caso pode ter mais de um caso?','Sim: pode ser de <b>caso único</b> ou de <b>múltiplos casos</b>.'],
+  ['Estudo de caso','Ponto forte e ponto fraco do estudo de caso?','Forte: <b>riqueza de informações</b>. Fraco: <b>generalização</b> limitada.'],
+  ['Inter-relação','O que busca o estudo de inter-relação?','Estabelecer <b>relação ou associação</b> entre fatos e variáveis, em geral por <b>cortes transversais</b>.'],
+  ['Inter-relação','Outro nome para estudos de inter-relação?','<b>Estudos analíticos</b>: não buscam apenas um diagnóstico da situação.'],
+  ['Caso-controle','Como os grupos são formados no caso-controle?','Pelo <b>desfecho</b>: <b>casos</b> têm a característica (doença); <b>controles</b> não têm.'],
+  ['Caso-controle','Qual a direção da investigação no caso-controle?','<b>Retrospectiva</b>: olha o passado de casos e controles em busca de exposições.'],
+  ['Caso-controle','Como se avalia a associação no caso-controle?','Comparando as <b>chances de exposição</b> entre casos e controles (razão de chances, OR).'],
+  ['Caso-controle','Qual viés é típico do caso-controle?','<b>Viés de memória</b>: os participantes lembram o passado de forma imperfeita ou diferente.'],
+  ['Coorte','Como os grupos são formados na coorte?','Pela <b>exposição</b>: <b>expostos</b> e <b>não expostos</b> ao fator de interesse.'],
+  ['Coorte','O que a coorte compara entre os grupos?','A <b>incidência</b> da doença ou condição entre expostos e não expostos (risco relativo, RR).'],
+  ['Coorte','Por que a coorte não sofre viés de memória?','Porque a <b>mensuração da exposição antecede</b> o desenvolvimento da doença.'],
+  ['Ex post facto','O que é um estudo ex post facto?','Análise de um <b>acontecimento prévio</b> e suas causas; dados coletados <b>após</b> os eventos.'],
+  ['Ex post facto','Exemplo da aula de ex post facto?','Como <b>lesões sofridas na adolescência</b> impactam o desempenho esportivo na <b>vida adulta</b>.'],
+  ['Ex post facto','Quando o ex post facto é a única saída?','Quando manipular a variável seria <b>antiético ou impossível</b> (ex.: anabolizantes por anos).'],
+  ['Validade','O que é validade interna?','Poder concluir que as diferenças ocorreram <b>por causa do tratamento</b> experimental, graças aos controles.'],
+  ['Validade','O que é validade externa?','Possibilidade de <b>generalizar</b> os resultados: população, variáveis independentes e situações.'],
+  ['Validade','Cite 3 ameaças à validade interna.','Maturação, testagem, história, regressão à média, seleção, mortalidade experimental (desistências).'],
+  ['Crossover','Descreva o design crossover.','Distribuição <b>aleatória</b>, teste pré e pós, <b>período de recuperação</b>, <b>inversão</b> dos grupos e nova testagem.'],
+  ['Crossover','Para que serve o período de recuperação?','Evitar o <b>efeito residual</b> (carryover) da primeira condição sobre a segunda.'],
+  ['Crossover','Principal vantagem do crossover?','Cada participante é o <b>próprio controle</b>: precisa de menos gente e reduz a variação individual.'],
+  ['Pré/quase','O que falta nos estudos pré e quase experimentais?','<b>Grupo controle</b> e/ou <b>aleatoriedade</b> dos sujeitos; mínimo de controle.'],
+  ['Pré/quase','Pré-experimental x quase experimental?','Pré: <b>sem grupo controle</b>. Quase: <b>com</b> grupo de comparação, mas <b>sem sorteio</b>.'],
+  ['Estudos reais','Rossow 2013, Kanayama 2003, Hewett 2005, Schoenfeld 2019: que tipos?','Estudo de caso · caso-controle · coorte prospectiva · experimental randomizado.']
+ ];
+ var KEY='mc3-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'No estudo de caso, o objeto de estudo é:',a:['Uma amostra aleatória grande','Uma unidade analisada em profundidade','Dois grupos sorteados','Um conjunto de prontuários de várias clínicas'],c:1,e:'Um único caso (ou poucos) estudado em profundidade para compreender casos semelhantes.'},
+ {q:'Os estudos de inter-relação também são conhecidos como:',a:['Estudos analíticos','Ensaios clínicos','Estudos documentais','Estudos de caso múltiplo'],c:0,e:'Não buscam apenas o diagnóstico: procuram associações entre variáveis, por isso são chamados de analíticos.'},
+ {q:'Os estudos de inter-relação normalmente partem de:',a:['Cortes transversais','Ensaios randomizados','Revisões bibliográficas','Grupos sem medida'],c:0,e:'Segundo a aula, em geral a partir de cortes transversais.'},
+ {q:'No caso-controle, os grupos são formados a partir:',a:['Da exposição','Do desfecho (ter ou não a característica)','De um sorteio','Da idade dos participantes'],c:1,e:'Casos têm a doença ou característica; controles não têm. A exposição é investigada depois, olhando para trás.'},
+ {q:'No caso-controle, a associação entre exposição e característica é avaliada comparando:',a:['A incidência entre expostos e não expostos','As chances de exposição entre casos e controles','As médias antes e depois do treino','A opinião dos participantes'],c:1,e:'A aula fala em comparação das chances de exposição; o número resultante é a razão de chances (OR).'},
+ {q:'Qual vantagem da coorte em relação ao caso-controle a aula destaca?',a:['É mais barata','Não está sujeita ao viés de memória, pois a exposição é medida antes da doença','Dispensa acompanhamento','Permite sortear a exposição'],c:1,e:'A mensuração da exposição antecede a doença, eliminando o viés de memória típico do caso-controle.'},
+ {q:'Na coorte, os participantes são classificados inicialmente em:',a:['Casos e controles','Expostos e não expostos','Grupo A e B sorteados','Doentes e curados'],c:1,e:'Depois são acompanhados para verificar a incidência do desfecho em cada grupo.'},
+ {q:'O estudo de Hewett (2005) avaliou o salto de 205 atletas antes da temporada e depois registrou quem rompeu o LCA. É um estudo:',a:['Caso-controle','De coorte prospectiva','Experimental','De caso'],c:1,e:'A exposição (padrão do joelho) foi medida antes do desfecho (lesão): coorte prospectiva.'},
+ {q:'"Como lesões sofridas na adolescência afetam o desempenho na vida adulta?" é o exemplo da aula para:',a:['Crossover','Ex post facto','Experimental verdadeiro','Pré-experimental'],c:1,e:'Os eventos já aconteceram e os dados são coletados depois: ex post facto.'},
+ {q:'Por que comparar usuários e não usuários de anabolizantes (Baggish, 2017) precisa ser ex post facto?',a:['Porque é mais rápido','Porque seria antiético sortear pessoas para usar anabolizantes por anos','Porque não existe grupo controle possível','Porque a estatística exige'],c:1,e:'Quando manipular a variável é antiético ou impossível, só resta estudar o fato depois que ele aconteceu.'},
+ {q:'"Estabelecer controles que permitam concluir que as diferenças ocorreram como resultado do tratamento" define:',a:['Validade externa','Validade interna','Reprodutibilidade','Parcimônia'],c:1,e:'Validade interna olha para dentro do estudo: o efeito veio mesmo do tratamento?'},
+ {q:'Um experimento feito só com homens jovens treinados por 8 semanas tem limitação principalmente de:',a:['Validade interna','Validade externa','Cegamento','Randomização'],c:1,e:'O problema é a generalização para outras populações e situações: validade externa.'},
+ {q:'No design crossover, o período de recuperação serve para:',a:['Aumentar a amostra','Evitar que o efeito da primeira condição contamine a segunda','Sortear novamente os grupos','Eliminar a necessidade de teste pós'],c:1,e:'Sem recuperação, há efeito residual (carryover), e a comparação perde validade interna.'},
+ {q:'Para qual pergunta o crossover é MENOS adequado?',a:['Efeito agudo da cafeína no supino','Efeito de uma música na potência de sprint','Efeito de 12 semanas de treino na hipertrofia','Efeito de um aquecimento no salto vertical'],c:2,e:'A hipertrofia é uma adaptação duradoura: não "some" no período de recuperação, então a segunda fase seria contaminada.'},
+ {q:'Um estudo com intervenção e grupo de comparação, mas sem distribuição aleatória, é:',a:['Pré-experimental','Quase experimental','Experimental verdadeiro','Estudo de caso'],c:1,e:'Pré-experimental não tem controle; quase experimental tem comparação, mas não tem sorteio.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=idx[k];idx[k]=idx[r];idx[r]=t}q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>

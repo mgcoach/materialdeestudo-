@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Metodologia Científica 3: Tipos de Estudos II (Caso, Caso-Controle, Coorte, Ex Post Facto, Crossover, Quase Experimental)",
+    "categoria": "fisiologia",
+    "serie": "Metodologia Científica (CBMF)",
+    "data": "Dez · 2026",
+    "resumo": "Aula 3 do módulo: estudo de caso, inter-relação (analítico), caso-controle, coorte e ex post facto; validade interna e externa; experimental verdadeiro, design crossover, pré e quase experimental. Cada tipo com um estudo real de treino ou saúde explicado (Rossow, Hackett, Kanayama, Hewett, Ruiz, Baggish, Schoenfeld, Castillo, Fiatarone, Chang), mais calculadoras de razão de chances e risco relativo, coorte x caso-controle, termômetro de validade, linha do tempo do crossover, 10 casos para classificar, 24 flashcards e 15 questões comentadas.",
+    "arquivo": "metodologia-3-tipos-de-estudos-2.html"
+  },
+  {
     "titulo": "Cinesiologia (Neumann) 1: Cinemática, Osteocinemática, Cadeias e Artrocinemática",
     "categoria": "biomecanica",
     "serie": "Cinesiologia (Neumann)",
