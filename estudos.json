@@ -1,5 +1,13 @@
 [
   {
+    "titulo": "Fisiologia (Guyton) 2: Sistemas Reguladores, Feedback e Controle",
+    "categoria": "fisiologia",
+    "serie": "Fisiologia (Guyton)",
+    "data": "Dez · 2026",
+    "resumo": "Fim do capítulo 1 e início do capítulo 2 do Guyton: sistema nervoso (entrada sensorial, SNC, saída motora, autônomo), endócrino (tireoide, insulina, adrenocorticais, paratormônio), imunológico, pele e reprodução; controle do O₂ pela hemoglobina e do CO₂ pelo centro respiratório; faixas normais e limites da Tabela 1.1; barorreflexo como feedback negativo e as peças de um sistema de controle; ganho (−2 do barorreflexo, −33 da temperatura); feedback positivo (hemorragia, coagulação, parto, potencial de ação); controle antecipatório e adaptativo; variabilidade fisiológica; composição da célula e proteínas estruturais e funcionais. Com caminho do estímulo à resposta, jogo nervoso x endócrino, curva da hemoglobina, régua da Tabela 1.1, circuito do barorreflexo, calculadora de ganho, hemorragia, avalanche de sódio, alvo do controle adaptativo, 28 flashcards e 15 questões comentadas.",
+    "arquivo": "guyton-2-sistemas-de-controle.html"
+  },
+  {
     "titulo": "Metodologia Científica 3: Tipos de Estudos II (Caso, Caso-Controle, Coorte, Ex Post Facto, Crossover, Quase Experimental)",
     "categoria": "fisiologia",
     "serie": "Metodologia Científica (CBMF)",

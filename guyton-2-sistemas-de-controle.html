@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisiologia (Guyton) 2 &middot; Sistemas de controle e feedback | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Fisiologia (Guyton) · Parte 2 — Sistemas de controle e feedback | MG COACH">
+    <meta property="og:description" content="Sistema nervoso, endócrino, imunológico, pele e reprodução; hemoglobina e CO₂; Tabela 1.1; barorreflexo, ganho, feedback positivo, controle antecipatório e o início do capítulo 2 — com simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/guyton-2-sistemas-de-controle.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fisiologia (Guyton) · Parte 2 — Sistemas de controle e feedback">
+    <meta name="twitter:description" content="Barorreflexo, ganho, feedback positivo e negativo, Tabela 1.1 e os sistemas reguladores do corpo — com simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}#cenSvg circle,#cenSvg rect.p{transition:none}}
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+#wtSvg rect{transition:width .35s,x .35s}
+#wtSvg text{transition:opacity .25s}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+/* dentro x fora */
+.ion-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ion-col{border-radius:16px;padding:10px 12px;min-height:96px;border:2px dashed var(--line)}
+.ion-col.fora{background:rgba(14,165,233,.07);border-color:rgba(14,165,233,.35)}
+.ion-col.dentro{background:rgba(99,102,241,.07);border-color:rgba(99,102,241,.35)}
+.ion-col h4{font:800 14px Poppins,Inter,sans-serif;margin:0 0 8px}
+.ion-col.fora h4{color:#0284c7}.ion-col.dentro h4{color:#4f46e5}
+.ion-col .placed{display:flex;flex-wrap:wrap;gap:5px}
+.ion-col .placed span{font:700 13px Inter,sans-serif;border-radius:999px;padding:5px 10px;background:var(--bg-card);border:1px solid var(--line);animation:pop .3s ease}
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+/* homeostase */
+.hg{display:grid;gap:12px;margin:12px 0}
+.hg-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.hg-row>b{font:700 13.5px Inter,sans-serif;line-height:1.25}
+.hg-tr{position:relative;height:26px;border-radius:999px;background:linear-gradient(90deg,rgba(225,29,72,.16),rgba(225,29,72,.05) 30%,rgba(22,163,74,.22) 38%,rgba(22,163,74,.22) 62%,rgba(225,29,72,.05) 70%,rgba(225,29,72,.16));border:1px solid var(--line)}
+.hg-tr::after{content:"normal";position:absolute;left:39%;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:700;letter-spacing:.5px;color:#15803d;text-transform:uppercase;opacity:.75;pointer-events:none}
+.hg-nd{position:absolute;top:-5px;width:6px;height:34px;border-radius:4px;background:#0a0a0a;left:50%;margin-left:-3px;transition:left 1s cubic-bezier(.4,0,.2,1),background .3s;box-shadow:0 0 0 2px #fff}
+[data-theme]:not([data-theme="light"]) .hg-nd{background:#fff;box-shadow:0 0 0 2px #0a0a0a}
+.hg-nd.out{background:#e11d48}
+@media (max-width:520px){.hg-row{grid-template-columns:1fr;gap:4px}}
+.hs-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.hs-btns button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:10px 8px;min-height:52px;cursor:pointer;line-height:1.3}
+.hs-btns button.on{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange-line)}
+.hs-btns button:disabled{opacity:.5;cursor:default}
+@media (max-width:640px){.hs-btns{grid-template-columns:1fr 1fr}}
+.orgchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.orgchips span{font:700 12.5px Inter,sans-serif;border-radius:999px;padding:5px 10px;background:rgba(22,163,74,.12);color:#15803d;border:1px solid rgba(22,163,74,.35);animation:pop .3s ease}
+
+/* ciclo doença */
+#dzSvg .nd rect{transition:fill .3s,stroke .3s,opacity .3s}
+#dzSvg .nd{transition:opacity .3s}
+#dzSvg .nd.off{opacity:.28}
+#dzSvg .ar{transition:opacity .3s}
+#dzSvg .nd text{font-size:12px;font-weight:700;fill:var(--text)}
+#dzSvg .nd text.l2{font-size:11.5px;font-weight:600;fill:var(--text-dim)}
+#dzSvg .nd.cur text{fill:#fff}
+#dzSvg .nd.cur text.l2{fill:#fff}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+/* capilar */
+#capSvg .wall{stroke:#e11d48;stroke-width:4;stroke-linecap:round}
+#capSvg .cellr{fill:rgba(99,102,241,.16);stroke:rgba(99,102,241,.55);stroke-width:1.5}
+#capSvg .intz{fill:rgba(14,165,233,.10)}
+#capSvg .vesz{fill:rgba(225,29,72,.07)}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px;margin-top:10px}
+.meter .tk{height:12px;border-radius:999px;background:var(--bg-card-2);overflow:hidden;border:1px solid var(--line)}
+.meter .tk span{display:block;height:100%;background:#0ea5e9;transition:width .4s}
+
+/* hub */
+#hubSvg .ar{stroke-width:3.2;fill:none;stroke-dasharray:7 6;animation:dash 1.2s linear infinite}
+#hubSvg .ar.in{stroke:#16a34a}
+#hubSvg .ar.out{stroke:#e11d48}
+#hubSvg .al{font-size:11px;font-weight:700}
+#hubSvg .al.in{fill:#15803d}
+#hubSvg .al.out{fill:#be123c}
+#hubSvg.m-in .out,#hubSvg.m-out .in{opacity:.08}
+#hubSvg .node{cursor:pointer}
+#hubSvg .node rect{transition:stroke-width .2s,filter .2s}
+#hubSvg .node.on rect{stroke:#ff6b1a;stroke-width:4;filter:drop-shadow(0 0 6px rgba(255,107,26,.7))}
+#hubSvg .node text{font-size:12.5px;font-weight:800;fill:#fff;pointer-events:none}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.hubpanel{border-radius:16px;padding:14px;background:var(--bg-card-2);margin-top:10px;animation:pop .3s ease}
+.hubpanel h4{font:800 18px Poppins,Inter,sans-serif;margin:0 0 8px}
+.hubpanel .row{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:14.5px;line-height:1.5;margin:6px 0}
+.hubpanel .row>span{font:800 11.5px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;border-radius:8px;padding:4px 6px;text-align:center;align-self:start}
+.hubpanel .r-in>span{background:rgba(22,163,74,.12);color:#15803d}
+.hubpanel .r-out>span{background:rgba(225,29,72,.10);color:#be123c}
+.hubpanel .r-tr>span{background:var(--orange-dim);color:var(--orange-soft)}
+@media (max-width:480px){.hubpanel .row{grid-template-columns:1fr;gap:3px}.hubpanel .row>span{justify-self:start}}
+
+/* rim */
+.kbars{display:grid;gap:8px;margin:12px 0}
+.kbar{display:grid;grid-template-columns:120px 1fr 120px;gap:8px;align-items:center;font-size:13.5px}
+.kbar .tk{height:20px;border-radius:8px;background:var(--bg-card-2);overflow:hidden;border:1px solid var(--line)}
+.kbar .tk span{display:block;height:100%;width:0;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.kbar b{font-family:Poppins,Inter,sans-serif}
+.kbar em{font-style:normal;text-align:right;font-weight:700}
+@media (max-width:520px){.kbar{grid-template-columns:86px 1fr 92px;font-size:12.5px}}
+.bigpct{font:800 34px Poppins,Inter,sans-serif;color:#16a34a;line-height:1}
+
+/* CO2 */
+#co2Svg .cb{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s}
+#co2Svg .cb .ox{transition:opacity .5s}
+#co2Svg .cb circle.c{fill:#334155;stroke:#fff;stroke-width:2}
+#co2Svg .cb text{font-size:11px;font-weight:800;fill:#fff;pointer-events:none}
+#co2Svg .zone{fill:var(--bg-card-2);stroke:var(--line);stroke-width:1.5}
+#co2Svg .mito{fill:rgba(249,115,22,.08);stroke:#f97316;stroke-width:2}
+#co2Svg .krebs{fill:none;stroke:#f97316;stroke-width:2.5;stroke-dasharray:6 5}
+#co2Svg .crbox rect{fill:rgba(14,165,233,.10);stroke:rgba(14,165,233,.5);transition:fill .4s,stroke .4s}
+#co2Svg .crbox.on rect{fill:#0ea5e9;stroke:#0284c7}
+#co2Svg .crbox.on text{fill:#fff}
+.co2count{display:flex;align-items:center;gap:10px;font:800 15px Poppins,Inter,sans-serif}
+.co2count .n{font-size:28px;color:#e11d48}
+.stackbar{display:flex;height:30px;border-radius:10px;overflow:hidden;margin:10px 0 6px;font:800 12px Inter,sans-serif;color:#fff}
+.stackbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+
+/* fluxos (ureia etc.) */
+.flow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.flow3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.flow3 h4{font:800 18px Poppins,Inter,sans-serif;margin:0 0 2px;color:var(--c)}
+.flow3 .sub{font-size:12.5px;color:var(--text-faint);font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-bottom:8px}
+.chain{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:8px 0}
+.chain span{font:700 13px Inter,sans-serif;background:var(--bg-card-2);border-radius:10px;padding:7px 10px;text-align:center}
+.chain span.k{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--text)}
+.chain i{display:block;text-align:center;font-style:normal;font-size:11.5px;color:var(--text-faint);line-height:1.2;padding:3px 0}
+.chain i::before{content:"↓ ";color:var(--c);font-weight:800}
+.flow3 p{font-size:14px;color:var(--text-dim);line-height:1.5;margin:6px 0}
+.flow3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.flow3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:820px){.flow3{grid-template-columns:1fr}}
+
+/* verdade ou mito */
+.tf{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--bg-card)}
+.tf p.q{font-weight:700;margin:0 0 8px;font-size:15px}
+.tf .seg button{min-width:96px}
+.tf .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim);line-height:1.5}
+.tf.done .ex{display:block}
+
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){#hubSvg .ar{animation:none}#co2Svg .cb{transition:none}}
+
+/* ===== componentes da parte 2 (escopo g2-) ===== */
+.lede.lead{margin-top:0}
+.g2-path{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:6px;align-items:stretch;margin:12px 0}
+.g2-col{border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,box-shadow .3s}
+.g2-col.on{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-line)}
+.g2-col h4{font:800 13px Poppins,Inter,sans-serif;margin:0 0 2px;letter-spacing:.2px}
+.g2-col span{font:600 13px Inter,sans-serif;border-radius:10px;padding:7px 9px;background:var(--bg-card-2);transition:background .3s,color .3s}
+.g2-col span.on{background:#ff6b1a;color:#fff}
+.g2-arr{display:flex;align-items:center;justify-content:center}
+.g2-arr::before{content:"→";font:800 20px Inter,sans-serif;color:var(--orange)}
+@media (max-width:640px){.g2-path{grid-template-columns:1fr}.g2-arr::before{content:"↓"}}
+.g2-horm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.g2-horm>div{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px;background:var(--bg-card)}
+.g2-horm b{display:block;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.g2-horm small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
+.g2-horm p{font-size:13.5px;line-height:1.5;margin:0 0 6px}
+.g2-horm em{display:block;font-style:normal;font-size:12.5px;color:var(--text-dim);background:var(--bg-card-2);border-radius:8px;padding:6px 8px}
+@media (max-width:860px){.g2-horm{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.g2-horm{grid-template-columns:1fr}}
+.g2-skin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.g2-skin>div{border-radius:16px;padding:12px;background:var(--bg-card-2);text-align:center}
+.g2-skin span{font-size:26px;display:block}
+.g2-skin b{display:block;font:800 14.5px Poppins,Inter,sans-serif;margin:4px 0}
+.g2-skin p{font-size:13px;line-height:1.45;margin:0;color:var(--text-dim)}
+@media (max-width:700px){.g2-skin{grid-template-columns:1fr 1fr}}
+.gy-svg.g2-small{max-width:540px;margin:0 auto}
+.gy-svg.g2-dart{max-width:260px;margin:0 auto}
+.g2-range{margin:16px 4px 6px}
+.g2-trk{position:relative;height:30px;border-radius:8px;background:linear-gradient(90deg,#fde68a,#fef3c7 50%,#fde68a)}
+.g2-trk::before,.g2-trk::after{content:"";position:absolute;top:-4px;bottom:-4px;width:6px;background:#e11d48;border-radius:3px}
+.g2-trk::before{left:-6px}.g2-trk::after{right:-6px}
+.g2-trk .nb{position:absolute;top:0;bottom:0;background:#16a34a;opacity:.85;border-radius:6px;transition:left .5s,width .5s}
+.g2-trk .nv{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;background:#0a0a0a;border-radius:2px;transition:left .5s;box-shadow:0 0 0 2px #fff}
+.g2-ends{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#be123c;margin-top:8px}
+[data-theme]:not([data-theme="light"]) .g2-trk{background:linear-gradient(90deg,#78350f,#92400e 50%,#78350f)}
+[data-theme]:not([data-theme="light"]) .g2-trk .nv{background:#fff;box-shadow:0 0 0 2px #0a0a0a}
+#brSvg .t1{font-size:13px;font-weight:800;fill:var(--text)}
+#brSvg .t2{font-size:11.5px;font-weight:700;fill:var(--text-dim)}
+#brSvg .bn.cur .t1,#brSvg .bn.cur .t2,#brSvg .bn.cur .r0{fill:#fff}
+#brSvg rect{transition:fill .35s}
+#brSvg line,#brSvg path{transition:stroke .35s}
+.g2-parts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.g2-parts span{display:flex;flex-direction:column;font-size:12.5px;color:var(--text-dim);border-radius:12px;padding:8px 12px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.g2-parts b{font:800 14px Poppins,Inter,sans-serif;color:var(--c)}
+.g2-formula{font:700 18px Poppins,Inter,sans-serif;text-align:center;background:var(--bg-card);border-radius:12px;padding:10px;margin-top:10px}
+.g2-gbar{display:grid;gap:8px;margin:12px 0}
+.g2-gbar .row{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+.g2-gbar .tk{position:relative;height:18px;border-radius:8px;background:var(--bg-card-2);overflow:hidden;border:1px solid var(--line)}
+.g2-gbar .tk i{position:absolute;top:0;bottom:0;transition:width .3s}
+.g2-chan{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:10px 0;padding:12px 6px;border-radius:12px;background:linear-gradient(180deg,rgba(14,165,233,.12),rgba(14,165,233,.12) 30%,rgba(250,204,21,.35) 30%,rgba(250,204,21,.35) 70%,rgba(99,102,241,.12) 70%)}
+.g2-chan span{height:46px;border-radius:7px;background:#64748b;display:flex;align-items:center;justify-content:center;transition:background .25s}
+.g2-chan span i{width:30%;height:70%;border-radius:4px;background:#0a0a0a;transition:background .25s,height .25s}
+.g2-chan span.op{background:#f97316}.g2-chan span.op i{background:#fff7ed;height:90%}
+.g2-chan span.cl{background:#94a3b8}
+.g2-mv{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.g2-mv b{font:800 26px Poppins,Inter,sans-serif;color:#f97316}
+.g2-stack{display:flex;height:40px;border-radius:12px;overflow:hidden;font:800 12.5px Inter,sans-serif;color:#fff}
+.g2-stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 4px}
+.g2-tree{margin:16px 0}
+.g2-tree .root{font:800 15px Poppins,Inter,sans-serif;text-align:center;background:#0a0a0a;color:#fff;border-radius:12px;padding:10px;max-width:420px;margin:0 auto}
+[data-theme]:not([data-theme="light"]) .g2-tree .root{background:#fff;color:#0a0a0a}
+.g2-tree .br{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative}
+.g2-tree .br>div{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:12px;background:var(--bg-card)}
+.g2-tree .br b{font:800 16px Poppins,Inter,sans-serif;color:var(--c)}
+.g2-tree .br p{margin:2px 0 6px;font-size:13px;color:var(--text-faint)}
+.g2-tree ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
+@media (max-width:600px){.g2-tree .br{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da leitura</a>
+    <a href="#nervoso">Sistema nervoso</a>
+    <a href="#endocrino">Sistema endócrino</a>
+    <a href="#imune">Sistema imunológico</a>
+    <a href="#pele">Pele e reprodução</a>
+    <a href="#gases">Controle do O₂ e do CO₂</a>
+    <a href="#faixas">Faixas normais (Tabela 1.1)</a>
+    <a href="#negativo">Feedback negativo</a>
+    <a href="#ganho">Ganho</a>
+    <a href="#positivo">Feedback positivo</a>
+    <a href="#antecipatorio">Antecipatório e adaptativo</a>
+    <a href="#variabilidade">Variabilidade fisiológica</a>
+    <a href="#celula">Capítulo 2 · a célula</a>
+    <a href="#treino">Da fisiologia ao treino</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">FISIOLOGIA &middot; GUYTON &nbsp;·&nbsp; <b>PARTE 2</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Tratado de Fisiologia Médica (Guyton &amp; Hall) &middot; Cap. 1, da p. 5 ao fim &middot; início do Cap. 2</div>
+  <h1>Quem manda no corpo: <span class="em">sistemas de controle e feedback</span></h1>
+  <p class="lede">Na Parte 1 você viu <b>o que</b> precisa ficar constante no meio interno. Agora o Guyton mostra <b>quem</b> faz esse trabalho: o <b>sistema nervoso</b>, o <b>endócrino</b>, o <b>imunológico</b>, a <b>pele</b> e a <b>reprodução</b>, e <b>como</b> eles corrigem os desvios. Aqui estão o <b>feedback negativo</b> dos barorreceptores, o <b>ganho</b> de um sistema de controle, o <b>feedback positivo</b> (o que mata e o que salva), o <b>controle antecipatório</b> e as faixas normais da <b>Tabela 1.1</b>. No fim, o começo do capítulo 2: <b>do que a célula é feita</b>. Com simuladores, <b>28 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA LEITURA</span>
+  <h2>Da Parte 1 para <span class="accent">a Parte 2</span></h2>
+  <p class="sec-sub">Toque num cartão para ir direto ao assunto.</p>
+  <div class="gy-grid">
+    <a class="gy-card" href="#nervoso" style="--c:#4f46e5"><span class="ic">SN</span><b>Sistema nervoso</b><p>Entrada sensorial, sistema nervoso central e saída motora. Rápido.</p></a>
+    <a class="gy-card" href="#endocrino" style="--c:#d97706"><span class="ic">H</span><b>Sistema endócrino</b><p>Hormônios pelo sangue: tireoide, insulina, adrenais, paratireoide. Mais lento.</p></a>
+    <a class="gy-card" href="#negativo" style="--c:#16a34a"><span class="ic">−</span><b>Feedback negativo</b><p>O desvio dispara a correção no sentido contrário. É a regra no corpo.</p></a>
+    <a class="gy-card" href="#ganho" style="--c:#0284c7"><span class="ic">÷</span><b>Ganho</b><p>Quanto do desvio o sistema consegue corrigir: correção ÷ erro.</p></a>
+    <a class="gy-card" href="#positivo" style="--c:#e11d48"><span class="ic">+</span><b>Feedback positivo</b><p>O desvio aumenta o próprio desvio. Às vezes mata, às vezes é útil.</p></a>
+    <a class="gy-card" href="#celula" style="--c:#7c3aed"><span class="ic">2</span><b>Capítulo 2</b><p>A célula: núcleo, citoplasma, água, íons e proteínas.</p></a>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Uma página não veio nas fotos</span>
+    <p>Entre a regulação da pressão arterial e o "feedback positivo" do caderno ficou faltando uma página (dá para ver o cantinho dela na 2ª foto: "faixas normais…", "ganho…", "vicioso…"). Cobri esse trecho <b>direto do livro</b>, usando as fotos que você mandou da Tabela 1.1 e da Figura 1.3. Esses blocos estão marcados como <b>"Do Guyton · livro"</b>. Se mandar a foto da página, eu alinho o texto com a sua anotação.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Como ler este material</span>
+    <p>Os blocos <b style="color:var(--blue)">azuis</b> são o conteúdo do Guyton (do caderno ou do livro). Os <b style="color:var(--orange-soft)">laranja</b> explicam ou aprofundam. Os <b style="color:var(--green)">verdes</b> levam para o treino. Os <b style="color:var(--red)">vermelhos</b> são ajustes.</p>
+  </div>
+</section>
+
+<!-- 02 NERVOSO -->
+<section id="nervoso">
+  <span class="sec-num">02 &mdash; SISTEMA NERVOSO</span>
+  <h2>Sentir, decidir, <span class="accent">agir</span></h2>
+  <p class="sec-sub">Três partes em sequência, e uma delas trabalha sem você perceber.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Regulação das funções do corpo.</b> O <b>sistema nervoso</b> tem três partes: a <b>porção de entrada sensorial</b>, o <b>sistema nervoso central</b> e a <b>porção de saída motora</b>.</p>
+    <p>Os <b>receptores sensoriais</b> detectam o estado do corpo e de seus arredores. Por exemplo: receptores na <b>pele</b> nos alertam sempre que um objeto toca a pele; os <b>olhos</b> são órgãos sensoriais que nos fornecem uma imagem visual da área ao redor; os <b>ouvidos</b> também são órgãos sensoriais.</p>
+    <p>O <b>SNC</b> é composto pelo <b>encéfalo</b> e pela <b>medula espinal</b>. O encéfalo se relaciona ao armazenamento de informações, à geração de pensamentos, à criação de ambições e determina as reações que o corpo realiza em resposta às sensações. Os sinais apropriados são então transmitidos através da <b>porção de saída motora</b> do sistema nervoso para realizar seus desejos.</p>
+    <p>Uma parte importante é o <b>sistema nervoso autônomo</b>. Ele opera em um <b>nível subconsciente</b> e controla muitas funções dos órgãos internos, incluindo o nível de atividade de bombeamento pelo <b>coração</b>, os movimentos do <b>tubo gastrointestinal</b> e a secreção por muitas <b>glândulas</b> do corpo.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Do estímulo à resposta</b><span class="muted">escolha uma situação</span></div>
+    <div class="seg" id="npSc"></div>
+    <div class="g2-path" id="npPath">
+      <div class="g2-col"><h4>1 · Entrada sensorial</h4><span data-k="pele">Receptores da pele</span><span data-k="olhos">Olhos</span><span data-k="ouv">Ouvidos</span><span data-k="prop">Receptores de músculos e articulações</span></div>
+      <div class="g2-arr" aria-hidden="true"></div>
+      <div class="g2-col"><h4>2 · Sistema nervoso central</h4><span data-k="enc">Encéfalo</span><span data-k="med">Medula espinal</span></div>
+      <div class="g2-arr" aria-hidden="true"></div>
+      <div class="g2-col"><h4>3 · Saída motora</h4><span data-k="mus">Músculos esqueléticos</span><span data-k="aut">Autônomo: coração, tubo GI, glândulas</span></div>
+    </div>
+    <div id="npTxt" class="mc-v mid">Escolha uma situação para ver o caminho acender.</div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · "aferente" e "eferente"</span>
+    <p>Nos próximos capítulos você vai ver dois nomes para essas vias: o que <b>chega</b> ao SNC (entrada sensorial) é <b>aferente</b>; o que <b>sai</b> do SNC (saída motora) é <b>eferente</b>. Gancho: <b>A</b>ferente <b>A</b>proxima, <b>E</b>ferente <b>E</b>xpulsa. A saída motora se divide em <b>somática</b> (músculos esqueléticos, voluntária) e <b>autônoma</b> (órgãos internos, automática).</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · o autônomo trabalha antes de você começar</span>
+    <p>Só de se preparar para uma série pesada, o sistema nervoso autônomo já acelera o coração e aumenta a pressão, antes do primeiro movimento. E a força que você ganha nas primeiras semanas de musculação vem muito do <b>sistema nervoso</b> (mais unidades motoras recrutadas, melhor coordenação), antes de o músculo crescer de forma visível.</p>
+  </div>
+</section>
+
+<!-- 03 ENDÓCRINO -->
+<section id="endocrino">
+  <span class="sec-num">03 &mdash; SISTEMA ENDÓCRINO</span>
+  <h2>Mensagens que viajam <span class="accent">pelo sangue</span></h2>
+  <p class="sec-sub">O complemento do sistema nervoso: mais lento, mais duradouro, mais amplo.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>O <b>sistema endócrino</b> é formado por glândulas endócrinas, órgãos e tecidos que secretam <b>hormônios</b>. Os hormônios são transportados pelo <b>sangue</b> para outras partes do corpo para ajudar a regular a função celular.</p>
+    <p>Exemplos: o <b>hormônio tireoidiano</b> aumenta as taxas da maioria das reações químicas em todas as células, ajudando a definir o <b>ritmo da atividade corporal</b>. A <b>insulina</b> controla o metabolismo da <b>glicose</b>; os <b>hormônios adrenocorticais</b> controlam os íons de <b>sódio e potássio</b> e o metabolismo de <b>proteínas</b>; e o <b>hormônio da paratireoide</b> controla o <b>cálcio e o fosfato</b> do osso.</p>
+    <p>Assim, os hormônios fornecem um sistema regulador que <b>complementa o sistema nervoso</b>. O sistema nervoso controla muitas atividades <b>musculares e secretoras</b> do corpo, enquanto o sistema endócrino regula muitas funções <b>metabólicas</b>. Os dois muitas vezes trabalham <b>juntos</b>, de maneira coordenada, para controlar essencialmente todos os órgãos do corpo.</p>
+  </div>
+
+  <div class="g2-horm">
+    <div style="--c:#0d9488"><b>Hormônio tireoidiano</b><small>tireoide</small><p>Acelera as reações químicas de quase todas as células: o "ritmo" do corpo.</p><em>Hipotireoidismo: cansaço, frio, gasto energético menor.</em></div>
+    <div style="--c:#d97706"><b>Insulina</b><small>pâncreas</small><p>Controla o metabolismo da glicose: tira glicose do sangue e manda guardar.</p><em>Treino aumenta a sensibilidade à insulina por até 1 a 2 dias.</em></div>
+    <div style="--c:#e11d48"><b>Adrenocorticais</b><small>córtex da adrenal</small><p>Controlam sódio e potássio e o metabolismo de proteínas.</p><em>Ex.: aldosterona (Na⁺/K⁺) e cortisol (proteínas, glicose).</em></div>
+    <div style="--c:#7c3aed"><b>Paratormônio</b><small>paratireoides</small><p>Controla o cálcio e o fosfato do osso.</p><em>Tira cálcio do osso quando falta no sangue.</em></div>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Nervoso, endócrino ou os dois?</b><span class="muted" id="neScore">0 de 8 acertos</span></div>
+    <div class="molpick" id="nePick"></div>
+    <p id="neQ" style="font-weight:700;margin:6px 0 4px"></p>
+    <div class="seg" id="neAns"></div>
+    <div id="neV"></div>
+  </div>
+
+  <div class="duo">
+    <div style="--c:#4f46e5"><h4>Nervoso</h4><ul><li>Sinal <b>elétrico</b> por nervos</li><li>Age em <b>milissegundos</b></li><li>Alvo <b>preciso</b> (um músculo, uma glândula)</li><li>Efeito <b>curto</b></li></ul><div class="ex">contração muscular, reflexos, ajuste rápido da pressão.</div></div>
+    <div style="--c:#d97706"><h4>Endócrino</h4><ul><li>Sinal <b>químico</b> pelo sangue</li><li>Age em <b>minutos a dias</b></li><li>Alvo <b>amplo</b> (qualquer célula com receptor)</li><li>Efeito <b>duradouro</b></li></ul><div class="ex">metabolismo, crescimento, equilíbrio de íons.</div></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · o susto antes do PR</span>
+    <p>Na tentativa de carga máxima, os dois sistemas aparecem juntos: o <b>simpático</b> (nervoso) acelera o coração em segundos e manda a medula da adrenal liberar <b>adrenalina</b> (hormônio), que sustenta o efeito por minutos. Veja mais na série <a href="fisiologia-1-fundamentos.html">Fisiologia Endócrina (CBMF)</a>.</p>
+  </div>
+</section>
+
+<!-- 04 IMUNE -->
+<section id="imune">
+  <span class="sec-num">04 &mdash; SISTEMA IMUNOLÓGICO</span>
+  <h2>Reconhecer e <span class="accent">destruir</span></h2>
+  <p class="sec-sub">Duas tarefas, nessa ordem.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>O <b>sistema imunológico</b> inclui <b>leucócitos</b>, células teciduais derivadas de leucócitos, <b>timo</b>, <b>linfonodos</b> e <b>vasos linfáticos</b>, que protegem o corpo de <b>patógenos</b>, como bactérias, vírus, parasitas e fungos.</p>
+    <p>Ele fornece um mecanismo para o corpo: <b>(1) distinguir</b> suas próprias células de células e substâncias estranhas nocivas; e <b>(2) destruir</b> o invasor por <b>fagocitose</b> ou pela produção de <b>linfócitos sensibilizados</b> ou de proteínas especializadas (<b>anticorpos</b>) que destroem ou neutralizam o invasor.</p>
+  </div>
+  <div class="trio3">
+    <div style="--c:#0284c7"><h4>1 · Distinguir</h4><p>"Isso é meu ou é de fora?" Quando esse reconhecimento falha, o sistema ataca o próprio corpo: <b>doença autoimune</b>.</p></div>
+    <div style="--c:#e11d48"><h4>2a · Fagocitose</h4><p>Células "engolem" o invasor e o digerem por dentro. Ação rápida, sem precisar conhecer o inimigo antes.</p></div>
+    <div style="--c:#7c3aed"><h4>2b · Linfócitos e anticorpos</h4><p>Defesa sob medida: linfócitos sensibilizados e anticorpos específicos para aquele invasor. É a base da <b>vacina</b>.</p></div>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajuste no caderno · linfonodos</span>
+    <p>No caderno ficou "nódulos linfáticos". O livro usa <b>linfonodos</b> (os "gânglios" que incham no pescoço quando você está gripado). Na anatomia, "nódulo linfático" é outra coisa: um aglomerado de tecido linfoide sem cápsula, como as tonsilas.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · a dose importa</span>
+    <p>Exercício regular e moderado está associado a <b>menos infecções respiratórias</b>. Já esforços muito longos e intensos, somados a pouco sono, dieta restrita e estresse, deixam o aluno mais vulnerável nos dias seguintes. A antiga ideia de uma "janela aberta" logo após todo treino intenso hoje é debatida; o que pesa mais é a <b>carga total</b> e a <b>recuperação</b>.</p>
+  </div>
+</section>
+
+<!-- 05 PELE E REPRODUÇÃO -->
+<section id="pele">
+  <span class="sec-num">05 &mdash; PELE E REPRODUÇÃO</span>
+  <h2>A fronteira do corpo e <span class="accent">a continuidade da vida</span></h2>
+  <p class="sec-sub">Os dois últimos "sistemas" da lista do Guyton.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Sistema tegumentar</b>: a <b>pele</b> e seus vários <b>anexos</b> (pelos, unhas, glândulas e outras estruturas) cobrem, amortecem e protegem os tecidos e órgãos mais profundos do corpo e geralmente fornecem um <b>limite entre o meio interno do corpo e o mundo externo</b>. Também é importante para a <b>regulação da temperatura</b> e a <b>excreção de resíduos</b>, e fornece uma <b>interface sensorial</b> entre o corpo e o ambiente externo.</p>
+    <p><b>Reprodução</b>: ajuda a manter a "homeostase" <b>da espécie</b> ao gerar novos seres para ocupar o lugar daqueles que estão morrendo. Todas as estruturas do corpo são organizadas para ajudar a manter a <b>automaticidade e a continuidade da vida</b>.</p>
+  </div>
+  <div class="g2-skin">
+    <div><span>🛡️</span><b>Proteger</b><p>Cobre, amortece e separa o meio interno do mundo externo.</p></div>
+    <div><span>🌡️</span><b>Regular a temperatura</b><p>Suor e fluxo de sangue na pele jogam calor para fora.</p></div>
+    <div><span>💧</span><b>Excretar resíduos</b><p>O suor leva água, sal e um pouco de ureia.</p></div>
+    <div><span>✋</span><b>Sentir</b><p>Receptores de tato, pressão, dor e temperatura.</p></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · a pele como radiador</span>
+    <p>Num treino no calor, o corpo manda muito sangue para a pele para perder calor. Esse sangue "sai" dos músculos e o coração precisa bater mais rápido para manter o débito: é por isso que a <b>frequência cardíaca sobe mais</b> no calor com a mesma carga (o chamado <i>drift</i> cardiovascular). Hidratação e aclimatação de 1 a 2 semanas reduzem o problema.</p>
+  </div>
+</section>
+
+<!-- 06 O2 E CO2 -->
+<section id="gases">
+  <span class="sec-num">06 &mdash; SISTEMAS DE CONTROLE: O₂ E CO₂</span>
+  <h2>Dois gases, <span class="accent">duas estratégias</span></h2>
+  <p class="sec-sub">O O₂ é controlado pela química da hemoglobina; o CO₂, pelo centro respiratório.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Sistemas de controle do corpo</b>: alguns operam <b>dentro dos órgãos</b>, para regular as funções das partes individuais dos órgãos; outros operam <b>por todo o corpo</b>, para controlar as inter-relações entre os órgãos. Exemplo: o <b>sistema respiratório</b> atuando em conjunto com o <b>sistema nervoso</b> regulando a concentração de CO₂ no líquido extracelular.</p>
+    <p><b>O₂</b>: a <b>hemoglobina</b> (presente nas hemácias) combina-se com o O₂ à medida que o sangue passa pelos pulmões. Depois, quando o sangue passa pelos capilares dos tecidos, a hemoglobina, por causa da sua forte afinidade química pelo oxigênio, <b>não libera O₂</b> no líquido tecidual se nele <b>já houver muito O₂</b>. No entanto, se a concentração de O₂ no líquido tecidual for <b>baixa</b>, O₂ suficiente é liberado para restabelecer a concentração adequada.</p>
+    <p><b>CO₂</b>: a concentração de CO₂ é regulada de maneira diferente. O CO₂ é o produto final das reações oxidativas nas células. Uma concentração de CO₂ <b>acima do normal</b> no sangue <b>excita o centro respiratório</b>, fazendo com que a pessoa respire <b>rápida e profundamente</b>, aumentando a expiração de CO₂.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>A hemoglobina entrega conforme a necessidade</b><span class="muted">aprofundamento · curva de dissociação</span></div>
+    <svg class="gy-svg g2-small" id="hbSvg" viewBox="0 0 400 250" role="img" aria-label="Curva de saturação da hemoglobina"></svg>
+    <label style="font-size:14px;font-weight:700">O₂ no líquido do tecido: <span id="hbPv">40 mmHg</span></label>
+    <input type="range" class="gy-range" id="hbP" min="10" max="95" step="1" value="40" aria-label="Pressão de oxigênio no tecido">
+    <div class="seg" id="hbPre"><button type="button" data-p="40" class="on">Músculo em repouso</button><button type="button" data-p="25">Treino moderado</button><button type="button" data-p="15">Sprint</button></div>
+    <div class="sz-out">
+      <div style="--c:#e11d48"><small>Hemoglobina chega</small><b>97%</b><span>saturada (pulmão)</span></div>
+      <div style="--c:#6366f1"><small>Sai do tecido</small><b id="hbS">75%</b><span>saturada</span></div>
+      <div style="--c:#16a34a"><small>Entregou</small><b id="hbU">23%</b><span id="hbUs">do O₂ que trazia</span></div>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que isso é "controle"</span>
+    <p>Repare que ninguém "manda" a hemoglobina soltar O₂. É a <b>própria química</b>: onde o O₂ está alto, ela segura; onde está baixo, ela solta. Em repouso, o músculo leva só uns <b>25%</b> do O₂ que passa por ele. Num sprint, o O₂ do músculo despenca e a hemoglobina chega a entregar <b>75% ou mais</b>, sem nenhum comando nervoso. O Guyton chama isso de função <b>tampão de oxigênio</b> da hemoglobina.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · CO₂ é quem manda respirar</span>
+    <p>O estímulo mais forte para você respirar mais <b>não é falta de O₂, é excesso de CO₂</b> (e de H⁺). É por isso que, no fim de um tiro, você fica ofegante mesmo com o sangue ainda bem oxigenado. E é por isso que a <b>hiperventilação antes de mergulhar em apneia é perigosa</b>: ela baixa o CO₂, tira o "alarme" e a pessoa pode desmaiar por falta de O₂ antes de sentir vontade de respirar.</p>
+  </div>
+</section>
+
+<!-- 07 TABELA 1.1 -->
+<section id="faixas">
+  <span class="sec-num">07 &mdash; FAIXAS NORMAIS (TABELA 1.1)</span>
+  <h2>Normal, aceitável <span class="accent">e o limite</span></h2>
+  <p class="sec-sub">Os números da tabela que você fotografou, redesenhados.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · livro (Tabela 1.1)</span>
+    <p>A tabela lista os constituintes importantes do líquido extracelular com três números: o <b>valor normal</b>, a <b>faixa normal</b> e o <b>limite aproximado não letal a curto prazo</b>. Fora desse limite, a pessoa não sobrevive por muito tempo. O livro destaca como algumas faixas são estreitas: com potássio a <b>um terço</b> do normal, a pessoa pode ficar paralisada; com cálcio baixo demais, pode ter <b>contração tetânica</b> dos músculos do corpo todo; com glicose abaixo da <b>metade</b> do normal, aparecem irritabilidade extrema e até convulsões.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Escolha um constituinte</b><span class="muted">valores da Tabela 1.1</span></div>
+    <div class="molpick" id="fxPick"></div>
+    <div class="g2-range">
+      <div class="g2-trk" id="fxTrk"><span class="nb" id="fxNb"></span><span class="nv" id="fxNv"></span></div>
+      <div class="g2-ends"><span id="fxMin"></span><span id="fxMax"></span></div>
+    </div>
+    <div class="sz-out">
+      <div style="--c:#0a0a0a"><small>Valor normal</small><b id="fxV"></b><span id="fxU"></span></div>
+      <div style="--c:#16a34a"><small>Faixa normal</small><b id="fxF"></b><span>onde o corpo mantém</span></div>
+      <div style="--c:#e11d48"><small>Limite não letal</small><b id="fxL"></b><span>a curto prazo</span></div>
+    </div>
+    <div id="fxTxt" class="mc-v mid"></div>
+    <p class="muted" style="font-size:12.5px;margin:6px 0 0" id="fxScale"></p>
+  </div>
+  <p class="muted" style="font-size:13.5px">Na Parte 1, alguns valores (cloreto, bicarbonato) vieram de outra tabela do livro (cap. 4) e diferem um pouco destes. É normal: cada tabela arredonda e mede em condições diferentes. Para a prova deste capítulo, use os da <b>Tabela 1.1</b>.</p>
+</section>
+
+<!-- 08 FEEDBACK NEGATIVO -->
+<section id="negativo">
+  <span class="sec-num">08 &mdash; FEEDBACK NEGATIVO</span>
+  <h2>O barorreflexo: <span class="accent">o corpo puxando de volta</span></h2>
+  <p class="sec-sub">O exemplo clássico do Guyton, passo a passo.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Regulação da pressão arterial</b>: vários sistemas contribuem para ela; um deles é o <b>sistema barorreceptor</b>. Nas paredes da região de <b>bifurcação das artérias carótidas</b>, no pescoço, e também no <b>arco da aorta</b> torácica, existem muitos receptores nervosos chamados <b>barorreceptores</b>, que são estimulados pelo <b>estiramento da parede arterial</b>.</p>
+    <p>Quando a PA sobe muito, os barorreceptores enviam disparos de impulsos nervosos para o <b>bulbo</b>. Aqui, esses impulsos <b>inibem o centro vasomotor</b>, que, por sua vez, diminui o número de impulsos transmitidos por intermédio do <b>sistema nervoso simpático</b> para o coração e os vasos sanguíneos. A falta desses impulsos causa <b>diminuição do bombeamento</b> pelo coração e <b>dilatação dos vasos</b> periféricos, permitindo maior fluxo sanguíneo pelos vasos. Ambos os efeitos <b>diminuem a PA</b>, movendo-a de volta ao normal.</p>
+    <p>Por outro lado, uma diminuição da PA abaixo do normal <b>relaxa os receptores de estiramento</b>, permitindo que o centro vasomotor se torne <b>mais ativo</b> do que o normal, causando <b>vasoconstrição</b> e aumento do bombeamento cardíaco: <b>feedback negativo</b>, elevando a PA de volta ao normal.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>O circuito do barorreflexo</b><span class="muted" id="brStep">escolha um desvio</span></div>
+    <div class="seg" id="brBtn"><button type="button" data-d="up">A pressão subiu</button><button type="button" data-d="down">A pressão caiu</button></div>
+    <svg class="gy-svg" id="brSvg" viewBox="0 0 640 340" role="img" aria-label="Circuito de feedback negativo dos barorreceptores"></svg>
+    <div id="brTxt" class="mc-v mid">O circuito segue a Figura 1.3 do livro. Escolha um desvio para ver o sinal percorrer o caminho.</div>
+  </div>
+  <div class="aula">
+    <span class="tag">Do Guyton · livro · as peças de qualquer sistema de controle</span>
+    <p>A Figura 1.3 nomeia as partes: o <b>sensor</b> (barorreceptores) mede a <b>variável controlada</b> (pressão arterial); o sinal vai para o <b>bulbo</b>, onde é comparado com um <b>ponto de referência</b>; a diferença gera um <b>sinal de erro</b>, que altera o simpático; os <b>efetores</b> (coração e vasos) mudam a pressão. A maioria dos sistemas de controle do corpo funciona por <b>feedback negativo</b>: se um fator fica excessivo ou deficiente, o sistema inicia mudanças que o levam de volta ao valor médio.</p>
+  </div>
+  <div class="g2-parts">
+    <span style="--c:#0284c7"><b>Sensor</b>mede</span><span style="--c:#64748b"><b>Ponto de referência</b>o valor desejado</span><span style="--c:#d97706"><b>Sinal de erro</b>a diferença</span><span style="--c:#e11d48"><b>Efetores</b>corrigem</span><span style="--c:#16a34a"><b>Variável controlada</b>o que se mantém</span>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · "negativo" não é "ruim"</span>
+    <p>"Negativo" quer dizer <b>sentido contrário</b>: a resposta vai contra o desvio. Subiu, o sistema baixa; baixou, o sistema sobe. É o mesmo princípio do ar-condicionado da Parte 1.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · levantar rápido e a tontura</span>
+    <p>Quando o aluno sai do banco deitado e levanta de uma vez, o sangue desce para as pernas e a pressão na cabeça cai. Os barorreceptores percebem em <b>1 a 2 segundos</b> e o simpático corrige, mas nesse intervalo pode dar a "vista escura". Depois de séries pesadas de membros inferiores, com os vasos das pernas bem dilatados, isso fica mais provável: <b>levantar devagar</b>. Aprofundamento: durante o exercício, o ponto de referência do barorreflexo é "reajustado" para cima, e por isso a pressão pode subir no treino sem que o reflexo a puxe para baixo.</p>
+  </div>
+</section>
+
+<!-- 09 GANHO -->
+<section id="ganho">
+  <span class="sec-num">09 &mdash; GANHO DE UM SISTEMA DE CONTROLE</span>
+  <h2>Quão bom é <span class="accent">o controle?</span></h2>
+  <p class="sec-sub">Um número só para dizer quanto da perturbação o sistema corrige.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · livro</span>
+    <p>O grau de eficácia com que um sistema de controle mantém as condições constantes é determinado pelo <b>ganho</b> do feedback negativo. Exemplo do livro: um grande volume de sangue é transfundido numa pessoa cujos barorreceptores <b>não funcionam</b>, e a pressão sobe de <b>100</b> para <b>175 mmHg</b>. O mesmo volume, injetado na mesma pessoa com os barorreceptores <b>funcionando</b>, faz a pressão subir só até <b>125 mmHg</b>. O sistema causou uma <b>correção</b> de −50 mmHg (de 175 para 125), e ainda sobrou um <b>erro</b> de +25 mmHg (de 100 para 125).</p>
+    <p class="g2-formula">Ganho = Correção ÷ Erro = −50 ÷ +25 = <b>−2</b></p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Calcule o ganho</b><span class="muted">mesma transfusão, sistemas diferentes</span></div>
+    <label style="font-size:14px;font-weight:700">Pressão final com o sistema funcionando: <span id="gnV">125 mmHg</span></label>
+    <input type="range" class="gy-range" id="gnR" min="101" max="174" step="1" value="125" aria-label="Pressão final com controle">
+    <div class="g2-gbar">
+      <div class="row"><span>Sem controle</span><div class="tk"><i style="left:0;width:100%;background:#e11d48"></i></div><b>175</b></div>
+      <div class="row"><span>Com controle</span><div class="tk"><i id="gnBar" style="background:#d97706"></i></div><b id="gnB">125</b></div>
+    </div>
+    <div class="sz-out">
+      <div style="--c:#16a34a"><small>Correção</small><b id="gnC">−50</b><span>mmHg</span></div>
+      <div style="--c:#d97706"><small>Erro</small><b id="gnE">+25</b><span>mmHg</span></div>
+      <div style="--c:#0284c7"><small>Ganho</small><b id="gnG">−2</b><span id="gnGs">corrige 2/3</span></div>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · como ler o número</span>
+    <p>O sinal é <b>negativo</b> porque é feedback negativo. O que importa é o tamanho: ganho −2 corrige <b>2/3</b> da perturbação; ganho −9 corrige 90%; ganho infinito corrigiria tudo. O livro compara: o controle da <b>temperatura corporal</b> tem ganho de cerca de <b>−33</b>, muito mais eficaz que o barorreflexo. Faz sentido: poucos graus de febre já são perigosos (veja a Tabela 1.1).</p>
+  </div>
+</section>
+
+<!-- 10 FEEDBACK POSITIVO -->
+<section id="positivo">
+  <span class="sec-num">10 &mdash; FEEDBACK POSITIVO</span>
+  <h2>Quando o desvio <span class="accent">alimenta o desvio</span></h2>
+  <p class="sec-sub">O círculo vicioso que mata e as poucas vezes em que ele é útil.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · livro</span>
+    <p>No <b>feedback positivo</b>, a resposta vai no <b>mesmo sentido</b> do estímulo e o amplifica. Por isso ele leva à instabilidade, e o livro o chama de <b>"círculo vicioso"</b>. Exemplo: uma pessoa perde <b>2 litros</b> de sangue. A pressão cai tanto que o fluxo nos vasos do próprio coração (coronárias) diminui; o coração enfraquece, bombeia menos, a pressão cai mais, o coração enfraquece mais… até a morte. Com perda de <b>1 litro</b>, os mecanismos de feedback negativo vencem o ciclo e a pessoa se recupera.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Hemorragia: quem vence?</b><span class="muted">ilustrativo, a partir da Figura 1.4 do livro</span></div>
+    <div class="seg" id="hmBtn"><button type="button" data-k="0" class="on">Sem perda</button><button type="button" data-k="1">Perde 1 litro</button><button type="button" data-k="2">Perde 2 litros</button></div>
+    <svg class="gy-svg g2-small" id="hmSvg" viewBox="0 0 400 240" role="img" aria-label="Bombeamento do coração ao longo das horas após hemorragia"></svg>
+    <div id="hmTxt" class="mc-v mid">O coração bombeia cerca de 5 litros por minuto. Escolha uma perda de sangue.</div>
+  </div>
+
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>Um exemplo útil de <b>feedback positivo</b> é a <b>geração de sinais nervosos</b>: a estimulação da membrana de uma fibra nervosa causa um leve vazamento de <b>íons de sódio</b> através dos canais de sódio da membrana, para o interior da fibra. Esses íons que entraram <b>alteram o potencial da membrana</b>, o que, por sua vez, <b>abre mais canais de sódio</b>, causa mais alteração do potencial, e assim por diante.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>A avalanche do sódio</b><span class="muted">potencial de ação</span></div>
+    <div class="g2-chan" id="chRow"></div>
+    <div class="g2-mv"><span>Potencial da membrana</span><b id="chMv">−90 mV</b></div>
+    <div class="meter"><span>−90</span><div class="tk"><span id="chBar" style="width:0;background:#f97316"></span></div><span>+35</span></div>
+    <div class="btnrow"><button class="play" type="button" id="chGo">Estimular a fibra</button><button class="play ghost" type="button" id="chRe">Recomeçar</button></div>
+    <p class="muted" id="chTxt" style="font-size:13.5px;margin:8px 0 0">Cada canal aberto deixa Na⁺ entrar; o Na⁺ que entra muda o potencial; o potencial muda e abre mais canais.</p>
+  </div>
+  <div class="trio3">
+    <div style="--c:#e11d48"><h4>Coagulação</h4><p>Uma enzima ativa outra, que ativa mais, até o coágulo fechar o vaso.</p><div class="ex">o corte no dedo para de sangrar em minutos.</div></div>
+    <div style="--c:#d97706"><h4>Parto</h4><p>O bebê estira o colo do útero, que manda liberar ocitocina, que aumenta as contrações, que estiram mais…</p><div class="ex">o ciclo só termina com o nascimento.</div></div>
+    <div style="--c:#7c3aed"><h4>Sinal nervoso</h4><p>Na⁺ entra, abre mais canais, entra mais Na⁺. O impulso dispara de uma vez.</p><div class="ex">cada contração muscular começa assim.</div></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · o positivo útil sempre tem um freio</span>
+    <p>Nos três exemplos, o feedback positivo é uma explosão <b>curta e com fim</b>: o coágulo fecha e para, o bebê nasce, os canais de sódio se fecham sozinhos e o potássio sai para restaurar a membrana. O livro resume: o feedback positivo útil costuma fazer parte de um sistema maior de <b>feedback negativo</b>.</p>
+  </div>
+</section>
+
+<!-- 11 ANTECIPATÓRIO -->
+<section id="antecipatorio">
+  <span class="sec-num">11 &mdash; CONTROLE ANTECIPATÓRIO E ADAPTATIVO</span>
+  <h2>Quando não dá tempo <span class="accent">de esperar o feedback</span></h2>
+  <p class="sec-sub">Movimentos rápidos usam outra lógica.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p><b>Controle antecipatório</b> → é o controle adaptativo.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajuste no caderno · são dois controles ligados, não um só</span>
+    <p>No livro, eles aparecem juntos, mas são coisas diferentes:</p>
+    <p>• <b>Antecipatório</b> (<i>feedforward</i>): em movimentos muito rápidos, não há tempo para o sinal sair do músculo, chegar ao encéfalo e voltar corrigindo. O encéfalo manda o comando <b>completo antes</b>, prevendo o que precisa acontecer.</p>
+    <p>• <b>Adaptativo</b>: depois do movimento, os sinais sensoriais dizem ao encéfalo se ele saiu certo. Se não, o encéfalo <b>corrige os comandos antecipatórios da próxima vez</b>. É um feedback "atrasado", que serve para o próximo movimento.</p>
+    <p>Na prova: o adaptativo é o <b>ajuste</b> do antecipatório, tentativa após tentativa.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Aprender um movimento</b><span class="muted" id="dtInfo">clique para a 1ª tentativa</span></div>
+    <svg class="gy-svg g2-dart" id="dtSvg" viewBox="0 0 240 240" role="img" aria-label="Alvo com tentativas convergindo para o centro"></svg>
+    <div class="btnrow" style="justify-content:center"><button class="play" type="button" id="dtGo">Nova tentativa</button><button class="play ghost" type="button" id="dtRe">Recomeçar</button></div>
+    <p class="muted" style="font-size:13.5px;margin:8px 0 0;text-align:center">Cada tentativa é um comando <b>antecipatório</b>. O erro percebido depois corrige a próxima: controle <b>adaptativo</b>.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · é assim que se aprende um exercício</span>
+    <p>O arranco do levantamento olímpico dura menos de um segundo: não dá para corrigir no meio. O aluno executa (antecipatório), sente, vê no vídeo ou ouve sua dica, e a próxima repetição sai melhor (adaptativo). Por isso <b>dicas curtas entre as séries</b> e <b>filmar a execução</b> funcionam tão bem na aprendizagem motora, e por isso técnica se treina com carga leve, quando o encéfalo ainda está ajustando o comando.</p>
+  </div>
+</section>
+
+<!-- 12 VARIABILIDADE -->
+<section id="variabilidade">
+  <span class="sec-num">12 &mdash; VARIABILIDADE FISIOLÓGICA</span>
+  <h2>"Normal" é uma faixa, <span class="accent">não um número</span></h2>
+  <p class="sec-sub">Entre pessoas diferentes e na mesma pessoa ao longo do dia.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>Embora algumas variáveis fisiológicas sejam <b>rigidamente controladas</b>, outras, como <b>peso corporal e adiposidade</b>, apresentam grande variação entre os indivíduos e até no mesmo indivíduo, em diferentes fases da vida. <b>Pressão arterial, bombeamento cardíaco, taxa metabólica, hormônios</b> etc. mudam ao longo do dia, à medida que nos movimentamos. Portanto, quando discutimos valores "normais", entendemos que muitos dos sistemas de controle do corpo estão <b>constantemente reagindo a perturbações</b> e que pode existir <b>variabilidade entre indivíduos</b> diferentes.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Um dia comum, com treino às 18 h</b><span class="muted">ilustrativo</span></div>
+    <div class="seg" id="vdBtn"><button type="button" data-k="fc" class="on">Frequência cardíaca</button><button type="button" data-k="pa">Pressão sistólica</button><button type="button" data-k="tc">Temperatura</button></div>
+    <svg class="gy-svg g2-small" id="vdSvg" viewBox="0 0 400 230" role="img" aria-label="Variação de uma variável ao longo de 24 horas"></svg>
+    <div id="vdTxt" class="mc-v mid"></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · compare o aluno com ele mesmo</span>
+    <p>FC de repouso de 48 bpm é normal num corredor treinado e pode ser sinal de alerta em outra pessoa. Por isso, na avaliação, o mais útil é a <b>linha de base do próprio aluno</b>, medida sempre na mesma condição (ao acordar, mesma posição). Quando a FC de repouso dele sobe vários batimentos por dias seguidos, pode ser sono ruim, doença chegando ou carga excessiva, mesmo que o número ainda esteja "dentro do normal" da população.</p>
+  </div>
+</section>
+
+<!-- 13 CAPÍTULO 2 -->
+<section id="celula">
+  <span class="sec-num">13 &mdash; CAPÍTULO 2 · A CÉLULA</span>
+  <h2>Do que a célula <span class="accent">é feita</span></h2>
+  <p class="sec-sub">O começo do capítulo 2. Continua na Parte 3.</p>
+  <div class="aula">
+    <span class="tag">Do Guyton · suas anotações</span>
+    <p>A <b>célula</b> tem duas partes principais: <b>núcleo</b> e <b>citoplasma</b>. O núcleo é separado do citoplasma por uma <b>membrana nuclear</b> (carioteca), e o citoplasma é separado dos líquidos ao redor por uma <b>membrana celular</b>, também chamada <b>membrana plasmática</b>.</p>
+    <p>A célula é composta por <b>água</b> (70 a 85%); <b>íons</b> (potássio, magnésio, fosfato, sulfato, bicarbonato e quantidades menores de sódio, cloreto e cálcio), que fornecem produtos químicos inorgânicos para as reações celulares e são necessários para o funcionamento de alguns mecanismos de controle celular. Há também as <b>proteínas</b>, que, depois da água, são as substâncias mais abundantes das células: normalmente constituem <b>10 a 20% da massa celular</b>. Podem ser divididas em <b>dois tipos: funcionais e estruturais</b>.</p>
+    <p>As <b>estruturais</b> estão presentes nas células principalmente na forma de <b>longos filamentos</b>, que são polímeros de muitas moléculas de proteínas individuais. Tais filamentos intracelulares são usados principalmente para formar os <b>microtúbulos</b>, que fornecem os <b>citoesqueletos</b> de organelas celulares como <b>cílios</b>, <b>axônios dos neurônios</b>, <b>fusos mitóticos</b> de células em mitose etc. As <b>proteínas fibrilares</b> são encontradas <b>fora da célula</b>, especialmente nas fibras de <b>colágeno e elastina</b> do tecido conjuntivo, e em outros lugares, como nas paredes dos <b>vasos sanguíneos, tendões e ligamentos</b>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>A massa de uma célula típica</b><span class="muted">faixas do Guyton</span></div>
+    <div class="g2-stack"><div style="flex:77;background:#0ea5e9">Água 70–85%</div><div style="flex:15;background:#7c3aed"></div><div style="flex:8;background:#f97316"></div></div>
+    <div class="legend-row"><span><i style="background:#0ea5e9;border-radius:3px"></i>água 70–85%</span><span><i style="background:#7c3aed;border-radius:3px"></i>proteínas 10–20%</span><span><i style="background:#f97316;border-radius:3px"></i>lipídios, carboidratos e íons</span></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">O capítulo detalha lipídios e carboidratos nas próximas páginas. Lembre da Parte 1: dentro da célula, o íon que domina é o <b>potássio</b>, por isso ele lidera a lista.</p>
+  </div>
+  <div class="g2-tree">
+    <div class="root">Proteínas da célula · 10 a 20% da massa</div>
+    <div class="br">
+      <div style="--c:#7c3aed"><b>Estruturais</b><p>Longos filamentos (polímeros)</p><ul><li><b>Dentro</b> da célula: microtúbulos → citoesqueleto de <b>cílios</b>, <b>axônios</b>, <b>fusos mitóticos</b></li><li><b>Fora</b> da célula (fibrilares): <b>colágeno</b> e <b>elastina</b> → vasos, <b>tendões</b>, <b>ligamentos</b></li></ul></div>
+      <div style="--c:#0d9488"><b>Funcionais</b><p>Fazem o trabalho químico</p><ul><li>Principalmente <b>enzimas</b> (o capítulo segue nesse ponto)</li><li>Ex.: as enzimas do ciclo de Krebs da Parte 1</li></ul></div>
+    </div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · tendão é colágeno, e colágeno é lento</span>
+    <p>Tendões e ligamentos são feitos principalmente de <b>colágeno</b>, uma proteína estrutural fora das células, num tecido com pouco sangue. Eles se adaptam à carga, mas <b>bem mais devagar que o músculo</b>. Aluno iniciante que ganha força rápido e aumenta a carga mais rápido ainda é candidato a tendinopatia: progressão gradual protege o tendão. Revise membrana, núcleo e citoplasma na <a href="lehninger-1-a-celula.html">Bioquímica (Lehninger) 1</a>.</p>
+  </div>
+</section>
+
+<!-- 14 TREINO -->
+<section id="treino">
+  <span class="sec-num">14 &mdash; DA FISIOLOGIA AO TREINO</span>
+  <h2>A Parte 2 <span class="accent">na academia</span></h2>
+  <p class="sec-sub">Cada conceito e onde ele aparece com o seu aluno.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Conceito</th><th>Onde aparece na prática</th></tr></thead>
+      <tbody>
+        <tr><td>Sistema nervoso</td><td>Ganho de força das primeiras semanas; coração acelera antes da série.</td></tr>
+        <tr><td>Sistema endócrino</td><td>Insulina mais sensível após o treino; adrenalina na carga máxima.</td></tr>
+        <tr><td>Imunológico</td><td>Treino moderado protege; carga alta + pouco sono deixa vulnerável.</td></tr>
+        <tr><td>Pele</td><td>FC sobe mais no calor (sangue desviado para a pele).</td></tr>
+        <tr><td>Hemoglobina</td><td>Entrega mais O₂ ao músculo que trabalha, sem comando nervoso.</td></tr>
+        <tr><td>CO₂ e respiração</td><td>Ofegar é eliminar CO₂; hiperventilar antes da apneia é perigoso.</td></tr>
+        <tr><td>Tabela 1.1</td><td>Potássio e cálcio têm faixas estreitas: cuidado com diuréticos para "secar".</td></tr>
+        <tr><td>Barorreflexo</td><td>Tontura ao levantar rápido do banco, principalmente após pernas.</td></tr>
+        <tr><td>Feedback positivo</td><td>Todo impulso nervoso que contrai o músculo começa com a avalanche de Na⁺.</td></tr>
+        <tr><td>Antecipatório e adaptativo</td><td>Aprendizagem motora: executar, sentir, corrigir na próxima repetição.</td></tr>
+        <tr><td>Variabilidade</td><td>Compare o aluno com a linha de base dele, não só com a tabela.</td></tr>
+        <tr><td>Proteínas estruturais</td><td>Tendão (colágeno) se adapta mais devagar que o músculo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 15 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">15 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>A Parte 2 em <span class="accent">oito ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k" style="font-size:17px">S·C·M</span><div><b>SENTE, CENTRAL, MOTORA</b><p>Entrada sensorial → SNC (encéfalo + medula) → saída motora. O autônomo é a saída "automática".</p></div></div>
+    <div class="mn"><span class="k">📱✉️</span><div><b>NERVOSO É WHATSAPP, HORMÔNIO É CARTA</b><p>Nervoso: rápido, para um destinatário. Hormônio: chega devagar, a todos que têm a "caixa de correio" (receptor).</p></div></div>
+    <div class="mn"><span class="k">🔍⚔️</span><div><b>IMUNE: RECONHECE, DEPOIS DESTRÓI</b><p>Distinguir o próprio do estranho; destruir por fagocitose, linfócitos ou anticorpos.</p></div></div>
+    <div class="mn"><span class="k">🩸</span><div><b>HEMOGLOBINA SEGURA ONDE SOBRA, SOLTA ONDE FALTA</b><p>O₂ é controlado pela química; CO₂, pelo centro respiratório.</p></div></div>
+    <div class="mn"><span class="k" style="font-size:16px">−50/+25</span><div><b>GANHO = CORREÇÃO ÷ ERRO</b><p>Barorreflexo: −2. Temperatura: −33. Quanto maior, melhor o controle.</p></div></div>
+    <div class="mn"><span class="k">➖</span><div><b>NEGATIVO = CONTRA O DESVIO</b><p>Subiu, desce; desceu, sobe. Sensor → comparação → erro → efetores.</p></div></div>
+    <div class="mn"><span class="k">➕</span><div><b>POSITIVO = BOLA DE NEVE</b><p>Mata na hemorragia de 2 L; salva na coagulação, no parto e no impulso nervoso (que têm freio).</p></div></div>
+    <div class="mn"><span class="k">🎯</span><div><b>ANTECIPA, ERRA, AJUSTA</b><p>Antecipatório: comando pronto antes. Adaptativo: corrige o comando da próxima vez.</p></div></div>
+  </div>
+</section>
+
+<!-- 16 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">16 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 17 TESTE -->
+<section id="teste">
+  <span class="sec-num">17 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 18 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">18 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da parte 2</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Receptor sensorial</td><td>Estrutura que detecta o estado do corpo e do ambiente (pele, olhos, ouvidos).</td></tr>
+        <tr><td>Sistema nervoso central (SNC)</td><td>Encéfalo e medula espinal.</td></tr>
+        <tr><td>Saída motora</td><td>Parte do sistema nervoso que leva os comandos aos músculos e glândulas.</td></tr>
+        <tr><td>Sistema nervoso autônomo</td><td>Parte que opera em nível subconsciente: coração, tubo gastrointestinal, glândulas.</td></tr>
+        <tr><td>Hormônio</td><td>Substância secretada por glândulas ou tecidos e levada pelo sangue para regular células distantes.</td></tr>
+        <tr><td>Leucócitos</td><td>Glóbulos brancos, células de defesa.</td></tr>
+        <tr><td>Fagocitose</td><td>Englobamento e digestão de um invasor por uma célula.</td></tr>
+        <tr><td>Anticorpos</td><td>Proteínas especializadas que neutralizam ou destroem um invasor específico.</td></tr>
+        <tr><td>Linfonodos</td><td>Órgãos encapsulados do sistema linfático que filtram a linfa (os "gânglios").</td></tr>
+        <tr><td>Anexos da pele</td><td>Pelos, unhas, glândulas e outras estruturas da pele.</td></tr>
+        <tr><td>Hemoglobina</td><td>Proteína das hemácias que se liga ao O₂ e funciona como tampão de oxigênio.</td></tr>
+        <tr><td>Centro respiratório</td><td>Grupo de neurônios do tronco encefálico excitado pelo CO₂ alto.</td></tr>
+        <tr><td>Barorreceptores</td><td>Receptores de estiramento da parede das carótidas e do arco da aorta.</td></tr>
+        <tr><td>Centro vasomotor</td><td>Região do bulbo que controla, pelo simpático, o coração e os vasos.</td></tr>
+        <tr><td>Feedback negativo</td><td>Controle em que a resposta vai no sentido contrário ao desvio.</td></tr>
+        <tr><td>Ponto de referência</td><td>Valor desejado com o qual o sinal do sensor é comparado.</td></tr>
+        <tr><td>Sinal de erro</td><td>Diferença entre o valor medido e o ponto de referência.</td></tr>
+        <tr><td>Ganho</td><td>Correção dividida pelo erro que resta; mede a eficácia do controle.</td></tr>
+        <tr><td>Feedback positivo</td><td>Controle em que a resposta amplifica o desvio (círculo vicioso).</td></tr>
+        <tr><td>Controle antecipatório</td><td>Comando enviado antes, prevendo a ação (<i>feedforward</i>).</td></tr>
+        <tr><td>Controle adaptativo</td><td>Correção dos comandos antecipatórios a partir do erro da tentativa anterior.</td></tr>
+        <tr><td>Carioteca</td><td>Membrana nuclear, que separa o núcleo do citoplasma.</td></tr>
+        <tr><td>Microtúbulos</td><td>Filamentos de proteínas estruturais que formam o citoesqueleto de cílios, axônios e fusos mitóticos.</td></tr>
+        <tr><td>Proteínas fibrilares</td><td>Proteínas estruturais fora da célula, como colágeno e elastina.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="guyton-1-meio-interno-homeostase.html">Fisiologia (Guyton) 1 · Meio interno</a><a class="xlink" href="lehninger-1-a-celula.html">Bioquímica (Lehninger) 1 · A célula</a><a class="xlink" href="endurance-1-fisiologia.html">Endurance 1 · Fisiologia</a></p>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Próxima parte</span><span class="ttl">Em breve &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Fisiologia (Guyton) &middot; Parte 2 &middot; Sistemas de controle e feedback</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações de leitura do capítulo 1 (da p. 5 ao fim) e do início do capítulo 2 do <i>Tratado de Fisiologia Médica</i> de Guyton &amp; Hall, organizado de forma didática e complementado com aprofundamentos e aplicação ao treino. A Tabela 1.1 e a Figura 1.3 foram redesenhadas a partir do livro. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){var e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function responsive(svg,build){var cur=null;function go(){var w=svg.parentNode.getBoundingClientRect().width;if(!w)return;var n=w<560;if(n!==cur){cur=n;build(n)}}go();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120)})}
+function fmt(n,d){return (+n).toFixed(d===undefined?1:d).replace('.',',')}
+
+/* ---------- caminho do sistema nervoso ---------- */
+(function(){
+ var sc=$('npSc'),path=$('npPath');if(!sc)return;
+ var S=[
+  {n:'Bola vindo na sua direção',k:[['olhos'],['enc'],['mus']],t:'Os <b>olhos</b> captam a bola; o <b>encéfalo</b> calcula a trajetória e decide; a <b>saída motora</b> manda os músculos desviarem. Tudo em fração de segundo.'},
+  {n:'Mão na anilha quente do sol',k:[['pele'],['med'],['mus']],t:'Os receptores da <b>pele</b> avisam e a <b>medula espinal</b> já manda o músculo puxar a mão, antes de o encéfalo registrar a dor. Aprofundamento: os reflexos de retirada passam pela medula para ganhar tempo.'},
+  {n:'Primeira série do agachamento',k:[['prop'],['enc','med'],['mus','aut']],t:'Receptores de <b>músculos e articulações</b> informam a posição; <b>encéfalo e medula</b> coordenam; a saída motora vai para os <b>músculos</b> e, pelo <b>autônomo</b>, acelera o coração. Você não decide acelerar o coração: ele acelera sozinho.'},
+  {n:'Barulho de anilha caindo',k:[['ouv'],['enc'],['mus','aut']],t:'Os <b>ouvidos</b> captam; o <b>encéfalo</b> interpreta como perigo; você vira o rosto (<b>músculos</b>) e o <b>autônomo</b> dispara o coração. O susto é o autônomo em ação.'}
+ ];
+ var tm=[];
+ S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.n;b.onclick=function(){run(i,b)};sc.appendChild(b)});
+ function run(i,b){var s=S[i];tm.forEach(clearTimeout);tm=[];sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  path.querySelectorAll('span,.g2-col').forEach(function(x){x.classList.remove('on')});$('npTxt').className='mc-v mid';$('npTxt').textContent='…';
+  s.k.forEach(function(keys,stg){tm.push(setTimeout(function(){keys.forEach(function(k){path.querySelector('[data-k="'+k+'"]').classList.add('on')});path.querySelectorAll('.g2-col')[stg].classList.add('on');
+   if(stg===2){$('npTxt').className='mc-v ok';$('npTxt').innerHTML=s.t}},stg*650))})}
+})();
+
+/* ---------- classificador genérico ---------- */
+function classifier(pickId,qId,ansId,vId,scId,items,opts,q){
+ var pick=$(pickId);if(!pick)return;var done={},ok=0;
+ items.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){var x=items[i],a=$(ansId);pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $(qId).textContent=x.n+': '+q;a.innerHTML='';$(vId).innerHTML='';a.dataset.d='0';
+  opts.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.a;a.querySelectorAll('button')[x.a].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+    $(scId).textContent=ok+' de '+items.length+' acertos';
+    $(vId).innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+'</div>'};a.appendChild(b)})}
+ sel(0);
+}
+classifier('nePick','neQ','neAns','neV','neScore',[
+ {n:'Contrair o bíceps na rosca direta',a:0,e:'Contração de músculo esquelético é comando do <b>sistema nervoso</b> (saída motora somática).'},
+ {n:'Ajustar o ritmo das reações em quase todas as células',a:1,e:'É o <b>hormônio tireoidiano</b>: define o ritmo da atividade corporal.'},
+ {n:'Baixar a glicose depois do almoço',a:1,e:'É a <b>insulina</b>, do pâncreas, controlando o metabolismo da glicose.'},
+ {n:'Movimentar o tubo gastrointestinal na digestão',a:0,e:'Está nas suas anotações: o <b>sistema nervoso autônomo</b> controla os movimentos do tubo gastrointestinal.'},
+ {n:'Manter o cálcio do osso e do sangue',a:1,e:'É o <b>paratormônio</b>, que controla o cálcio e o fosfato do osso.'},
+ {n:'Acelerar o coração quando você leva um susto',a:2,e:'<b>Os dois</b>: o simpático acelera o coração em segundos e a adrenalina, um hormônio, sustenta o efeito.'},
+ {n:'Reter sódio e eliminar potássio no rim',a:1,e:'São os <b>hormônios adrenocorticais</b> (aldosterona), que controlam sódio e potássio.'},
+ {n:'Corrigir a pressão em segundos quando você levanta',a:0,e:'É o <b>barorreflexo</b>, um reflexo nervoso (seção 08). Hormônios ajudam depois, em minutos a horas.'}
+],['Nervoso','Endócrino','Os dois'],'quem controla?');
+
+/* ---------- curva da hemoglobina ---------- */
+(function(){
+ var svg=$('hbSvg');if(!svg)return;
+ function sat(p){var a=Math.pow(p,2.7);return 100*a/(a+Math.pow(26.8,2.7))}
+ var X0=50,X1=384,Y0=18,Y1=200;function xs(p){return X0+p/100*(X1-X0)}function ys(s){return Y1-s/100*(Y1-Y0)}
+ [0,25,50,75,100].forEach(function(s){el('line',{x1:X0,x2:X1,y1:ys(s),y2:ys(s),stroke:'var(--line)'.replace('var(--line)','#94a3b8'),'stroke-opacity':.25},svg);tx(svg,X0-6,ys(s)+4,s+'%',{'text-anchor':'end',class:'sm'})});
+ [0,20,40,60,80,100].forEach(function(p){tx(svg,xs(p),Y1+16,p,{'text-anchor':'middle',class:'sm'})});
+ tx(svg,(X0+X1)/2,Y1+34,'O₂ no tecido (mmHg)',{'text-anchor':'middle',class:'sm'});
+ var d='';for(var p=0;p<=100;p+=1)d+=(p?'L':'M')+xs(p).toFixed(1)+' '+ys(sat(p)).toFixed(1);
+ el('path',{d:d,fill:'none',stroke:'#e11d48','stroke-width':3.5},svg);
+ var sa=sat(95);
+ var hl=el('line',{y1:ys(sa),y2:ys(sa),x2:xs(95),stroke:'#e11d48','stroke-dasharray':'4 4','stroke-width':1.5},svg);
+ var vl=el('line',{y1:ys(sa),stroke:'#16a34a','stroke-width':7,'stroke-linecap':'round'},svg);
+ el('circle',{cx:xs(95),cy:ys(sa),r:7,fill:'#e11d48',stroke:'#fff','stroke-width':2},svg);
+ tx(svg,xs(95),ys(sa)-12,'pulmão',{'text-anchor':'end',style:'font-size:12px;font-weight:800;fill:#e11d48'});
+ var dot=el('circle',{r:8,fill:'#6366f1',stroke:'#fff','stroke-width':2},svg);
+ var lab=tx(svg,0,0,'tecido',{style:'font-size:12px;font-weight:800;fill:#4f46e5'});
+ var r=$('hbP');
+ function upd(){var p=+r.value,s=sat(p),u=(sa-s)/sa*100;
+  dot.setAttribute('cx',xs(p));dot.setAttribute('cy',ys(s));lab.setAttribute('x',xs(p)+12);lab.setAttribute('y',ys(s)+18);
+  hl.setAttribute('x1',xs(p));vl.setAttribute('x1',xs(p));vl.setAttribute('x2',xs(p));vl.setAttribute('y2',ys(s));
+  $('hbPv').textContent=p+' mmHg';$('hbS').textContent=Math.round(s)+'%';$('hbU').textContent=Math.round(u)+'%';
+  $('hbPre').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.p===p)})}
+ r.addEventListener('input',upd);
+ $('hbPre').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;r.value=b.dataset.p;upd()});
+ upd();
+})();
+
+/* ---------- Tabela 1.1 ---------- */
+(function(){
+ var pick=$('fxPick');if(!pick)return;
+ var T=[
+  {n:'Oxigênio (venoso)',v:40,a:25,b:40,mn:10,mx:1000,u:'mmHg',lg:1,t:'Valor medido no sangue venoso, depois de os tecidos usarem o O₂. O limite superior de 1.000 mmHg só existe respirando oxigênio sob pressão (câmara hiperbárica); abaixo de 10 mmHg, o cérebro não aguenta.'},
+  {n:'CO₂ (venoso)',v:45,a:41,b:51,mn:5,mx:80,u:'mmHg',t:'Acima do normal, excita o centro respiratório (seção 06). Muito alto, deprime o sistema nervoso e causa letargia e coma; muito baixo (hiperventilação), causa formigamento e tontura.'},
+  {n:'Sódio',v:142,a:135,b:145,mn:115,mx:175,u:'mEq/L',t:'O íon que mais pesa no LEC. Abaixo de ~135 é hiponatremia, risco real em provas longas com muita água e pouca reposição de sal (Parte 1).'},
+  {n:'Potássio',v:4.2,a:3.5,b:5.3,mn:1.5,mx:9,u:'mEq/L',t:'Uma das faixas mais perigosas: com um terço do normal, paralisia; muito alto, o coração pode parar. É por isso que diuréticos e laxantes usados para "secar" antes de competição são tão arriscados.'},
+  {n:'Cálcio',v:1.2,a:1,b:1.4,mn:.5,mx:2,u:'mEq/L',t:'Faixa estreitíssima. Cálcio baixo deixa os nervos tão excitáveis que geram impulsos sozinhos: contração tetânica dos músculos do corpo todo, como o livro descreve. Quem controla é o paratormônio (seção 03).'},
+  {n:'Cloro',v:106,a:98,b:108,mn:70,mx:130,u:'mEq/L',t:'Acompanha o sódio no LEC e sai junto com ele no suor.'},
+  {n:'Bicarbonato',v:24,a:22,b:29,mn:8,mx:45,u:'mEq/L',t:'O tampão do LEC. Cai quando o H⁺ sobe (esforço máximo, cetoacidose); por isso entra nos exames de equilíbrio ácido-base.'},
+  {n:'Glicose',v:90,a:70,b:115,mn:20,mx:1500,u:'mg/dL',lg:1,t:'Abaixo da metade do normal: irritabilidade extrema e até convulsões, como o livro diz. O cérebro depende quase só de glicose. Valores muito altos aparecem no diabetes descompensado.'},
+  {n:'Temperatura',v:37,a:37,b:37,mn:18.3,mx:43.3,u:'°C',t:'Só 6 °C acima do normal já é o limite. A hipertermia por esforço no calor é emergência. É também a variável com maior ganho de controle (cerca de −33, seção 09).'},
+  {n:'pH (venoso)',v:7.4,a:7.3,b:7.5,mn:6.9,mx:8,u:'',t:'Meio ponto abaixo do normal já é o limite. Num sprint, o pH dentro do músculo cai bem mais que o do sangue; o bicarbonato do LEC segura o sangue perto de 7,4.'}
+ ];
+ function f(x,lg){return lg?Math.log(x):x}
+ function nf(x){return x>=100?Math.round(x).toLocaleString('pt-BR'):fmt(x,x%1?1:0)}
+ function show(i){var x=T[i];pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  var lo=f(x.mn,x.lg),hi=f(x.mx,x.lg);function pos(v){return (f(v,x.lg)-lo)/(hi-lo)*100}
+  var a=pos(x.a),b=pos(x.b);if(b-a<1.6){a-=.8;b+=.8}
+  $('fxNb').style.left=a+'%';$('fxNb').style.width=(b-a)+'%';$('fxNv').style.left=pos(x.v)+'%';
+  $('fxMin').textContent='letal abaixo de '+nf(x.mn);$('fxMax').textContent='letal acima de '+nf(x.mx);
+  $('fxV').textContent=nf(x.v);$('fxU').textContent=x.u||'unidades de pH';
+  $('fxF').textContent=x.a===x.b?nf(x.a):nf(x.a)+'–'+nf(x.b);$('fxL').textContent=nf(x.mn)+'–'+nf(x.mx);
+  $('fxTxt').innerHTML=x.t;$('fxScale').textContent=x.lg?'Escala logarítmica: o limite é tão largo que a faixa normal sumiria numa régua comum.':''}
+ T.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.onclick=function(){show(i)};pick.appendChild(b)});
+ show(3);
+})();
+
+/* ---------- barorreflexo ---------- */
+(function(){
+ var svg=$('brSvg');if(!svg)return;
+ var K=['bulbo','simp','efet','pa','baro'];
+ var ND={bulbo:{r:'BULBO · COMPARA',t:'Centro vasomotor',c:'#64748b'},simp:{r:'VIA',t:'Sistema simpático',c:'#d97706'},efet:{r:'EFETORES',t:'Coração e vasos',c:'#e11d48'},pa:{r:'VARIÁVEL CONTROLADA',t:'Pressão arterial',c:'#7c3aed'},baro:{r:'SENSOR',t:'Barorreceptores',c:'#0284c7'}};
+ var POS={w:{vb:'0 0 640 350',W:176,H:76,bulbo:[110,110],simp:[320,110],efet:[530,110],pa:[530,280],baro:[320,280],ref:[110,26]},
+          n:{vb:'0 0 360 470',W:154,H:76,bulbo:[90,116],simp:[268,116],efet:[268,256],pa:[268,400],baro:[90,400],ref:[90,30]}};
+ var D={up:{st:{pa0:'subiu muito ↑',baro:'estiram: mais impulsos',bulbo:'inibido',simp:'menos impulsos',efet:'bombeia menos, dilata',pa:'volta ao normal ↓'},
+  tx:['<b>Perturbação.</b> A pressão arterial subiu acima do ponto de referência (por exemplo, depois de uma transfusão grande).','<b>Sensor.</b> As paredes das carótidas e do arco da aorta esticam mais: os barorreceptores disparam mais impulsos para o bulbo.','<b>Comparação.</b> No bulbo, o sinal é comparado com o ponto de referência. O erro <b>inibe</b> o centro vasomotor.','<b>Via.</b> Com o centro vasomotor inibido, saem <b>menos impulsos</b> pelo sistema nervoso simpático.','<b>Efetores.</b> O coração bombeia menos e os vasos periféricos se <b>dilatam</b>, deixando o sangue passar com mais facilidade.','<b>Resultado.</b> A pressão cai de volta para perto do normal. A resposta foi <b>contra</b> o desvio: feedback negativo.']},
+  down:{st:{pa0:'caiu muito ↓',baro:'relaxam: menos impulsos',bulbo:'mais ativo',simp:'mais impulsos',efet:'bombeia mais, contrai',pa:'volta ao normal ↑'},
+  tx:['<b>Perturbação.</b> A pressão arterial caiu abaixo do ponto de referência (por exemplo, ao levantar rápido ou numa perda de sangue).','<b>Sensor.</b> As paredes arteriais esticam menos: os barorreceptores <b>relaxam</b> e mandam menos impulsos ao bulbo.','<b>Comparação.</b> Sem o freio dos barorreceptores, o centro vasomotor fica <b>mais ativo</b> do que o normal.','<b>Via.</b> Saem <b>mais impulsos</b> pelo sistema nervoso simpático.','<b>Efetores.</b> O coração bombeia mais e os vasos se <b>contraem</b> (vasoconstrição).','<b>Resultado.</b> A pressão sobe de volta ao normal. De novo, a resposta foi contra o desvio: feedback negativo.']}};
+ var dir=null,step=-1,tm=null,G={},AR=[];
+ var ORD=['pa','baro','bulbo','simp','efet','pa'];
+ function build(nar){var P=POS[nar?'n':'w'],W=P.W,H=P.H;svg.innerHTML='';svg.setAttribute('viewBox',P.vb);G={};AR=[];
+  var defs=el('defs',{},svg);[['brA','#94a3b8'],['brB','#ff6b1a']].forEach(function(m){var k=el('marker',{id:m[0],viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:m[1]},k)});
+  function edge(p,q){var dx=q[0]-p[0],dy=q[1]-p[1],t=Math.min((W/2)/Math.abs(dx||1e-6),(H/2)/Math.abs(dy||1e-6));return [p[0]+dx*t,p[1]+dy*t]}
+  [['bulbo','simp'],['simp','efet'],['efet','pa'],['pa','baro']].forEach(function(pr){var p=P[pr[0]],q=P[pr[1]],a=edge(p,q),b=edge(q,p),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+   AR.push({k:pr[1],e:el('line',{x1:a[0]+dx/L*4,y1:a[1]+dy/L*4,x2:b[0]-dx/L*6,y2:b[1]-dy/L*6,stroke:'#94a3b8','stroke-width':2.5,'marker-end':'url(#brA)'},svg)})});
+  var bb=P.baro,bu=P.bulbo,fd;
+  if(nar)fd='M'+bb[0]+' '+(bb[1]-H/2-4)+'L'+bu[0]+' '+(bu[1]+H/2+8);
+  else fd='M'+(bb[0]-W/2-4)+' '+bb[1]+'L'+bu[0]+' '+bb[1]+'L'+bu[0]+' '+(bu[1]+H/2+8);
+  AR.push({k:'bulbo',e:el('path',{d:fd,fill:'none',stroke:'#94a3b8','stroke-width':2.5,'stroke-dasharray':'6 5','marker-end':'url(#brA)'},svg)});
+  if(nar){tx(svg,bb[0]+8,258,'sinal de',{class:'sm'});tx(svg,bb[0]+8,272,'feedback',{class:'sm'})}else tx(svg,bu[0]+10,212,'sinal de feedback',{class:'sm'});
+  var rf=P.ref;tx(svg,rf[0],rf[1],'ponto de referência',{'text-anchor':'middle',style:'font-size:12px;font-weight:800;fill:var(--text-dim)'});
+  el('line',{x1:rf[0],y1:rf[1]+6,x2:rf[0],y2:bu[1]-H/2-6,stroke:'#64748b','stroke-width':2,'marker-end':'url(#brA)'},svg);
+  K.forEach(function(k){var p=P[k],g=el('g',{class:'bn'},svg);var r=el('rect',{x:p[0]-W/2,y:p[1]-H/2,width:W,height:H,rx:14,style:'fill:var(--bg-card)',stroke:ND[k].c,'stroke-width':2.5},g);
+   var t0=tx(g,p[0],p[1]-H/2+18,ND[k].r,{'text-anchor':'middle',class:'sm r0'}),t1=tx(g,p[0],p[1]+2,ND[k].t,{'text-anchor':'middle',class:'t1'}),t2=tx(g,p[0],p[1]+22,'',{'text-anchor':'middle',class:'t2'});
+   G[k]={g:g,r:r,t0:t0,t1:t1,t2:t2}});
+  render()}
+ function render(){K.forEach(function(k){var n=G[k];n.r.style.fill='var(--bg-card)';n.g.classList.remove('cur');n.t2.textContent=''});
+  AR.forEach(function(a){a.e.setAttribute('stroke','#94a3b8');a.e.setAttribute('marker-end','url(#brA)')});
+  if(!dir){$('brStep').textContent='escolha um desvio';return}
+  var st=D[dir].st;
+  for(var i=0;i<=step;i++){var k=ORD[i],n=G[k];n.t2.textContent=i===0?st.pa0:st[k]}
+  if(step>=5)G.pa.t2.textContent=st.pa;
+  var ck=ORD[step],c=G[ck];c.r.style.fill=ND[ck].c;c.g.classList.add('cur');
+  AR.forEach(function(a){var idx=ORD.indexOf(a.k,1);if(idx>0&&idx<=step){a.e.setAttribute('stroke','#ff6b1a');a.e.setAttribute('marker-end','url(#brB)')}});
+  $('brStep').textContent='passo '+(step+1)+' de 6';$('brTxt').className='mc-v '+(step===0?'no':step===5?'ok':'mid');$('brTxt').innerHTML=D[dir].tx[step]}
+ $('brBtn').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  clearInterval(tm);dir=b.dataset.d;step=0;render();tm=setInterval(function(){if(step>=5){clearInterval(tm);return}step++;render()},1400)});
+ responsive(svg,build);
+})();
+
+/* ---------- ganho ---------- */
+(function(){
+ var r=$('gnR');if(!r)return;
+ function upd(){var f=+r.value,c=f-175,e=f-100,g=c/e,fr=-g/(1-g)*100;
+  $('gnV').textContent=f+' mmHg';$('gnB').textContent=f;$('gnBar').style.left='0';$('gnBar').style.width=((f-100)/75*100)+'%';
+  $('gnC').textContent='−'+Math.abs(c);$('gnE').textContent='+'+e;$('gnG').textContent=(g<0?'−':'')+fmt(Math.abs(g),Math.abs(g)<10?1:0).replace(/,0$/,'');
+  $('gnGs').textContent='corrige '+Math.round(fr)+'% do desvio'}
+ r.addEventListener('input',upd);upd();
+})();
+
+/* ---------- hemorragia ---------- */
+(function(){
+ var svg=$('hmSvg');if(!svg)return;
+ var X0=50,X1=384,Y0=18,Y1=196;function xs(h){return X0+h/5*(X1-X0)}function ys(v){return Y1-v/6*(Y1-Y0)}
+ [0,1,2,3,4,5,6].forEach(function(v){el('line',{x1:X0,x2:X1,y1:ys(v),y2:ys(v),stroke:'#94a3b8','stroke-opacity':.22},svg);tx(svg,X0-6,ys(v)+4,v,{'text-anchor':'end',class:'sm'})});
+ [0,1,2,3,4,5].forEach(function(h){tx(svg,xs(h),Y1+16,h+' h',{'text-anchor':'middle',class:'sm'})});
+ tx(svg,X0,12,'BOMBEAMENTO DO CORAÇÃO (L/MIN)',{class:'sm'});
+ var C=[function(){return 5},function(t){return t<.05?5-20*t:4+(1-Math.exp(-(t-.05)*1.3))},function(t){return t<.05?5-40*t:Math.max(0,3-.467*Math.pow(t-.05,1.6))}];
+ var COL=['#94a3b8','#16a34a','#e11d48'],P=[];
+ C.forEach(function(fn,i){var d='';for(var t=0;t<=5.0001;t+=.025){var v=fn(t);d+=(t?'L':'M')+xs(t).toFixed(1)+' '+ys(v).toFixed(1);if(i===2&&v<=0)break}
+  P.push(el('path',{d:d,fill:'none',stroke:COL[i],'stroke-width':i?3.5:2,'stroke-dasharray':i?'':'5 5',opacity:i?0:1},svg))});
+ var dead=tx(svg,xs(3.3),ys(0)-10,'✝ morte',{style:'font-size:13px;font-weight:800;fill:#e11d48;opacity:0;transition:opacity .4s'});
+ var TX=['O coração bombeia cerca de 5 litros por minuto. Escolha uma perda de sangue.',
+  '<b>1 litro: o feedback negativo vence.</b> O bombeamento cai para perto de 4 L/min, mas os barorreceptores e outros controles contraem os vasos e aceleram o coração. Em algumas horas, volta ao normal.',
+  '<b>2 litros: o círculo vicioso vence.</b> A pressão cai tanto que falta sangue para o próprio músculo do coração; ele bombeia menos, a pressão cai mais, o coração enfraquece mais… O ganho do feedback positivo passou de 1 e o ciclo não para.'];
+ function show(k){P.forEach(function(p,i){if(!i)return;p.style.transition='none';p.setAttribute('opacity',i===k?1:0);if(i===k){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 2.2s ease';p.style.strokeDashoffset=0}});
+  dead.style.opacity=0;if(k===2)setTimeout(function(){dead.style.opacity=1},2100);
+  $('hmTxt').className='mc-v '+(k===1?'ok':k===2?'no':'mid');$('hmTxt').innerHTML=TX[k]}
+ $('hmBtn').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show(+b.dataset.k)});
+})();
+
+/* ---------- canais de sódio ---------- */
+(function(){
+ var row=$('chRow');if(!row)return;var N=12,ch=[],tm=[],iv=null,mv=-90;
+ for(var i=0;i<N;i++){var d=document.createElement('span');d.innerHTML='<i></i>';row.appendChild(d);ch.push(d)}
+ function setMv(t){clearInterval(iv);iv=setInterval(function(){mv+=(t-mv)*.25;if(Math.abs(t-mv)<1){mv=t;clearInterval(iv)}$('chMv').textContent=(mv>0?'+':'')+Math.round(mv).toString().replace('-','−')+' mV';$('chBar').style.width=((mv+90)/125*100)+'%'},40)}
+ function reset(){tm.forEach(clearTimeout);tm=[];ch.forEach(function(c){c.className=''});mv=-90;setMv(-90);$('chGo').disabled=false;$('chTxt').innerHTML='Cada canal aberto deixa Na⁺ entrar; o Na⁺ que entra muda o potencial; o potencial muda e abre mais canais.'}
+ $('chGo').onclick=function(){reset();this.disabled=true;var steps=[[1,0],[2,550],[4,950],[7,1250],[12,1450]];
+  steps.forEach(function(s,k){tm.push(setTimeout(function(){for(var i=0;i<s[0];i++)ch[i].className='op';setMv(-90+125*Math.pow(s[0]/N,1.4));
+   $('chTxt').innerHTML=k<4?'<b>'+s[0]+' canal'+(s[0]>1?'is':'')+' aberto'+(s[0]>1?'s':'')+'.</b> O Na⁺ entra e muda o potencial, abrindo mais canais.':'<b>Todos abertos: o potencial de ação disparou.</b> Cada passo acelerou o próximo: feedback positivo.'},s[1]))});
+  tm.push(setTimeout(function(){ch.forEach(function(c){c.className='cl'});setMv(-90);$('chTxt').innerHTML='<b>O freio.</b> Os canais de Na⁺ se fecham sozinhos e o K⁺ sai da fibra: a membrana volta ao repouso (repolarização). Fim da avalanche.';$('chGo').disabled=false},3300))};
+ $('chRe').onclick=reset;reset();
+})();
+
+/* ---------- alvo (controle adaptativo) ---------- */
+(function(){
+ var svg=$('dtSvg');if(!svg)return;
+ [[108,'#fee2e2'],[82,'#fff'],[56,'#fee2e2'],[30,'#fff'],[10,'#e11d48']].forEach(function(c){el('circle',{cx:120,cy:120,r:c[0],fill:c[1],stroke:'#e11d48','stroke-width':1.5},svg)});
+ var g=el('g',{},svg),H=[];
+ function add(){var n=H.length,e,a;if(!n){e=78+Math.random()*16;a=Math.random()*Math.PI*2}else{e=Math.max(2,H[n-1].e*.58+Math.random()*4);a=H[n-1].a+(Math.random()-.5)*1.6}
+  H.push({e:e,a:a});var x=120+Math.cos(a)*e,y=120+Math.sin(a)*e;
+  g.querySelectorAll('g').forEach(function(o){o.setAttribute('opacity',.35)});
+  var d=el('g',{},g);el('circle',{cx:x,cy:y,r:9,fill:'#0a0a0a',stroke:'#fff','stroke-width':2},d);tx(d,x,y+4,n+1,{'text-anchor':'middle',style:'font-size:10px;font-weight:800;fill:#fff'});
+  $('dtInfo').textContent='tentativa '+(n+1)+' · erro '+Math.round(e/108*100)+'%';if(n+1>=8)$('dtGo').disabled=true}
+ $('dtGo').onclick=add;$('dtRe').onclick=function(){g.innerHTML='';H=[];$('dtGo').disabled=false;$('dtInfo').textContent='clique para a 1ª tentativa'};
+})();
+
+/* ---------- variabilidade 24 h ---------- */
+(function(){
+ var svg=$('vdSvg');if(!svg)return;
+ function sg(x){return 1/(1+Math.exp(-x))}function gs(h,c,w){return Math.exp(-Math.pow((h-c)/w,2))}
+ var V={fc:{lo:40,hi:160,step:20,u:'bpm',c:'#e11d48',f:function(h){return 52+20*sg((h-6.5)*3)-17*sg((h-23)*3)+75*gs(h,18.5,.45)},t:'Dormindo, perto de 52 bpm; acordado, uns 70; no treino passa de 140 e depois volta. Todos esses valores são "normais" para a situação.'},
+  pa:{lo:90,hi:180,step:15,u:'mmHg',c:'#7c3aed',f:function(h){return 105+17*sg((h-6)*2.5)-17*sg((h-23)*3)+6*gs(h,8,1)+45*gs(h,18.5,.4)-8*gs(h,21,1.2)},t:'Cai uns 10 a 20% durante o sono (descenso noturno), sobe ao acordar, dispara no treino e fica um pouco abaixo do habitual por algumas horas depois: a <b>hipotensão pós-exercício</b>.'},
+  tc:{lo:35.8,hi:38.2,step:.4,u:'°C',c:'#d97706',f:function(h){return 36.6+.35*Math.sin(2*Math.PI*(h-12)/24)+.9*gs(h,18.7,.6)},t:'Oscila cerca de 0,5 a 1 °C ao longo do dia: mínima de madrugada, máxima no fim da tarde, e sobe mais durante o treino.'}};
+ var X0=50,X1=386,Y0=18,Y1=192;function xs(h){return X0+h/24*(X1-X0)}
+ el('rect',{x:xs(0),y:Y0,width:xs(6.5)-xs(0),height:Y1-Y0,fill:'#6366f1','fill-opacity':.08},svg);el('rect',{x:xs(23),y:Y0,width:xs(24)-xs(23),height:Y1-Y0,fill:'#6366f1','fill-opacity':.08},svg);
+ tx(svg,xs(3.2),Y0+14,'sono',{'text-anchor':'middle',class:'sm'});
+ el('line',{x1:xs(18.5),x2:xs(18.5),y1:Y0,y2:Y1,stroke:'#ff6b1a','stroke-dasharray':'3 4'},svg);tx(svg,xs(18.5),Y0+12,'treino',{'text-anchor':'middle',style:'font-size:11px;font-weight:800;fill:#ff6b1a'});
+ [0,6,12,18,24].forEach(function(h){tx(svg,xs(h),Y1+16,h+'h',{'text-anchor':'middle',class:'sm'})});
+ var ax=el('g',{},svg),pth=el('path',{fill:'none','stroke-width':3.2},svg);
+ function show(k){var v=V[k];ax.innerHTML='';function ys(y){return Y1-(y-v.lo)/(v.hi-v.lo)*(Y1-Y0)}
+  for(var y=v.lo;y<=v.hi+1e-6;y+=v.step){el('line',{x1:X0,x2:X1,y1:ys(y),y2:ys(y),stroke:'#94a3b8','stroke-opacity':.2},ax);tx(ax,X0-6,ys(y)+4,fmt(y,v.step<1?1:0),{'text-anchor':'end',class:'sm'})}
+  tx(ax,X0,Y0-6,v.u,{class:'sm'});
+  var d='';for(var h=0;h<=24.0001;h+=.1)d+=(h?'L':'M')+xs(h).toFixed(1)+' '+ys(v.f(h)).toFixed(1);pth.setAttribute('d',d);pth.setAttribute('stroke',v.c);
+  $('vdTxt').innerHTML=v.t}
+ $('vdBtn').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show(b.dataset.k)});
+ show('fc');
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Sistema nervoso','Quais são as 3 partes do sistema nervoso?','<b>Entrada sensorial</b>, <b>sistema nervoso central</b> e <b>saída motora</b>.'],
+  ['Sistema nervoso','O que forma o SNC?','<b>Encéfalo e medula espinal.</b>'],
+  ['Sistema nervoso','O que o encéfalo faz, segundo o Guyton?','Armazena informações, gera pensamentos, cria ambições e <b>determina as reações</b> do corpo às sensações.'],
+  ['Sistema nervoso','O que é o sistema nervoso autônomo?','A parte que opera em <b>nível subconsciente</b>: controla o bombeamento cardíaco, os movimentos do tubo GI e a secreção de glândulas.'],
+  ['Endócrino','Como os hormônios chegam às células?','Pelo <b>sangue</b>.'],
+  ['Endócrino','O que faz o hormônio tireoidiano?','Aumenta a taxa da maioria das reações químicas: define o <b>ritmo da atividade corporal</b>.'],
+  ['Endócrino','O que controlam os hormônios adrenocorticais?','Os íons <b>sódio e potássio</b> e o metabolismo de <b>proteínas</b>.'],
+  ['Endócrino','O que controla o paratormônio?','O <b>cálcio e o fosfato</b> do osso.'],
+  ['Endócrino','Nervoso x endócrino: quem controla o quê?','Nervoso: atividades <b>musculares e secretoras</b>. Endócrino: funções <b>metabólicas</b>. Muitas vezes, trabalham juntos.'],
+  ['Imunológico','Quais são os componentes do sistema imunológico?','Leucócitos, células derivadas deles, <b>timo</b>, <b>linfonodos</b> e <b>vasos linfáticos</b>.'],
+  ['Imunológico','Quais são as 2 funções do sistema imunológico?','<b>(1)</b> Distinguir o próprio do estranho; <b>(2)</b> destruir o invasor (fagocitose, linfócitos sensibilizados ou anticorpos).'],
+  ['Pele','Quais são as funções do sistema tegumentar?','Proteger, separar o meio interno do externo, <b>regular a temperatura</b>, excretar resíduos e servir de interface sensorial.'],
+  ['Reprodução','Por que a reprodução é "homeostática"?','Mantém a <b>homeostase da espécie</b>, gerando novos seres no lugar dos que morrem.'],
+  ['Controle','Dê um exemplo de controle que atua no corpo todo.','O <b>sistema respiratório</b> com o <b>nervoso</b>, regulando o CO₂ do LEC.'],
+  ['O₂','Como a hemoglobina regula o O₂ dos tecidos?','Não libera O₂ onde já há muito; <b>libera onde está baixo</b>. É o tampão de oxigênio.'],
+  ['CO₂','Como o CO₂ é regulado?','CO₂ alto <b>excita o centro respiratório</b> → respiração rápida e profunda → mais CO₂ expirado.'],
+  ['Tabela 1.1','Qual é a faixa normal da glicose?','<b>70 a 115 mg/dL</b> (valor normal 90; limite não letal 20 a 1.500).'],
+  ['Tabela 1.1','Potássio: valor normal e limite não letal?','<b>4,2 mEq/L</b>; limite de <b>1,5 a 9,0</b>.'],
+  ['Tabela 1.1','pH: faixa normal e limite?','Faixa <b>7,3 a 7,5</b>; limite <b>6,9 a 8,0</b>.'],
+  ['Barorreflexo','Onde ficam os barorreceptores?','Na <b>bifurcação das carótidas</b> (pescoço) e no <b>arco da aorta</b>.'],
+  ['Barorreflexo','O que estimula os barorreceptores?','O <b>estiramento</b> da parede arterial.'],
+  ['Barorreflexo','A PA sobe: qual é a sequência?','Mais impulsos ao bulbo → <b>centro vasomotor inibido</b> → menos simpático → coração bombeia menos e vasos dilatam → PA cai.'],
+  ['Feedback','O que é feedback negativo?','Resposta no <b>sentido contrário</b> ao desvio, que leva a variável de volta ao normal.'],
+  ['Feedback','Quais são as peças de um sistema de controle?','<b>Sensor</b>, <b>ponto de referência</b>, <b>sinal de erro</b>, <b>efetores</b> e <b>variável controlada</b>.'],
+  ['Ganho','Como se calcula o ganho?','<b>Correção ÷ erro.</b> Barorreflexo: −50 ÷ +25 = <b>−2</b>. Temperatura: cerca de −33.'],
+  ['Feedback','O que é feedback positivo? Dê um exemplo útil.','Resposta que <b>amplifica</b> o desvio (círculo vicioso). Útil: <b>potencial de ação</b>, coagulação, parto.'],
+  ['Controle','Antecipatório x adaptativo?','<b>Antecipatório</b>: comando enviado antes do movimento. <b>Adaptativo</b>: corrige esse comando na próxima vez, pelo erro percebido.'],
+  ['Célula','Qual é a composição da célula?','<b>Água 70–85%</b>, íons, <b>proteínas 10–20%</b> (estruturais e funcionais), além de lipídios e carboidratos.']
+ ];
+ var KEY='gy2-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'Quais são as três partes do sistema nervoso citadas pelo Guyton?',a:['Entrada sensorial, sistema nervoso central e saída motora','Encéfalo, cerebelo e medula','Simpático, parassimpático e entérico','Neurônios, glia e sinapses'],c:0,e:'O sistema nervoso tem a porção de entrada sensorial, o sistema nervoso central e a porção de saída motora.'},
+ {q:'O sistema nervoso central é composto por:',a:['Encéfalo e medula espinal','Encéfalo e nervos periféricos','Medula espinal e gânglios','Nervos cranianos e espinais'],c:0,e:'SNC = encéfalo + medula espinal.'},
+ {q:'Sobre o sistema nervoso autônomo, é correto afirmar:',a:['Opera em nível subconsciente e controla órgãos internos','Controla só os músculos esqueléticos','É formado pelas glândulas endócrinas','Só funciona durante o sono'],c:0,e:'Ele controla, sem você perceber, o bombeamento cardíaco, os movimentos do tubo GI e a secreção de glândulas.'},
+ {q:'Qual hormônio aumenta a taxa da maioria das reações químicas em todas as células?',a:['Hormônio tireoidiano','Insulina','Paratormônio','Hormônios adrenocorticais'],c:0,e:'O hormônio tireoidiano define o ritmo da atividade corporal.'},
+ {q:'O hormônio da paratireoide controla:',a:['O cálcio e o fosfato do osso','O metabolismo da glicose','O sódio e o potássio','O ritmo das reações celulares'],c:0,e:'Paratormônio: cálcio e fosfato. Insulina: glicose. Adrenocorticais: Na⁺, K⁺ e proteínas.'},
+ {q:'Qual destes NÃO faz parte do sistema imunológico, segundo o Guyton?',a:['Glândula tireoide','Leucócitos','Timo','Linfonodos'],c:0,e:'O sistema imunológico inclui leucócitos, células derivadas deles, timo, linfonodos e vasos linfáticos.'},
+ {q:'A hemoglobina libera mais O₂ para o tecido quando:',a:['A concentração de O₂ no líquido tecidual está baixa','A concentração de O₂ no líquido tecidual está alta','O CO₂ do sangue está baixo','O centro respiratório é inibido'],c:0,e:'É a função tampão de oxigênio: onde o O₂ já está alto, ela segura; onde está baixo, ela solta.'},
+ {q:'Uma concentração de CO₂ acima do normal no sangue:',a:['Excita o centro respiratório e aumenta a ventilação','Inibe o centro respiratório','Faz a hemoglobina reter mais O₂','Estimula os barorreceptores'],c:0,e:'O CO₂ alto excita o centro respiratório: a pessoa respira rápida e profundamente e elimina mais CO₂.'},
+ {q:'Onde ficam os barorreceptores?',a:['Na bifurcação das carótidas e no arco da aorta','Nos átrios do coração','No bulbo','Nos rins'],c:0,e:'Ficam nas paredes da bifurcação das carótidas e do arco da aorta e respondem ao estiramento.'},
+ {q:'Quando a pressão arterial sobe, os impulsos dos barorreceptores:',a:['Inibem o centro vasomotor, reduzindo a atividade simpática','Excitam o centro vasomotor, aumentando a atividade simpática','Causam vasoconstrição','Aumentam o bombeamento cardíaco'],c:0,e:'Menos simpático → coração bombeia menos e vasos dilatam → a PA cai de volta.'},
+ {q:'Uma transfusão eleva a PA de 100 para 175 mmHg sem barorreceptores e só até 125 mmHg com eles. O ganho do sistema é:',a:['−2','−0,5','+2','−3'],c:0,e:'Correção = 125 − 175 = −50. Erro = 125 − 100 = +25. Ganho = −50 ÷ 25 = −2.'},
+ {q:'O que caracteriza o feedback negativo?',a:['A resposta vai no sentido oposto ao desvio','A resposta amplifica o desvio','Só ocorre em doenças','Dispensa um sensor'],c:0,e:'"Negativo" = contra o desvio. É o tipo de controle mais comum no corpo.'},
+ {q:'Qual é um exemplo útil de feedback positivo?',a:['A geração de sinais nervosos pela abertura de canais de sódio','O barorreflexo','O controle do CO₂ pela respiração','A regulação do potássio pelos rins'],c:0,e:'O Na⁺ que entra muda o potencial, que abre mais canais de Na⁺: o impulso dispara de uma vez.'},
+ {q:'O controle adaptativo é:',a:['A correção dos comandos antecipatórios a partir do erro percebido depois do movimento','O mesmo que feedback positivo','O controle hormonal da glicose','Um reflexo da medula espinal'],c:0,e:'O antecipatório manda o comando antes; o adaptativo usa o erro para ajustar esse comando na próxima vez.'},
+ {q:'Sobre as proteínas da célula, é correto afirmar:',a:['Constituem 10 a 20% da massa celular e se dividem em estruturais e funcionais','São a substância mais abundante da célula','Ficam todas dentro da célula','Formam 70 a 85% da célula'],c:0,e:'A água é a mais abundante (70–85%). As proteínas vêm depois; as fibrilares (colágeno, elastina) ficam fora da célula.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
