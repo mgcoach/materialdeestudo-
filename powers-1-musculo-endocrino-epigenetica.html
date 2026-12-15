@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisiologia do Exercício (Powers) 1 &middot; O músculo que fala | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Fisiologia do Exercício (Powers) · Parte 1 — Miocinas, microRNA, epigenética e gordura marrom | MG COACH">
+    <meta property="og:description" content="Agudo x crônico, pesquisa reducionista x integrativa, miocinas, microRNA, epigenética, gordura branca e marrom, acastanhamento e vesículas extracelulares, com simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/powers-1-musculo-endocrino-epigenetica.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fisiologia do Exercício (Powers) · Parte 1 — O músculo que fala">
+    <meta name="twitter:description" content="Agudo x crônico, pesquisa reducionista x integrativa, miocinas, microRNA, epigenética, gordura branca e marrom, acastanhamento e vesículas extracelulares, com simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+
+/* ===== componentes desta parte (escopo p1-) ===== */
+.rd{color:#be123c;font-weight:600}
+[data-theme]:not([data-theme="light"]) .rd,:root:not([data-theme]) .rd{color:#fb7185}
+.gy-svg.p1-mid{max-width:560px;margin:0 auto}
+.src{line-height:1.6}
+.p1-zoom{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:center}
+@media (max-width:680px){.p1-zoom{grid-template-columns:1fr}.p1-zoom>svg{max-width:290px;margin:0 auto}}
+#zmSvg circle{transition:fill .35s,stroke-width .25s;cursor:pointer}
+#zmSvg text{pointer-events:none}
+.p1-scale{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:700 12px Inter,sans-serif;color:var(--text-dim)}
+.p1-scale i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#f97316);position:relative}
+.p1-scale em{position:absolute;top:-6px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #0a0a0a;margin-left:-10px;transition:left .35s}
+#mySvg .org{cursor:pointer}
+#mySvg .org circle{transition:stroke-width .2s}
+#mySvg .org.on circle{stroke:#ff6b1a;stroke-width:5}
+#mySvg .org text{font-size:13px;font-weight:800;fill:#fff;pointer-events:none}
+#epSvg .cpg{cursor:pointer}
+#epSvg .cpg .m{transition:opacity .25s,transform .25s}
+.p1-mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 10px}
+.p1-mem>div{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:12px;background:var(--bg-card);display:flex;flex-direction:column;gap:3px}
+.p1-mem small{font-weight:700;color:var(--text-faint)}
+.p1-mem b{font:800 21px Poppins,Inter,sans-serif;line-height:1.2}
+.p1-mem span{font-size:13.5px;line-height:1.45;color:var(--text-dim)}
+.p1-mus{height:54px;margin-top:auto;display:grid;place-items:center}
+.p1-mus::before{content:"";width:104px;height:calc(26px * var(--s));border-radius:50%;background:repeating-linear-gradient(90deg,#be123c 0 5px,#e11d48 5px 10px)}
+@media (max-width:640px){.p1-mem{grid-template-columns:1fr}}
+.p1-ladder{display:grid;gap:8px;margin:16px 0}
+.p1-ladder>div{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px 14px;background:var(--bg-card)}
+.p1-ladder b{font:800 16px Poppins,Inter,sans-serif;margin-right:8px}
+.p1-ladder .pill{display:inline-block}
+.p1-ladder p{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:var(--text-dim)}
+.p1-ladder a,.callout a,.src a{color:var(--orange-soft)}
+.p1-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+@media (max-width:560px){.p1-two{grid-template-columns:1fr}}
+figure svg.gy-svg{background:transparent;border:0;padding:0;max-width:320px;margin:0 auto}
+#adSvg circle{transition:r .3s}
+#veSvg .ves{transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+#veSvg .mem,#veSvg .cg{transition:opacity .6s,transform .9s}
+#veSvg .hot{transition:opacity .5s}
+.p1-ev{display:grid;gap:8px}
+.p1-ev>div{border-radius:12px;background:var(--bg-card-2);padding:11px 13px;font-size:14.5px;line-height:1.5;animation:pop .3s ease}
+.p1-ev b{font-family:Poppins,Inter,sans-serif}
+.p1-ev .kbar{margin:7px 0 0}
+@media (prefers-reduced-motion:reduce){#veSvg .ves,#veSvg .mem,#veSvg .cg{transition:none}}
+.duo .ex[data-l]::before{content:attr(data-l) " "}
+@media (max-width:600px){main table{min-width:0;font-size:14px}main th,main td{padding:10px 9px}
+main thead th{font-size:10.5px;letter-spacing:.4px}
+.p1-st thead{display:none}.p1-st,.p1-st tbody,.p1-st tr,.p1-st td{display:block}
+.p1-st tr{padding:12px 14px;border-bottom:1px solid var(--line)}.p1-st tr:last-child{border-bottom:0}
+.p1-st td{border:0;padding:3px 0}.p1-st td:first-child{font:800 17px Poppins,Inter,sans-serif}
+.p1-st td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:700;color:var(--text-faint)}}
+.p1-ev a{color:var(--orange-soft);font-weight:600}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#mapa">Mapa da leitura</a>
+    <a href="#conceito">O que é fisiologia do exercício</a>
+    <a href="#ambiente">Ambiente extremo</a>
+    <a href="#metodo">Reducionista x integrativa</a>
+    <a href="#miocinas">Miocinas</a>
+    <a href="#mirna">microRNA</a>
+    <a href="#epigenetica">Epigenética</a>
+    <a href="#branca">Treino e gordura branca</a>
+    <a href="#marrom">Branca x marrom</a>
+    <a href="#acastanhamento">Acastanhamento</a>
+    <a href="#vesiculas">Vesículas extracelulares</a>
+    <a href="#quem">Quem é quem</a>
+    <a href="#treino">Do livro ao treino</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário</a>
+  </nav>
+</header>
+
+<div class="parte-bar">FISIOLOGIA DO EXERCÍCIO &middot; POWERS &nbsp;·&nbsp; <b>PARTE 1</b></div>
+
+<div class="hero">
+  <div class="eyebrow">Fisiologia do Exercício (Powers &amp; Howley) &middot; até a p. 12</div>
+  <h1>O músculo que fala: <span class="em">do treino ao gene e ao corpo inteiro</span></h1>
+  <p class="lede">O Powers abre o livro dizendo <b>o que a fisiologia do exercício estuda</b> e <b>como ela investiga</b>. Depois mostra cinco descobertas que mudaram a área: o músculo é um <b>órgão endócrino</b> (miocinas), o treino mexe no <b>microRNA</b> e na <b>epigenética</b>, a <b>gordura branca</b> muda de tamanho e de função, e o músculo manda recados em <b>vesículas extracelulares</b>. Com simuladores, <b>28 flashcards</b> e <b>15 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 MAPA -->
+<section id="mapa">
+  <span class="sec-num">01 &mdash; MAPA DA LEITURA</span>
+  <h2>Sete ideias, <span class="accent">um fio só</span></h2>
+  <p class="sec-sub">O fio: contrair o músculo muda o corpo inteiro. Toque num cartão para ir direto.</p>
+  <div class="gy-grid">
+    <a class="gy-card" href="#conceito" style="--c:#0284c7"><span class="ic">1×</span><b>Agudo x crônico</b><p>O que uma sessão faz e o que meses de treino fazem.</p></a>
+    <a class="gy-card" href="#metodo" style="--c:#4f46e5"><span class="ic">⌕</span><b>Reducionista x integrativa</b><p>Olhar a peça isolada ou o corpo todo funcionando.</p></a>
+    <a class="gy-card" href="#miocinas" style="--c:#e11d48"><span class="ic">Mi</span><b>Miocinas</b><p>Peptídeos que o músculo libera ao contrair: ele é um órgão endócrino.</p></a>
+    <a class="gy-card" href="#mirna" style="--c:#7c3aed"><span class="ic">µR</span><b>microRNA</b><p>O freio que impede o RNA mensageiro de virar proteína.</p></a>
+    <a class="gy-card" href="#epigenetica" style="--c:#16a34a"><span class="ic">CH₃</span><b>Epigenética</b><p>O gene é o mesmo; muda o quanto ele é lido.</p></a>
+    <a class="gy-card" href="#branca" style="--c:#d97706"><span class="ic">T.A.</span><b>Gordura branca e marrom</b><p>Uma estoca energia, a outra queima para fazer calor. O treino mexe nisso.</p></a>
+    <a class="gy-card" href="#vesiculas" style="--c:#0d9488"><span class="ic">VE</span><b>Vesículas extracelulares</b><p>Pequenos sacos que levam proteínas e RNA do músculo a outras células.</p></a>
+  </div>
+  <div class="callout">
+    <span class="tag">Como ler este material</span>
+    <p>Os blocos <b style="color:var(--blue)">azuis</b> são o conteúdo do Powers, do jeito que está no seu caderno (o que você escreveu de vermelho aparece <span class="rd">assim</span>). Os <b style="color:var(--orange-soft)">laranja</b> explicam ou aprofundam. Os <b style="color:var(--green)">verdes</b> levam para o treino. Os <b style="color:var(--red)">vermelhos</b> são ajustes em algum ponto da anotação.</p>
+  </div>
+</section>
+
+<!-- 02 CONCEITO -->
+<section id="conceito">
+  <span class="sec-num">02 &mdash; O QUE É FISIOLOGIA DO EXERCÍCIO</span>
+  <h2>Uma sessão <span class="accent">x</span> um programa</h2>
+  <p class="sec-sub">Quase tudo no livro vai cair em uma destas duas caixas.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>Fisiologia</b> → estudo dos organismos vivos.</p>
+    <p><b>Fisiologia do exercício</b> → investiga os modos de impacto causado nas <b>células, tecidos e sistemas orgânicos</b> do corpo com a prática de <b>apenas uma sessão de exercício (agudo)</b> e de <b>sessões repetidas (programas de treinamento)</b>.</p>
+    <p>Ajuda a entender o papel que a prática regular do exercício desempenha na <b>prevenção de doenças</b> ou na <b>reabilitação</b>. Por fim, também explora diversas questões relacionadas ao <b>desempenho esportivo</b>.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajuste · falta uma palavra na definição</span>
+    <p>"Estudo dos organismos vivos" é a definição de <b>Biologia</b>. Fisiologia é o estudo da <b>função</b> dos organismos vivos: como células, tecidos e sistemas <b>trabalham</b>. Compare com a vizinha: <b>anatomia</b> estuda a forma, <b>fisiologia</b> estuda a função. Numa prova, a palavra que vale o ponto é <b>função</b>.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>A frequência cardíaca conta as duas histórias</b>
+      <div class="seg" id="acSeg"><button type="button" data-k="a" class="on">Uma sessão</button><button type="button" data-k="c">Depois de meses</button></div></div>
+    <svg id="acSvg" class="gy-svg p1-mid" viewBox="0 0 380 236" role="img" aria-label="Gráfico da frequência cardíaca antes, durante e depois de uma corrida"></svg>
+    <div id="acTxt" class="mc-v mid"></div>
+    <p class="muted" style="margin:8px 0 0">Curvas ilustrativas, para entender o formato. Não são dados de um estudo.</p>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head"><b>Agudo ou crônico?</b><span class="muted" id="agScore">0 de 8 acertos</span></div>
+    <div class="molpick" id="agPick"></div>
+    <p id="agQ" style="font-weight:700;margin:6px 0 4px"></p>
+    <div class="seg" id="agAns"></div>
+    <div id="agV"></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Entenda melhor · resposta x adaptação</span>
+    <p>O que acontece <b>durante ou logo após uma sessão</b> chama-se <b>resposta aguda</b>: aparece rápido e some em minutos, horas ou poucos dias. O que fica depois de <b>muitas sessões</b> chama-se <b>adaptação crônica</b>: demora a aparecer e vai embora se você para (destreino). A ponte entre as duas: cada sessão deixa um sinal pequeno, e a <b>soma desses sinais</b> constrói a adaptação. As seções 05 a 11 mostram quais são esses sinais.</p>
+  </div>
+</section>
+
+<!-- 03 AMBIENTE -->
+<section id="ambiente">
+  <span class="sec-num">03 &mdash; EXERCÍCIO EM AMBIENTE EXTREMO</span>
+  <h2>O mesmo treino, <span class="accent">outro lugar</span></h2>
+  <p class="sec-sub">Altitude e calor mudam o custo de um esforço que você já conhece.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p>Também explora respostas ao exercício agudo e ao treinamento com exercícios físicos em <b>condições ambientais extremas</b> (ex.: <b>altitudes muito elevadas</b> ou <b>temperaturas ambiente altas</b>), com o objetivo de determinar o <b>impacto do ambiente</b> em nossa capacidade de realização/adaptação ao treinamento com exercícios.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Suba a montanha</b><span class="muted">arraste ou escolha um lugar</span></div>
+    <svg id="alSvg" class="gy-svg p1-mid" viewBox="0 0 380 190" role="img" aria-label="Montanha com moléculas de oxigênio que ficam mais raras com a altitude"></svg>
+    <input class="gy-range" id="alR" type="range" min="0" max="8849" step="1" value="0" aria-label="Altitude em metros">
+    <div class="seg" id="alP"><button type="button" data-h="0">Salvador</button><button type="button" data-h="2240">Cidade do México</button><button type="button" data-h="3640">La Paz</button><button type="button" data-h="8849">Everest</button></div>
+    <div class="sz-out">
+      <div style="--c:#64748b"><small>Altitude</small><b id="alH">0 m</b><span id="alPb"></span></div>
+      <div style="--c:#0284c7"><small>O₂ no ar</small><b>20,9%</b><span>não muda</span></div>
+      <div style="--c:#e11d48"><small>Pressão do O₂</small><b id="alPo"></b><span id="alPc"></span></div>
+    </div>
+    <div class="mc-v mid" id="alTxt"></div>
+  </div>
+  <div class="duo">
+    <div style="--c:#0284c7"><h4>Altitude</h4><ul><li>A pressão do ar cai, e a do O₂ cai junto</li><li>Chega menos O₂ ao sangue e ao músculo</li><li>Coração e respiração aceleram para compensar</li></ul><div class="ex" data-l="Na prática:">a prova longa piora; o tiro curto quase não sente, porque depende pouco do O₂.</div></div>
+    <div style="--c:#e11d48"><h4>Calor</h4><ul><li>O sangue precisa ir ao músculo <b>e</b> à pele</li><li>O suor reduz o volume de sangue</li><li>A FC sobe para o mesmo ritmo</li></ul><div class="ex" data-l="Na prática:">no verão de Salvador, controlar pela FC ou pela percepção de esforço funciona melhor que insistir no pace.</div></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · o corpo também se adapta ao ambiente</span>
+    <p>Cerca de <b>1 a 2 semanas</b> de treino no calor já trazem aclimatação: a pessoa sua mais cedo e mais, e a FC fica mais baixa no mesmo esforço. Por isso quem treina só no ar-condicionado sofre na corrida de rua ao meio-dia. O aumento do volume ou da intensidade no calor deve ser <b>gradual</b>.</p>
+  </div>
+</section>
+
+<!-- 04 MÉTODO -->
+<section id="metodo">
+  <span class="sec-num">04 &mdash; COMO SE INVESTIGA</span>
+  <h2>A peça <span class="accent">ou</span> a máquina?</h2>
+  <p class="sec-sub">Dois jeitos de fazer ciência do exercício. Um precisa do outro.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>Técnica de experimentação reducionista</b> → investiga o sistema orgânico <b>dividindo-o em partes</b> (ex.: proteínas individuais).</p>
+    <p><b>Técnica de experimentação integrativa</b> → busca ter uma visão mais abrangente do <b>panorama geral de como o corpo funciona</b>; para tanto, são estudadas as <b>interações entre os componentes do corpo</b> (ex.: moléculas, células, tecidos e órgãos).</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>A mesma pergunta em 5 níveis: "por que o músculo cresce?"</b></div>
+    <div class="p1-zoom">
+      <svg id="zmSvg" class="gy-svg" viewBox="0 0 320 320" role="img" aria-label="Círculos concêntricos: proteína, célula, tecido, órgão e corpo inteiro"></svg>
+      <div>
+        <div class="p1-scale"><span>Reducionista</span><i><em id="zmDot"></em></i><span>Integrativa</span></div>
+        <div id="zmTxt" class="mc-v mid"></div>
+        <div class="btnrow"><button type="button" class="play ghost" id="zmIn">− Mais perto</button><button type="button" class="play" id="zmOut">+ Abrir a visão</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Que tipo de estudo é este?</b><span class="muted" id="rdScore">0 de 6 acertos</span></div>
+    <div class="molpick" id="rdPick"></div>
+    <p id="rdQ" style="font-weight:700;margin:6px 0 4px"></p>
+    <div class="seg" id="rdAns"></div>
+    <div id="rdV"></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que isso importa no Instagram</span>
+    <p>O estudo reducionista mostra <b>como</b> algo pode funcionar; só o integrativo mostra se aquilo <b>faz diferença numa pessoa treinando</b>. Muita promessa de suplemento nasce aqui: "ativa tal proteína" em célula de laboratório vira "constrói músculo" no rótulo. Faltou a segunda metade do caminho. Veja a série <a href="metodologia-1-ciencia-inducao-deducao.html">Metodologia Científica</a>.</p>
+  </div>
+</section>
+
+<!-- 05 MIOCINAS -->
+<section id="miocinas">
+  <span class="sec-num">05 &mdash; O MÚSCULO É UM ÓRGÃO ENDÓCRINO</span>
+  <h2>Contraiu, <span class="accent">avisou</span></h2>
+  <p class="sec-sub">O músculo não serve só para mover: ele manda mensagens químicas.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>O músculo esquelético é um órgão endócrino</b> → a contração muscular esquelética libera <b>peptídeos</b> na circulação; esses hormônios são chamados de <span class="rd">miocinas</span>, que ingressam na circulação e transitam por todo o corpo, provocando mudanças em <b>vários tecidos</b>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Ligue o músculo e toque num órgão</b><span class="muted" id="myN">músculo em repouso</span></div>
+    <svg id="mySvg" class="gy-svg p1-mid" viewBox="0 0 380 400" role="img" aria-label="Músculo no centro liberando miocinas para cérebro, osso, pâncreas, tecido adiposo, fígado e para o próprio músculo"></svg>
+    <div class="btnrow" style="justify-content:center"><button type="button" class="play" id="myBtn">Contrair o músculo</button></div>
+    <div id="myTxt" class="mc-v mid">O músculo está parado: quase nada sai dele. Aperte <b>Contrair o músculo</b>.</div>
+  </div>
+  <div class="trio3">
+    <div style="--c:#e11d48"><h4>Endócrino</h4><p>Vai pelo sangue e age <b>longe</b>.</p><div class="ex">IL-6 que sai da coxa e chega ao fígado.</div></div>
+    <div style="--c:#d97706"><h4>Parácrino</h4><p>Age na célula <b>vizinha</b>.</p><div class="ex">sinal que estimula a formação de capilares em volta da fibra.</div></div>
+    <div style="--c:#7c3aed"><h4>Autócrino</h4><p>Age na <b>própria</b> célula que liberou.</p><div class="ex">miostatina freando o crescimento da própria fibra.</div></div>
+  </div>
+  <div class="table-wrap">
+    <table class="p1-st">
+      <thead><tr><th>Miocina</th><th>O que se atribui a ela</th><th>Detalhe que evita erro</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Miocina">IL-6</td><td data-l="O que se atribui a ela">Avisa o fígado para liberar glicose e o tecido adiposo para soltar gordura durante o esforço.</td><td data-l="Detalhe que evita erro">É a mais estudada. No exercício longo sobe muito e volta ao normal depois. Na inflamação crônica ela fica alta o tempo todo: contexto diferente, efeito diferente.</td></tr>
+        <tr><td data-l="Miocina">Miostatina</td><td data-l="O que se atribui a ela">Freia o crescimento muscular.</td><td data-l="Detalhe que evita erro">Nem toda miocina "constrói". O treino tende a <b>baixar</b> esta.</td></tr>
+        <tr><td data-l="Miocina">Irisina</td><td data-l="O que se atribui a ela">Ligada ao acastanhamento da gordura branca (seção 10).</td><td data-l="Detalhe que evita erro">Forte em camundongos; em pessoas, a resposta varia muito entre estudos.</td></tr>
+        <tr><td data-l="Miocina">BDNF</td><td data-l="O que se atribui a ela">Ligado ao uso de gordura pelo músculo e à saúde dos neurônios.</td><td data-l="Detalhe que evita erro">O BDNF feito no músculo parece agir mais <b>ali mesmo</b>; o do cérebro é produzido no cérebro.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · um argumento para o aluno que só quer "queimar caloria"</span>
+    <p>Cada série de agachamento, além de gastar energia, é uma <b>dose de sinal</b> para fígado, gordura, osso e vasos. Isso ajuda a explicar por que treinar melhora a saúde mesmo quando a balança não se mexe. Quanto mais massa muscular trabalha, maior a "glândula" que você ligou.</p>
+  </div>
+  <p class="src">Fonte do aprofundamento: Severinsen e Pedersen, <i>Endocrine Reviews</i>, 2020 (<a href="https://doi.org/10.1210/endrev/bnaa016">doi</a>).</p>
+</section>
+
+<!-- 06 MIRNA -->
+<section id="mirna">
+  <span class="sec-num">06 &mdash; MICRORNA</span>
+  <h2>Soltar o freio <span class="accent">também acelera</span></h2>
+  <p class="sec-sub">O miRNA não fabrica nada. Ele impede que se fabrique.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>O exercício físico estimula a produção de microRNA (miRNA)</b> → pequena molécula de RNA que <b>regula a expressão genética</b>, ligando-se ao <b>RNA mensageiro</b> e <b>impedindo a produção de uma proteína específica</b> → <span class="rd">músculos esqueléticos sobrecarregados promovem a diminuição do miRNA nas fibras musculares esqueléticas, podendo desempenhar papel fundamental na adaptação do músculo esquelético em resposta ao treinamento físico</span>.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Antes · o caminho normal em 3 passos</span>
+    <p><b>DNA</b> (a receita guardada no núcleo) → <b>RNA mensageiro</b> (a cópia que sai para a cozinha) → <b>proteína</b> (o prato pronto, montado pelo ribossomo). O <b>miRNA</b> entra entre o segundo e o terceiro passo: ele gruda na cópia e a cozinha não consegue ler.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Linha de montagem da proteína</b><span class="muted">cada fita é um RNA mensageiro</span></div>
+    <svg id="miSvg" class="gy-svg p1-mid" viewBox="0 0 380 262" role="img" aria-label="Seis fitas de RNA mensageiro; as bloqueadas por microRNA não produzem proteína"></svg>
+    <div class="legend-row"><span><i style="background:#0284c7"></i>RNA mensageiro</span><span><i style="background:#334155"></i>ribossomo</span><span><i style="background:#16a34a"></i>proteína</span><span><i style="background:#7c3aed"></i>miRNA (freio)</span></div>
+    <label for="miR" style="display:block;font-weight:700;font-size:14px;margin-top:10px">Quantidade de miRNA: <span id="miV"></span></label>
+    <input class="gy-range" id="miR" type="range" min="0" max="6" step="1" value="4">
+    <div class="seg" id="miP"><button type="button" data-v="4">Músculo sem sobrecarga</button><button type="button" data-v="2">Músculo sobrecarregado</button></div>
+    <div id="miTxt" class="mc-v mid"></div>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajuste · o exercício aumenta ou diminui o miRNA?</span>
+    <p>As suas duas frases parecem se contradizer, mas as duas cabem. Existem <b>centenas de miRNAs diferentes</b>: o exercício <b>aumenta alguns e diminui outros</b>. O que o treino faz é mudar o <b>conjunto</b>. Quando cai um miRNA que freava proteínas de crescimento, essas proteínas podem subir. Guarde assim: <b>"o exercício altera o miRNA; com sobrecarga, alguns miRNAs do músculo diminuem"</b>.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · de onde vem isso</span>
+    <p><b>Em camundongos:</b> depois de 7 dias de sobrecarga no músculo plantar, dois miRNAs típicos do músculo (miR-1 e miR-133a) caíram cerca de <b>50%</b> (McCarthy e Esser, 2007). <b>Em pessoas:</b> 56 homens jovens treinaram força por 12 semanas; dos 21 miRNAs medidos, 17 ficaram estáveis e 4 mudaram de forma diferente entre quem ganhou mais e quem ganhou menos músculo (Davidsen e cols., 2011). Ou seja: o miRNA pode ajudar a explicar por que <b>a mesma ficha rende diferente em cada aluno</b>, mas ainda não serve para prever isso na prática.</p>
+    <p class="src"><a href="https://doi.org/10.1152/japplphysiol.00932.2006">McCarthy e Esser, 2007</a> · <a href="https://doi.org/10.1152/japplphysiol.00901.2010">Davidsen, 2011</a></p>
+  </div>
+</section>
+
+<!-- 07 EPIGENÉTICA -->
+<section id="epigenetica">
+  <span class="sec-num">07 &mdash; EPIGENÉTICA</span>
+  <h2>O livro é o mesmo, <span class="accent">mudam os marcadores</span></h2>
+  <p class="sec-sub">Nenhuma letra do DNA muda. Muda o que fica fácil ou difícil de ler.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>O treinamento físico promove alterações epigenéticas no músculo esquelético</b> → a epigenética investiga as <b>mudanças na função dos genes, sem haver alterações na sequência de DNA</b> do gene → <span class="rd">exemplo: metilação do DNA (adição de um grupo metil [CH₃] ao DNA). Essa modificação do DNA resultará em mudança na expressão genética.</span></p>
+    <p>→ Estudos afirmam que a prática regular de exercícios resulta em mudanças epigenéticas em <b>diversos tecidos</b>; essas mudanças <b>podem ser transmitidas aos descendentes</b> de indivíduos treinados.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Coloque e tire os grupos metil</b><span class="muted">toque nos 5 pontos do DNA</span></div>
+    <svg id="epSvg" class="gy-svg p1-mid" viewBox="0 0 380 226" role="img" aria-label="DNA com cinco pontos de metilação na região que liga o gene"></svg>
+    <div class="cmpbar" style="grid-template-columns:118px 1fr 48px"><b>Leitura do gene</b><div class="tk"><span id="epB" style="background:#16a34a"></span></div><b id="epV"></b></div>
+    <div class="seg" id="epP"><button type="button" data-m="11110">Antes do treino</button><button type="button" data-m="10100">Logo após uma sessão</button><button type="button" data-m="11111">Gene silenciado</button></div>
+    <div id="epTxt" class="mc-v mid"></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · em geral, metil é cadeado</span>
+    <p>Quando há muito CH₃ na região que liga o gene (o <b>promotor</b>), a maquinaria de leitura encaixa pior e o gene tende a ficar <b>mais calado</b>. Tirar o CH₃ (<b>hipometilação</b>) tende a deixar o gene <b>mais lido</b>. Em biópsias de pessoas sedentárias, uma única sessão já reduziu a metilação no músculo, inclusive em genes do metabolismo como o PGC-1α, e quanto mais intenso o esforço, maior a resposta (Barrès e cols., 2012).</p>
+    <p class="src"><a href="https://doi.org/10.1016/j.cmet.2012.01.001">Barrès, 2012</a></p>
+  </div>
+  <h3>O exemplo que todo aluno entende: memória muscular</h3>
+  <p>Um grupo de pesquisa acompanhou pessoas que treinaram, pararam até o músculo voltar ao tamanho inicial e depois treinaram de novo (Seaborne e cols., 2018). O que ficou marcado no DNA:</p>
+  <div class="p1-mem">
+    <div style="--c:#0284c7"><small>1 · Treina</small><b>9.153</b><span>pontos do DNA com menos metil</span><div class="p1-mus" style="--s:1.25"></div></div>
+    <div style="--c:#94a3b8"><small>2 · Para</small><b>as marcas ficam</b><span>alguns genes seguem "destravados", mesmo com o músculo de volta ao início</span><div class="p1-mus" style="--s:1"></div></div>
+    <div style="--c:#16a34a"><small>3 · Volta</small><b>18.816</b><span>pontos com menos metil, e o maior ganho de massa</span><div class="p1-mus" style="--s:1.45"></div></div>
+  </div>
+  <p class="src">Fonte: <a href="https://doi.org/10.1038/s41598-018-20287-3">Seaborne, 2018</a>. Os desenhos do músculo são ilustrativos. A memória muscular também tem outra explicação estudada em paralelo: os núcleos que a fibra ganhou no primeiro ciclo.</p>
+  <div class="callout warn">
+    <span class="tag">Ajuste · "podem ser transmitidas aos descendentes"</span>
+    <p>O <b>"podem"</b> da sua anotação é a palavra mais importante da frase. A prova completa existe em <b>animais</b>; em pessoas só temos a primeira metade.</p>
+  </div>
+  <div class="p1-ladder">
+    <div style="--c:#16a34a"><b>Camundongos</b><span class="pill b">mostrado</span><p>Pai que correu na roda gerou filhotes com melhor tolerância à glicose, mesmo com o pai comendo dieta gordurosa (<a href="https://doi.org/10.2337/db18-0667">Stanford, 2018</a>).</p></div>
+    <div style="--c:#d97706"><b>Espermatozoide humano</b><span class="pill c">mostrado em 24 homens</span><p>Três meses de treino mudaram a metilação do DNA dos espermatozoides (<a href="https://doi.org/10.2217/epi.15.29">Denham, 2015</a>).</p></div>
+    <div style="--c:#e11d48"><b>Filhos de pessoas treinadas</b><span class="pill d">em aberto</span><p>Se essa marca chega ao filho e faz diferença na saúde dele, ainda não foi demonstrado. O próprio estudo acima termina dizendo que isso precisa ser investigado.</p></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · o que dizer para quem está voltando</span>
+    <p>Para o aluno que parou um ano e acha que "perdeu tudo": o tamanho foi embora, mas <b>parte da informação ficou</b>. Quem já treinou costuma recuperar mais rápido do que ganhou da primeira vez. Use isso na conversa de retorno, com carga progressiva, porque tendões e condicionamento também pararam.</p>
+  </div>
+</section>
+
+<!-- 08 GORDURA BRANCA -->
+<section id="branca">
+  <span class="sec-num">08 &mdash; TREINO E GORDURA BRANCA</span>
+  <h2>A célula esvazia, <span class="accent">não some</span></h2>
+  <p class="sec-sub">Menos volume por célula e uma célula que funciona melhor.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>A prática de exercícios de resistência modifica a estrutura e a função das células de gordura branca, com melhora da saúde em geral</b> → a prática regular do treinamento físico promove alterações no <b>tecido adiposo branco</b>, inclusive com <b>diminuição no volume das células de gordura</b>.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajuste · cuidado com a palavra "resistência"</span>
+    <p>Nos livros traduzidos, <b>exercício de resistência</b> costuma ser a tradução de <i>endurance</i>: corrida, bike, natação, ou seja, o <b>aeróbio</b>. Musculação aparece como <b>treinamento resistido</b>, <b>contra resistência</b> ou <b>de força</b>. Na academia muita gente usa "resistência" para os dois. Aqui e na seção 10, leia como <b>aeróbio de longa duração</b>. Vale conferir no livro se a tradução da sua edição usa esse padrão no capítulo inteiro.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>As mesmas 12 células, meses depois</b><span class="muted">com treino e balanço energético favorável</span></div>
+    <svg id="adSvg" class="gy-svg p1-mid" viewBox="0 0 380 220" role="img" aria-label="Doze células de gordura que diminuem de volume com o treinamento"></svg>
+    <label for="adR" style="display:block;font-weight:700;font-size:14px">Tempo de treinamento: <span id="adW"></span></label>
+    <input class="gy-range" id="adR" type="range" min="0" max="24" step="1" value="0">
+    <div class="sz-out">
+      <div style="--c:#d97706"><small>Nº de células</small><b>12</b><span>quase não muda</span></div>
+      <div style="--c:#e11d48"><small>Volume de cada uma</small><b id="adVol"></b><span>do valor inicial</span></div>
+      <div style="--c:#16a34a"><small>Gordura estocada</small><b id="adTot"></b><span>do valor inicial</span></div>
+    </div>
+    <p class="muted" style="margin:0">Números ilustrativos: o quanto a célula diminui depende do déficit de energia e do volume de treino.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · por que célula menor é célula mais saudável</span>
+    <p>O adipócito muito cheio recebe menos O₂, atrai células de defesa, inflama e responde pior à insulina. Aí a gordura vaza para onde não devia (fígado, músculo, pâncreas). Quando a célula <b>desincha</b>, ela volta a guardar gordura quando precisa e a soltar quando o corpo pede, e libera <b>mais adiponectina</b>, um hormônio que melhora a sensibilidade à insulina. É isso que "melhora a função" quer dizer.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · o efeito sanfona explicado</span>
+    <p>Emagrecer é <b>esvaziar caixas</b>, não jogar as caixas fora. Elas continuam ali, prontas para encher. Por isso a fase de <b>manutenção</b> merece tanto plano quanto a de perda.</p>
+  </div>
+</section>
+
+<!-- 09 BRANCA X MARROM -->
+<section id="marrom">
+  <span class="sec-num">09 &mdash; BRANCA X MARROM</span>
+  <h2>O depósito <span class="accent">e</span> o aquecedor</h2>
+  <p class="sec-sub">Duas células com o mesmo nome e trabalhos opostos.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p>O tecido adiposo em seres humanos consiste em <b>células brancas e marrons</b>. As funções primárias do <b>tecido adiposo branco</b> são <b>armazenamento de energia</b> e <b>produção de hormônios</b>. São situadas em vários locais do corpo e em grandes <b>depósitos subcutâneos</b> (adipócitos) e na <b>cavidade abdominal</b>.</p>
+    <p>O <b>tecido adiposo marrom</b> pode ser encontrado em <b>poucos locais</b> do corpo (pescoço, ao redor das omoplatas, rins). A aparência acastanhada se deve ao <b>grande número de mitocôndrias</b> <span class="rd">(organelas celulares responsáveis pela produção aeróbia de ATP)</span>, que queimam calorias para <b>produção de calor</b>. A gordura marrom armazena <b>quantidade limitada de energia</b> <span class="rd">(triglicerídeos)</span>.</p>
+  </div>
+  <div class="p1-two">
+    <figure style="margin:0">
+      <svg class="gy-svg" viewBox="0 0 300 250" role="img" aria-label="Célula de gordura branca: uma gota grande, núcleo na borda e poucas mitocôndrias">
+        <circle cx="150" cy="122" r="100" fill="#fde68a" stroke="#d97706" stroke-width="5"/>
+        <circle cx="143" cy="118" r="80" fill="#fffbeb" stroke="#fbbf24" stroke-width="2.5"/>
+        <ellipse cx="236" cy="152" rx="11" ry="18" fill="#4f46e5" transform="rotate(20 236 152)"/>
+        <g fill="#b45309"><ellipse cx="200" cy="48" rx="10" ry="5" transform="rotate(40 200 48)"/><ellipse cx="95" cy="193" rx="10" ry="5" transform="rotate(38 95 193)"/><ellipse cx="226" cy="90" rx="9" ry="5" transform="rotate(70 226 90)"/></g>
+        <text x="143" y="112" text-anchor="middle" style="fill:#92400e;font-weight:800;font-size:16px">uma gota grande</text><text x="143" y="134" text-anchor="middle" style="fill:#92400e;font-size:14px">de triglicerídeos</text>
+        <text x="150" y="244" text-anchor="middle" style="font-size:15px;font-weight:800">Adipócito branco</text>
+      </svg>
+      <figcaption>O estoque ocupa quase tudo e empurra o <b style="color:#4f46e5">núcleo</b> para a borda.</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <svg class="gy-svg" id="brCell" viewBox="0 0 300 250" role="img" aria-label="Célula de gordura marrom: várias gotas pequenas e muitas mitocôndrias"></svg>
+      <figcaption>Várias gotas pequenas e muitas <b style="color:#b45309">mitocôndrias</b> em volta.</figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Branca</th><th>Marrom</th></tr></thead>
+      <tbody>
+        <tr><td>Trabalho</td><td>Guardar energia e produzir hormônios (leptina, adiponectina)</td><td>Gastar energia para produzir <b>calor</b></td></tr>
+        <tr><td>Gordura dentro</td><td>Uma gota grande</td><td>Várias gotas pequenas, estoque limitado</td></tr>
+        <tr><td>Mitocôndrias</td><td>Poucas</td><td>Muitas, e ricas em ferro: daí a cor</td></tr>
+        <tr><td>Onde fica</td><td>Sob a pele e dentro do abdome</td><td>Pescoço, região das escápulas, perto dos rins</td></tr>
+        <tr><td>Quando trabalha mais</td><td>Entre as refeições e no exercício (solta gordura)</td><td>No <b>frio</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Onde cada uma fica</b><div class="seg" id="bdSeg"><button type="button" data-k="b" class="on">Branca</button><button type="button" data-k="m">Marrom</button></div></div>
+    <svg id="bdSvg" class="gy-svg" viewBox="0 0 240 330" style="max-width:250px;margin:0 auto" role="img" aria-label="Corpo com os locais da gordura branca ou marrom"></svg>
+    <div id="bdTxt" class="mc-v mid"></div>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajustes · dois termos</span>
+    <p><b>"Depósitos subcutâneos (adipócitos)":</b> adipócito é o nome da <b>célula</b> de gordura, em qualquer lugar do corpo. O depósito é o <b>conjunto</b> delas: <b>tecido adiposo subcutâneo</b> (sob a pele) e <b>visceral</b> (na cavidade abdominal).</p>
+    <p><b>"Omoplatas":</b> é o nome antigo. O termo anatômico atual é <b>escápulas</b>. E um detalhe: a gordura marrom entre as escápulas é marcante no <b>bebê</b>; no adulto, ela aparece mais no pescoço e acima das clavículas.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Entenda melhor · mitocôndria que faz calor em vez de ATP</span>
+    <p>Sua anotação diz que a mitocôndria produz ATP, e é isso mesmo em quase todo o corpo. A gordura marrom tem um desvio: a proteína <b>UCP1</b> (proteína desacopladora). Pense numa usina hidrelétrica: a água represada passa pela turbina e gera energia (ATP). A UCP1 abre uma <b>comporta lateral</b>: a água desce do mesmo jeito, mas sem passar pela turbina, e a energia sai como <b>calor</b>.</p>
+  </div>
+</section>
+
+<!-- 10 ACASTANHAMENTO -->
+<section id="acastanhamento">
+  <span class="sec-num">10 &mdash; ACASTANHAMENTO</span>
+  <h2>Branca com <span class="accent">jeito de marrom</span></h2>
+  <p class="sec-sub">A ideia mais famosa do capítulo, e a que pede mais cautela.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p>→ Pessoas com níveis significativos de gordura marrom têm <b>menor risco de diabetes tipo 2 e doenças cardíacas</b>.</p>
+    <p>→ Treinamento de resistência promove o <span class="rd">"acastanhamento"</span> de células de gordura branca, ou seja, essas células começam a assumir <b>características funcionais de células de gordura marrom</b>. → Essas alterações decorrem do <b>aumento do volume mitocondrial</b> e de outras proteínas envolvidas no metabolismo energético → <span class="rd">maior volume de tecido adiposo marrom associa-se a maior gasto energético em repouso e melhoras no controle da glicemia</span>.</p>
+    <p>→ Esses resultados foram de pesquisas feitas em <span class="rd">roedores</span>; quando foram feitas em humanos, os resultados foram <b>inconsistentes</b>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>De branca a bege</b><span class="muted" id="bwN"></span></div>
+    <svg id="bwSvg" class="gy-svg" viewBox="0 0 300 240" style="max-width:340px;margin:0 auto" role="img" aria-label="Célula branca que ganha gotas menores e mitocôndrias"></svg>
+    <input class="gy-range" id="bwR" type="range" min="0" max="100" value="0" aria-label="Grau de acastanhamento">
+    <div class="cmpbar" style="grid-template-columns:118px 1fr 48px"><b>Estoque</b><div class="tk"><span id="bwA" style="background:#fbbf24"></span></div><b id="bwAv"></b></div>
+    <div class="cmpbar" style="grid-template-columns:118px 1fr 48px"><b>Mitocôndrias</b><div class="tk"><span id="bwB" style="background:#b45309"></span></div><b id="bwBv"></b></div>
+    <div class="cmpbar" style="grid-template-columns:118px 1fr 48px"><b>Calor (UCP1)</b><div class="tk"><span id="bwC" style="background:#e11d48"></span></div><b id="bwCv"></b></div>
+    <p class="muted" style="margin:8px 0 0">Escala ilustrativa. A célula acastanhada costuma ser chamada de <b>bege</b>: nasceu branca e ganhou funções de marrom.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>O que a pesquisa mostra</b><div class="seg" id="evSeg"><button type="button" data-k="r" class="on">Em roedores</button><button type="button" data-k="h">Em humanos</button></div></div>
+    <div id="evTxt"></div>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Ajuste · o que é "inconsistente" e o que não é</span>
+    <p>A frase "esses resultados foram em roedores" vale para o <b>treino acastanhar a gordura</b>. Já a ligação entre <b>ter gordura marrom</b> e ter menos doença foi vista <b>em pessoas</b>: entre 52.487 pacientes, quem tinha gordura marrom ativa nos exames tinha menos diabetes tipo 2, colesterol alterado, doença coronariana e hipertensão (Becher e cols., 2021). Mas isso é <b>associação</b>: não prova que a gordura marrom causou a proteção.</p>
+    <p class="src"><a href="https://doi.org/10.1038/s41591-020-1126-7">Becher, 2021</a></p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">No treino · não venda o que não está provado</span>
+    <p>"Esse treino transforma gordura branca em marrom e acelera seu metabolismo" é frase de rede social, não de evidência em humanos. O que <b>já é sólido</b>: treinar diminui o volume da célula de gordura, melhora a sensibilidade à insulina e ajuda a manter o peso perdido. Não precisa da gordura marrom para justificar o aeróbio.</p>
+  </div>
+</section>
+
+<!-- 11 VESÍCULAS -->
+<section id="vesiculas">
+  <span class="sec-num">11 &mdash; VESÍCULAS EXTRACELULARES</span>
+  <h2>O correio com <span class="accent">embalagem</span></h2>
+  <p class="sec-sub">A miocina vai solta no sangue. A vesícula leva um pacote fechado.</p>
+  <div class="aula">
+    <span class="tag">Do Powers · suas anotações</span>
+    <p><b>A prática do exercício físico promove a liberação de vesículas extracelulares (VE) do músculo esquelético</b> → vesículas extracelulares são delimitadas por <b>membrana</b> (pequenos sacos) que podem <b>transportar moléculas importantes</b> dos músculos esqueléticos para outras células. Em particular, as VE surgiram como <b>mecanismo potencial</b> que poderia explicar como os efeitos benéficos derivados do exercício muscular são transmitidos dos músculos para os demais tecidos do corpo (cérebro, fígado etc.) → <span class="rd">proporcionam uma forma de comunicação intercelular, transferindo carga funcional (proteínas, mRNA) das fibras musculares esqueléticas para outras células</span>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Siga o pacote</b><span class="muted" id="veN"></span></div>
+    <svg id="veSvg" class="gy-svg p1-mid" viewBox="0 0 380 246" role="img" aria-label="Vesícula saindo da fibra muscular, viajando pelo sangue e entregando a carga a uma célula do fígado"></svg>
+    <div id="veTxt" class="mc-v mid"></div>
+    <div class="btnrow"><button type="button" class="play ghost" id="vePrev">Voltar</button><button type="button" class="play" id="veNext">Próximo passo</button></div>
+    <div class="legend-row"><span><i style="background:#16a34a"></i>proteína</span><span><i style="background:#0284c7"></i>mRNA</span><span><i style="background:#7c3aed"></i>miRNA</span></div>
+  </div>
+  <div class="duo">
+    <div style="--c:#e11d48"><h4>Miocina</h4><ul><li><b>Uma</b> molécula (peptídeo ou proteína)</li><li>Viaja <b>solta</b> no sangue</li><li>Age por fora, ligando num <b>receptor</b></li></ul><div class="ex" data-l="Compare:">é uma mensagem de texto: curta e direta.</div></div>
+    <div style="--c:#0d9488"><h4>Vesícula extracelular</h4><ul><li><b>Pacote</b> com várias moléculas</li><li>Viaja <b>protegida</b> por membrana</li><li>Pode <b>entregar a carga dentro</b> da célula</li></ul><div class="ex" data-l="Compare:">é uma encomenda: caixa fechada com vários itens.</div></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · e o elo com a seção 06</span>
+    <p>Além do mRNA da sua anotação, a vesícula também carrega <b>miRNA</b>. A membrana é o que permite isso: RNA solto no sangue é destruído depressa. Assim, o "freio" produzido no músculo pode agir em <b>outra</b> célula. Em pessoas que pedalaram por <b>1 hora</b>, mais de <b>300 proteínas</b> aumentaram na circulação, muitas delas típicas de vesículas; em experimentos com animais, as vesículas tendiam a parar no <b>fígado</b> (Whitham e cols., 2018). O livro é cuidadoso ao dizer "mecanismo <b>potencial</b>": ainda se estuda quanto disso muda a saúde de alguém.</p>
+    <p class="src"><a href="https://doi.org/10.1016/j.cmet.2017.12.001">Whitham, 2018</a></p>
+  </div>
+</section>
+
+<!-- 12 QUEM É QUEM -->
+<section id="quem">
+  <span class="sec-num">12 &mdash; QUEM É QUEM</span>
+  <h2>Os quatro mensageiros <span class="accent">lado a lado</span></h2>
+  <p class="sec-sub">É aqui que a prova confunde. Veja a tabela e depois jogue.</p>
+  <div class="table-wrap">
+    <table class="p1-st">
+      <thead><tr><th></th><th>O que é</th><th>Onde age</th><th>Comparação</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#e11d48" data-l="">Miocina</td><td data-l="O que é">Peptídeo liberado pelo músculo</td><td data-l="Onde age">Outros órgãos, vizinhas e a própria fibra</td><td data-l="Comparação">Mensagem de texto</td></tr>
+        <tr><td style="color:#7c3aed" data-l="">microRNA</td><td data-l="O que é">RNA curto que não vira proteína</td><td data-l="Onde age">No RNA mensageiro</td><td data-l="Comparação">Freio na cozinha</td></tr>
+        <tr><td style="color:#16a34a" data-l="">Epigenética</td><td data-l="O que é">Marca química no DNA (ex.: CH₃)</td><td data-l="Onde age">No gene, sem mudar a sequência</td><td data-l="Comparação">Cadeado na receita</td></tr>
+        <tr><td style="color:#0d9488" data-l="">Vesícula (VE)</td><td data-l="O que é">Saco de membrana com carga</td><td data-l="Onde age">Entrega em outras células</td><td data-l="Comparação">Encomenda fechada</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>De quem é a pista?</b><span class="muted" id="qqScore">0 de 8 acertos</span></div>
+    <div class="molpick" id="qqPick"></div>
+    <p id="qqQ" style="font-weight:700;margin:6px 0 4px"></p>
+    <div class="seg" id="qqAns"></div>
+    <div id="qqV"></div>
+  </div>
+</section>
+
+<!-- 13 TREINO -->
+<section id="treino">
+  <span class="sec-num">13 &mdash; DO LIVRO AO TREINO</span>
+  <h2>O que muda <span class="accent">com o aluno</span></h2>
+  <p class="sec-sub">Cada conceito e a frase que você pode usar.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Conceito</th><th>Onde aparece na prática</th></tr></thead>
+      <tbody>
+        <tr><td>Agudo x crônico</td><td>Suor e "pump" são respostas do dia; força e fôlego são a soma de meses. Avalie o aluno pelo segundo.</td></tr>
+        <tr><td>Ambiente extremo</td><td>Dia muito quente: reduza o ritmo, aumente as pausas e a água. O esforço é o mesmo, o custo não.</td></tr>
+        <tr><td>Reducionista x integrativa</td><td>Antes de indicar um suplemento, pergunte: isso foi testado em célula ou em gente treinando?</td></tr>
+        <tr><td>Miocinas</td><td>Exercícios com muita massa muscular (agachamento, remada, bike) mobilizam mais do "órgão endócrino".</td></tr>
+        <tr><td>miRNA</td><td>Duas pessoas, mesma ficha, resultados diferentes: parte disso é biologia, não preguiça.</td></tr>
+        <tr><td>Epigenética</td><td>Quem já treinou tende a voltar mais rápido. Bom argumento para o ex-aluno.</td></tr>
+        <tr><td>Gordura branca</td><td>O adipócito esvazia, mas continua lá: planeje a manutenção.</td></tr>
+        <tr><td>Gordura marrom</td><td>Não prometa "acastanhamento". Em humanos ainda não há base para isso.</td></tr>
+        <tr><td>Vesículas</td><td>Mais uma razão para o treino fazer bem a órgãos que nem se mexem, como o fígado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 14 MEMÓRIA -->
+<section id="memoria">
+  <span class="sec-num">14 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O trecho em <span class="accent">nove ganchos</span></h2>
+  <p class="sec-sub">Releia antes da prova.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k">⚙️</span><div><b>ANATOMIA É FORMA, FISIOLOGIA É FUNÇÃO</b><p>E a do exercício: o que uma sessão (agudo) e um programa (crônico) fazem com células, tecidos e sistemas.</p></div></div>
+    <div class="mn"><span class="k">🔬🧍</span><div><b>REDUZ À PEÇA, INTEGRA NO CORPO</b><p>Reducionista: proteína isolada. Integrativa: as peças conversando.</p></div></div>
+    <div class="mn"><span class="k">💪📱</span><div><b>MIO-CINA: MÚSCULO EM MOVIMENTO</b><p><i>Mio</i> = músculo, <i>cina</i> = movimento (como em cinesiologia). Sai quando ele contrai.</p></div></div>
+    <div class="mn"><span class="k">µ🛑</span><div><b>MICRO SEGURA O MENSAGEIRO</b><p>miRNA gruda no mRNA e a proteína não sai. Menos freio, mais proteína.</p></div></div>
+    <div class="mn"><span class="k">📖🔒</span><div><b>EPI = POR CIMA</b><p>A epigenética age por cima do gene: mesma receita, cadeado (CH₃) colocado ou retirado.</p></div></div>
+    <div class="mn"><span class="k">📦</span><div><b>BRANCA GUARDA, MARROM QUEIMA</b><p>Branca: baú com uma gota grande. Marrom: aquecedor cheio de mitocôndrias.</p></div></div>
+    <div class="mn"><span class="k">🎈</span><div><b>O BALÃO MURCHA, NÃO ESTOURA</b><p>O treino diminui o volume do adipócito; o número quase não muda.</p></div></div>
+    <div class="mn"><span class="k">🐭≠🧍</span><div><b>O RATO ACASTANHA, O HUMANO... DEPENDE</b><p>Acastanhamento por treino: claro em roedores, inconsistente em pessoas.</p></div></div>
+    <div class="mn"><span class="k">✉️📦</span><div><b>MIOCINA VAI SOLTA, VESÍCULA VAI NA CAIXA</b><p>E na caixa cabem proteínas e RNA.</p></div></div>
+  </div>
+</section>
+
+<!-- 15 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">15 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 16 TESTE -->
+<section id="teste">
+  <span class="sec-num">16 &mdash; TESTE FINAL</span>
+  <h2>15 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">No estilo de prova. A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 17 GLOSSÁRIO -->
+<section id="glossario">
+  <span class="sec-num">17 &mdash; GLOSSÁRIO</span>
+  <h2>Os termos <span class="accent">da parte 1</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Fisiologia</td><td>Estudo da função dos organismos vivos.</td></tr>
+        <tr><td>Resposta aguda</td><td>Mudança causada por uma única sessão; passageira.</td></tr>
+        <tr><td>Adaptação crônica</td><td>Mudança que se instala com sessões repetidas.</td></tr>
+        <tr><td>Reducionista</td><td>Abordagem que estuda as partes isoladas (ex.: uma proteína).</td></tr>
+        <tr><td>Integrativa</td><td>Abordagem que estuda a interação entre os componentes do corpo.</td></tr>
+        <tr><td>Órgão endócrino</td><td>Órgão que libera hormônios na circulação.</td></tr>
+        <tr><td>Miocina</td><td>Peptídeo ou proteína liberado pelas fibras musculares, sobretudo ao contrair.</td></tr>
+        <tr><td>RNA mensageiro (mRNA)</td><td>Cópia do gene que o ribossomo lê para montar a proteína.</td></tr>
+        <tr><td>microRNA (miRNA)</td><td>RNA curto que se liga ao mRNA e impede a produção da proteína.</td></tr>
+        <tr><td>Expressão genética</td><td>O quanto um gene é lido e transformado em produto.</td></tr>
+        <tr><td>Epigenética</td><td>Estudo das mudanças na função dos genes sem mudança na sequência do DNA.</td></tr>
+        <tr><td>Metilação</td><td>Adição de um grupo metil (CH₃) ao DNA.</td></tr>
+        <tr><td>Promotor</td><td>Região do DNA que liga a leitura do gene.</td></tr>
+        <tr><td>Adipócito</td><td>Célula de gordura.</td></tr>
+        <tr><td>Tecido adiposo branco</td><td>Armazena energia e produz hormônios; subcutâneo e visceral.</td></tr>
+        <tr><td>Tecido adiposo marrom</td><td>Rico em mitocôndrias; gasta energia para produzir calor.</td></tr>
+        <tr><td>Triglicerídeo</td><td>Forma em que a gordura é estocada na célula.</td></tr>
+        <tr><td>UCP1</td><td>Proteína da mitocôndria da gordura marrom que desvia energia para calor.</td></tr>
+        <tr><td>Acastanhamento</td><td>Célula branca que assume funções de marrom (célula bege).</td></tr>
+        <tr><td>Vesícula extracelular (VE)</td><td>Pequeno saco de membrana que leva moléculas de uma célula a outra.</td></tr>
+        <tr><td>Exercício de resistência</td><td>Nos livros traduzidos, o aeróbio de longa duração (<i>endurance</i>).</td></tr>
+        <tr><td>Treinamento resistido</td><td>Musculação, treino de força.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="fisiologia-metabolica-0-1-sinalizacao.html">Sinalização celular</a><a class="xlink" href="fgf21-metabolismo-emagrecimento.html">FGF21 e emagrecimento</a><a class="xlink" href="endurance-1-fisiologia.html">Endurance 1 · Fisiologia</a><a class="xlink" href="guyton-2-sistemas-de-controle.html">Guyton 2 · Sistemas de controle</a><a class="xlink" href="lehninger-1-a-celula.html">Lehninger 1 · A célula</a></p>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Próxima parte</span><span class="ttl">Em breve &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Fisiologia do Exercício (Powers) &middot; Parte 1 &middot; O músculo que fala</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo baseado nas anotações de leitura (até a p. 12) de <i>Fisiologia do Exercício: Teoria e Aplicação ao Condicionamento e ao Desempenho</i>, de Powers &amp; Howley, organizado de forma didática e complementado com aprofundamentos e aplicação ao treino. Os estudos citados nos aprofundamentos foram consultados no PubMed e estão linkados em cada seção. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){var e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function responsive(svg,build){var cur=null;function go(){var w=svg.parentNode.getBoundingClientRect().width;if(!w)return;var n=w<560;if(n!==cur){cur=n;build(n)}}go();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120)})}
+function fmt(n,d){return (+n).toFixed(d===undefined?1:d).replace('.',',')}
+
+/* ---------- classificador genérico ---------- */
+function classifier(pickId,qId,ansId,vId,scId,items,opts,q){
+ var pick=$(pickId);if(!pick)return;var done={},ok=0;
+ items.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){var x=items[i],a=$(ansId);pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $(qId).textContent=x.n+': '+q;a.innerHTML='';$(vId).innerHTML='';a.dataset.d='0';
+  opts.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.a;a.querySelectorAll('button')[x.a].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+    $(scId).textContent=ok+' de '+items.length+' acertos';
+    $(vId).innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+'</div>'};a.appendChild(b)})}
+ sel(0);
+}
+var MID={'text-anchor':'middle'};
+function mid(o){return Object.assign({'text-anchor':'middle'},o||{})}
+function segs(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});fn(b)})}
+/* anima só quando o desenho está na tela */
+function loop(svg,fn){var vis=false,last=0,id=0;function t(ts){if(!vis){id=0;return}var dt=Math.min(.05,(ts-last)/1000||0);last=ts;fn(dt);id=requestAnimationFrame(t)}
+ if(!('IntersectionObserver' in window)){vis=true;requestAnimationFrame(t);return}
+ new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!id){last=performance.now();id=requestAnimationFrame(t)}}).observe(svg)}
+
+/* ---------- agudo x crônico ---------- */
+(function(){
+ var svg=$('acSvg');if(!svg)return;
+ var X0=40,X1=372,Y0=26,Y1=196;function xs(t){return X0+t/70*(X1-X0)}function ys(v){return Y1-(v-40)/140*(Y1-Y0)}
+ function hr(t,r,p){if(t<10)return r;if(t<45)return r+(p-r)*(1-Math.exp(-(t-10)/2.4));return r+(p-r)*Math.exp(-(t-45)/5)}
+ function line(r,p,a){var d='';for(var t=0;t<=70;t+=.5)d+=(t?'L':'M')+xs(t).toFixed(1)+' '+ys(hr(t,r,p)).toFixed(1);return el('path',Object.assign({d:d,fill:'none','stroke-width':3.6,'stroke-linecap':'round'},a),svg)}
+ var T={a:'<b>Resposta aguda.</b> A corrida começa, a frequência cardíaca sobe; a corrida acaba, ela volta. No dia seguinte, nada disso aparece num exame de repouso.',c:'<b>Adaptação crônica.</b> Depois de meses, a <b>mesma corrida</b> custa menos batimentos, e o coração bate mais devagar <b>até em repouso</b>. A mudança ficou no corpo.'};
+ function draw(k){svg.innerHTML='';
+  el('rect',{x:xs(10),y:Y0,width:xs(45)-xs(10),height:Y1-Y0,fill:'#f97316','fill-opacity':.09},svg);tx(svg,xs(27.5),Y1-8,'corrida',mid({class:'sm'}));
+  [60,100,140,180].forEach(function(v){el('line',{x1:X0,x2:X1,y1:ys(v),y2:ys(v),stroke:'#94a3b8','stroke-opacity':.25},svg);tx(svg,X0-6,ys(v)+4,v,{'text-anchor':'end',class:'sm'})});
+  tx(svg,4,14,'batimentos por minuto',{class:'sm'});
+  tx(svg,xs(5),Y1+18,'antes',mid({class:'sm'}));tx(svg,xs(27.5),Y1+18,'durante',mid({class:'sm'}));tx(svg,xs(58),Y1+18,'depois',mid({class:'sm'}));
+  if(k==='a'){line(72,160,{stroke:'#0284c7'});tx(svg,xs(28),ys(160)-9,'sobe na sessão',mid({style:'font-weight:800;fill:#0284c7'}));tx(svg,xs(59),ys(112),'e volta',mid({style:'font-weight:800;fill:#0284c7'}))}
+  else{line(72,160,{stroke:'#94a3b8','stroke-dasharray':'6 6'});line(58,138,{stroke:'#16a34a'});tx(svg,xs(28),ys(160)-8,'primeiro mês',mid({style:'font-weight:700;fill:#64748b'}));tx(svg,xs(28),ys(138)+21,'meses depois',mid({style:'font-weight:800;fill:#16a34a'}))}
+  $('acTxt').innerHTML=T[k]}
+ segs('acSeg',function(b){draw(b.dataset.k)});draw('a');
+})();
+
+classifier('agPick','agQ','agAns','agV','agScore',[
+ {n:'Suor na esteira',a:0,e:'Aparece na sessão e some depois: <b>agudo</b>. (Suar mais cedo depois de semanas no calor já seria crônico.)'},
+ {n:'Quadríceps maior',a:1,e:'Hipertrofia exige <b>muitas sessões</b>. O "inchaço" do fim do treino é agudo e some em horas.'},
+ {n:'Lactato alto no fim do tiro',a:0,e:'Sobe no esforço intenso e volta ao normal em cerca de uma hora: <b>agudo</b>.'},
+ {n:'FC de repouso mais baixa',a:1,e:'O coração passa a ejetar mais sangue por batida. Leva semanas a meses: <b>crônico</b>.'},
+ {n:'Pressão mais baixa nas horas após o treino',a:0,e:'É a <b>hipotensão pós-exercício</b>: efeito de uma sessão, dura horas.'},
+ {n:'Mais mitocôndrias no músculo',a:1,e:'Cada sessão dá o sinal; a <b>soma</b> constrói as mitocôndrias: crônico.'},
+ {n:'Miocina subindo no sangue durante a bike',a:0,e:'Sobe com a contração e volta ao normal depois: <b>agudo</b> (seção 05).'},
+ {n:'Adipócito com menos volume',a:1,e:'Depende de semanas de treino e balanço energético: <b>crônico</b> (seção 08).'}
+],['Agudo','Crônico'],'uma sessão ou um programa?');
+
+/* ---------- altitude ---------- */
+(function(){
+ var svg=$('alSvg');if(!svg)return;
+ el('path',{d:'M0 190L60 172L120 120L162 92L206 34L232 66L256 96L300 130L380 160L380 190Z',fill:'#64748b'},svg);
+ el('path',{d:'M206 34L187 60L197 66L206 58L216 68L229 62Z',fill:'#fff'},svg);
+ var sea=el('rect',{x:0,y:182,width:76,height:8,fill:'#0284c7'},svg);
+ var bx=el('rect',{x:262,y:8,width:110,height:64,rx:12,style:'fill:var(--bg-card)',stroke:'#94a3b8','stroke-width':1.5},svg);
+ tx(svg,317,86,'moléculas de O₂',mid({style:'font-size:12px'}));
+ var P=[];for(var i=0;i<20;i++){var c=el('circle',{r:4.6,fill:'#e11d48'},svg);P.push({c:c,x:270+((i*37)%94),y:15+((i*23)%50),vx:((i%5)-2)*9+4,vy:((i%7)-3)*7+3})}
+ var me=el('g',{},svg);el('circle',{cx:0,cy:-19,r:6.5,fill:'#ff6b1a',stroke:'#fff','stroke-width':1.5},me);el('path',{d:'M0 -12L0 -2M0 -2L-5 7M0 -2L5 7M-7 -8L7 -10',stroke:'#ff6b1a','stroke-width':3.4,'stroke-linecap':'round',fill:'none'},me);
+ var W=[[20,174],[60,164],[120,112],[162,84],[206,27]];
+ function pos(f){var i=Math.min(3,Math.floor(f*4)),u=f*4-i;return [W[i][0]+(W[i+1][0]-W[i][0])*u,W[i][1]+(W[i+1][1]-W[i][1])*u]}
+ var r=$('alR'),rel=1;
+ function upd(){var h=+r.value,k=h/1000,pb=Math.exp(6.63268-.1112*k-.00149*k*k),po=.2093*(pb-47),p0=.2093*(Math.exp(6.63268)-47);rel=po/p0;
+  var q=pos(h/8849);me.setAttribute('transform','translate('+q[0]+' '+q[1]+')');
+  P.forEach(function(p,i){p.c.setAttribute('opacity',i<Math.round(20*rel)?1:0)});
+  $('alH').textContent=h.toLocaleString('pt-BR')+' m';$('alPb').textContent='pressão do ar: '+Math.round(pb)+' mmHg';
+  $('alPo').textContent=Math.round(po);$('alPc').textContent='mmHg · '+Math.round(rel*100)+'% do nível do mar';
+  $('alTxt').innerHTML=h<800?'<b>Nível do mar.</b> O ar empurra o O₂ com força para dentro do sangue. É a sua referência.':h<1500?'<b>Altitude baixa.</b> Quase ninguém percebe, mas em prova de elite já se mede diferença.':h<3000?'<b>Altitude moderada.</b> O mesmo ritmo parece mais duro: o VO₂ máximo começa a cair a partir de cerca de 1.500 m.':h<5500?'<b>Altitude elevada.</b> Subir escada já ofega. Nos primeiros dias, dor de cabeça e sono ruim são comuns (mal da montanha).':'<b>Altitude extrema.</b> Cada passo pede várias respirações. Ninguém vive de forma permanente aqui em cima.';
+  $('alP').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.h===h)})}
+ r.addEventListener('input',upd);segs('alP',function(b){r.value=b.dataset.h;upd()});upd();
+ loop(svg,function(dt){P.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<268||p.x>366){p.vx*=-1;p.x=Math.max(268,Math.min(366,p.x))}if(p.y<14||p.y>66){p.vy*=-1;p.y=Math.max(14,Math.min(66,p.y))}p.c.setAttribute('cx',p.x);p.c.setAttribute('cy',p.y)})});
+})();
+
+/* ---------- zoom reducionista/integrativa ---------- */
+(function(){
+ var svg=$('zmSvg');if(!svg)return;
+ var L=[
+  {n:'Proteína',r:30,c:'#4f46e5',t:'<b>Proteína.</b> Pergunta: a <b>mTOR</b> é ativada depois da série? Mede-se uma peça só, com muito controle. Você descobre o <b>mecanismo</b>, mas não sabe se a pessoa vai crescer.'},
+  {n:'Célula',r:62,c:'#7c3aed',t:'<b>Célula.</b> Pergunta: a <b>fibra</b> passou a fabricar mais proteína? As células satélites doaram núcleos? Já são várias peças juntas.'},
+  {n:'Tecido',r:93,c:'#db2777',t:'<b>Tecido.</b> Pergunta: o que mudou no conjunto de <b>fibras, capilares e tecido conjuntivo</b>? Aqui aparecem as vizinhas conversando.'},
+  {n:'Órgão',r:124,c:'#ea580c',t:'<b>Órgão.</b> Pergunta: o <b>quadríceps</b> ficou mais espesso e mais forte? É o que o ultrassom e o teste de carga enxergam.'},
+  {n:'Corpo inteiro',r:155,c:'#f59e0b',t:'<b>Corpo inteiro.</b> Pergunta: como <b>treino, sono, comida, hormônios e sistema nervoso</b> se somam no ganho de massa daquela pessoa? É a visão integrativa, e é onde o treinador trabalha.'}];
+ var cur=0,C=[];
+ for(var i=4;i>=0;i--)(function(i){var g=el('g',{},svg),c=el('circle',{cx:160,cy:162,r:L[i].r,stroke:'#fff','stroke-width':2},g);c.addEventListener('click',function(){cur=i;r()});
+  C[i]=c;tx(g,160,i?162-L[i].r+20:167,L[i].n,mid({style:'font-size:'+(i?13.5:11.5)+'px;font-weight:800;fill:#fff'}))})(i);
+ function r(){C.forEach(function(c,i){c.setAttribute('fill',i<=cur?L[i].c:'#94a3b8');c.setAttribute('stroke-width',i===cur?5:2)});$('zmTxt').innerHTML=L[cur].t;$('zmDot').style.left=(4+cur*23)+'%';$('zmIn').disabled=cur===0;$('zmOut').disabled=cur===4}
+ $('zmIn').onclick=function(){if(cur>0)cur--;r()};$('zmOut').onclick=function(){if(cur<4)cur++;r()};r();
+})();
+classifier('rdPick','rdQ','rdAns','rdV','rdScore',[
+ {n:'Enzima isolada',a:0,e:'Medir a atividade de <b>uma enzima</b> numa amostra de músculo é separar a peça: reducionista.'},
+ {n:'Corrida no calor',a:1,e:'Ver como <b>coração, pele, suor e músculo</b> respondem juntos: integrativa.'},
+ {n:'Leucina em células',a:0,e:'Células musculares numa placa com leucina: controle alto, realidade baixa. Reducionista.'},
+ {n:'Do músculo ao fígado',a:1,e:'Seguir uma miocina que sai do <b>músculo</b>, chega ao <b>fígado</b> e muda a <b>glicemia</b> é estudar a interação: integrativa.'},
+ {n:'Canal de cálcio',a:0,e:'Estudar uma única proteína de membrana: exatamente o exemplo do livro, "proteínas individuais".'},
+ {n:'Sono + dieta + treino',a:1,e:'Vários componentes agindo ao mesmo tempo sobre o ganho de massa: integrativa.'}
+],['Reducionista','Integrativa'],'olha a peça ou o conjunto?');
+
+/* ---------- miocinas ---------- */
+(function(){
+ var svg=$('mySvg');if(!svg)return;
+ var O=[
+  {n:['Cérebro'],x:190,y:46,c:'#7c3aed',t:'<b>Cérebro.</b> Miocinas como a catepsina B e a irisina são estudadas como ponte entre exercício e memória. A maior parte dos dados vem de animais.'},
+  {n:['Osso'],x:326,y:116,c:'#64748b',t:'<b>Osso.</b> Além do impacto mecânico, sinais químicos do músculo participam da renovação óssea. Músculo e osso ganham e perdem juntos.'},
+  {n:['Pâncreas'],x:326,y:284,c:'#0284c7',t:'<b>Pâncreas.</b> Há indícios de que a IL-6 do exercício ajude a liberação de insulina de forma indireta, pelo GLP-1 do intestino. Evidência forte em camundongos.'},
+  {n:['Tecido','adiposo'],x:190,y:354,c:'#d97706',t:'<b>Tecido adiposo.</b> A IL-6 estimula a quebra de gordura (lipólise), que vira combustível para o músculo.'},
+  {n:['Fígado'],x:54,y:284,c:'#16a34a',t:'<b>Fígado.</b> A IL-6 ajuda a avisar que o músculo está gastando glicose. O fígado libera mais, e a glicemia se segura durante o esforço.'},
+  {n:['Próprio','músculo'],x:54,y:116,c:'#be123c',t:'<b>O próprio músculo.</b> Nem todo recado vai longe: a <b>miostatina</b>, por exemplo, age ali mesmo, freando o crescimento da fibra. O treino tende a reduzi-la.'}];
+ var on=false,sel=-1,lv=0,D=[];
+ O.forEach(function(o){el('line',{x1:190,y1:200,x2:o.x,y2:o.y,stroke:'#e11d48','stroke-opacity':.22,'stroke-width':9,'stroke-linecap':'round'},svg)});
+ var dots=el('g',{},svg);
+ O.forEach(function(o,k){for(var j=0;j<5;j++)D.push({k:k,p:j/5+k*.031,e:el('circle',{r:4.6,fill:['#ff6b1a','#e11d48','#f59e0b'][j%3],opacity:0},dots)})});
+ O.forEach(function(o,k){var g=el('g',{class:'org',tabindex:0,role:'button','aria-label':o.n.join(' ')},svg);el('circle',{cx:o.x,cy:o.y,r:41,fill:o.c,stroke:'#fff','stroke-width':2.5},g);o.n.forEach(function(s,i){tx(g,o.x,o.y+5+(i-(o.n.length-1)/2)*15,s,mid())});
+  function go(){sel=k;svg.querySelectorAll('.org').forEach(function(x,i){x.classList.toggle('on',i===k)});$('myTxt').innerHTML=(on?'':'<b>(Músculo parado: pouco sinal chega.)</b> ')+o.t}
+  g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ var mg=el('g',{},svg),mb=el('path',{fill:'#e11d48',stroke:'#9f1239','stroke-width':3},mg),ms=el('path',{fill:'none',stroke:'#fecdd3','stroke-opacity':.65,'stroke-width':2.4},mg);
+ el('path',{d:'M106 200L122 200M258 200L274 200',stroke:'#e2e8f0','stroke-width':9,'stroke-linecap':'round'},mg);
+ var ml=tx(mg,190,205,'MÚSCULO',mid({style:'font-size:14px;font-weight:800;fill:#fff'})),ph=0;
+ function shape(a){var w=72-a*12,h=27+a*13;mb.setAttribute('d','M'+(190-w)+' 200C'+(190-w*.55)+' '+(200-h*1.35)+' '+(190+w*.55)+' '+(200-h*1.35)+' '+(190+w)+' 200C'+(190+w*.55)+' '+(200+h*1.35)+' '+(190-w*.55)+' '+(200+h*1.35)+' '+(190-w)+' 200Z');
+  var d='';[-.62,-.45,.45,.62].forEach(function(f){var x=190+w*f,y=h*(1-f*f)*.85;d+='M'+x+' '+(200-y)+'L'+x+' '+(200+y)});ms.setAttribute('d',d)}
+ shape(0);
+ $('myBtn').onclick=function(){on=!on;this.textContent=on?'Parar o músculo':'Contrair o músculo';$('myN').textContent=on?'músculo contraindo: miocinas no sangue':'músculo em repouso';$('myTxt').innerHTML=on?'As <b>miocinas</b> entram na circulação e chegam a vários tecidos. Toque num órgão para ver o recado.':'O músculo parou: a liberação cai e os níveis voltam ao normal.'};
+ loop(svg,function(dt){lv+=((on?1:0)-lv)*Math.min(1,dt*2.2);if(on||lv>.02){ph+=dt*4;shape(lv*(.5+.5*Math.sin(ph)))}
+  D.forEach(function(d){d.p=(d.p+dt*.28)%1;var o=O[d.k],f=.2+d.p*.62;d.e.setAttribute('cx',190+(o.x-190)*f);d.e.setAttribute('cy',200+(o.y-200)*f);d.e.setAttribute('opacity',(lv*Math.min(1,d.p*6)).toFixed(2))})});
+})();
+
+/* ---------- miRNA ---------- */
+(function(){
+ var svg=$('miSvg');if(!svg)return;var R=[],v=4,ORD=[1,4,0,3,5,2];
+ for(var i=0;i<6;i++){var y=32+i*41,d='M16 '+y;for(var x=16;x<272;x+=16)d+='q4 -7 8 0t8 0';
+  el('path',{d:d,fill:'none',stroke:'#0284c7','stroke-width':4,'stroke-linecap':'round'},svg);
+  var m=el('g',{},svg);el('path',{d:'M128 '+(y-11)+'h52',stroke:'#7c3aed','stroke-width':7,'stroke-linecap':'round'},m);el('path',{d:'M134 '+(y-9)+'v9M144 '+(y-9)+'v9M154 '+(y-9)+'v9M164 '+(y-9)+'v9M174 '+(y-9)+'v9',stroke:'#7c3aed','stroke-width':3},m);
+  var ch=el('g',{},svg),B=[];for(var b=0;b<7;b++)B.push(el('circle',{r:5.2,fill:'#16a34a',stroke:'#fff','stroke-width':1},ch));
+  var rb=el('g',{},svg);el('ellipse',{cx:0,cy:-5,rx:14,ry:9,fill:'#334155'},rb);el('ellipse',{cx:0,cy:5,rx:10,ry:5,fill:'#64748b'},rb);
+  var o=tx(svg,326,y+5,'',mid({style:'font-size:12.5px;font-weight:800'}));R.push({y:y,m:m,rb:rb,B:B,o:o,p:(i*.37)%1,bl:false})}
+ function upd(){var r=$('miR');v=+r.value;R.forEach(function(q,i){q.bl=ORD.indexOf(i)<v;q.m.setAttribute('opacity',q.bl?1:0);q.o.textContent=q.bl?'bloqueada':'proteína ✓';q.o.style.fill=q.bl?'#7c3aed':'#16a34a'});
+  $('miV').textContent=v+' de 6 fitas bloqueadas';var n=6-v;
+  $('miTxt').className='mc-v '+(n>=4?'ok':n<=1?'no':'mid');
+  $('miTxt').innerHTML=v===2?'<b>Com sobrecarga, o freio cai pela metade.</b> O gene e o RNA mensageiro são os mesmos, mas agora <b>4 fitas</b> viram proteína em vez de 2. É o que a parte vermelha da sua anotação descreve.':v===4?'<b>Sem sobrecarga:</b> o miRNA segura 4 das 6 fitas. A receita está pronta, mas só <b>2</b> viram proteína.':'<b>'+n+' de 6</b> fitas viram proteína. '+(v===6?'Com todas bloqueadas, a proteína não é produzida, mesmo com o gene ligado.':v===0?'Sem nenhum freio, todas as fitas são lidas. No corpo, algum freio sempre existe, e ele é necessário.':'Mais miRNA, menos proteína; menos miRNA, mais proteína.');
+  $('miP').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===v)})}
+ $('miR').addEventListener('input',upd);segs('miP',function(b){$('miR').value=b.dataset.v;upd()});
+ function place(q){var x=q.bl?Math.min(26+q.p*250,106):26+q.p*250,f=(x-26)/250;q.rb.setAttribute('transform','translate('+x+' '+q.y+')');q.B.forEach(function(c,j){var s=f*7.4-j;c.setAttribute('opacity',s>0&&!q.bl?1:0);c.setAttribute('cx',x-13-j*8);c.setAttribute('cy',q.y-14-Math.sin(j*1.1)*3)})}
+ upd();R.forEach(place);loop(svg,function(dt){R.forEach(function(q){if(q.bl){if(q.p<.33)q.p+=dt*.16;else if(q.p>.34)q.p=0}else q.p=(q.p+dt*.16)%1;place(q)})});
+})();
+
+/* ---------- epigenética ---------- */
+(function(){
+ var svg=$('epSvg');if(!svg)return;var S=[1,1,1,1,0],G=[];
+ el('rect',{x:8,y:20,width:232,height:150,rx:16,fill:'#16a34a','fill-opacity':.08},svg);el('rect',{x:246,y:20,width:126,height:150,rx:16,fill:'#0284c7','fill-opacity':.09},svg);
+ tx(svg,124,190,'região que liga o gene (promotor)',mid({class:'sm'}));tx(svg,309,190,'gene',mid({class:'sm'}));
+ var a='',b='',Y=122;for(var x=8;x<=372;x+=2){var s=Math.sin(x/364*Math.PI*8)*22;a+=(x>8?'L':'M')+x+' '+(Y+s).toFixed(1);b+=(x>8?'L':'M')+x+' '+(Y-s).toFixed(1)}
+ for(x=12;x<372;x+=9){s=Math.sin(x/364*Math.PI*8)*22;el('line',{x1:x,x2:x,y1:Y+s,y2:Y-s,stroke:'#94a3b8','stroke-width':2.4},svg)}
+ el('path',{d:a,fill:'none',stroke:'#4f46e5','stroke-width':5},svg);el('path',{d:b,fill:'none',stroke:'#0ea5e9','stroke-width':5},svg);
+ [34,79,124,169,214].forEach(function(x,i){var g=el('g',{class:'cpg',tabindex:0,role:'button','aria-label':'Ponto de metilação '+(i+1)},svg);el('rect',{x:x-21,y:28,width:42,height:130,fill:'#000','fill-opacity':0},g);
+  el('circle',{cx:x,cy:56,r:17,fill:'none',stroke:'#94a3b8','stroke-width':2,'stroke-dasharray':'4 4'},g);
+  var m=el('g',{class:'m'},g);el('line',{x1:x,x2:x,y1:72,y2:102,stroke:'#e11d48','stroke-width':4},m);el('circle',{cx:x,cy:56,r:18,fill:'#e11d48'},m);tx(m,x,61,'CH₃',mid({style:'font-size:13px;font-weight:800;fill:#fff'}));
+  function t(){S[i]=S[i]?0:1;r()}g.addEventListener('click',t);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});G.push(m)});
+ var rd=el('g',{},svg);for(var k=0;k<5;k++)el('path',{d:'M262 '+(40+k*8)+'q8 -5 16 0t16 0t16 0t16 0t16 0',fill:'none',stroke:'#16a34a','stroke-width':3,'stroke-linecap':'round'},rd);
+ tx(svg,372,216,'fitas verdes = RNA mensageiro',{'text-anchor':'end',style:'font-size:12.5px;fill:#16a34a'});
+ function r(){var n=S.reduce(function(p,c){return p+c},0),e=100-n*19;S.forEach(function(s,i){G[i].setAttribute('opacity',s)});
+  [].forEach.call(rd.children,function(p,i){p.setAttribute('opacity',i<5-n?1:(n===5&&i===0?.25:0))});
+  $('epB').style.width=e+'%';$('epV').textContent=e+'%';var key=S.join('');$('epP').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m===key)});
+  $('epTxt').innerHTML=(n>=4?'<b>'+n+' grupos metil:</b> o gene está quase fechado, pouca cópia sai.':n===0?'<b>Nenhum grupo metil:</b> caminho livre, o gene é muito lido.':'<b>'+n+(n===1?' grupo metil':' grupos metil')+':</b> o gene é lido em parte.')+' Repare: a fita de DNA embaixo <b>não mudou</b> em nenhum momento. É isso que separa epigenética de mutação.'}
+ segs('epP',function(b){S=b.dataset.m.split('').map(Number);r()});r();
+})();
+
+/* ---------- adipócitos ---------- */
+(function(){
+ var svg=$('adSvg');if(!svg)return;var A=[];
+ for(var i=0;i<12;i++){var x=50+(i%4)*93,y=38+Math.floor(i/4)*72;A.push({o:el('circle',{cx:x,cy:y,fill:'#fde68a',stroke:'#d97706','stroke-width':3},svg),d:el('circle',{cx:x-1,cy:y-1,fill:'#fffbeb',stroke:'#fbbf24','stroke-width':1.2},svg),n:el('ellipse',{rx:3.6,ry:6,fill:'#4f46e5'},svg),x:x,y:y,k:1-((i*7)%5)*.035})}
+ function upd(){var w=+$('adR').value,v=1-.38*(1-Math.exp(-w/11))/(1-Math.exp(-24/11)),s=Math.cbrt(v);
+  A.forEach(function(a){var R=33*a.k*s;a.o.setAttribute('r',R);a.d.setAttribute('r',Math.max(2,R-5-(1-v)*6));a.n.setAttribute('cx',a.x+R*.83);a.n.setAttribute('cy',a.y+R*.34)});
+  $('adW').textContent=w===0?'início':w+(w===1?' semana':' semanas');$('adVol').textContent=Math.round(v*100)+'%';$('adTot').textContent=Math.round(v*100)+'%'}
+ $('adR').addEventListener('input',upd);upd();
+})();
+
+/* ---------- célula marrom estática ---------- */
+(function(){
+ var svg=$('brCell');if(!svg)return;el('circle',{cx:150,cy:122,r:100,fill:'#e0a46a',stroke:'#92400e','stroke-width':5},svg);
+ [[104,74,20],[150,50,15],[196,72,19],[78,122,17],[222,118,18],[96,170,20],[146,188,16],[196,170,20],[118,118,11],[184,118,11]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:p[2],fill:'#fffbeb',stroke:'#fbbf24','stroke-width':2},svg)});
+ [[126,92,20],[174,94,-25],[124,146,-30],[174,146,28],[126,60,60],[174,52,-50],[90,98,-40],[208,96,35],[76,146,50],[222,144,-40],[120,196,20],[172,194,-25],[150,72,0],[150,164,0],[104,140,75],[200,142,-70]].forEach(function(m){el('ellipse',{cx:m[0],cy:m[1],rx:11,ry:5.6,fill:'#9a3412',stroke:'#fdba74','stroke-width':1.4,transform:'rotate('+m[2]+' '+m[0]+' '+m[1]+')'},svg)});
+ el('circle',{cx:150,cy:120,r:19,fill:'#4f46e5'},svg);tx(svg,150,244,'Adipócito marrom',mid({style:'font-size:15px;font-weight:800'}));
+})();
+
+/* ---------- mapa do corpo ---------- */
+(function(){
+ var svg=$('bdSvg');if(!svg)return;var g=el('g',{fill:'#cbd5e1',stroke:'#cbd5e1','stroke-linecap':'round','stroke-linejoin':'round'},svg);
+ el('circle',{cx:120,cy:34,r:22},g);el('path',{d:'M120 56V72','stroke-width':18},g);el('path',{d:'M84 82H156L146 178H94Z','stroke-width':16},g);el('path',{d:'M80 86L58 138L50 190M160 86L182 138L190 190','stroke-width':15,fill:'none'},g);el('path',{d:'M104 184L100 252L98 312M136 184L140 252L142 312','stroke-width':22,fill:'none'},g);
+ var B=el('g',{},svg),M=el('g',{},svg);
+ el('path',{d:'M86 128Q80 160 92 180M154 128Q160 160 148 180',stroke:'#f59e0b','stroke-width':10,fill:'none','stroke-linecap':'round'},B);el('path',{d:'M92 198L91 236M148 198L149 236',stroke:'#f59e0b','stroke-width':9,fill:'none','stroke-linecap':'round'},B);el('ellipse',{cx:120,cy:148,rx:21,ry:25,fill:'#d97706'},B);
+ tx(B,120,152,'visceral',mid({style:'font-size:10.5px;font-weight:800;fill:#fff'}));
+ [[110,66,6],[130,66,6],[98,80,6],[142,80,6]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:p[2]+1,fill:'#92400e'},M)});
+ el('path',{d:'M100 98L108 112M140 98L132 112',stroke:'#92400e','stroke-width':9,'stroke-linecap':'round'},M);el('ellipse',{cx:104,cy:152,rx:7,ry:11,fill:'#92400e'},M);el('ellipse',{cx:136,cy:152,rx:7,ry:11,fill:'#92400e'},M);
+ [['pescoço',48,66,92,67],['escápulas',36,110,96,106],['rins',216,156,146,152]].forEach(function(l){el('line',{x1:l[3],y1:l[4],x2:l[1]>120?l[1]-16:l[1]+(l[0]==='pescoço'?22:20),y2:l[2]-4,stroke:'#92400e','stroke-width':1.5},M);tx(M,l[1]>120?l[1]:l[1]-4,l[2],l[0],{'text-anchor':'middle',style:'font-size:12px;font-weight:800;paint-order:stroke;stroke:var(--bg-card);stroke-width:4px'})});
+ function show(k){B.setAttribute('opacity',k==='b'?1:0);M.setAttribute('opacity',k==='m'?1:0);
+  $('bdTxt').innerHTML=k==='b'?'<b>Branca:</b> espalhada <b>sob a pele</b> (amarelo: quadril, coxas, cintura) e <b>dentro do abdome</b>, em volta das vísceras. A visceral é a mais ligada a risco de doença.':'<b>Marrom:</b> <b>pescoço</b> e região acima das clavículas, em volta das <b>escápulas</b> e perto dos <b>rins</b>. Pouca quantidade, perto de vasos grandes: ótimo lugar para aquecer o sangue.'}
+ segs('bdSeg',function(b){show(b.dataset.k)});show('b');
+})();
+
+/* ---------- acastanhamento ---------- */
+(function(){
+ var svg=$('bwSvg');if(!svg)return;var cell=el('circle',{cx:150,cy:120,r:104,stroke:'#b45309','stroke-width':5},svg),heat=el('circle',{cx:150,cy:120,r:111,fill:'none',stroke:'#ef4444','stroke-width':6},svg),big=el('circle',{fill:'#fffbeb',stroke:'#fbbf24','stroke-width':2.5},svg);
+ var S=[[92,70,19],[150,46,16],[206,72,19],[68,124,16],[232,122,17],[90,176,19],[148,196,17],[208,174,19]].map(function(p){return {r:p[2],e:el('circle',{cx:p[0],cy:p[1],fill:'#fffbeb',stroke:'#fbbf24','stroke-width':2},svg)}});
+ var M=[[192,38,27],[108,202,27],[122,62,-30],[180,66,35],[100,104,60],[188,96,-60],[98,146,-50],[172,156,50],[120,172,20],[178,182,-25],[70,94,-60],[232,150,70],[177,204,-16],[232,92,60]].map(function(m){return el('ellipse',{cx:m[0],cy:m[1],rx:11,ry:5.6,fill:'#9a3412',stroke:'#fdba74','stroke-width':1.3,transform:'rotate('+m[2]+' '+m[0]+' '+m[1]+')'},svg)});
+ var nu=el('ellipse',{rx:11,ry:16,fill:'#4f46e5'},svg);
+ function upd(){var k=+$('bwR').value/100;cell.setAttribute('fill','rgb('+Math.round(253-20*k)+','+Math.round(230-48*k)+','+Math.round(138-20*k)+')');
+  big.setAttribute('cx',146);big.setAttribute('cy',118);big.setAttribute('r',84-56*k);S.forEach(function(s,i){s.e.setAttribute('r',Math.max(0,s.r*Math.min(1,Math.max(0,(k-.35-i*.03)/.4))))});
+  var n=2+Math.round(12*k);M.forEach(function(m,i){m.setAttribute('opacity',i<n?1:0)});nu.setAttribute('cx',240-46*k);nu.setAttribute('cy',150-18*k);heat.setAttribute('opacity',k*.9);
+  var a=Math.round(100-45*k),b=Math.round(12+68*k),c=Math.round(3+57*k);[['A',a],['B',b],['C',c]].forEach(function(q){$('bw'+q[0]).style.width=q[1]+'%';$('bw'+q[0]+'v').textContent=q[1]});
+  $('bwN').textContent=k<.15?'célula branca':k<.6?'acastanhando':'célula bege'}
+ $('bwR').addEventListener('input',upd);upd();
+ var E={r:'<div class="p1-ev"><div><b>O que se vê:</b> camundongos e ratos que treinam aeróbio acastanham a gordura branca. Ela ganha mitocôndrias e UCP1, e o animal melhora a glicemia.</div><div><b>Por que cuidado:</b> roedor é pequeno, perde calor rápido, tem muita gordura marrom e costuma viver em gaiola mais fria do que o ideal para ele. O "aquecedor" dele já trabalha o tempo todo.</div></div>',
+ h:'<div class="p1-ev"><div><b>24 semanas de treino, 97 adultos jovens analisados</b> (aeróbio + força, estudo ACTIBATE): o volume de gordura marrom <b>não mudou</b> em nenhum grupo, nem com treino moderado, nem com vigoroso. <a href="https://doi.org/10.1038/s41467-022-32502-x">Martinez-Tellez, 2022</a></div><div><b>Biópsias de gordura branca + metanálise:</b> o exercício <b>não aumentou</b> a UCP1, nem no RNA, nem na proteína. <a href="https://doi.org/10.1080/23328940.2020.1769530">Estudo de 2020</a></div><div><b>Conclusão para a prova:</b> roedores, sim; humanos, resultados inconsistentes, com estudos grandes apontando que não.</div></div>'};
+ segs('evSeg',function(b){$('evTxt').innerHTML=E[b.dataset.k]});$('evTxt').innerHTML=E.r;
+})();
+
+/* ---------- vesículas ---------- */
+(function(){
+ var svg=$('veSvg');if(!svg)return;var st=0;
+ el('rect',{x:6,y:26,width:96,height:212,rx:22,fill:'#e11d48'},svg);for(var y=44;y<232;y+=13)el('line',{x1:8,x2:100,y1:y,y2:y,stroke:'#fecdd3','stroke-opacity':.35,'stroke-width':3},svg);
+ el('rect',{x:132,y:26,width:104,height:212,rx:10,fill:'#fecaca'},svg);el('path',{d:'M132 26V238M236 26V238',stroke:'#f87171','stroke-width':5},svg);
+ [[160,60],[208,96],[158,206],[212,176],[180,36]].forEach(function(p){el('ellipse',{cx:p[0],cy:p[1],rx:13,ry:8,fill:'#ef4444','fill-opacity':.55},svg)});
+ el('rect',{x:266,y:26,width:108,height:212,rx:22,fill:'#b45309'},svg);var hot=el('rect',{class:'hot',x:266,y:26,width:108,height:212,rx:22,fill:'#16a34a',opacity:0},svg);el('circle',{cx:334,cy:72,r:19,fill:'#fff','fill-opacity':.35},svg);
+ tx(svg,54,17,'fibra muscular',mid({class:'sm'}));tx(svg,184,17,'sangue',mid({class:'sm'}));tx(svg,320,17,'célula do fígado',mid({class:'sm'}));
+ var bolt=tx(svg,54,226,'⚡ contração',mid({style:'font-size:13px;font-weight:800;fill:#fff'}));
+ var ves=el('g',{class:'ves'},svg),mem=el('circle',{class:'mem',r:29,fill:'#ccfbf1','fill-opacity':.92,stroke:'#0d9488','stroke-width':4},ves),C=[];
+ [['p',-11,-9],['p',10,9],['m',2,-15],['i',-9,11],['i',13,-7]].forEach(function(c){var g=el('g',{class:'cg'},ves);if(c[0]==='p')el('circle',{r:6.5,fill:'#16a34a',stroke:'#fff','stroke-width':1.4},g);else el('path',{d:c[0]==='m'?'M-11 0q3 -6 6 0t6 0t6 0t5 0':'M-6 0q3 -5 6 0t6 0',fill:'none',stroke:c[0]==='m'?'#0284c7':'#7c3aed','stroke-width':4,'stroke-linecap':'round'},g);C.push({g:g,x:c[1],y:c[2]})});
+ var T=[['1 de 5 · contração','<b>Contrair dá a ordem.</b> Dentro da fibra há proteínas, mRNA e miRNA soltos. O exercício aumenta a produção e a saída das vesículas.'],['2 de 5 · embalagem','<b>A carga é embalada.</b> Um pedaço de membrana fecha em volta das moléculas e forma um pequeno saco.'],['3 de 5 · liberação','<b>A vesícula sai da fibra</b> e chega ao sangue. A membrana protege o RNA, que solto seria destruído depressa.'],['4 de 5 · chegada','<b>Ela encosta na célula de destino</b>, por exemplo no fígado. Marcas na superfície ajudam a definir onde ela para.'],['5 de 5 · entrega','<b>A carga entra e muda a célula.</b> É a "carga funcional" da sua anotação: uma proteína pode trabalhar ali, um mRNA pode ser lido, um miRNA pode frear uma proteína.']];
+ var POS=[[54,130],[54,130],[184,130],[256,130],[318,150]];
+ function r(){var p=POS[st];ves.style.transform='translate('+p[0]+'px,'+p[1]+'px)';mem.style.opacity=st===0||st===4?0:1;hot.setAttribute('opacity',st===4?.55:0);bolt.setAttribute('opacity',st===0?1:0);
+  C.forEach(function(c,i){var k=st===0?[[2.4,5.6],[2.4,-5.4],[5,1.3],[2.2,3.6],[-2.1,-.6]][i]:[1,1],x=c.x*k[0],y=c.y*k[1];if(st===4){x=c.x*2.3;y=c.y*3.4}c.g.style.transform='translate('+x+'px,'+y+'px)'});
+  $('veN').textContent=T[st][0];$('veTxt').innerHTML=T[st][1];$('veTxt').className='mc-v '+(st===4?'ok':'mid');$('vePrev').disabled=st===0;$('veNext').textContent=st===4?'Recomeçar':'Próximo passo'}
+ $('veNext').onclick=function(){st=st===4?0:st+1;r()};$('vePrev').onclick=function(){if(st)st--;r()};r();
+})();
+
+classifier('qqPick','qqQ','qqAns','qqV','qqScore',[
+ {n:'Gruda no RNA mensageiro',a:1,e:'O <b>miRNA</b> se liga ao mRNA e impede a produção da proteína.'},
+ {n:'Grupo metil no DNA',a:2,e:'Metilação é o exemplo clássico de mudança <b>epigenética</b>.'},
+ {n:'Saco de membrana',a:3,e:'A <b>vesícula extracelular</b> é delimitada por membrana.'},
+ {n:'Peptídeo que o músculo lança no sangue',a:0,e:'É a <b>miocina</b>, o que faz do músculo um órgão endócrino.'},
+ {n:'Muda o gene sem mudar a sequência',a:2,e:'Definição de <b>epigenética</b>. Se mudasse a sequência, seria mutação.'},
+ {n:'Leva proteínas e RNA juntos',a:3,e:'Carga mista e embalada: <b>vesícula</b>.'},
+ {n:'IL-6 saindo da coxa na bike',a:0,e:'A IL-6 é a <b>miocina</b> mais estudada.'},
+ {n:'Diminui na fibra sobrecarregada',a:1,e:'Está em vermelho no seu caderno: a sobrecarga promove diminuição do <b>miRNA</b> nas fibras.'}
+],['Miocina','microRNA','Epigenética','Vesícula'],'quem é?');
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+ ['Conceito','O que é fisiologia?','O estudo da <b>função</b> dos organismos vivos.'],
+ ['Conceito','O que a fisiologia do exercício investiga?','O impacto de <b>uma sessão</b> (agudo) e de <b>sessões repetidas</b> (treinamento) sobre células, tecidos e sistemas.'],
+ ['Conceito','Agudo x crônico?','<b>Agudo</b>: resposta a uma sessão, passageira. <b>Crônico</b>: adaptação a muitas sessões.'],
+ ['Conceito','Além do exercício em si, que outros 3 temas a área explora?','<b>Ambientes extremos</b>, <b>prevenção de doenças e reabilitação</b> e <b>desempenho esportivo</b>.'],
+ ['Ambiente','Dê 2 exemplos de condição ambiental extrema do livro.','<b>Altitude muito elevada</b> e <b>temperatura ambiente alta</b>.'],
+ ['Ambiente','Na altitude, o que cai: a % de O₂ ou a pressão de O₂?','A <b>pressão</b>. A porcentagem segue em 20,9%.'],
+ ['Método','O que é a técnica reducionista?','Investiga o sistema <b>dividindo-o em partes</b> (ex.: proteínas individuais).'],
+ ['Método','O que é a técnica integrativa?','Estuda as <b>interações</b> entre os componentes do corpo, para ver o panorama geral.'],
+ ['Miocinas','Por que o músculo é um órgão endócrino?','Porque, ao contrair, libera <b>peptídeos na circulação</b> que agem em vários tecidos.'],
+ ['Miocinas','Qual é o nome dos hormônios liberados pelo músculo?','<b>Miocinas.</b>'],
+ ['Miocinas','Endócrino, parácrino e autócrino?','Age <b>longe</b> (pelo sangue), na <b>vizinha</b> e na <b>própria célula</b>.'],
+ ['Miocinas','Qual miocina freia o crescimento muscular?','A <b>miostatina</b>.'],
+ ['miRNA','O que o microRNA faz?','Liga-se ao <b>RNA mensageiro</b> e <b>impede</b> a produção de uma proteína específica.'],
+ ['miRNA','O que acontece com o miRNA no músculo sobrecarregado?','<b>Diminui</b> (alguns tipos), o que pode ajudar na adaptação ao treino.'],
+ ['miRNA','Menos miRNA resulta em quê?','Menos freio: <b>mais</b> da proteína que ele bloqueava.'],
+ ['Epigenética','O que a epigenética estuda?','Mudanças na <b>função dos genes</b> <b>sem</b> mudar a sequência do DNA.'],
+ ['Epigenética','O que é metilação do DNA?','Adição de um <b>grupo metil (CH₃)</b> ao DNA, o que muda a expressão do gene.'],
+ ['Epigenética','Em geral, mais metil no promotor deixa o gene...','<b>Mais calado.</b> Retirar o metil tende a ativá-lo.'],
+ ['Epigenética','As mudanças epigenéticas do treino passam para os filhos?','<b>Podem</b>, segundo o livro. Mostrado em animais; em pessoas, ainda <b>em aberto</b>.'],
+ ['Gordura','O que o treino regular faz com a célula de gordura branca?','<b>Diminui o volume</b> e melhora a função.'],
+ ['Gordura','Quais são as funções do tecido adiposo branco?','<b>Armazenar energia</b> e <b>produzir hormônios</b>.'],
+ ['Gordura','Onde fica a gordura marrom?','<b>Pescoço</b>, em volta das <b>escápulas</b> e perto dos <b>rins</b>.'],
+ ['Gordura','Por que a gordura marrom é marrom?','Pelo <b>grande número de mitocôndrias</b>.'],
+ ['Gordura','O que é acastanhamento?','Células <b>brancas</b> que assumem características funcionais de <b>marrons</b>.'],
+ ['Gordura','O treino acastanha a gordura em humanos?','Os resultados são <b>inconsistentes</b>. A evidência clara é em <b>roedores</b>.'],
+ ['Vesículas','O que são vesículas extracelulares?','<b>Pequenos sacos</b> de membrana que transportam moléculas entre células.'],
+ ['Vesículas','O que a vesícula do músculo carrega?','<b>Proteínas</b> e <b>RNA</b> (mRNA e miRNA).'],
+ ['Vesículas','Miocina x vesícula?','Miocina: <b>uma molécula solta</b>. Vesícula: <b>pacote</b> com várias, protegido por membrana.']
+];
+ var KEY='pw1-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'A fisiologia do exercício estuda o impacto, sobre células, tecidos e sistemas, de:',a:['Uma única sessão e de sessões repetidas de exercício','Apenas programas longos de treinamento','Apenas sessões agudas em atletas','Somente doenças causadas pelo sedentarismo'],c:0,e:'As duas situações fazem parte da definição: a resposta aguda e a adaptação ao treinamento.'},
+ {q:'A frequência cardíaca de repouso mais baixa após meses de corrida é:',a:['Uma adaptação crônica','Uma resposta aguda','Um efeito do ambiente','Um sinal de destreino'],c:0,e:'É uma mudança que se instalou no corpo com sessões repetidas.'},
+ {q:'Um laboratório isola uma única proteína do músculo para entender como ela funciona. A abordagem é:',a:['Reducionista','Integrativa','Epigenética','Ambiental'],c:0,e:'Reducionista: divide o sistema em partes. O exemplo do livro é justamente "proteínas individuais".'},
+ {q:'A abordagem integrativa se caracteriza por:',a:['Estudar as interações entre moléculas, células, tecidos e órgãos','Estudar somente o corpo em repouso','Dispensar medidas em laboratório','Analisar uma proteína de cada vez'],c:0,e:'Ela busca o panorama geral de como o corpo funciona.'},
+ {q:'O músculo esquelético é considerado um órgão endócrino porque:',a:['Libera peptídeos na circulação quando contrai','Produz insulina durante o exercício','Armazena hormônios da tireoide','É controlado pela hipófise'],c:0,e:'Esses peptídeos são as miocinas, que chegam a vários tecidos pelo sangue.'},
+ {q:'O microRNA regula a expressão genética ao:',a:['Ligar-se ao RNA mensageiro e impedir a produção da proteína','Adicionar grupos metil ao DNA','Mudar a sequência do gene','Transportar aminoácidos ao ribossomo'],c:0,e:'Ele age depois da cópia do gene, no mRNA. Metil no DNA é epigenética; levar aminoácidos é papel do RNA transportador.'},
+ {q:'Em músculos sobrecarregados, segundo a anotação do livro, ocorre:',a:['Diminuição de miRNA nas fibras musculares','Aumento da gordura nas fibras','Mudança na sequência do DNA','Desaparecimento do RNA mensageiro'],c:0,e:'Com menos freio, proteínas ligadas à adaptação podem ser mais produzidas.'},
+ {q:'Se um miRNA que bloqueia a proteína X diminui, a tendência é:',a:['A proteína X aumentar','A proteína X diminuir','O gene de X sofrer mutação','Nada acontecer'],c:0,e:'miRNA é freio. Menos freio, mais proteína.'},
+ {q:'Sobre epigenética, é correto afirmar:',a:['Muda a função do gene sem alterar a sequência do DNA','Altera a ordem das bases do DNA','Só ocorre antes do nascimento','É o mesmo que mutação'],c:0,e:'A sequência fica igual; muda o quanto o gene é lido. Mutação é que altera a sequência.'},
+ {q:'A metilação do DNA consiste em:',a:['Adicionar um grupo CH₃ ao DNA','Retirar uma base do DNA','Ligar o miRNA ao mRNA','Produzir ATP na mitocôndria'],c:0,e:'CH₃ é o grupo metil. Essa marca resulta em mudança na expressão genética.'},
+ {q:'O treinamento regular altera o tecido adiposo branco principalmente por:',a:['Diminuir o volume das células de gordura','Eliminar as células de gordura','Transformar gordura em músculo','Aumentar o número de adipócitos'],c:0,e:'A célula esvazia, mas continua lá. E gordura não vira músculo: são tecidos diferentes.'},
+ {q:'A cor da gordura marrom se deve:',a:['Ao grande número de mitocôndrias','À grande quantidade de triglicerídeos','À presença de miocinas','À falta de vasos sanguíneos'],c:0,e:'As mitocôndrias são ricas em ferro e, nessa célula, queimam calorias para produzir calor.'},
+ {q:'A função principal do tecido adiposo marrom é:',a:['Produzir calor','Armazenar grandes quantidades de energia','Produzir leptina','Contrair junto com o músculo'],c:0,e:'Armazenar energia e produzir hormônios é papel do branco. O marrom guarda pouca gordura.'},
+ {q:'Sobre o acastanhamento da gordura branca com o treino, a evidência mostra:',a:['Resultado claro em roedores e inconsistente em humanos','Resultado claro em humanos e ausente em roedores','Resultado claro nos dois','Que ele só ocorre com musculação'],c:0,e:'É a ressalva final da anotação, e estudos controlados em pessoas reforçam a cautela.'},
+ {q:'As vesículas extracelulares liberadas pelo músculo no exercício:',a:['São sacos de membrana que levam proteínas e RNA a outras células','São organelas que produzem ATP','São depósitos de glicogênio','São células de defesa'],c:0,e:'Elas são uma forma de comunicação intercelular, um mecanismo potencial para os benefícios do exercício no corpo todo.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=12?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
