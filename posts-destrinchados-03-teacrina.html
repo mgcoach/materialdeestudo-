@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posts Destrinchados 03 &middot; Teacrina: estimulante ou sedativo? | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Posts Destrinchados · Nº 03 — Teacrina: estimulante, sedativo ou nenhum dos dois? | MG COACH">
+    <meta property="og:description" content="O manual da teacrina do Obig, slide por slide: química comparada à da cafeína, receptores de adenosina, a contradição entre estudos de estímulo e de sono, meia-vida de 26 horas e acúmulo, força e potência, cortisol, e como separar relato de evidência.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/posts-destrinchados-03-teacrina.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Posts Destrinchados · Nº 03 — Teacrina: estimulante ou sedativo?">
+    <meta name="twitter:description" content="O manual da teacrina do Obig, slide por slide: química comparada à da cafeína, receptores de adenosina, a contradição entre estudos de estímulo e de sono, meia-vida de 26 horas e acúmulo, força e potência, cortisol, e como separar relato de evidência.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+
+/* ===== componentes da série Posts Destrinchados (escopo pd-) ===== */
+.pd-ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pd-ficha>div{border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:12px 14px;border-top:4px solid var(--orange)}
+.pd-ficha small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-faint)}
+.pd-ficha b{display:block;font:800 16px Poppins,Inter,sans-serif;margin:3px 0 1px;word-break:break-word}
+.pd-ficha b a{color:var(--orange-soft);text-decoration:none}
+.pd-ficha span{font-size:13px;color:var(--text-dim)}
+@media (max-width:700px){.pd-ficha{grid-template-columns:1fr 1fr}}
+.pd-ev{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.3px;border-radius:999px;padding:3px 9px;margin-right:4px;color:#fff;white-space:nowrap;vertical-align:middle}
+.pd-ev.meta{background:#15803d}.pd-ev.ens{background:#0369a1}.pd-ev.ani{background:#7c3aed}.pd-ev.caso{background:#be123c}.pd-ev.obs{background:#b45309}.pd-ev.fis{background:#475569}.pd-ev.prat{background:#c2410c}
+.pd-legend{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:14px;margin:18px 0;font-size:14px;color:var(--text-dim)}
+.pd-legend .pd-ev{justify-self:start}
+.pd-claim{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:0 16px 16px 0;background:var(--bg-card);padding:14px 18px;margin:16px 0}
+.pd-claim>b{display:block;font:700 16.5px Poppins,Inter,sans-serif;margin-bottom:8px;line-height:1.35}
+.pd-claim p:last-child{margin-bottom:0}
+.pd-bar{grid-template-columns:128px 1fr 54px}
+.pd-bar b{text-align:right;font-size:13px}
+.pd-bar .tk{height:18px}
+.pd-steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pd-steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 50px;font-size:14.5px;line-height:1.5;background:var(--bg-card-2);opacity:.38;transition:opacity .3s,border-color .3s}
+.pd-steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px Poppins,Inter,sans-serif;background:var(--line);color:var(--text)}
+.pd-steps li.past{opacity:.8}
+.pd-steps li.on{opacity:1;border-color:var(--orange);background:var(--orange-dim)}
+.pd-steps li.on::before{background:var(--orange);color:#0a0a0a}
+.pd-kbar{position:relative;height:16px;border-radius:999px;overflow:hidden;margin:2px 0 12px;border:1px solid var(--line)}
+.pd-kbar i{position:absolute;top:0;bottom:0;opacity:.75}
+.pd-kbar span{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--text);border-radius:2px}
+.pd-checks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pd-checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--bg-card-2);padding:9px 13px;min-height:42px;font:600 14px Inter,sans-serif;cursor:pointer}
+.pd-checks input{width:18px;height:18px;accent-color:#ff6b1a}
+.pd-v{display:inline-block;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pd-v.ok{background:rgba(22,163,74,.14);color:#15803d}.pd-v.mid{background:rgba(217,119,6,.16);color:#b45309}.pd-v.no{background:rgba(225,29,72,.12);color:#be123c}
+[data-theme]:not([data-theme="light"]) .pd-v.ok,:root:not([data-theme]) .pd-v.ok{color:#4ade80}
+[data-theme]:not([data-theme="light"]) .pd-v.mid,:root:not([data-theme]) .pd-v.mid{color:#fbbf24}
+[data-theme]:not([data-theme="light"]) .pd-v.no,:root:not([data-theme]) .pd-v.no{color:#fb7185}
+.pd-refs{font-size:14px;line-height:1.55;color:var(--text-dim);padding-left:20px;display:grid;gap:6px}
+.pd-refs a{color:var(--orange-soft)}
+.aula a,.callout a:not(.xlink),.pd-claim a,td a{color:var(--orange-soft)}
+.pd-lab{display:block;font-size:14px;color:var(--text-dim);margin-top:8px}.pd-lab b{color:var(--text);font-family:Poppins,Inter,sans-serif}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#ficha">Ficha do post</a>
+    <a href="#quimica">A química</a>
+    <a href="#adenosina">Adenosina e sono</a>
+    <a href="#contradicao">A contradição</a>
+    <a href="#meiavida">Meia-vida e acúmulo</a>
+    <a href="#musculacao">Na musculação</a>
+    <a href="#cortisol">Cortisol e sono</a>
+    <a href="#relato">Relato x evidência</a>
+    <a href="#placar">Placar do post</a>
+    <a href="#pratica">Do post à prática</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário e referências</a>
+  </nav>
+</header>
+
+<div class="parte-bar">POSTS DESTRINCHADOS &nbsp;·&nbsp; <b>Nº 03</b> &nbsp;·&nbsp; @obigtreinador</div>
+
+<div class="hero">
+  <div class="eyebrow">Posts Destrinchados &middot; rodada 1 &middot; post de 12 dez 2026</div>
+  <h1>Teacrina: <span class="em">estimulante, sedativo ou nenhum dos dois?</span></h1>
+  <p class="lede">O Obig publicou um "manual" da teacrina misturando <b>o que os estudos mostram</b> com <b>o que ele sentiu testando</b>. É um bom caso para aprender a separar as duas coisas. Aqui: a química comparada à da cafeína, por que a mesma molécula aparece como estimulante em um estudo e como sedativa em outro, a <b>meia-vida de 26 horas</b>, o que mudou e o que não mudou em força, e o cortisol. Com 5 simuladores, <b>18 flashcards</b> e <b>12 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<section id="ficha">
+  <span class="sec-num">01 &mdash; FICHA DO POST</span>
+  <h2>O que foi postado <span class="accent">e como ler este material</span></h2>
+  <p class="sec-sub">De onde veio, qual é a tese e como a evidência está marcada.</p>
+  <div class="pd-ficha">
+    <div><small>Perfil</small><b>@obigtreinador</b><span>Bodybuilding Underground</span></div>
+    <div><small>Publicado</small><b>12 dez 2026</b><span>carrossel, 10 slides</span></div>
+    <div><small>Tema</small><b>Teacrina</b><span>estimulante, sono, cortisol</span></div>
+    <div><small>Post original</small><b><a href="https://www.instagram.com/p/Dg12rjjFW1N/" target="_blank" rel="noopener">abrir no Instagram ↗</a></b><span>leia antes ou depois</span></div>
+  </div>
+  <div class="aula">
+    <span class="tag">Do post · a tese em uma frase</span>
+    <p>A teacrina é vendida como "cafeína sem efeito colateral", mas a molécula é <b>contraditória</b>: aparece como estimulante em uns estudos e como sedativa em outros, <b>dura muito mais</b> que a cafeína e <b>potencializa estimulantes</b>. O autor avisa que ainda não entendeu a molécula, que o post é pessoal e que recebeu o produto de uma marca.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Limite deste material</span>
+    <p>A legenda do post cita vários <b>fármacos de prescrição</b> (um medicamento para TDAH, um para disfunção erétil) e substâncias combinadas. Este material explica <b>mecanismo, evidência e risco</b> da teacrina. Não traz protocolo, combinação nem indicação de uso, e nada aqui substitui médico ou nutricionista. As doses citadas são as que foram <b>testadas nos estudos</b>, para você julgar a evidência, não para copiar.</p>
+  </div>
+  <div class="pd-legend">
+    <span class="pd-ev meta">Metanálise</span><span>vários ensaios somados: o degrau mais alto</span>
+    <span class="pd-ev ens">Ensaio em humanos</span><span>experimento controlado em pessoas</span>
+    <span class="pd-ev ani">Estudo em animal</span><span>mostra o mecanismo, não garante o efeito em gente</span>
+    <span class="pd-ev caso">Relato de caso</span><span>um paciente: prova que pode acontecer, não diz com que frequência</span>
+    <span class="pd-ev obs">Observacional</span><span>questionário ou acompanhamento: mostra o que os atletas fazem</span>
+    <span class="pd-ev fis">Fisiologia de livro</span><span>mecanismo consolidado (Guyton, Powers)</span>
+    <span class="pd-ev prat">Prática de treinadores</span><span>o que preparadores observam e recomendam</span>
+  </div>
+  
+  <div class="gy-grid">
+    <a class="gy-card" href="#quimica" style="--c:#0284c7"><span class="ic">C₉</span><b>A química</b><p>Uma cafeína oxidada e metilada. E o que isso muda.</p></a>
+    <a class="gy-card" href="#adenosina" style="--c:#7c3aed"><span class="ic">💤</span><b>Adenosina</b><p>Como a cafeína tira o sono, e por que a teacrina confunde.</p></a>
+    <a class="gy-card" href="#contradicao" style="--c:#e11d48"><span class="ic">⚖️</span><b>A contradição</b><p>Estimulante em um estudo, hipnótica em outro.</p></a>
+    <a class="gy-card" href="#meiavida" style="--c:#d97706"><span class="ic">26h</span><b>Meia-vida</b><p>O número mais útil do post, e o que ele não diz.</p></a>
+    <a class="gy-card" href="#musculacao" style="--c:#16a34a"><span class="ic">🏋️</span><b>Na musculação</b><p>Força, potência e resistência: o que foi testado.</p></a>
+    <a class="gy-card" href="#cortisol" style="--c:#be123c"><span class="ic">☀️</span><b>Cortisol e sono</b><p>O achado de 2026 e o custo da noite.</p></a>
+    <a class="gy-card" href="#relato" style="--c:#475569"><span class="ic">👤</span><b>Relato x evidência</b><p>A aula de método que o post entrega de graça.</p></a>
+  </div>
+</section>
+
+<section id="quimica">
+  <span class="sec-num">02 &mdash; A QUÍMICA</span>
+  <h2>Uma prima da cafeína, <span class="accent">com duas mudanças</span></h2>
+  <p class="sec-sub">Slide 2 do post. É a parte mais bem checada.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 2</span>
+    <p>É um <b>alcaloide purínico</b>, parente estrutural da cafeína, de nome químico <b>1,3,7,9-tetrametilúrico</b>, fórmula C₉H₁₂N₄O₃ e massa perto de 224,22 g/mol. Aparece no chá kucha e no cupuaçu, e na planta a <b>cafeína é a precursora</b>: ela sofre oxidação na posição C8 e metilação na N9. A versão comercial é feita em laboratório e é quimicamente equivalente. O rótulo vende como "cafeína sem colateral", e origem natural não significa efeito fraco.</p>
+  </div>
+  <div class="pd-claim">
+    <b>As duas mudanças que transformam cafeína em teacrina</b>
+    <p>Isso foi mapeado em 2020, quando identificaram a enzima responsável: a cafeína primeiro <b>ganha um oxigênio no carbono 8</b> (virando ácido trimetilúrico) e só depois <b>ganha um grupo metil no nitrogênio 9</b>. A ordem importa: a enzima não aceita a cafeína direto como substrato, só o intermediário oxidado. O estudo foi publicado em busca de um caminho natural para descafeinar o chá, justamente porque a teacrina é descrita ali como "não estimulante".</p>
+    <p class="src"><span class="pd-ev ens">Estudo de bancada</span> <a href="https://doi.org/10.1038/s41467-020-15324-7">Zhang, 2020, <i>Nat Commun</i></a></p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>De cafeína a teacrina</b><span class="muted">toque para avançar</span></div>
+    <svg class="gy-svg" id="qmSvg" viewBox="0 0 400 165" role="img" aria-label="Transformação da cafeína em teacrina em duas etapas"></svg>
+    <div class="btnrow"><button class="play" type="button" id="qmNext">Próxima etapa</button><button class="play ghost" type="button" id="qmReset">Recomeçar</button></div>
+    <div class="mc-v mid" id="qmTxt"></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · o que é um "alcaloide purínico"</span>
+    <p><b>Purina</b> é o esqueleto de dois anéis que forma a adenina e a guanina do DNA. <b>Alcaloide</b> é um composto com nitrogênio produzido por planta, em geral com ação no sistema nervoso. Cafeína, teobromina (do cacau), teofilina (do chá) e teacrina são todas variações do mesmo esqueleto, mudando quais nitrogênios carregam grupos metil.</p>
+    <p>É por isso que elas conseguem se encaixar nos <b>receptores de adenosina</b>: a adenosina também é uma purina. A molécula da planta é parecida o bastante com a nossa para ocupar o lugar dela.</p>
+    <p class="src"><span class="pd-ev fis">Química</span> Na biblioteca: <a href="bioquimica-1-fundamentos.html">Bioquímica 1 · Fundamentos</a>.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">O ponto do autor que vale guardar</span>
+    <p>"Natural ou feita em laboratório, a molécula é a mesma; o que muda é pureza e padronização." Está certo, e vale para toda a suplementação. O que diferencia um produto não é a origem da molécula, é <b>quanto tem, se é o que diz ter e o que mais vem junto</b> — principalmente quando ela aparece escondida em um pré-treino com dez ingredientes.</p>
+  </div>
+</section>
+
+<section id="adenosina">
+  <span class="sec-num">03 &mdash; ADENOSINA</span>
+  <h2>Como se tira o sono <span class="accent">de alguém</span></h2>
+  <p class="sec-sub">Você precisa deste mecanismo para entender a contradição da próxima seção.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 3</span>
+    <p>"A adenosina é um dos recados que avisam o cérebro que o dia está pesando, e a cafeína bloqueia parte desse recado, por isso a sonolência diminui na percepção."</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · a pressão do sono</span>
+    <p>Toda célula do cérebro usa <b>ATP</b> como moeda de energia. Ao ser gasto, o ATP perde fosfatos e sobra <b>adenosina</b>. Quanto mais horas acordado e mais trabalho cerebral, mais adenosina se acumula no espaço entre os neurônios. Ela se liga aos receptores <b>A1</b> e <b>A2A</b> e o efeito é frear: menos disparo, menos liberação de neurotransmissores, mais sono. É o que os pesquisadores chamam de <b>pressão homeostática do sono</b>.</p>
+    <p>A cafeína tem o formato certo para entrar nesses receptores <b>sem ativá-los</b>. Ela é um antagonista: ocupa a cadeira e não deixa a adenosina sentar. O cansaço continua existindo (a adenosina continua se acumulando), você só para de recebê-lo. Quando a cafeína sai, todo o recado acumulado chega de uma vez: é o "crash".</p>
+    <p>Um detalhe que explica muita coisa: o receptor A2A fica concentrado numa região ligada a <b>motivação e recompensa</b> (o núcleo accumbens) e, ali, bloquear adenosina libera indiretamente a <b>dopamina</b>. Por isso café não dá só "não-sono": dá vontade de fazer as coisas.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia</span> Na biblioteca: <a href="anatomia-5-sistema-nervoso.html">Anatomia 5 · Sistema nervoso</a>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · receptor de adenosina ao longo do dia</b><span class="muted">arraste a hora e troque a substância</span></div>
+    <div class="seg" id="adSeg">
+      <button type="button" class="on" data-k="nada">Sem nada</button>
+      <button type="button" data-k="caf">Cafeína</button>
+      <button type="button" data-k="tea">Teacrina (hipótese)</button>
+    </div>
+    <label class="pd-lab">Horas acordado: <b id="adHv"></b> h</label>
+    <input type="range" class="gy-range" id="adH" min="1" max="18" step="1" value="8" aria-label="Horas acordado">
+    <svg class="gy-svg" id="adSvg" viewBox="0 0 400 150" role="img" aria-label="Receptores de adenosina ocupados"></svg>
+    <div class="sz-out"><div style="--c:#7c3aed"><small>Adenosina acumulada</small><b id="adA"></b><span>pressão do sono</span></div><div style="--c:#0284c7"><small>Recados que chegam</small><b id="adB"></b><span>sonolência sentida</span></div></div>
+    <div class="mc-v mid" id="adTxt"></div>
+  </div>
+</section>
+
+<section id="contradicao">
+  <span class="sec-num">04 &mdash; A CONTRADIÇÃO</span>
+  <h2>A mesma molécula <span class="accent">em dois papéis</span></h2>
+  <p class="sec-sub">O melhor slide do carrossel, e o que mais exige cuidado.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 3</span>
+    <p>"Em animais ela aumentou atividade locomotora mexendo com adenosina, receptores dopaminérgicos D1 e D2 e núcleo accumbens, parece estimulante. Só que em outros estudos com animais ela teve <b>efeito sedativo e hipnótico</b>, aumentou sono NREM, elevou adenosina no hipocampo e ainda atenuou insônia induzida pela cafeína." E fecha: "pode ser comportamento bifásico, dependendo da dose e da condição, mas isso não está fechado em humanos."</p>
+  </div>
+  <div class="duo">
+    <div style="--c:#16a34a"><h4>O lado estimulante</h4><p>Em ratos, a teacrina <b>aumentou a atividade locomotora</b>, e bloquear receptores de dopamina <b>D1 ou D2</b> reduziu esse efeito. Injetada direto no núcleo accumbens, aumentou a atividade conforme a dose. Com uso repetido, <b>não</b> houve tolerância nem sensibilização.</p><div class="ex">age como antagonista de adenosina, com dopamina envolvida.</div></div>
+    <div style="--c:#7c3aed"><h4>O lado sedativo</h4><p>Em camundongos, <b>prolongou o sono</b> induzido por pentobarbital (a cafeína fez o contrário), aumentou o sono <b>NREM</b> sem mexer no REM, atenuou a insônia causada pela cafeína e <b>aumentou a adenosina</b> no hipocampo.</p><div class="ex">o efeito depende dos receptores A1 e A2A, mas no sentido oposto.</div></div>
+  </div>
+  <p class="src"><span class="pd-ev ani">Estudos em animais</span> <a href="https://doi.org/10.1016/j.pbb.2012.04.014">Feduccia, 2012</a> (locomoção) · <a href="https://doi.org/10.1080/10286020601103155">Xu, 2007</a> e <a href="https://doi.org/10.1016/j.neulet.2017.08.063">Qiao, 2017</a> (sono)</p>
+  <div class="pd-claim">
+    <b>Como a mesma molécula faz as duas coisas?</b>
+    <p>Três explicações plausíveis, nenhuma confirmada em humanos:</p>
+    <p><b>1. Dose.</b> Nos estudos de locomoção, as doses relatadas eram mais altas que nas de sono. Muitas substâncias que agem na adenosina têm curva em U: pouco faz uma coisa, muito faz outra.</p>
+    <p><b>2. Alvos diferentes.</b> Bloquear o receptor A2A no accumbens estimula; aumentar adenosina no hipocampo dá sono. Nada impede que uma molécula faça as duas coisas em lugares diferentes do cérebro.</p>
+    <p><b>3. Espécie e contexto.</b> O estudo da planta a chama de "não estimulante"; os estudos comerciais a chamam de "neuro-energética". Camundongo anestesiado com pentobarbital e rato em caixa de atividade medem coisas muito diferentes.</p>
+    <p>A conclusão prática é a do autor: <b>"talvez explique quem sente estímulo, quem sente relaxamento e quem não sente nada"</b>. E isso é uma hipótese, não uma explicação testada.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">O que "estudo em animal" permite concluir</span>
+    <p>Rato e camundongo têm metabolismo mais rápido, recebem doses por quilo muito maiores e, nesses estudos, levaram injeção, não cápsula. Um achado em animal <b>mostra que o mecanismo existe</b> e aponta onde procurar em gente. Não diz qual efeito uma pessoa terá, nem em que dose. Quando um vendedor cita "estudos" de teacrina, boa parte é disto.</p>
+  </div>
+</section>
+
+<section id="meiavida">
+  <span class="sec-num">05 &mdash; MEIA-VIDA</span>
+  <h2>O que fica no corpo <span class="accent">até o dia seguinte</span></h2>
+  <p class="sec-sub">O dado mais útil do post para quem treina à noite ou dorme mal.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 4</span>
+    <p>Num estudo com 8 adultos saudáveis, as meias-vidas médias foram: <b>cafeína 150 mg: 6,2 h</b>; <b>teacrina 25 mg: 16,5 h</b>; <b>teacrina 125 mg: 26,1 h</b>; <b>teacrina 125 mg com cafeína 150 mg: 29,2 h</b>. Com cafeína junto, o <b>pico</b> da teacrina subiu perto de 51% e a exposição total perto de 69%, sem mudança relevante da meia-vida. O contrário não aconteceu: a teacrina não mudou a cafeína nem a paraxantina.</p>
+  </div>
+  <div class="pd-claim">
+    <b>O que é meia-vida (e o erro que quase todo mundo comete)</b>
+    <p>Meia-vida é o tempo que o corpo leva para eliminar <b>metade</b> do que está circulando. Com 26 horas: em 26 h resta metade, em 52 h um quarto, em 78 h um oitavo. Por isso o autor diz que após 24 horas ainda haveria perto de 53% — e acrescenta a ressalva certa: <b>"isso não quer dizer 53% do efeito"</b>.</p>
+    <p>Concentração no sangue e sensação são coisas diferentes. O receptor se adapta, a percepção acomoda, e você "não sente mais" enquanto a molécula continua lá. A consequência prática é a que o post destaca: <b>uso diário acumula</b>. Com meia-vida de 26 h, tomando todo dia no mesmo horário, a concentração sobe por vários dias até estabilizar em um nível bem acima da primeira dose.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1089/jcr.2017.0006">He, 2017, <i>J Caffeine Res</i></a> (8 participantes)</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · acúmulo com uso diário</b><span class="muted">cafeína x teacrina, mesma hora todo dia</span></div>
+    <label class="pd-lab">Dias de uso contínuo: <b id="mvDv"></b></label>
+    <input type="range" class="gy-range" id="mvD" min="1" max="10" step="1" value="5" aria-label="Dias de uso">
+    <svg class="gy-svg" id="mvSvg" viewBox="0 0 400 190" role="img" aria-label="Acúmulo no sangue com doses diárias"></svg>
+    <div class="legend-row"><span><i style="background:#0284c7"></i>cafeína (meia-vida 6,2 h)</span><span><i style="background:#ff6b1a"></i>teacrina (meia-vida 26,1 h)</span></div>
+    <div class="sz-out"><div style="--c:#0284c7"><small>Pico da cafeína no último dia</small><b id="mvC"></b><span>vezes a 1ª dose</span></div><div style="--c:#ff6b1a"><small>Pico da teacrina no último dia</small><b id="mvT"></b><span>vezes a 1ª dose</span></div></div>
+    <div class="mc-v mid" id="mvTxt"></div>
+    <p class="src" style="margin-top:8px">Curvas calculadas com decaimento de primeira ordem a partir das meias-vidas de He, 2017. Modelo simplificado, só para mostrar a diferença de acúmulo.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">A interação que importa</span>
+    <p>A cafeína aumenta a exposição à teacrina, e não o contrário. Os autores atribuem isso a <b>maior biodisponibilidade oral</b> (mais da teacrina ingerida chega ao sangue). O estudo não achou mudança de pressão nem de frequência cardíaca nas doses testadas, e conclui que a combinação foi segura ali. Mas repare na consequência prática: quem toma teacrina com café está recebendo <b>mais teacrina</b> do que o rótulo sugere, e com meia-vida longa isso acumula.</p>
+  </div>
+</section>
+
+<section id="musculacao">
+  <span class="sec-num">06 &mdash; NA MUSCULAÇÃO</span>
+  <h2>O que foi testado <span class="accent">e o que deu</span></h2>
+  <p class="sec-sub">Slides 6 e 7. A seção mais direta para a sua área.</p>
+  <div class="aula">
+    <span class="tag">Do post · slides 6 e 7</span>
+    <p>Em 2019, com <b>24 jogadores de futebol de alto nível</b>, o tempo até a exaustão subiu de <b>27 a 38%</b> com teacrina, mas <b>não atingiu significância estatística</b> ("ensaio foi interessante, mas não fechou a conta"). No mesmo ano, com <b>12 homens treinados</b>, <b>não houve melhora significativa em força, potência ou resistência muscular</b>, e só a cafeína melhorou energia, foco e motivação subjetivos. Em 8 semanas com 60 pessoas, marcadores de sangue, fígado, rim e coração não mostraram piora clinicamente relevante.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Estudo</th><th>Quem e o quê</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://doi.org/10.1186/s12970-019-0316-5">Cesareo, 2019</a> <span class="pd-ev ens">Ensaio</span></td><td>12 homens treinados; teacrina 300 mg, cafeína 300 mg, combinação ou placebo, 90 min antes</td><td><b>Nada</b> em 1RM, repetições até a falha e potência no supino e no agachamento. Só a cafeína aumentou energia, foco e motivação percebidos.</td></tr>
+        <tr><td><a href="https://doi.org/10.1186/s12970-019-0287-6">Bello, 2019</a> <span class="pd-ev ens">Ensaio</span></td><td>Jogadores de futebol, jogo simulado</td><td>Tempo até a exaustão com tendência (p &lt; 0,052). Tempo de reação melhor com cafeína e com a combinação.</td></tr>
+        <tr><td><a href="https://doi.org/10.1080/15502783.2025.2536146">Lints, 2025</a> <span class="pd-ev ens">Ensaio</span></td><td>Pessoal tático, exercício fatigante; cafeína, cafeína + teacrina ou placebo (sem grupo só de teacrina)</td><td>A combinação trouxe <b>ganho cognitivo além da cafeína sozinha</b>, antes e depois do esforço.</td></tr>
+        <tr><td><a href="https://doi.org/10.1186/s12970-016-0113-3">Taylor, 2016</a> <span class="pd-ev ens">Segurança</span></td><td>60 pessoas, até 300 mg/dia, 8 semanas</td><td>Marcadores dentro da faixa normal; sem sinal de habituação nas escalas subjetivas.</td></tr>
+        <tr><td><a href="https://doi.org/10.1080/19390211.2016.1178678">Ziegenfuss, 2017</a> <span class="pd-ev ens">Ensaio</span></td><td>15 pessoas, dose única de 200 mg</td><td>Energia, foco e concentração acima do início. Sem mudança em frequência cardíaca, pressão ou troca gasosa. <b>Sem resposta à dose</b>: 400 mg não fez mais que 200 mg.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pd-claim">
+    <b>"Não atingiu significância" não é "funcionou"</b>
+    <p>Esta é a lição do post inteiro. Uma diferença de 27 a 38% parece enorme, mas com poucos participantes e muita variação entre eles, o resultado pode ser ruído. O p de 0,052 significa: <b>se não houvesse efeito nenhum</b>, um resultado assim ou maior apareceria por acaso em cerca de 5 em 100 estudos. Não dá para descartar, e também não dá para afirmar.</p>
+    <p>O caminho honesto é o que o autor fez: dizer que foi interessante e que não fechou a conta. O desonesto é o que o rótulo faz: virar "aumenta o tempo até a exaustão em até 38%".</p>
+    <p class="src">Ver <a href="metodologia-3-tipos-de-estudos-2.html">Metodologia 3</a> e <a href="artigos-1-proximidade-da-falha.html">Artigos 1</a> na biblioteca.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">A leitura do autor que vale copiar</span>
+    <p>"Disposição para treinar é uma coisa e capacidade muscular é outra." É exatamente o que os estudos mostram: nada em força e potência, algum sinal em percepção e cognição. Para musculação, o que a teacrina pode oferecer está na <b>cabeça</b>, não na fibra. E ele mesmo pondera: sem grupo só com teacrina em alguns desenhos, não dá para saber quanto do efeito veio dela e quanto da cafeína junto.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Jogo · o que esse resultado permite afirmar?</b><span class="muted" id="jgSc"></span></div>
+    <div class="molpick" id="jgPick"></div>
+    <p id="jgQ" style="font-weight:700;margin:6px 0"></p>
+    <div class="seg" id="jgAns"></div>
+    <div id="jgV"></div>
+  </div>
+</section>
+
+<section id="cortisol">
+  <span class="sec-num">07 &mdash; CORTISOL E SONO</span>
+  <h2>A conta <span class="accent">da noite</span></h2>
+  <p class="sec-sub">O slide que mais merece atenção de quem usa estimulante todo dia.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 9</span>
+    <p>Num estudo de 2026, com 19 adultos saudáveis e <b>doses mais altas</b>, o <b>cortisol na saliva subiu aos 120 e 180 minutos</b>, a energia subjetiva não melhorou, a cognição não melhorou e pressão e frequência cardíaca não mudaram. Em outro, de 2024, ela reduziu lapsos de atenção na manhã seguinte em algumas condições, mas na maior dose o <b>sono objetivo tendeu a piorar</b>, com 18,5 minutos a mais para pegar no sono em uma das condições.</p>
+  </div>
+  <div class="pd-claim">
+    <b>O estudo de doses altas</b>
+    <p>Testou 3, 6 e 9 mg por quilo contra placebo, em sequência cruzada com uma semana de intervalo. Resultado: <b>mais cortisol salivar</b> nas condições com teacrina, sem ganho de energia percebida (que subiu só no placebo), sem ganho cognitivo e sem efeito em pressão, frequência cardíaca ou alfa-amilase. Ou seja, nas doses altas o corpo registrou um estresse sem a contrapartida.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio cruzado</span> <a href="https://doi.org/10.1139/apnm-2025-0380">Stoke, 2026, <i>Appl Physiol Nutr Metab</i></a></p>
+  </div>
+  <div class="pd-claim">
+    <b>O estudo de sono</b>
+    <p>Comparou 100 e 400 mg tomados 12, 8 e 4 horas antes de dormir. A conclusão foi mista: <b>não houve efeito significativo</b> no sono, mas a dose alta mostrou efeitos pequenos e não significativos na eficiência do sono e no tempo acordado depois de adormecer; e consumir até 8 horas antes de deitar melhorou parte do desempenho cognitivo na manhã seguinte (menos lapsos de atenção com 400 mg), sem melhora no tempo de reação.</p>
+    <p>O autor levanta a pergunta certa: a cabeça melhorou porque descansou, ou porque a molécula ainda estava circulando na manhã seguinte? Com meia-vida de 26 horas, as duas coisas acontecem ao mesmo tempo, e o estudo não separa.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1038/s41598-024-79046-2">Gardiner, 2024, <i>Sci Rep</i></a></p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · cortisol não é vilão</span>
+    <p>O post acerta ao dizer que "cortisol subindo não é sentença". O cortisol tem um ritmo diário: sobe pela manhã, ao acordar (o chamado pico de despertar), e vai caindo ao longo do dia. Esse pico é o que mobiliza glicose e põe o corpo em estado de alerta. Sem ele, você não sai da cama.</p>
+    <p>O problema é de <b>horário</b>. Cortisol alto à noite atrapalha o início do sono e desalinha o ritmo. Quem já tem o ciclo bagunçado (treina tarde, dorme tarde, usa estimulante o dia todo) é quem mais sente. Em quem dorme mal, o custo não aparece no dia do uso: aparece no treino, no apetite e no humor dos dias seguintes.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia</span> Na biblioteca: <a href="fisiologia-1-fundamentos.html">Fisiologia Endócrina 1</a>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · a conta da noite</b><span class="muted">a que horas o estimulante entrou</span></div>
+    <label class="pd-lab">Hora da dose: <b id="snHv"></b></label>
+    <input type="range" class="gy-range" id="snH" min="6" max="22" step="1" value="8" aria-label="Hora da dose">
+    <div class="seg" id="snSeg">
+      <button type="button" class="on" data-k="caf">Cafeína</button>
+      <button type="button" data-k="tea">Teacrina</button>
+    </div>
+    <div class="sz-out"><div style="--c:#0284c7"><small>Restante às 23h</small><b id="snR"></b><span>da dose</span></div><div style="--c:#7c3aed"><small>Restante às 7h</small><b id="snM"></b><span>na manhã seguinte</span></div><div style="--c:#e11d48"><small>Horas até sobrar 1/8</small><b id="snQ"></b><span>3 meias-vidas</span></div></div>
+    <div class="mc-v mid" id="snTxt"></div>
+  </div>
+</section>
+
+<section id="relato">
+  <span class="sec-num">08 &mdash; RELATO X EVIDÊNCIA</span>
+  <h2>A aula de método <span class="accent">que o post entrega de graça</span></h2>
+  <p class="sec-sub">Slides 8 e 10. Vale mais que o conteúdo sobre a molécula.</p>
+  <div class="aula">
+    <span class="tag">Do post · slides 8 e 10</span>
+    <p>Sobre fóruns: "ninguém concorda com ninguém"; "fórum serve para enxergar padrão e levantar pergunta, não para fechar diagnóstico nem transformar empolgação em evidência"; "quem sentiu muito escreve, quem não sentiu nada some, e a amostra já nasce torta". No veredito: "isso é meu relato, não é para ninguém copiar"; "ainda não entendi direito"; e o aviso de que a substância foi <b>cedida por uma marca</b>.</p>
+  </div>
+  <div class="pd-claim">
+    <b>Viés de seleção, explicado com fórum</b>
+    <p>"Quem sentiu muito escreve, quem não sentiu nada some" é a definição de <b>viés de seleção</b> em linguagem de academia. A amostra que você lê não representa quem usou: representa quem teve motivo para postar. O mesmo vale para avaliações de produto, depoimentos em página de venda e para os <i>stories</i> de alunos que deram certo.</p>
+    <p>O antídoto é o <b>grupo controle</b> e o <b>cegamento</b>: um grupo recebe placebo, ninguém sabe quem recebeu o quê, e aí dá para separar o efeito da molécula do efeito da expectativa.</p>
+  </div>
+  <div class="pd-claim">
+    <b>Conflito de interesse declarado</b>
+    <p>O autor abre dizendo que a substância foi cedida por uma marca. Declarar não elimina o conflito, mas permite que você desconte. Vale levar o mesmo cuidado para a literatura: vários estudos de teacrina em humanos testam o ingrediente de <b>marca registrada</b> (o nome comercial aparece no título), e nesse tipo de pesquisa é comum haver apoio do fabricante. Confira a declaração de financiamento de cada artigo. Isso não invalida os resultados; é mais uma razão para olhar o tamanho do efeito, não só o "deu positivo".</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">O que um relato bem feito vale</span>
+    <p>Um n=1 honesto, com a condição declarada e sem venda, é <b>gerador de hipótese</b>: serve para dizer "olha isso aqui, alguém estuda". Vira problema quando é apresentado como prova, quando vem com link de compra ou quando a pessoa não distingue o que mediu do que sentiu. O post faz a separação na maior parte do tempo, e é isso que o torna útil para estudar.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Escada da evidência</b><span class="muted">toque em um degrau</span></div>
+    <ol class="pd-steps" id="evList">
+      <li><b>Relato pessoal (n=1).</b> Você, sem placebo, sabendo o que tomou. Gera hipótese. É o que o autor fez e declarou.</li>
+      <li><b>Relatos de fórum.</b> Muitos n=1 com viés de seleção embutido. Mostra variedade de resposta, não frequência.</li>
+      <li><b>Estudo em animal.</b> Mostra o mecanismo e onde procurar. Espécie, dose e via diferentes das suas.</li>
+      <li><b>Ensaio pequeno em humanos.</b> 8 a 15 pessoas: bom para meia-vida e segurança, fraco para detectar efeito pequeno.</li>
+      <li><b>Ensaio controlado com placebo.</b> Duplo-cego, com grupo controle. É onde força e potência não apareceram.</li>
+      <li><b>Várias replicações e metanálise.</b> Onde a teacrina ainda não chegou. A cafeína está aqui há décadas.</li>
+    </ol>
+    <div class="btnrow"><button class="play" type="button" id="evNext">Próximo degrau</button><button class="play ghost" type="button" id="evReset">Recomeçar</button><span class="muted" id="evCount"></span></div>
+  </div>
+</section>
+
+<section id="placar">
+  <span class="sec-num">09 &mdash; PLACAR DO POST</span>
+  <h2>O que está <span class="accent">sólido, simplificado ou faltando</span></h2>
+  <p class="sec-sub">Conferência afirmação por afirmação.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Afirmação do post</th><th>Veredito</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Fórmula, massa molar e origem no chá kucha</td><td><span class="pd-v ok">Sólido</span></td><td>Confere com a literatura química.</td></tr>
+        <tr><td>Cafeína é precursora, com oxidação em C8 e metilação em N9</td><td><span class="pd-v ok">Sólido</span></td><td>Via demonstrada com a identificação da enzima em 2020.</td></tr>
+        <tr><td>Efeito estimulante em animais via adenosina, D1 e D2</td><td><span class="pd-v ok">Sólido</span></td><td>Feduccia, 2012.</td></tr>
+        <tr><td>Efeito sedativo e hipnótico em animais</td><td><span class="pd-v ok">Sólido</span></td><td>Xu, 2007, e Qiao, 2017.</td></tr>
+        <tr><td>"Comportamento bifásico" explica quem sente o quê</td><td><span class="pd-v mid">Hipótese</span></td><td>O próprio post marca como hipótese. Não testada em humanos.</td></tr>
+        <tr><td>Meias-vidas de 6,2 h (cafeína) e 26,1 h (teacrina 125 mg)</td><td><span class="pd-v ok">Sólido</span></td><td>He, 2017. Mas é um estudo com 8 pessoas.</td></tr>
+        <tr><td>Cafeína aumenta pico (~51%) e exposição (~69%) da teacrina</td><td><span class="pd-v ok">Sólido</span></td><td>Mesmo estudo. A recíproca não ocorreu.</td></tr>
+        <tr><td>Sem efeito em força, potência e resistência muscular</td><td><span class="pd-v ok">Sólido</span></td><td>Cesareo, 2019, com placebo.</td></tr>
+        <tr><td>Tempo até exaustão 27 a 38% sem significância</td><td><span class="pd-v ok">Sólido</span></td><td>E o post faz questão de dizer que não fechou a conta.</td></tr>
+        <tr><td>Cortisol salivar mais alto com doses altas</td><td><span class="pd-v ok">Sólido</span></td><td>Estudo de 2026, 19 pessoas, cruzado.</td></tr>
+        <tr><td>Segurança em 8 semanas com até 300 mg/dia</td><td><span class="pd-v mid">Limitado</span></td><td>Real, mas são 60 pessoas e 8 semanas, com o ingrediente de marca. Diz pouco sobre uso por anos ou combinado.</td></tr>
+        <tr><td>Potencializa outros estimulantes e fármacos</td><td><span class="pd-v no">Relato pessoal</span></td><td>O próprio autor marca como percepção dele. Não há estudo dessas combinações.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Leitura geral</span>
+    <p>Para um post sobre suplemento, é <b>incomumente honesto</b>: declara o patrocínio, separa relato de estudo, marca hipótese como hipótese e não vende nada. A parte frágil não é o que ele afirma, é o que ele <b>testa em si mesmo</b> — combinações de estimulantes e fármacos de prescrição que nenhum estudo avaliou, com risco cardiovascular e de interação que um relato individual não consegue medir.</p>
+  </div>
+</section>
+
+<section id="pratica">
+  <span class="sec-num">10 &mdash; DO POST À PRÁTICA</span>
+  <h2>O que levar <span class="accent">para o atendimento</span></h2>
+  <p class="sec-sub">Você vai ouvir falar de teacrina em pré-treino. É bom saber responder.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Situação</th><th>O que dizer</th></tr></thead>
+      <tbody>
+        <tr><td>"Teacrina aumenta força?"</td><td>Não. O ensaio com placebo em treinados não achou efeito em 1RM, repetições nem potência.</td></tr>
+        <tr><td>"É cafeína sem colateral?"</td><td>É marketing. Molécula diferente, com efeito subjetivo mais fraco que a cafeína nos estudos e meia-vida muito maior.</td></tr>
+        <tr><td>"Posso tomar à tarde?"</td><td>Com meia-vida perto de 26 h, boa parte ainda está no corpo à noite e na manhã seguinte. Quem já dorme mal tende a piorar.</td></tr>
+        <tr><td>"Tomo com café"</td><td>A cafeína aumenta a exposição à teacrina em perto de 69%. Está recebendo mais do que pensa, e isso acumula.</td></tr>
+        <tr><td>"Não sinto mais nada"</td><td>Sensação some antes da molécula. "Não sentir" não é sinal de que eliminou.</td></tr>
+        <tr><td>Aluno pergunta sobre pré-treino</td><td>Olhe o rótulo inteiro: o que costuma dar o "soco" é a cafeína, e teacrina aparece escondida na mistura.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Onde a conversa deixa de ser sua</span>
+    <p>Combinar estimulantes entre si, ou com fármacos de prescrição (como os citados na legenda do post), é assunto <b>médico</b>. Há risco cardiovascular, de interação e de ansiedade e insônia que nenhum estudo de teacrina avaliou. Como consultor ou educador físico, o seu papel é informar sobre evidência e encaminhar, nunca montar combinação. Sinais para encaminhar na hora: palpitação, dor no peito, ansiedade intensa, insônia que não passa.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">O que realmente move o ponteiro</span>
+    <p>Antes de qualquer molécula: <b>sono</b>, consistência de treino, comida suficiente e, se o objetivo é estímulo pré-treino, a <b>cafeína</b>, que é o estimulante mais estudado do mundo e custa centavos. O próprio autor diz que, sem associar a fármacos fortes, "com café já seria suficiente".</p>
+  </div>
+</section>
+
+<section id="memoria">
+  <span class="sec-num">11 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O post em <span class="accent">sete ganchos</span></h2>
+  <p class="sec-sub">Releia antes de explicar para alguém.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k">☕→🍵</span><div><b>CAFEÍNA OXIDADA E METILADA VIRA TEACRINA</b><p>Oxigênio no C8, metil no N9. Nessa ordem.</p></div></div>
+    <div class="mn"><span class="k">🪑</span><div><b>CAFEÍNA SENTA NA CADEIRA DA ADENOSINA</b><p>O cansaço continua chegando, você é que para de ouvir.</p></div></div>
+    <div class="mn"><span class="k">🎭</span><div><b>A MOLÉCULA DE DOIS PAPÉIS</b><p>Estimulante em um estudo com rato, hipnótica em outro com camundongo. Em humano, não está resolvido.</p></div></div>
+    <div class="mn"><span class="k">🕐</span><div><b>26 HORAS: O DE ONTEM AINDA ESTÁ AÍ</b><p>Contra 6,2 h da cafeína. Uso diário acumula.</p></div></div>
+    <div class="mn"><span class="k">🔇</span><div><b>NÃO SENTIR NÃO É TER ELIMINADO</b><p>Concentração no sangue e sensação são coisas diferentes.</p></div></div>
+    <div class="mn"><span class="k">💪❌</span><div><b>CABEÇA SIM, FIBRA NÃO</b><p>Nada em força e potência. Algum sinal em percepção e cognição.</p></div></div>
+    <div class="mn"><span class="k">📣</span><div><b>QUEM SENTIU ESCREVE, QUEM NÃO SENTIU SOME</b><p>Viés de seleção: a amostra do fórum já nasce torta.</p></div></div>
+  </div>
+</section>
+
+<section id="flashcards">
+  <span class="sec-num">12 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<section id="teste">
+  <span class="sec-num">13 &mdash; TESTE FINAL</span>
+  <h2>12 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<section id="glossario">
+  <span class="sec-num">14 &mdash; GLOSSÁRIO E REFERÊNCIAS</span>
+  <h2>Os termos <span class="accent">do post</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Alcaloide</td><td>Composto com nitrogênio, em geral de planta, com ação no sistema nervoso.</td></tr>
+        <tr><td>Purina</td><td>Esqueleto químico de dois anéis; base da adenina, da cafeína e da teacrina.</td></tr>
+        <tr><td>Teacrina</td><td>1,3,7,9-tetrametilúrico; alcaloide purínico do chá kucha e do cupuaçu.</td></tr>
+        <tr><td>Adenosina</td><td>Molécula que se acumula com o gasto de energia e sinaliza sono.</td></tr>
+        <tr><td>Receptor A1 e A2A</td><td>Receptores de adenosina no cérebro; alvo da cafeína.</td></tr>
+        <tr><td>Antagonista</td><td>Substância que ocupa o receptor sem ativá-lo, bloqueando o sinal.</td></tr>
+        <tr><td>Núcleo accumbens</td><td>Região ligada a motivação e recompensa.</td></tr>
+        <tr><td>Paraxantina</td><td>Principal produto do metabolismo da cafeína no fígado.</td></tr>
+        <tr><td>Meia-vida</td><td>Tempo para eliminar metade do que está circulando.</td></tr>
+        <tr><td>Biodisponibilidade</td><td>Quanto do que foi ingerido chega ao sangue.</td></tr>
+        <tr><td>Sono NREM</td><td>Fase do sono sem movimento rápido dos olhos; inclui o sono profundo.</td></tr>
+        <tr><td>Significância estatística</td><td>Quando o resultado é improvável de ter surgido por acaso (em geral, p menor que 0,05).</td></tr>
+        <tr><td>Duplo-cego</td><td>Nem participante nem avaliador sabem quem recebeu o ativo.</td></tr>
+        <tr><td>Viés de seleção</td><td>Quando quem entra na amostra não representa o grupo de interesse.</td></tr>
+        <tr><td>Tolerância</td><td>Perda de efeito com o uso repetido, exigindo mais da substância.</td></tr>
+        <tr><td>Cortisol</td><td>Hormônio do estresse, com pico pela manhã e queda ao longo do dia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Referências <span class="accent">consultadas</span></h2>
+  <p class="sec-sub">O post listou 12 PMIDs na legenda. Todos foram conferidos no PubMed em 18 dez 2026 e estão abaixo.</p>
+  <ul class="pd-refs">
+    <li>Xu JK et al. Theacrine, a special purine alkaloid with sedative and hypnotic properties from <i>Camellia assamica</i> var. <i>kucha</i> in mice. <i>J Asian Nat Prod Res</i>, 2007. <a href="https://doi.org/10.1080/10286020601103155">doi</a></li>
+    <li>Feduccia AA et al. Locomotor activation by theacrine, a purine alkaloid structurally similar to caffeine. <i>Pharmacol Biochem Behav</i>, 2012. <a href="https://doi.org/10.1016/j.pbb.2012.04.014">doi</a></li>
+    <li>Taylor L et al. Safety of TeaCrine, a non-habituating, naturally-occurring purine alkaloid over eight weeks of continuous use. <i>J Int Soc Sports Nutr</i>, 2016. <a href="https://doi.org/10.1186/s12970-016-0113-3">doi</a></li>
+    <li>Ziegenfuss TN et al. A two-part approach to examine the effects of theacrine supplementation. <i>J Diet Suppl</i>, 2017. <a href="https://doi.org/10.1080/19390211.2016.1178678">doi</a></li>
+    <li>Qiao H et al. Theacrine: a purine alkaloid with a hypnotic property via the adenosine system. <i>Neurosci Lett</i>, 2017. <a href="https://doi.org/10.1016/j.neulet.2017.08.063">doi</a></li>
+    <li>He H et al. Assessment of the drug-drug interaction potential between theacrine and caffeine in humans. <i>J Caffeine Res</i>, 2017. <a href="https://doi.org/10.1089/jcr.2017.0006">doi</a></li>
+    <li>Bello ML et al. The effects of TeaCrine and caffeine on endurance and cognitive performance during a simulated match in high-level soccer players. <i>J Int Soc Sports Nutr</i>, 2019. <a href="https://doi.org/10.1186/s12970-019-0287-6">doi</a></li>
+    <li>Cesareo KR et al. The effects of a caffeine-like supplement, TeaCrine, on muscular strength, endurance and power performance in resistance-trained men. <i>J Int Soc Sports Nutr</i>, 2019. <a href="https://doi.org/10.1186/s12970-019-0316-5">doi</a></li>
+    <li>Zhang YH et al. Identification and characterization of N9-methyltransferase involved in converting caffeine into non-stimulatory theacrine in tea. <i>Nat Commun</i>, 2020. <a href="https://doi.org/10.1038/s41467-020-15324-7">doi</a></li>
+    <li>Gardiner C et al. Dose response effects of theacrine on cognitive performance and subsequent sleep. <i>Sci Rep</i>, 2024. <a href="https://doi.org/10.1038/s41598-024-79046-2">doi</a></li>
+    <li>Lints BS et al. A caffeine and theacrine combination improves cognitive performance in tactical personnel under physically fatiguing conditions. <i>J Int Soc Sports Nutr</i>, 2025. <a href="https://doi.org/10.1080/15502783.2025.2536146">doi</a></li>
+    <li>Stoke AD et al. Assessing the impact of high theacrine doses on hemodynamic measures, cognitive performance, and physiological stress. <i>Appl Physiol Nutr Metab</i>, 2026. <a href="https://doi.org/10.1139/apnm-2025-0380">doi</a></li>
+  </ul>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="posts-destrinchados-01-peak-week-erros.html">Posts 01 · Peak week</a><a class="xlink" href="posts-destrinchados-02-consolidacao.html">Posts 02 · Consolidação</a><a class="xlink" href="pre-treinos-subdosados.html">Pré-treinos subdosados</a><a class="xlink" href="metodologia-3-tipos-de-estudos-2.html">Metodologia 3 · Tipos de estudos</a><a class="xlink" href="bioquimica-1-fundamentos.html">Bioquímica 1 · Fundamentos</a></p>
+  </div>
+  <div class="nav-next"><a href="posts-destrinchados-04-fat-loading.html"><span class="lbl">Próximo post</span><span class="ttl">04 · Fat-loading &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Posts Destrinchados &middot; Nº 03 &middot; Teacrina: estimulante ou sedativo?</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo que analisa um post público de @obigtreinador (12 dez 2026). Os blocos azuis resumem o que o post afirma; todo o resto é explicação, conferência com a literatura e aplicação. Conteúdo educativo: não substitui avaliação médica ou nutricional e não traz prescrição. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){var e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n,d){return (+n).toFixed(d===undefined?1:d).replace('.',',')}
+function segs(id,fn){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});fn(b.dataset.k,b)});var f=s.querySelector('button.on')||s.querySelector('button');if(f)fn(f.dataset.k,f)}
+function steps(pre){var L=$(pre+'List');if(!L)return;var li=L.querySelectorAll('li'),cur=0;
+ function r(){li.forEach(function(x,i){x.classList.toggle('on',i===cur);x.classList.toggle('past',i<cur)});$(pre+'Count').textContent='passo '+(cur+1)+' de '+li.length;$(pre+'Next').disabled=cur===li.length-1}
+ $(pre+'Next').onclick=function(){if(cur<li.length-1){cur++;r()}};$(pre+'Reset').onclick=function(){cur=0;r()};r()}
+function game(pre,I,O){var pick=$(pre+'Pick');if(!pick)return;var done={},ok=0;
+ I.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n||('Caso '+(i+1));b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){var x=I[i],a=$(pre+'Ans');pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $(pre+'Q').textContent=x.q;a.innerHTML='';$(pre+'V').innerHTML='';a.dataset.d='0';
+  O.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.a;a.querySelectorAll('button')[x.a].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+    $(pre+'Sc').textContent=ok+' de '+I.length+' acertos';
+    $(pre+'V').innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+'</div>'};a.appendChild(b)})}
+ $(pre+'Sc').textContent='0 de '+I.length+' acertos';sel(0)}
+function flash(F,KEY){var grid=$('fcGrid');if(!grid)return;var known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};render()}
+function quiz(QZ){var box=$('qz');if(!box)return;var ok=0,n=0,lim=Math.ceil(QZ.length*.75);
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(0);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=lim?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc)}
+
+/* cafeína -> teacrina */
+(function(){
+ var s=$('qmSvg');if(!s)return;var st=0;
+ var T=['<b>Cafeína.</b> 1,3,7-trimetilxantina. Três grupos metil, nas posições 1, 3 e 7. É ela que a planta do chá kucha usa como ponto de partida.',
+  '<b>Oxidação no C8.</b> Entra um oxigênio no carbono 8 e a xantina vira ácido úrico metilado (1,3,7-trimetilúrico). Esta etapa vem primeiro: a enzima da etapa seguinte não aceita a cafeína direto.',
+  '<b>Metilação no N9.</b> A enzima CkTcS coloca um grupo metil no nitrogênio 9. Resultado: <b>1,3,7,9-tetrametilúrico</b>, a teacrina. Mesma família, comportamento diferente.'];
+ function draw(){s.innerHTML='';
+  var cx=[62,200,338];
+  ['CAFEÍNA','TRIMETILÚRICO','TEACRINA'].forEach(function(n,i){
+   var on=i<=st;
+   el('circle',{cx:cx[i],cy:80,r:34,fill:on?'#ff6b1a':'none','fill-opacity':on?.14:0,stroke:on?'#ff6b1a':'currentColor','stroke-opacity':on?1:.25,'stroke-width':on?3:2},s);
+   tx(s,cx[i],76,i===2?'1,3,7,9':'1,3,7',{'text-anchor':'middle','font-weight':'800'});
+   tx(s,cx[i],93,i===0?'xantina':'úrico',{'text-anchor':'middle','class':'sm'});
+   tx(s,cx[i],138,n,{'text-anchor':'middle','font-weight':'700','fill':on?'#ff6b1a':'currentColor','opacity':on?1:.4});
+   if(i<2){var a=st>i,x1=cx[i]+40,x2=cx[i+1]-40;
+    el('path',{d:'M'+x1+' 80 L'+x2+' 80',stroke:a?'#ff6b1a':'currentColor','stroke-opacity':a?1:.2,'stroke-width':3},s);
+    el('path',{d:'M'+(x2-8)+' 73 l9 7 -9 7',fill:'none',stroke:a?'#ff6b1a':'currentColor','stroke-opacity':a?1:.2,'stroke-width':3},s);
+    tx(s,(x1+x2)/2,30,i===0?'+ oxigênio':'+ metil',{'text-anchor':'middle','font-weight':'700',fill:a?'#ff6b1a':'currentColor',opacity:a?1:.45});
+    tx(s,(x1+x2)/2,46,i===0?'no C8':'no N9',{'text-anchor':'middle','class':'sm'})}});
+  $('qmTxt').innerHTML=T[st];$('qmNext').disabled=st===2}
+ $('qmNext').onclick=function(){if(st<2){st++;draw()}};$('qmReset').onclick=function(){st=0;draw()};draw()
+})();
+
+/* receptor de adenosina */
+(function(){
+ var R=$('adH');if(!R)return;var mode='nada';
+ function upd(){var h=+R.value,ad=Math.min(100,h/18*100),blk=mode==='caf'?65:(mode==='tea'?25:0);
+  var chega=Math.round(ad*(1-blk/100));
+  $('adHv').textContent=h;$('adA').textContent=Math.round(ad)+'%';$('adB').textContent=chega+'%';
+  var s=$('adSvg');s.innerHTML='';
+  for(var i=0;i<10;i++){var x=28+i*38,occ=i<Math.round(ad/10);
+   var byCaf=occ&&i>=Math.round(ad/10*(1-blk/100));
+   el('rect',{x:x,y:70,width:30,height:28,rx:6,fill:'none',stroke:'currentColor','stroke-opacity':.35,'stroke-width':2},s);
+   if(occ)el('circle',{cx:x+15,cy:60,r:11,fill:byCaf?(mode==='tea'?'#7c3aed':'#0284c7'):'#e11d48'},s);
+   if(occ)tx(s,x+15,64,byCaf?(mode==='tea'?'T':'C'):'A',{'text-anchor':'middle',fill:'#fff','font-weight':'800','font-size':'12'})}
+  tx(s,28,122,'receptores de adenosina',{'class':'sm'});
+  tx(s,28,30,mode==='nada'?'A = adenosina ocupando':(mode==='caf'?'C = cafeína bloqueando a cadeira':'T = teacrina (efeito incerto em humanos)'),{'class':'sm'});
+  $('adTxt').innerHTML=mode==='nada'?'<b>Sem nada.</b> Quanto mais horas acordado, mais adenosina ocupa os receptores e mais sono você sente. É a pressão homeostática do sono.':
+   mode==='caf'?'<b>Cafeína.</b> Ela ocupa a cadeira sem ativar o receptor. A adenosina <b>continua se acumulando</b> — você só para de receber o recado. Quando a cafeína sai, tudo chega de uma vez: o "crash".':
+   '<b>Teacrina.</b> Aqui o desenho é uma <b>hipótese</b>. Em animais ela aparece bloqueando adenosina (como a cafeína) em uns estudos e <b>aumentando</b> adenosina no hipocampo em outros. Em humanos, o efeito subjetivo medido é mais fraco que o da cafeína.'}
+ R.addEventListener('input',upd);
+ segs('adSeg',function(k){mode=k;upd()});
+})();
+
+/* acúmulo */
+(function(){
+ var R=$('mvD');if(!R)return;var s=$('mvSvg'),X0=38,X1=392,Y0=18,Y1=150;
+ function curve(hl,days){var p=[],v=0;for(var h=0;h<=days*24;h+=2){var tot=0;for(var d=0;d<days;d++){var dt=h-d*24;if(dt>=0)tot+=Math.pow(.5,dt/hl)}p.push(tot)}return p}
+ function upd(){var days=+$('mvD').value;$('mvDv').textContent=days;
+  var c=curve(6.2,days),t=curve(26.1,days),MAX=3.2;
+  s.innerHTML='';
+  [1,2,3].forEach(function(g){el('line',{x1:X0,x2:X1,y1:Y1-g/MAX*(Y1-Y0),y2:Y1-g/MAX*(Y1-Y0),stroke:'currentColor','stroke-opacity':.12},s);tx(s,X0-5,Y1-g/MAX*(Y1-Y0)+4,g+'x',{'text-anchor':'end','class':'sm'})});
+  function path(a,col){var d='';a.forEach(function(v,i){d+=(i?'L':'M')+(X0+i/(a.length-1)*(X1-X0)).toFixed(1)+' '+(Y1-Math.min(v,MAX)/MAX*(Y1-Y0)).toFixed(1)});el('path',{d:d,fill:'none',stroke:col,'stroke-width':3,'stroke-linejoin':'round'},s)}
+  path(c,'#0284c7');path(t,'#ff6b1a');
+  for(var d=0;d<days;d++){var x=X0+(d*24)/(days*24)*(X1-X0);el('line',{x1:x,x2:x,y1:Y0,y2:Y1,stroke:'currentColor','stroke-opacity':.18,'stroke-dasharray':'3 4'},s)}
+  tx(s,X0,Y1+14,'dia 1',{'class':'sm'});tx(s,X1,Y1+14,'dia '+days,{'text-anchor':'end','class':'sm'});
+  var ip=Math.round((days-1)*24/2),lc=c[ip],lt=t[ip];
+  $('mvC').textContent=fmt(lc,2)+'x';$('mvT').textContent=fmt(lt,2)+'x';
+  $('mvTxt').innerHTML=days===1?'<b>Dia 1.</b> Uma dose só: as duas começam iguais, em 1x. A diferença é o que sobra para o dia seguinte. Avance os dias.':
+   '<b>Dia '+days+'.</b> A cafeína praticamente zera entre uma dose e outra, e o pico quase não muda ('+fmt(lc,2)+'x). A teacrina <b>não dá tempo</b> de sair: o que sobrou de ontem soma com o de hoje, e o pico do dia '+days+' chega a cerca de <b>'+fmt(lt,1)+' vezes</b> o da primeira dose'+(days>=6?', já perto do patamar em que estabiliza (cerca de 2,1x)':'')+'. É o acúmulo que o post aponta.'}
+ R.addEventListener('input',upd);upd();
+})();
+
+/* conta da noite */
+(function(){
+ var R=$('snH');if(!R)return;var mode='caf';
+ function upd(){var h=+R.value,hl=mode==='caf'?6.2:26.1;
+  $('snHv').textContent=h+'h';
+  function rest(hora){var dt=hora-h;if(dt<0)dt+=24;return Math.pow(.5,dt/hl)*100}
+  var r23=rest(23),r7=rest(31);
+  $('snR').textContent=Math.round(r23)+'%';$('snM').textContent=Math.round(r7)+'%';$('snQ').textContent=fmt(hl*3,0)+' h';
+  $('snTxt').innerHTML=mode==='caf'?
+   '<b>Cafeína às '+h+'h.</b> Sobra cerca de '+Math.round(r23)+'% às 23h e '+Math.round(r7)+'% às 7h da manhã. Por isso a recomendação clássica é não tomar nas 6 a 8 horas antes de dormir: dá tempo de cair bastante.':
+   '<b>Teacrina às '+h+'h.</b> Sobra cerca de '+Math.round(r23)+'% às 23h e ainda <b>'+Math.round(r7)+'%</b> às 7h da manhã. Com meia-vida de 26 h, não existe "tomar cedo para não atrapalhar a noite": ela atravessa o dia inteiro e entra no dia seguinte. O estudo de 2024 achou efeitos pequenos e não significativos no sono com a dose alta, e o de 2026 achou mais cortisol com doses altas.'}
+ R.addEventListener('input',upd);segs('snSeg',function(k){mode=k;upd()});
+})();
+
+steps('ev');
+
+game('jg',[
+ {n:'Caso 1',q:'"Tempo até exaustão subiu 27 a 38% com teacrina, p = 0,052."',a:1,e:'É uma tendência. Com amostra pequena e muita variação, pode ser ruído. O rótulo que transforma isso em "aumenta até 38%" está mentindo por omissão.'},
+ {n:'Caso 2',q:'"Em ratos, a teacrina aumentou a atividade locomotora via dopamina D1 e D2."',a:2,e:'Mostra o mecanismo e onde procurar em humanos. Espécie, dose por quilo e via (injeção) são diferentes das suas.'},
+ {n:'Caso 3',q:'"Em 12 homens treinados, com placebo, não houve melhora em 1RM, repetições nem potência."',a:0,e:'Ensaio controlado com placebo e resultado negativo: é a evidência mais forte disponível sobre teacrina e força.'},
+ {n:'Caso 4',q:'"No fórum gringo, muita gente relata foco mais longo e menos tremor."',a:3,e:'Quem sentiu escreve, quem não sentiu some. Serve para levantar pergunta, não para estimar com que frequência acontece.'},
+ {n:'Caso 5',q:'"Em 8 adultos, a meia-vida da teacrina 125 mg foi de 26,1 horas."',a:0,e:'Farmacocinética é das poucas coisas que estudo pequeno mede bem: a variável é objetiva e o efeito é grande.'},
+ {n:'Caso 6',q:'"Tomei teacrina com Vyvanse por 4 semanas e minha concentração ficou diferente."',a:3,e:'Relato de uma pessoa, sem cego e sem controle, com duas substâncias ao mesmo tempo. Gera hipótese, não conclusão — e o próprio autor diz isso.'},
+ {n:'Caso 7',q:'"Em 60 pessoas, 8 semanas, até 300 mg/dia: marcadores normais."',a:0,e:'Boa evidência de segurança de curto prazo. Não cobre anos de uso nem combinações.'},
+ {n:'Caso 8',q:'"Com doses altas, o cortisol salivar subiu aos 120 e 180 minutos."',a:0,e:'Ensaio cruzado com placebo e medida objetiva. É o tipo de achado que desmonta o rótulo de "estímulo limpo".'}
+],['Evidência razoável','Só uma tendência','Mostra mecanismo, não efeito em gente','Gera hipótese apenas']);
+
+flash([
+ ['Química','Qual o nome químico da teacrina?','<b>1,3,7,9-tetrametilúrico.</b> A cafeína é 1,3,7-trimetilxantina.'],
+ ['Química','Como a planta faz teacrina a partir da cafeína?','<b>Oxidação no C8</b> e depois <b>metilação no N9</b>. Nessa ordem.'],
+ ['Química','O que é um alcaloide purínico?','Composto com nitrogênio, de planta, com o esqueleto da <b>purina</b> — o mesmo da adenina e da adenosina.'],
+ ['Adenosina','De onde vem a adenosina que dá sono?','Do <b>gasto de ATP</b>. Quanto mais horas acordado e mais trabalho cerebral, mais ela se acumula.'],
+ ['Adenosina','Como a cafeína tira o sono?','É <b>antagonista</b> dos receptores A1 e A2A: ocupa sem ativar. O cansaço continua chegando; você para de ouvir.'],
+ ['Adenosina','Por que café dá motivação, e não só "não-sono"?','Bloquear A2A no <b>núcleo accumbens</b> libera dopamina indiretamente.'],
+ ['Contradição','Qual o lado estimulante da teacrina em animais?','Mais <b>atividade locomotora</b>, dependente de dopamina D1 e D2; sem tolerância em 7 dias.'],
+ ['Contradição','Qual o lado sedativo?','Prolongou o sono por pentobarbital, aumentou <b>NREM</b>, atenuou insônia por cafeína e elevou adenosina no hipocampo.'],
+ ['Contradição','As três explicações possíveis?','<b>Dose</b>, <b>alvos diferentes</b> no cérebro e <b>espécie/contexto</b>. Nenhuma testada em humanos.'],
+ ['Meia-vida','Meias-vidas comparadas?','Cafeína 150 mg: <b>6,2 h</b>. Teacrina 125 mg: <b>26,1 h</b>. Juntas: 29,2 h.'],
+ ['Meia-vida','O que a cafeína faz com a teacrina?','Aumenta o <b>pico</b> (~51%) e a <b>exposição total</b> (~69%), por maior biodisponibilidade. O contrário não ocorre.'],
+ ['Meia-vida','Por que "não sinto mais" engana?','<b>Concentração e sensação são coisas diferentes.</b> A molécula continua circulando depois que a percepção acomoda.'],
+ ['Musculação','O que deu no ensaio com treinados?','<b>Nada</b> em 1RM, repetições até a falha e potência. Só a cafeína melhorou energia, foco e motivação percebidos.'],
+ ['Musculação','O que significa p = 0,052?','Resultado desse tamanho apareceria por acaso em cerca de 5 em 100 estudos sem efeito real. <b>Tendência</b>, não prova.'],
+ ['Musculação','Houve resposta à dose?','Não: em Ziegenfuss, <b>400 mg não fez mais que 200 mg</b> nas escalas subjetivas.'],
+ ['Cortisol','O que o estudo de 2026 achou com doses altas?','<b>Mais cortisol salivar</b> aos 120 e 180 min, sem ganho de energia percebida nem de cognição.'],
+ ['Cortisol','Por que cortisol alto à noite é pior?','O ritmo normal é <b>pico pela manhã</b> e queda ao longo do dia. À noite, atrapalha pegar no sono e desalinha o ciclo.'],
+ ['Método','O que é viés de seleção, na versão do post?','"Quem sentiu muito escreve, quem não sentiu some" — a amostra do fórum <b>já nasce torta</b>.']
+],'pd03-fc-known');
+
+quiz([
+ {q:'Qual a diferença química entre cafeína e teacrina?',a:['A teacrina tem um oxigênio no C8 e um metil a mais, no N9','São a mesma molécula','A teacrina não tem nitrogênio','A teacrina é um aminoácido'],e:'Cafeína é 1,3,7-trimetilxantina; teacrina é 1,3,7,9-tetrametilúrico.'},
+ {q:'O que a adenosina faz no cérebro ao longo do dia?',a:['Acumula com o gasto de energia e sinaliza sono','Dá energia','Aumenta a dopamina diretamente','Quebra gordura'],e:'É a pressão homeostática do sono. A cafeína bloqueia o recado, não o acúmulo.'},
+ {q:'A cafeína é classificada como antagonista dos receptores de adenosina porque:',a:['Ocupa o receptor sem ativá-lo, bloqueando o sinal','Ativa o receptor mais que a adenosina','Destrói o receptor','Aumenta a produção de adenosina'],e:'Por isso o cansaço continua existindo enquanto você não o sente.'},
+ {q:'Sobre os estudos em animais com teacrina, o correto é:',a:['Há achados de estímulo em uns e de sedação em outros','Todos mostram estímulo','Todos mostram sedação','Não existem estudos em animais'],e:'Feduccia 2012 (locomoção) contra Xu 2007 e Qiao 2017 (sono). O post chama de contradição com razão.'},
+ {q:'A meia-vida da teacrina (125 mg) medida em humanos foi de cerca de:',a:['26 horas','2 horas','6 horas','80 horas'],e:'Contra 6,2 h da cafeína no mesmo estudo. É o que faz o uso diário acumular.'},
+ {q:'Tomar teacrina junto com cafeína:',a:['Aumenta o pico e a exposição à teacrina, sem mudar a cafeína','Reduz a absorção da teacrina','Encurta a meia-vida da teacrina','Não muda nada'],e:'Pico cerca de 51% maior e exposição cerca de 69% maior, por maior biodisponibilidade oral.'},
+ {q:'No ensaio com homens treinados (Cesareo, 2019), a teacrina:',a:['Não melhorou força, potência nem resistência muscular','Aumentou o 1RM de supino','Aumentou a potência no agachamento','Superou a cafeína em todas as medidas'],e:'E só a cafeína melhorou energia, foco e motivação subjetivos.'},
+ {q:'Um resultado com p = 0,052 deve ser lido como:',a:['Tendência que não atingiu significância; não dá para afirmar nem descartar','Prova de que funciona','Prova de que não funciona','Erro do estudo'],e:'Com amostra pequena e muita variação, a diferença pode ser ruído.'},
+ {q:'No estudo de 2026 com doses altas de teacrina:',a:['O cortisol salivar subiu, sem ganho de energia percebida ou cognição','A pressão arterial disparou','A cognição melhorou muito','Nada foi medido'],e:'Também não houve efeito em frequência cardíaca, pressão e alfa-amilase.'},
+ {q:'Por que "não sinto mais efeito" não significa que a substância saiu?',a:['A percepção acomoda antes de a molécula ser eliminada','Porque a meia-vida é curta','Porque o fígado para de funcionar','Porque o efeito é só placebo'],e:'Com 26 h de meia-vida, após 24 h ainda resta perto de metade no sangue.'},
+ {q:'"Quem sentiu muito escreve, quem não sentiu nada some" descreve:',a:['Viés de seleção','Efeito placebo','Significância estatística','Tolerância'],e:'A amostra do fórum não representa quem usou, e sim quem teve motivo para postar.'},
+ {q:'Para um aluno que pergunta se deve usar teacrina para render mais no treino de força, a resposta baseada em evidência é:',a:['Não há evidência de ganho em força ou potência; o sinal existente é em percepção e cognição','Sim, aumenta a força em 38%','Sim, substitui a cafeína com mais potência','Depende apenas da marca'],e:'E vale lembrar o acúmulo pela meia-vida longa, principalmente para quem dorme mal.'}
+]);
+
+})();
+</script>
+</body>
+</html>

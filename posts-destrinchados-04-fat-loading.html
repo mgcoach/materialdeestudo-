@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posts Destrinchados 04 &middot; Fat-loading antes do carb up | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Posts Destrinchados · Nº 04 — Fat-loading: por que tirar carbo antes de carregar carbo | MG COACH">
+    <meta property="og:description" content="O carrossel de fat-loading do Patrick Sales, slide por slide: CPT-1 e malonil-CoA, PDH e ciclo de Randle, poupança de glicose, GLUT4 e supercompensação, os cinco estudos citados conferidos um a um, e os custos que o post não mencionou.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/posts-destrinchados-04-fat-loading.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Posts Destrinchados · Nº 04 — Fat-loading antes do carb up">
+    <meta name="twitter:description" content="O carrossel de fat-loading do Patrick Sales, slide por slide: CPT-1 e malonil-CoA, PDH e ciclo de Randle, poupança de glicose, GLUT4 e supercompensação, os cinco estudos citados conferidos um a um, e os custos que o post não mencionou.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+
+/* ===== componentes da série Posts Destrinchados (escopo pd-) ===== */
+.pd-ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pd-ficha>div{border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:12px 14px;border-top:4px solid var(--orange)}
+.pd-ficha small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-faint)}
+.pd-ficha b{display:block;font:800 16px Poppins,Inter,sans-serif;margin:3px 0 1px;word-break:break-word}
+.pd-ficha b a{color:var(--orange-soft);text-decoration:none}
+.pd-ficha span{font-size:13px;color:var(--text-dim)}
+@media (max-width:700px){.pd-ficha{grid-template-columns:1fr 1fr}}
+.pd-ev{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.3px;border-radius:999px;padding:3px 9px;margin-right:4px;color:#fff;white-space:nowrap;vertical-align:middle}
+.pd-ev.meta{background:#15803d}.pd-ev.ens{background:#0369a1}.pd-ev.ani{background:#7c3aed}.pd-ev.caso{background:#be123c}.pd-ev.obs{background:#b45309}.pd-ev.fis{background:#475569}.pd-ev.prat{background:#c2410c}
+.pd-legend{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:14px;margin:18px 0;font-size:14px;color:var(--text-dim)}
+.pd-legend .pd-ev{justify-self:start}
+.pd-claim{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:0 16px 16px 0;background:var(--bg-card);padding:14px 18px;margin:16px 0}
+.pd-claim>b{display:block;font:700 16.5px Poppins,Inter,sans-serif;margin-bottom:8px;line-height:1.35}
+.pd-claim p:last-child{margin-bottom:0}
+.pd-bar{grid-template-columns:128px 1fr 54px}
+.pd-bar b{text-align:right;font-size:13px}
+.pd-bar .tk{height:18px}
+.pd-steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pd-steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 50px;font-size:14.5px;line-height:1.5;background:var(--bg-card-2);opacity:.38;transition:opacity .3s,border-color .3s}
+.pd-steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px Poppins,Inter,sans-serif;background:var(--line);color:var(--text)}
+.pd-steps li.past{opacity:.8}
+.pd-steps li.on{opacity:1;border-color:var(--orange);background:var(--orange-dim)}
+.pd-steps li.on::before{background:var(--orange);color:#0a0a0a}
+.pd-kbar{position:relative;height:16px;border-radius:999px;overflow:hidden;margin:2px 0 12px;border:1px solid var(--line)}
+.pd-kbar i{position:absolute;top:0;bottom:0;opacity:.75}
+.pd-kbar span{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--text);border-radius:2px}
+.pd-checks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pd-checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--bg-card-2);padding:9px 13px;min-height:42px;font:600 14px Inter,sans-serif;cursor:pointer}
+.pd-checks input{width:18px;height:18px;accent-color:#ff6b1a}
+.pd-v{display:inline-block;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pd-v.ok{background:rgba(22,163,74,.14);color:#15803d}.pd-v.mid{background:rgba(217,119,6,.16);color:#b45309}.pd-v.no{background:rgba(225,29,72,.12);color:#be123c}
+[data-theme]:not([data-theme="light"]) .pd-v.ok,:root:not([data-theme]) .pd-v.ok{color:#4ade80}
+[data-theme]:not([data-theme="light"]) .pd-v.mid,:root:not([data-theme]) .pd-v.mid{color:#fbbf24}
+[data-theme]:not([data-theme="light"]) .pd-v.no,:root:not([data-theme]) .pd-v.no{color:#fb7185}
+.pd-refs{font-size:14px;line-height:1.55;color:var(--text-dim);padding-left:20px;display:grid;gap:6px}
+.pd-refs a{color:var(--orange-soft)}
+.aula a,.callout a:not(.xlink),.pd-claim a,td a{color:var(--orange-soft)}
+.pd-lab{display:block;font-size:14px;color:var(--text-dim);margin-top:8px}.pd-lab b{color:var(--text);font-family:Poppins,Inter,sans-serif}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#ficha">Ficha do post</a>
+    <a href="#oque">O que é fat-loading</a>
+    <a href="#cpt1">A porta CPT-1</a>
+    <a href="#poupanca">Poupança de glicose</a>
+    <a href="#glut4">O carb up depois</a>
+    <a href="#estudos">Os estudos conferidos</a>
+    <a href="#custos">O que a estratégia cobra</a>
+    <a href="#placar">Placar do post</a>
+    <a href="#pratica">Do post à prática</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário e referências</a>
+  </nav>
+</header>
+
+<div class="parte-bar">POSTS DESTRINCHADOS &nbsp;·&nbsp; <b>Nº 04</b> &nbsp;·&nbsp; @patricksl.nutri</div>
+
+<div class="hero">
+  <div class="eyebrow">Posts Destrinchados &middot; rodada 1 &middot; post de 29 nov 2026</div>
+  <h1>Fat-loading: <span class="em">por que tirar carbo antes de carregar carbo</span></h1>
+  <p class="lede">O carrossel do Patrick Sales explica a estratégia de <b>subir a gordura e derrubar o carboidrato</b> por alguns dias antes do carb up. É o post mais técnico da rodada: CPT-1, malonil-CoA, PDH, poupança de glicose e GLUT4. Aqui cada enzima vira uma aula, os cinco estudos que ele citou são conferidos um a um — inclusive <b>um que contraria uma frase do post</b> — e você vê o que a estratégia entrega e o que ela cobra. Com 5 simuladores, <b>18 flashcards</b> e <b>12 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<section id="ficha">
+  <span class="sec-num">01 &mdash; FICHA DO POST</span>
+  <h2>O que foi postado <span class="accent">e como ler este material</span></h2>
+  <p class="sec-sub">De onde veio, qual é a tese e como a evidência está marcada.</p>
+  <div class="pd-ficha">
+    <div><small>Perfil</small><b>@patricksl.nutri</b><span>Patrick Sales, nutricionista</span></div>
+    <div><small>Publicado</small><b>29 nov 2026</b><span>carrossel, 9 slides</span></div>
+    <div><small>Tema</small><b>Fat-loading</b><span>antes do carb up</span></div>
+    <div><small>Post original</small><b><a href="https://www.instagram.com/p/DgVP4dpCSjb/" target="_blank" rel="noopener">abrir no Instagram ↗</a></b><span>leia antes ou depois</span></div>
+  </div>
+  <div class="aula">
+    <span class="tag">Do post · a tese em uma frase</span>
+    <p>Antes do carb up, passar de 1 a 5 dias com <b>carboidrato baixo e gordura alta</b> cria um ambiente metabólico que <b>poupa glicogênio</b> e deixa o músculo mais pronto para captar glicose. O autor avisa: só vale para quem já está com percentual de gordura baixo, e tem gente que não responde bem.</p>
+  </div>
+  <div class="pd-legend">
+    <span class="pd-ev meta">Metanálise</span><span>vários ensaios somados: o degrau mais alto</span>
+    <span class="pd-ev ens">Ensaio em humanos</span><span>experimento controlado em pessoas</span>
+    <span class="pd-ev ani">Estudo em animal</span><span>mostra o mecanismo, não garante o efeito em gente</span>
+    <span class="pd-ev caso">Relato de caso</span><span>um paciente: prova que pode acontecer, não diz com que frequência</span>
+    <span class="pd-ev obs">Observacional</span><span>questionário ou acompanhamento: mostra o que os atletas fazem</span>
+    <span class="pd-ev fis">Fisiologia de livro</span><span>mecanismo consolidado (Guyton, Powers)</span>
+    <span class="pd-ev prat">Prática de treinadores</span><span>o que preparadores observam e recomendam</span>
+  </div>
+  
+  <div class="gy-grid">
+    <a class="gy-card" href="#oque" style="--c:#d97706"><span class="ic">1</span><b>O que é</b><p>De onde veio e o que a estratégia faz.</p></a>
+    <a class="gy-card" href="#cpt1" style="--c:#e11d48"><span class="ic">🚪</span><b>A porta CPT-1</b><p>Malonil-CoA, o porteiro que decide se a gordura entra.</p></a>
+    <a class="gy-card" href="#poupanca" style="--c:#7c3aed"><span class="ic">PDH</span><b>Poupança de glicose</b><p>Acetil-CoA freia a PDH: o ciclo de Randle na prática.</p></a>
+    <a class="gy-card" href="#glut4" style="--c:#16a34a"><span class="ic">GLUT4</span><b>Carb up depois</b><p>Supercompensação, água e volume. E a frase que a própria referência contraria.</p></a>
+    <a class="gy-card" href="#estudos" style="--c:#0284c7"><span class="ic">📊</span><b>Os estudos</b><p>Burke 2000, Stellingwerff 2006 e o que ficou de fora.</p></a>
+    <a class="gy-card" href="#custos" style="--c:#be123c"><span class="ic">⚠️</span><b>O que cobra</b><p>Sprint, leptina e o estudo com ratos que o post citou.</p></a>
+  </div>
+</section>
+
+<section id="oque">
+  <span class="sec-num">02 &mdash; O QUE É</span>
+  <h2>Uma estratégia <span class="accent">emprestada do endurance</span></h2>
+  <p class="sec-sub">Slide 2. A definição e a origem.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 2</span>
+    <p>O fat-loading <b>não nasceu no fisiculturismo</b>: apareceu primeiro em estratégias de atletas de endurance. É uma manipulação em que se <b>aumenta a ingestão de gordura</b> com <b>redução importante de carboidratos</b>, por um período curto (1 a 5 dias).</p>
+    <p>Com baixa disponibilidade de carboidrato, há <b>redução do fluxo glicolítico e da secreção de insulina</b>, e o organismo passa a depender mais dos ácidos graxos. A menor insulina favorece a <b>lipólise</b>, liberando ácidos graxos para a circulação; eles são captados pelo músculo e transportados para a mitocôndria pela <b>CPT-1</b>, cuja atividade é favorecida pela <b>redução do malonil-CoA</b>.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · por que o endurance inventou isso</span>
+    <p>O maratonista tem um problema de estoque: o glicogênio muscular acaba em uma a duas horas de esforço intenso, enquanto a gordura corporal daria para dias. A ideia era <b>treinar o músculo a usar mais gordura</b> para esticar o glicogênio e atrasar a parede. Daí vieram os protocolos de 5 dias de gordura alta seguidos de 1 dia de carga de carboidrato.</p>
+    <p>O fisiculturista pegou emprestado por outro motivo. Ele não quer render mais: quer que o músculo <b>encha melhor</b> no carb up da semana de prova. Mesmo mecanismo, objetivo diferente. Guardar essa diferença evita confusão quando você for ler os estudos originais, que medem desempenho, não aparência.</p>
+    <p class="src">Ver <a href="posts-destrinchados-01-peak-week-erros.html">Posts 01 · Peak week</a> e <a href="endurance-1-fisiologia.html">Endurance 1</a> na biblioteca.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · de onde vem a energia</b><span class="muted">arraste os dias com carbo baixo e gordura alta</span></div>
+    <label class="pd-lab">Dias de fat-loading: <b id="flDv"></b></label>
+    <input type="range" class="gy-range" id="flD" min="0" max="5" step="1" value="0" aria-label="Dias de fat-loading">
+    <div class="cmpbar pd-bar"><span>Carboidrato</span><div class="tk"><span id="flA" style="background:#d97706"></span></div><b id="flAt"></b></div>
+    <div class="cmpbar pd-bar"><span>Gordura</span><div class="tk"><span id="flB" style="background:#e11d48"></span></div><b id="flBt"></b></div>
+    <div class="sz-out"><div style="--c:#7c3aed"><small>Quociente respiratório</small><b id="flR"></b><span>RER estimado</span></div><div style="--c:#16a34a"><small>Glicogênio muscular</small><b id="flG"></b><span>do cheio</span></div><div style="--c:#0284c7"><small>Insulina</small><b id="flI"></b><span>em jejum</span></div></div>
+    <div class="mc-v mid" id="flTxt"></div>
+    <p class="src" style="margin-top:8px">Valores ilustrativos, montados a partir da direção observada em Burke, 2000, e Stellingwerff, 2006.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">O que é o RER (e por que todo estudo da área usa)</span>
+    <p><b>Quociente respiratório</b> é a razão entre o gás carbônico que você solta e o oxigênio que consome. Queimar carboidrato puro dá <b>1,0</b>; queimar gordura pura dá cerca de <b>0,7</b>. Medindo o ar expirado, o pesquisador descobre de onde veio a energia sem precisar de biópsia. Quando um estudo diz "o RER caiu", leia: <b>o corpo passou a usar mais gordura</b>.</p>
+  </div>
+</section>
+
+<section id="cpt1">
+  <span class="sec-num">03 &mdash; A PORTA CPT-1</span>
+  <h2>O porteiro da <span class="accent">mitocôndria</span></h2>
+  <p class="sec-sub">O mecanismo que o post cita em uma frase e que merece uma seção.</p>
+  <div class="pd-claim">
+    <b>Por que a gordura precisa de carona para entrar</b>
+    <p>O ácido graxo de cadeia longa não atravessa a membrana interna da mitocôndria sozinho. Ele precisa ser entregue à <b>carnitina</b>, e quem faz essa troca é a enzima <b>CPT-1</b> (carnitina palmitoiltransferase I), que fica na membrana externa. Entregue à carnitina, a gordura entra, é devolvida ao seu transportador lá dentro e aí sim sofre <b>beta-oxidação</b>, virando acetil-CoA.</p>
+    <p>A CPT-1 é o <b>passo limitante</b>: por mais ácido graxo que exista no sangue, se essa porta estiver fechada, a queima não acontece.</p>
+  </div>
+  <div class="pd-claim">
+    <b>O malonil-CoA é a chave que tranca a porta</b>
+    <p>Quando há carboidrato sobrando, o corpo começa a montar gordura nova, e o <b>primeiro passo</b> dessa montagem produz malonil-CoA. Esse mesmo malonil-CoA <b>inibe a CPT-1</b>. A lógica é elegante: não faz sentido queimar gordura e fabricar gordura ao mesmo tempo, então a molécula que inicia a fabricação é a que fecha a porta da queima.</p>
+    <p>No fat-loading acontece o contrário: pouco carboidrato, insulina baixa, pouco malonil-CoA, <b>porta aberta</b>. É exatamente o que o post descreve quando diz que a atividade da CPT-1 "é favorecida pela redução do malonil-CoA".</p>
+    <p class="src"><span class="pd-ev fis">Bioquímica de livro</span> Na biblioteca: <a href="bioquimica-3-bioenergetica.html">Bioquímica 3 · Bioenergética</a>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · a porta da mitocôndria</b><span class="muted">troque o estado nutricional</span></div>
+    <div class="seg" id="ptSeg">
+      <button type="button" class="on" data-k="alto">Carbo alto</button>
+      <button type="button" data-k="normal">Dieta normal</button>
+      <button type="button" data-k="fat">Fat-loading</button>
+    </div>
+    <svg class="gy-svg" id="ptSvg" viewBox="0 0 400 180" role="img" aria-label="Porta CPT-1 na membrana da mitocôndria"></svg>
+    <div class="mc-v mid" id="ptTxt"></div>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Cuidado com o atalho comercial</span>
+    <p>"A CPT-1 transporta gordura para dentro da mitocôndria" virou argumento de venda de <b>L-carnitina</b> em cápsula. O problema: em pessoas saudáveis a carnitina muscular <b>não é o fator limitante</b>, e suplementar por via oral quase não muda o conteúdo dentro do músculo. Quem abre a porta no fat-loading não é mais carnitina: é <b>menos malonil-CoA</b>.</p>
+  </div>
+</section>
+
+<section id="poupanca">
+  <span class="sec-num">04 &mdash; POUPANÇA DE GLICOSE</span>
+  <h2>Acetil-CoA <span class="accent">pisa no freio da glicose</span></h2>
+  <p class="sec-sub">Slide 3. O coração técnico do post.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 3</span>
+    <p>Com mais beta-oxidação, aumenta o <b>acetil-CoA</b> dentro da mitocôndria. Esse acúmulo <b>inibe a piruvato desidrogenase (PDH)</b> e <b>ativa a piruvato carboxilase</b>, reduzindo a oxidação da glicose. O músculo passa a depender ainda mais da gordura: é o <b>efeito de poupança de glicose</b>.</p>
+    <p>Na prática, o glicogênio remanescente é consumido mais lentamente, preservando parte dos estoques durante o fat-loading.</p>
+  </div>
+  <div class="pd-claim">
+    <b>O que é a PDH e por que ela é um portão sem volta</b>
+    <p>A glicose é quebrada na glicólise até <b>piruvato</b>. Para entrar no ciclo de Krebs e ser realmente queimada, o piruvato precisa virar acetil-CoA, e quem faz isso é o complexo <b>piruvato desidrogenase</b>. Esse passo é <b>irreversível</b>: uma vez convertido, não dá para voltar e refazer glicose a partir dali. Por isso o corpo o controla com tanto cuidado.</p>
+    <p>Quando sobra acetil-CoA vindo da gordura, ele avisa: "já tem combustível aqui". A PDH é desligada (por fosforilação), o piruvato se acumula e a glicose <b>para na fila</b>, sem ser oxidada. Essa relação entre gordura e glicose competindo pelo mesmo motor é conhecida como <b>ciclo de Randle</b>, descrito em 1963.</p>
+  </div>
+  <div class="pd-claim">
+    <b>E a piruvato carboxilase?</b>
+    <p>É a outra saída do piruvato. Em vez de virar acetil-CoA, ele pode virar <b>oxaloacetato</b>, que repõe peças do ciclo de Krebs e serve de matéria-prima para o fígado fabricar glicose nova. O mesmo acetil-CoA que desliga a PDH <b>ativa</b> essa enzima. Resultado: o piruvato é desviado da queima para a reposição. É a frase do post traduzida em caminhos.</p>
+    <p class="src"><span class="pd-ev fis">Bioquímica de livro</span> Ciclo de Randle. Na biblioteca: <a href="bioquimica-3-bioenergetica.html">Bioquímica 3</a>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · o destino do piruvato</b><span class="muted">toque e veja a bifurcação</span></div>
+    <div class="seg" id="pvSeg">
+      <button type="button" class="on" data-k="norm">Carbo normal</button>
+      <button type="button" data-k="fat">Fat-loading</button>
+    </div>
+    <svg class="gy-svg" id="pvSvg" viewBox="0 0 400 200" role="img" aria-label="Destino do piruvato conforme o estado nutricional"></svg>
+    <div class="mc-v mid" id="pvTxt"></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">A evidência exata desse mecanismo</span>
+    <p>Não é só teoria de livro: foi medido em músculo humano. Sete ciclistas fizeram 5 dias de dieta rica em gordura mais 1 dia de restauração de carboidrato. No dia do teste, o glicogênio de repouso estava <b>igual</b> ao do grupo de carboidrato alto, mas a <b>atividade da PDH estava menor</b> em repouso e durante o exercício, e a quebra de glicogênio no primeiro minuto de esforço foi menor (9,1 contra 13,4 unidades por minuto). No tiro de 1 minuto, a diferença se manteve.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1152/ajpendo.00268.2005">Stellingwerff, 2006, <i>Am J Physiol Endocrinol Metab</i></a> — o estudo que o post cita no slide final</p>
+  </div>
+</section>
+
+<section id="glut4">
+  <span class="sec-num">05 &mdash; O CARB UP DEPOIS</span>
+  <h2>O músculo preparado <span class="accent">para receber</span></h2>
+  <p class="sec-sub">Slides 3 e 4. Aqui tem um ponto que merece correção.</p>
+  <div class="aula">
+    <span class="tag">Do post · slides 3 e 4</span>
+    <p>"A baixa disponibilidade de carboidratos e a redução parcial do glicogênio <b>aumentam a sensibilidade do músculo à insulina</b> e favorecem a <b>translocação do GLUT-4</b>." Com a reintrodução, a <b>glicogênio sintase</b> apresenta elevada atividade e pode ocorrer <b>supercompensação</b>. Cada grama de glicogênio é armazenada com <b>3 a 4 gramas de água</b>, e esse aumento do volume intracelular expande a fibra, promovendo fullness, densidade e separação.</p>
+  </div>
+  <div class="pd-claim">
+    <b>A parte sólida: músculo vazio puxa glicose com mais força</b>
+    <p>O <b>GLUT4</b> é o transportador de glicose do músculo; ele fica guardado em vesículas dentro da fibra e sobe para a membrana quando a insulina ou a contração mandam. Com o glicogênio baixo, duas coisas acontecem: a <b>glicogênio sintase</b> fica desinibida (é freada pelo próprio estoque cheio) e a captação de glicose aumenta. É o fundamento da supercompensação, descrita desde os anos 1960 no endurance.</p>
+    <p>E a água é real: cada grama de glicogênio é guardada com cerca de <b>3 g</b> de água nas medidas clássicas; valores de 3 a 4 g aparecem na literatura. É o que dá o volume do carb up bem feito.</p>
+  </div>
+  <div class="pd-claim">
+    <b>A parte que a própria referência do post contraria</b>
+    <p>A frase "aumentam a sensibilidade do músculo à insulina" mistura dois efeitos opostos. <b>Esvaziar glicogênio</b> aumenta a captação de glicose, sim. Mas <b>comer muita gordura</b> faz o contrário: no estudo de Lovejoy — citado pelo próprio post no slide 5 — três semanas de dieta rica em gordura <b>reduziram</b> a sensibilidade à insulina em cerca de 6%, enquanto a dieta pobre em gordura aumentou.</p>
+    <p>Os dois achados convivem: o estudo de Lovejoy durou <b>3 semanas</b>, com dieta isocalórica e sem depleção, e o fat-loading dura <b>1 a 5 dias</b>, com glicogênio baixo. No prazo curto, o efeito do esvaziamento provavelmente domina. Mas a frase do jeito que está sugere que a gordura alta ajuda na sensibilidade à insulina, e não é isso que o estudo mostra. <b>Quem abre a porta é o músculo vazio, não a gordura no prato.</b></p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1016/s0026-0495(98)90080-4">Lovejoy, 1998, <i>Metabolism</i></a> (31 mulheres, dieta controlada)</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · supercompensação</b><span class="muted">compare com e sem depleção prévia</span></div>
+    <svg class="gy-svg" id="scSvg" viewBox="0 0 400 200" role="img" aria-label="Glicogênio muscular com e sem depleção antes da carga"></svg>
+    <div class="legend-row"><span><i style="background:#0284c7"></i>carbo alto o tempo todo</span><span><i style="background:#ff6b1a"></i>fat-loading e depois carb up</span></div>
+    <div class="mc-v mid">O desenho mostra a lógica da estratégia: a linha laranja <b>desce</b> durante os dias de gordura alta e, por chegar vazia à carga, sobe com mais força. No estudo de Burke, o glicogênio de repouso depois da restauração ficou <b>igual</b> entre os dois grupos — ou seja, o fat-loading <b>não prejudicou</b> a recarga, mas também não a aumentou.</div>
+  </div>
+</section>
+
+<section id="estudos">
+  <span class="sec-num">06 &mdash; OS ESTUDOS</span>
+  <h2>As cinco referências, <span class="accent">conferidas</span></h2>
+  <p class="sec-sub">O post listou 5 PMIDs. Conferi todos e acrescentei os dois que ele cita nos slides.</p>
+  <div class="aula">
+    <span class="tag">Do post · slides 7 e 8</span>
+    <p>"Um dos protocolos clássicos consiste em aproximadamente <b>3 dias de alta ingestão de gordura seguidos de 1 dia de alta ingestão de carboidratos</b>. Burke et al. (2000) compararam essa estratégia com uma dieta rica em carboidratos. Após a fase de alta gordura, observou-se <b>redução do RER</b>, e essa adaptação <b>persistiu parcialmente mesmo após a reintrodução</b> dos carboidratos. Apesar dessa mudança, a <b>supercompensação não foi prejudicada</b>: ambos os grupos apresentaram estoques semelhantes de glicogênio."</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Referência</th><th>O que é</th><th>O que mostra</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://doi.org/10.1152/jappl.2000.89.6.2413">Burke, 2000</a> <span class="pd-ev ens">Ensaio cruzado</span></td><td>8 ciclistas treinados, 5 dias de gordura alta (4 g/kg) ou carbo alto, 1 dia de restauração</td><td>RER caiu e a adaptação <b>persistiu</b> após a restauração. Oxidação de gordura subiu (94 contra 61 g), a de carboidrato caiu, e houve <b>poupança de glicogênio</b>. <b>Sem benefício</b> claro de desempenho.</td></tr>
+        <tr><td><a href="https://doi.org/10.1152/ajpendo.00268.2005">Stellingwerff, 2006</a> <span class="pd-ev ens">Ensaio cruzado</span></td><td>7 ciclistas, mesmo desenho, com biópsia muscular</td><td>Glicogênio de repouso <b>igual</b>; <b>PDH menos ativa</b>; menos quebra de glicogênio; lipase intramuscular com tendência a mais atividade (cerca de 20%, sem significância).</td></tr>
+        <tr><td><a href="https://doi.org/10.3177/jnsv.56.299">Shinohara, 2010</a> <span class="pd-ev ani">Animal + humano</span></td><td>Ratos e pessoas, protocolo clássico de 1 semana</td><td>Nos ratos, gordura dentro do músculo (IMTG) <b>69% maior</b>; nas pessoas, RER de 4,9 a 6% menor no teste. O regime clássico "carrega" gordura, além de glicogênio.</td></tr>
+        <tr><td><a href="https://doi.org/10.1152/japplphysiol.00813.2005">Havemann, 2006</a> <span class="pd-ev ens">Ensaio cruzado</span></td><td>8 ciclistas, 6 dias de gordura alta + 1 dia de carga, prova de 100 km</td><td>Mais queima de gordura, tempo total igual, mas a <b>potência nos tiros de 1 km caiu</b>. Está na lista de referências do post, mas o resultado não aparece nos slides.</td></tr>
+        <tr><td><a href="https://doi.org/10.1152/ajpendo.1999.277.5.E855">Romon, 1999</a> <span class="pd-ev ens">Ensaio em humanos</span></td><td>22 pessoas, refeição de carboidrato ou de gordura</td><td>A refeição de <b>carboidrato</b> elevou mais a leptina que a de gordura. Base para a ressalva do post sobre leptina.</td></tr>
+        <tr><td><a href="https://doi.org/10.1016/s0026-0495(98)90080-4">Lovejoy, 1998</a> <span class="pd-ev ens">Ensaio em humanos</span></td><td>31 mulheres, 3 semanas de dieta rica ou pobre em gordura</td><td>Dieta rica em gordura <b>reduziu</b> a sensibilidade à insulina em cerca de 6%.</td></tr>
+        <tr><td><a href="https://doi.org/10.1038/oby.2008.529">Caton, 2009</a> <span class="pd-ev ani">Estudo em animal</span></td><td>Ratos em dieta pobre em carbo e rica em gordura por 16 dias</td><td>Menos peso, mas <b>mais gordura corporal</b>; GH e IGF-1 reduzidos; ao voltar à ração normal, <b>recuperaram mais peso do que haviam perdido</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok">
+    <span class="tag">O que o post acertou na leitura de Burke</span>
+    <p>Duas coisas, e as duas são sutis. Primeira: a adaptação à gordura <b>persiste</b> mesmo depois de voltar o carboidrato — ou seja, um dia de carga não apaga os dias anteriores. Segunda: a supercompensação <b>não foi prejudicada</b>. Esse segundo ponto é o que sustenta a estratégia para o fisiculturista: dá para passar dias com carbo baixo sem comprometer a recarga final.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">O que ficou de fora</span>
+    <p>Nenhum desses estudos foi feito com <b>fisiculturistas</b>, nenhum mediu <b>aparência</b> e nenhum comparou "com fat-loading" contra "sem fat-loading" na semana de prova. Todos são de ciclistas medindo desempenho. A ponte entre "poupou glicogênio no ciclismo" e "entra mais cheio no palco" é <b>raciocínio mecanístico</b>, não resultado medido. O autor é honesto ao dizer que há "pouquíssimo conteúdo técnico" sobre a estratégia — e a razão é essa.</p>
+    <p class="src">Nas revisões de peak week, a manipulação de gordura aparece pouco e com evidência fraca: <a href="https://doi.org/10.1186/s13102-021-00296-y">Escalante, 2021</a> · <a href="https://doi.org/10.1186/s40798-024-00674-z">Homer, 2024</a></p>
+  </div>
+</section>
+
+<section id="custos">
+  <span class="sec-num">07 &mdash; O QUE A ESTRATÉGIA COBRA</span>
+  <h2>Três contas <span class="accent">a pagar</span></h2>
+  <p class="sec-sub">Duas o post reconhece. Uma está nas referências dele, mas não nos slides.</p>
+  <div class="pd-claim">
+    <b>1. Potência em alta intensidade (fora dos slides)</b>
+    <p>No estudo de Havemann, com 6 dias de gordura alta e 1 de carga, o tempo total de 100 km foi igual, mas a <b>potência nos tiros de 1 km caiu</b>. Faz sentido pela seção anterior: com a PDH freada, o músculo tem mais dificuldade de usar glicose rápido, e é exatamente disso que depende o esforço máximo.</p>
+    <p>Para quem sobe ao palco, isso pode não importar — posar não é sprint. Mas importa para o <b>treino desses dias</b>: séries pesadas vão parecer mais duras, e a sensação de fraqueza é esperada, não sinal de que algo deu errado. E se a estratégia for testada fora da semana de prova, o treino de força vai sentir.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1152/japplphysiol.00813.2005">Havemann, 2006</a></p>
+  </div>
+  <div class="pd-claim">
+    <b>2. Leptina (o post reconhece)</b>
+    <p>O post diz que o aumento moderado de gordura (1,0 a 1,2 g/kg, acima dos 0,4 a 0,6 g/kg comuns) <b>provavelmente não preserva a leptina de forma significativa</b> em poucos dias, mas pode ajudar na saciedade, na estabilidade de energia e na adesão. É uma leitura correta e honesta: a leptina responde mais ao <b>carboidrato e à insulina</b> do que à gordura, como mostrou o estudo de Romon, em que a refeição de carboidrato elevou mais a leptina que a de gordura.</p>
+    <p>Traduzindo para o atleta: tirar carbo nesses dias <b>derruba a leptina</b>, e substituir por gordura não compensa. Fome, irritação e frio nesses dias são esperados.</p>
+  </div>
+  <div class="pd-claim">
+    <b>3. O estudo com ratos que o post citou</b>
+    <p>O autor listou Caton, 2009, entre as referências. É um alerta embutido: ratos em dieta pobre em carbo e rica em gordura por 16 dias <b>perderam peso mas ganharam gordura corporal</b>, com GH e IGF-1 reduzidos, e ao voltar à ração normal <b>recuperaram mais peso do que haviam perdido</b>, sem aumento de ingestão.</p>
+    <p>Com cuidado: é rato, são 16 dias e o contexto não é peak week. Mas o recado cabe: <b>gordura alta e carbo baixo por tempo longo não é inofensivo</b>. O fat-loading de 1 a 5 dias está bem longe desse protocolo, e é por isso que a janela curta importa.</p>
+    <p class="src"><span class="pd-ev ani">Estudo em animal</span> <a href="https://doi.org/10.1038/oby.2008.529">Caton, 2009</a></p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">E o aviso do próprio autor</span>
+    <p>"Essa estratégia só faz jus se você já estiver com baixo percentual de gordura corporal, e ainda existem indivíduos que não respondem bem; você pode estragar sua preparação na reta final." É a frase mais importante do post. Fat-loading é <b>ajuste fino</b>: num atleta que não está seco, não há o que afinar. E uma manobra a mais na última semana é uma variável a mais para explicar um físico ruim — exatamente o erro 7 do <a href="posts-destrinchados-01-peak-week-erros.html">post 01</a>.</p>
+  </div>
+</section>
+
+<section id="placar">
+  <span class="sec-num">08 &mdash; PLACAR DO POST</span>
+  <h2>O que está <span class="accent">sólido, simplificado ou faltando</span></h2>
+  <p class="sec-sub">Conferência afirmação por afirmação.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Afirmação do post</th><th>Veredito</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Veio do endurance, não do fisiculturismo</td><td><span class="pd-v ok">Sólido</span></td><td>Os protocolos originais são de ciclistas.</td></tr>
+        <tr><td>Menos insulina favorece a lipólise</td><td><span class="pd-v ok">Sólido</span></td><td>Mecanismo de livro.</td></tr>
+        <tr><td>CPT-1 favorecida pela redução do malonil-CoA</td><td><span class="pd-v ok">Sólido</span></td><td>Controle clássico da entrada de gordura na mitocôndria.</td></tr>
+        <tr><td>Acetil-CoA inibe PDH e ativa piruvato carboxilase</td><td><span class="pd-v ok">Sólido</span></td><td>Ciclo de Randle; medido em músculo humano por Stellingwerff.</td></tr>
+        <tr><td>Glicogênio remanescente é poupado</td><td><span class="pd-v ok">Sólido</span></td><td>Menos quebra de glicogênio no exercício em Burke e Stellingwerff.</td></tr>
+        <tr><td>Baixa de carbo aumenta a captação de glicose e o GLUT4</td><td><span class="pd-v ok">Sólido</span></td><td>Efeito da depleção de glicogênio.</td></tr>
+        <tr><td>"A gordura alta aumenta a sensibilidade à insulina"</td><td><span class="pd-v no">Impreciso</span></td><td>Quem aumenta é o esvaziamento do glicogênio. A referência citada no próprio post mostra gordura alta <b>reduzindo</b> a sensibilidade em 3 semanas.</td></tr>
+        <tr><td>3 a 4 g de água por grama de glicogênio</td><td><span class="pd-v ok">Razoável</span></td><td>As medidas clássicas ficam perto de 3 g; a faixa aparece na literatura.</td></tr>
+        <tr><td>Burke: adaptação persistiu e supercompensação não foi prejudicada</td><td><span class="pd-v ok">Sólido</span></td><td>Leitura correta e sutil do estudo.</td></tr>
+        <tr><td>Aumento de gordura não preserva leptina</td><td><span class="pd-v ok">Sólido</span></td><td>Coerente com Romon, 1999.</td></tr>
+        <tr><td>Melhora de densidade e separação no físico</td><td><span class="pd-v mid">Sem teste direto</span></td><td>Nenhum estudo mediu aparência com fat-loading. É dedução a partir do mecanismo.</td></tr>
+        <tr><td>"Protocolo clássico de 3 dias de gordura + 1 de carbo", atribuído a Burke</td><td><span class="pd-v mid">Simplificado</span></td><td>Burke usou <b>5 dias</b> de gordura alta e 1 de restauração. O regime de 3 dias de gordura seguido de carbo alto é o "clássico de 1 semana" testado por Shinohara.</td></tr>
+        <tr><td>Mais IMTG e mais ativação de AMPK, atribuídos a Stellingwerff, 2006</td><td><span class="pd-v mid">Não confirmei</span></td><td>No resumo desse estudo aparecem PDH, quebra de glicogênio e lipase. O aumento de gordura intramuscular que conferi está em Shinohara (ratos). AMPK não consta nos resumos consultados.</td></tr>
+        <tr><td>Queda de potência em alta intensidade</td><td><span class="pd-v no">Faltou</span></td><td>Havemann, 2006, achou menos potência nos tiros com protocolo parecido. O estudo está na lista de referências do post, mas o achado não entrou nos slides.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Leitura geral</span>
+    <p>É um post <b>tecnicamente bem feito</b>, com cadeia bioquímica correta e referências reais que de fato sustentam o que ele diz — raro no meio. As ressalvas: a frase sobre sensibilidade à insulina mistura dois efeitos opostos, a queda de potência ficou de fora dos slides e dois detalhes de atribuição (dias do protocolo de Burke, AMPK) não batem com os resumos. O autor avisa que é uma compressão de informação e que cabe uma parte 2, o que é uma postura honesta.</p>
+  </div>
+</section>
+
+<section id="pratica">
+  <span class="sec-num">09 &mdash; DO POST À PRÁTICA</span>
+  <h2>O que levar <span class="accent">para o atendimento</span></h2>
+  <p class="sec-sub">Lembrando: prescrição de dieta é do nutricionista. O que segue é para entender e conversar.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Princípio</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>É ajuste fino, não conserto</td><td>Só faz diferença em quem já está seco. Em quem não está, não há o que afinar.</td></tr>
+        <tr><td>Janela curta</td><td>1 a 5 dias. Os riscos do estudo com ratos vêm de semanas, não de dias.</td></tr>
+        <tr><td>Treino mais fraco é esperado</td><td>Com a PDH freada, o esforço máximo cai. Não é sinal de erro.</td></tr>
+        <tr><td>Fome e irritação também</td><td>Tirar carbo derruba leptina, e gordura não compensa.</td></tr>
+        <tr><td>Testar fora da semana de prova</td><td>Mesma regra do carb up: ensaiar antes. Resposta individual varia muito.</td></tr>
+        <tr><td>Uma variável por vez</td><td>Fat-loading somado a corte de sódio, corte de água e diurético: ninguém descobre o que deu errado.</td></tr>
+        <tr><td>Digestibilidade importa</td><td>O post cita cortes mais gordos, salmão, ovos, azeite, abacate e amendoim. O ponto é chegar à meta sem estufar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Para o aluno que não compete</span>
+    <p>Quem só quer estar bem numa data não precisa disso. O que ele costuma fazer é o contrário do fat-loading: carbo baixo e gordura alta por semanas, achando que é "dieta". Vale explicar que a queda de RER é <b>uso de combustível</b>, não queima de gordura corporal: o que determina perda de gordura continua sendo o balanço de energia. Essa confusão entre "oxidar gordura" e "emagrecer" é a mais comum da área.</p>
+    <p class="src">Ver <a href="endurance-3-emagrecimento.html">Endurance 3 · Emagrecimento</a> na biblioteca.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Jogo · esse raciocínio está certo?</b><span class="muted" id="jgSc"></span></div>
+    <div class="molpick" id="jgPick"></div>
+    <p id="jgQ" style="font-weight:700;margin:6px 0"></p>
+    <div class="seg" id="jgAns"></div>
+    <div id="jgV"></div>
+  </div>
+</section>
+
+<section id="memoria">
+  <span class="sec-num">10 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O post em <span class="accent">sete ganchos</span></h2>
+  <p class="sec-sub">Releia antes de explicar para alguém.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k">🚪🔑</span><div><b>MALONIL-CoA TRANCA A PORTA DA GORDURA</b><p>Quem fabrica gordura fecha a CPT-1. Sem carbo, sem malonil, porta aberta.</p></div></div>
+    <div class="mn"><span class="k">🅿️</span><div><b>CPT-1 É O PASSO LIMITANTE</b><p>Por mais ácido graxo no sangue, se a porta fecha, não queima.</p></div></div>
+    <div class="mn"><span class="k">🛑</span><div><b>ACETIL-CoA FREIA A PDH</b><p>"Já tem combustível aqui." A glicose para na fila: poupança de glicose, ciclo de Randle.</p></div></div>
+    <div class="mn"><span class="k">0,7↔1,0</span><div><b>RER: 0,7 É GORDURA, 1,0 É CARBO</b><p>"O RER caiu" quer dizer "passou a usar mais gordura".</p></div></div>
+    <div class="mn"><span class="k">🧽</span><div><b>MÚSCULO VAZIO PUXA MAIS</b><p>Quem abre a porta no carb up é a depleção, não a gordura do prato.</p></div></div>
+    <div class="mn"><span class="k">💧3x</span><div><b>CADA GRAMA DE GLICOGÊNIO TRAZ ÁGUA</b><p>Cerca de 3 g. É o volume dentro da fibra.</p></div></div>
+    <div class="mn"><span class="k">⚡↓</span><div><b>A CONTA É A POTÊNCIA</b><p>PDH freada, esforço máximo cai. Esperado, e fora dos slides do post.</p></div></div>
+  </div>
+</section>
+
+<section id="flashcards">
+  <span class="sec-num">11 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<section id="teste">
+  <span class="sec-num">12 &mdash; TESTE FINAL</span>
+  <h2>12 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<section id="glossario">
+  <span class="sec-num">13 &mdash; GLOSSÁRIO E REFERÊNCIAS</span>
+  <h2>Os termos <span class="accent">do post</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Fat-loading</td><td>Dias de gordura alta e carboidrato baixo, em geral antes de uma carga de carboidrato.</td></tr>
+        <tr><td>Lipólise</td><td>Quebra do triglicerídeo estocado, liberando ácidos graxos para o sangue.</td></tr>
+        <tr><td>Beta-oxidação</td><td>Quebra do ácido graxo dentro da mitocôndria, gerando acetil-CoA.</td></tr>
+        <tr><td>CPT-1</td><td>Carnitina palmitoiltransferase I; porta de entrada da gordura na mitocôndria.</td></tr>
+        <tr><td>Carnitina</td><td>Molécula que carrega o ácido graxo para dentro da mitocôndria.</td></tr>
+        <tr><td>Malonil-CoA</td><td>Primeiro passo da síntese de gordura; inibe a CPT-1.</td></tr>
+        <tr><td>Acetil-CoA</td><td>Produto comum da quebra de gordura e de glicose; entra no ciclo de Krebs.</td></tr>
+        <tr><td>Piruvato</td><td>Produto final da glicólise.</td></tr>
+        <tr><td>PDH</td><td>Piruvato desidrogenase; converte piruvato em acetil-CoA, de forma irreversível.</td></tr>
+        <tr><td>Piruvato carboxilase</td><td>Converte piruvato em oxaloacetato, repondo peças do ciclo de Krebs.</td></tr>
+        <tr><td>Ciclo de Randle</td><td>Competição entre gordura e glicose pelo mesmo motor oxidativo.</td></tr>
+        <tr><td>Poupança de glicose</td><td>Menor uso de glicose quando há muita gordura sendo oxidada.</td></tr>
+        <tr><td>GLUT4</td><td>Transportador que leva glicose para dentro da fibra muscular.</td></tr>
+        <tr><td>Glicogênio sintase</td><td>Enzima que monta o glicogênio; freada pelo estoque cheio.</td></tr>
+        <tr><td>Supercompensação</td><td>Estoque de glicogênio acima do normal após esvaziar e recarregar.</td></tr>
+        <tr><td>RER</td><td>Quociente respiratório: 1,0 indica carboidrato, cerca de 0,7 indica gordura.</td></tr>
+        <tr><td>IMTG</td><td>Triglicerídeo armazenado dentro da fibra muscular.</td></tr>
+        <tr><td>Leptina</td><td>Hormônio da gordura que informa ao cérebro o estoque de energia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Referências <span class="accent">consultadas</span></h2>
+  <p class="sec-sub">Os 5 PMIDs da legenda e os estudos citados nos slides. Conferidos no PubMed em 18 dez 2026.</p>
+  <ul class="pd-refs">
+    <li>Burke LM et al. Effect of fat adaptation and carbohydrate restoration on metabolism and performance during prolonged cycling. <i>J Appl Physiol</i>, 2000. <a href="https://doi.org/10.1152/jappl.2000.89.6.2413">doi</a></li>
+    <li>Stellingwerff T et al. Decreased PDH activation and glycogenolysis during exercise following fat adaptation with carbohydrate restoration. <i>Am J Physiol Endocrinol Metab</i>, 2006. <a href="https://doi.org/10.1152/ajpendo.00268.2005">doi</a></li>
+    <li>Havemann L et al. Fat adaptation followed by carbohydrate loading compromises high-intensity sprint performance. <i>J Appl Physiol</i>, 2006. <a href="https://doi.org/10.1152/japplphysiol.00813.2005">doi</a></li>
+    <li>Shinohara A et al. Effect of the classic 1-week glycogen-loading regimen on fat-loading in rats and humans. <i>J Nutr Sci Vitaminol</i>, 2010. <a href="https://doi.org/10.3177/jnsv.56.299">doi</a></li>
+    <li>Romon M et al. Leptin response to carbohydrate or fat meal and association with subsequent satiety and energy intake. <i>Am J Physiol</i>, 1999. <a href="https://doi.org/10.1152/ajpendo.1999.277.5.E855">doi</a></li>
+    <li>Lovejoy JC et al. Effect of a controlled high-fat versus low-fat diet on insulin sensitivity and leptin levels. <i>Metabolism</i>, 1998. <a href="https://doi.org/10.1016/s0026-0495(98)90080-4">doi</a></li>
+    <li>Caton SJ et al. Low-carbohydrate high-fat diets: regulation of energy balance and body weight regain in rats. <i>Obesity</i>, 2009. <a href="https://doi.org/10.1038/oby.2008.529">doi</a></li>
+    <li>Escalante G et al. Peak week recommendations for bodybuilders: an evidence based approach. <i>BMC Sports Sci Med Rehabil</i>, 2021. <a href="https://doi.org/10.1186/s13102-021-00296-y">doi</a></li>
+    <li>Homer KA et al. Peak week carbohydrate manipulation practices in physique athletes. <i>Sports Med Open</i>, 2024. <a href="https://doi.org/10.1186/s40798-024-00674-z">doi</a></li>
+    <li>Citado como clássico, sem consulta direta nesta edição: Olsson e Saltin, 1970 (água armazenada com o glicogênio).</li>
+  </ul>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="posts-destrinchados-01-peak-week-erros.html">Posts 01 · Peak week</a><a class="xlink" href="posts-destrinchados-02-consolidacao.html">Posts 02 · Consolidação</a><a class="xlink" href="bioquimica-3-bioenergetica.html">Bioquímica 3 · Bioenergética</a><a class="xlink" href="ciclo-de-carboidratos.html">Ciclo de carboidratos</a><a class="xlink" href="endurance-1-fisiologia.html">Endurance 1 · Fisiologia</a><a class="xlink" href="endurance-3-emagrecimento.html">Endurance 3 · Emagrecimento</a></p>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Próximo post</span><span class="ttl">Em breve &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Posts Destrinchados &middot; Nº 04 &middot; Fat-loading antes do carb up</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo que analisa um post público de @patricksl.nutri (29 nov 2026). Os blocos azuis resumem o que o post afirma; todo o resto é explicação, conferência com a literatura e aplicação. Conteúdo educativo: não substitui avaliação médica ou nutricional e não traz prescrição. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){var e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n,d){return (+n).toFixed(d===undefined?1:d).replace('.',',')}
+function segs(id,fn){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});fn(b.dataset.k,b)});var f=s.querySelector('button.on')||s.querySelector('button');if(f)fn(f.dataset.k,f)}
+function steps(pre){var L=$(pre+'List');if(!L)return;var li=L.querySelectorAll('li'),cur=0;
+ function r(){li.forEach(function(x,i){x.classList.toggle('on',i===cur);x.classList.toggle('past',i<cur)});$(pre+'Count').textContent='passo '+(cur+1)+' de '+li.length;$(pre+'Next').disabled=cur===li.length-1}
+ $(pre+'Next').onclick=function(){if(cur<li.length-1){cur++;r()}};$(pre+'Reset').onclick=function(){cur=0;r()};r()}
+function game(pre,I,O){var pick=$(pre+'Pick');if(!pick)return;var done={},ok=0;
+ I.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n||('Caso '+(i+1));b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){var x=I[i],a=$(pre+'Ans');pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $(pre+'Q').textContent=x.q;a.innerHTML='';$(pre+'V').innerHTML='';a.dataset.d='0';
+  O.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.a;a.querySelectorAll('button')[x.a].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+    $(pre+'Sc').textContent=ok+' de '+I.length+' acertos';
+    $(pre+'V').innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+'</div>'};a.appendChild(b)})}
+ $(pre+'Sc').textContent='0 de '+I.length+' acertos';sel(0)}
+function flash(F,KEY){var grid=$('fcGrid');if(!grid)return;var known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};render()}
+function quiz(QZ){var box=$('qz');if(!box)return;var ok=0,n=0,lim=Math.ceil(QZ.length*.75);
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(0);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=lim?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc)}
+
+/* dias de fat-loading */
+(function(){
+ var R=$('flD');if(!R)return;
+ var T=['<b>Dia 0.</b> Dieta habitual do prep: carboidrato moderado, gordura baixa. O músculo usa um pouco de cada combustível e o glicogênio está no nível do dia a dia.',
+  '<b>Dia 1.</b> O carbo caiu e a gordura subiu. A insulina baixa libera a lipólise, o malonil-CoA cai e a CPT-1 abre. O RER começa a descer.',
+  '<b>Dia 2.</b> Mais acetil-CoA vindo da gordura: a PDH vai sendo freada. O glicogênio desce, mas mais devagar do que desceria sem gordura no lugar — é a poupança de glicose.',
+  '<b>Dia 3.</b> É o fim do protocolo clássico que o post descreve. O músculo está esvaziado e com a maquinaria de gordura ligada. É aqui que entra o carb up.',
+  '<b>Dia 4.</b> Além do protocolo clássico. Mais depleção e mais fome; a leptina já caiu bastante, e o treino pesa.',
+  '<b>Dia 5.</b> Limite da janela que o post descreve. Daqui para frente você sai do fat-loading e entra em uma dieta baixa em carboidrato, com outros efeitos e outros riscos.'];
+ function upd(){var d=+R.value;$('flDv').textContent=d;
+  var c=[100,45,32,25,20,18][d],f=[100,210,240,255,260,265][d],rer=[0.88,0.84,0.82,0.80,0.79,0.78][d],gl=[100,88,78,70,64,60][d],ins=[100,62,52,46,43,40][d];
+  $('flA').style.width=(c/2.7)+'%';$('flAt').textContent=c+'%';
+  $('flB').style.width=(f/2.7)+'%';$('flBt').textContent=f+'%';
+  $('flR').textContent=fmt(rer,2);$('flG').textContent=gl+'%';$('flI').textContent=ins+'%';$('flTxt').innerHTML=T[d]}
+ R.addEventListener('input',upd);upd();
+})();
+
+/* porta CPT-1 */
+(function(){
+ var s=$('ptSvg');if(!s)return;
+ var D={alto:[90,5,'<b>Carbo alto.</b> Insulina alta, o corpo está montando gordura, e o primeiro passo dessa montagem é o <b>malonil-CoA</b> — que inibe a CPT-1. Porta praticamente fechada: faz sentido, ninguém queima e fabrica gordura ao mesmo tempo.'],
+  normal:[45,45,'<b>Dieta normal.</b> Malonil-CoA intermediário, porta parcialmente aberta. O músculo alterna entre os dois combustíveis conforme a refeição e o esforço.'],
+  fat:[12,88,'<b>Fat-loading.</b> Pouco carboidrato, insulina baixa, pouco malonil-CoA: <b>porta aberta</b>. Os ácidos graxos liberados pela lipólise entram na mitocôndria e a beta-oxidação acelera. É a frase do post sobre a CPT-1 "favorecida pela redução do malonil-CoA".']};
+ segs('ptSeg',function(k){var d=D[k],mal=d[0],flow=d[1],open=flow>50,half=flow>30&&flow<=50;s.innerHTML='';
+  var col=open?'#16a34a':(half?'#d97706':'#e11d48'),gap=open?34:(half?16:0);
+  el('rect',{x:192,y:26,width:16,height:(95-gap/2)-26,fill:'#64748b'},s);
+  el('rect',{x:192,y:95+gap/2,width:16,height:160-(95+gap/2),fill:'#64748b'},s);
+  if(!open&&!half)el('rect',{x:186,y:80,width:28,height:30,rx:5,fill:col},s);
+  else{el('rect',{x:186,y:95-gap/2-6,width:28,height:6,rx:3,fill:col},s);el('rect',{x:186,y:95+gap/2,width:28,height:6,rx:3,fill:col},s)}
+  tx(s,200,16,'CPT-1 '+(open?'aberta':(half?'meio aberta':'fechada')),{'text-anchor':'middle','font-weight':'800',fill:col});
+  tx(s,10,174,'citoplasma',{'class':'sm'});tx(s,390,174,'mitocôndria',{'text-anchor':'end','class':'sm'});
+  el('circle',{cx:40,cy:44,r:13,fill:'#e11d48','fill-opacity':Math.max(.12,mal/100)},s);
+  tx(s,60,42,'malonil-CoA',{'font-weight':'700','font-size':'12'});tx(s,60,56,mal+'% do máximo',{'class':'sm'});
+  var n=Math.round(flow/20);
+  for(var i=0;i<5;i++){var p=i<n;el('circle',{cx:p?232+i*30:30+(i-n)*30,cy:95,r:9,fill:'#d97706'},s)}
+  tx(s,10,128,'ácidos graxos esperando',{'class':'sm'});tx(s,390,128,'entraram: beta-oxidação',{'text-anchor':'end','class':'sm'});
+  $('ptTxt').innerHTML=d[2]});
+})();
+
+/* destino do piruvato */
+(function(){
+ var s=$('pvSvg');if(!s)return;
+ segs('pvSeg',function(k){var fat=k==='fat';s.innerHTML='';
+  tx(s,200,22,'glicose → glicólise',{'text-anchor':'middle','font-weight':'700'});
+  el('path',{d:'M200 30 L200 56',stroke:'currentColor','stroke-width':3,'stroke-opacity':.5},s);
+  el('rect',{x:160,y:58,width:80,height:30,rx:8,fill:'#0284c7'},s);
+  tx(s,200,78,'PIRUVATO',{'text-anchor':'middle',fill:'#fff','font-weight':'800','font-size':'12'});
+  // esquerda: PDH
+  el('path',{d:'M180 90 L110 126',stroke:fat?'#e11d48':'#16a34a','stroke-width':fat?2:5,'stroke-opacity':fat?.35:1},s);
+  el('rect',{x:30,y:128,width:110,height:52,rx:10,fill:fat?'#e11d48':'#16a34a','fill-opacity':fat?.12:.18,stroke:fat?'#e11d48':'#16a34a','stroke-width':2},s);
+  tx(s,85,150,'PDH',{'text-anchor':'middle','font-weight':'800'});
+  tx(s,85,168,fat?'freada':'ativa',{'text-anchor':'middle','class':'sm'});
+  // direita: PC
+  el('path',{d:'M220 90 L300 126',stroke:fat?'#7c3aed':'currentColor','stroke-width':fat?5:2,'stroke-opacity':fat?1:.3},s);
+  el('rect',{x:238,y:128,width:152,height:52,rx:10,fill:'#7c3aed','fill-opacity':fat?.18:.06,stroke:'#7c3aed','stroke-width':2,'stroke-opacity':fat?1:.3},s);
+  tx(s,314,150,'piruvato carboxilase',{'text-anchor':'middle','font-weight':'700','font-size':'12'});
+  tx(s,314,168,fat?'ativada':'pouco usada',{'text-anchor':'middle','class':'sm'});
+  // acetil-CoA
+  if(fat){el('circle',{cx:200,cy:122,r:22,fill:'#d97706'},s);tx(s,200,120,'acetil',{'text-anchor':'middle',fill:'#fff','font-size':'9','font-weight':'700'});tx(s,200,132,'CoA',{'text-anchor':'middle',fill:'#fff','font-size':'9','font-weight':'700'})}
+  $('pvTxt').innerHTML=fat?'<b>Fat-loading.</b> O acetil-CoA vindo da gordura se acumula e <b>desliga a PDH</b>: o piruvato não vira acetil-CoA e a glicose para na fila. O mesmo acetil-CoA <b>ativa a piruvato carboxilase</b>, desviando o piruvato para repor peças do ciclo de Krebs. Resultado: glicogênio poupado.':'<b>Carbo normal.</b> A PDH está ativa: o piruvato vira acetil-CoA e a glicose é oxidada normalmente. A piruvato carboxilase trabalha pouco.'});
+})();
+
+/* supercompensação */
+(function(){
+ var s=$('scSvg');if(!s)return;var X0=46,X1=372,Y0=30,Y1=162;
+ var dias=['dia -3','dia -2','dia -1','carga','prova'];
+ var A=[100,100,100,118,118],B=[100,78,64,120,120];
+ function y(v){return Y1-(v-50)/80*(Y1-Y0)}function x(i){return X0+i/4*(X1-X0)}
+ [60,100,120].forEach(function(g){el('line',{x1:X0,x2:X1+14,y1:y(g),y2:y(g),stroke:'currentColor','stroke-opacity':.12},s);tx(s,X0-8,y(g)+4,g+'%',{'text-anchor':'end','class':'sm'})});
+ el('rect',{x:x(0),y:Y0-6,width:x(2)-x(0),height:Y1-Y0+12,fill:'#ff6b1a','fill-opacity':.06},s);
+ tx(s,(x(0)+x(2))/2,Y0+8,'gordura alta, carbo baixo',{'text-anchor':'middle','class':'sm'});
+ function path(a,c){var d='';a.forEach(function(v,i){d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)});el('path',{d:d,fill:'none',stroke:c,'stroke-width':3.5,'stroke-linejoin':'round'},s);a.forEach(function(v,i){el('circle',{cx:x(i),cy:y(v),r:4.5,fill:c},s)})}
+ path(A,'#0284c7');path(B,'#ff6b1a');
+ dias.forEach(function(d,i){tx(s,x(i),Y1+22,d,{'text-anchor':'middle','class':'sm'})});
+ tx(s,X0,14,'glicogênio muscular (% do habitual)',{'class':'sm'});
+})();
+
+game('jg',[
+ {n:'Caso 1',q:'"O RER do meu aluno caiu durante o fat-loading, então ele está queimando mais gordura corporal."',a:1,e:'O RER mostra qual <b>combustível</b> está sendo usado naquele momento, não se há perda de gordura corporal. Quem decide isso é o balanço de energia.'},
+ {n:'Caso 2',q:'"Vou tomar L-carnitina nesses dias para a CPT-1 funcionar melhor."',a:1,e:'Em pessoas saudáveis a carnitina não é o fator limitante, e o suplemento oral quase não muda o conteúdo muscular. Quem abre a porta é a queda do malonil-CoA.'},
+ {n:'Caso 3',q:'"Com o glicogênio baixo, a glicogênio sintase fica mais ativa e o músculo capta mais glicose no carb up."',a:0,e:'É o fundamento da supercompensação: estoque cheio freia a enzima, estoque vazio a libera.'},
+ {n:'Caso 4',q:'"Comer muita gordura nesses dias melhora minha sensibilidade à insulina."',a:1,e:'Confunde dois efeitos. A depleção de glicogênio melhora a captação; a gordura alta, em 3 semanas, reduziu a sensibilidade em cerca de 6% no estudo citado pelo próprio post.'},
+ {n:'Caso 5',q:'"Vou testar o fat-loading pela primeira vez na semana do campeonato."',a:1,e:'Mesma regra do carb up: ensaiar antes. A resposta individual varia e uma manobra nova na reta final é uma variável a mais para explicar um físico ruim.'},
+ {n:'Caso 6',q:'"Meu treino ficou muito mais fraco nesses dias, alguma coisa deu errado."',a:0,e:'É esperado: com a PDH freada, o esforço de alta intensidade cai. Em Havemann, a potência nos tiros caiu com o mesmo protocolo.'},
+ {n:'Caso 7',q:'"O estudo de Burke mostra que o fat-loading melhora o desempenho."',a:1,e:'Burke achou mais oxidação de gordura e poupança de glicogênio, mas <b>nenhum benefício claro de desempenho</b>. Mecanismo mudou; resultado, não.'},
+ {n:'Caso 8',q:'"Cada grama de glicogênio traz água junto, e é isso que dá volume à fibra."',a:0,e:'Cerca de 3 g de água por grama. O volume do carb up bem feito vem daí, dentro da célula.'}
+],['Raciocínio correto','Tem um erro aí']);
+
+flash([
+ ['O que é','O que é fat-loading?','Dias (1 a 5) de <b>gordura alta e carboidrato baixo</b>, em geral antes de uma carga de carboidrato.'],
+ ['O que é','De onde veio a estratégia?','Do <b>endurance</b>, para poupar glicogênio em provas longas. O fisiculturismo pegou emprestado com outro objetivo.'],
+ ['O que é','O que é o RER?','Razão entre CO₂ solto e O₂ consumido. <b>1,0</b> = carboidrato, cerca de <b>0,7</b> = gordura.'],
+ ['CPT-1','O que a CPT-1 faz?','Entrega o ácido graxo de cadeia longa à <b>carnitina</b> para entrar na mitocôndria. É o <b>passo limitante</b> da queima de gordura.'],
+ ['CPT-1','O que inibe a CPT-1?','O <b>malonil-CoA</b>, primeiro passo da síntese de gordura. Não se fabrica e queima gordura ao mesmo tempo.'],
+ ['CPT-1','Por que a L-carnitina não resolve?','Em pessoas saudáveis a carnitina <b>não é o fator limitante</b>, e o suplemento oral quase não muda o conteúdo muscular.'],
+ ['Poupança','O que a PDH faz?','Converte <b>piruvato em acetil-CoA</b>, de forma irreversível. É o portão de entrada da glicose no ciclo de Krebs.'],
+ ['Poupança','Por que a PDH é freada no fat-loading?','O <b>acetil-CoA</b> vindo da gordura se acumula e sinaliza que já há combustível. A glicose para na fila.'],
+ ['Poupança','O que a piruvato carboxilase faz?','Converte piruvato em <b>oxaloacetato</b>, repondo peças do ciclo de Krebs. É ativada pelo acetil-CoA.'],
+ ['Poupança','Como se chama essa competição?','<b>Ciclo de Randle</b>: gordura e glicose disputando o mesmo motor oxidativo.'],
+ ['Carb up','O que o GLUT4 faz?','Leva a <b>glicose para dentro</b> da fibra. Sobe para a membrana com insulina ou contração.'],
+ ['Carb up','Quanta água por grama de glicogênio?','Cerca de <b>3 g</b> (a literatura cita 3 a 4). É o volume dentro da célula.'],
+ ['Carb up','Qual erro de frase o post cometeu?','Dizer que a <b>gordura alta</b> aumenta a sensibilidade à insulina. Quem aumenta a captação é o <b>glicogênio baixo</b>.'],
+ ['Estudos','O que Burke (2000) achou?','Mais oxidação de gordura, poupança de glicogênio, adaptação que <b>persistiu</b> após a carga e <b>sem benefício</b> de desempenho.'],
+ ['Estudos','O que Stellingwerff (2006) mediu?','Glicogênio de repouso <b>igual</b>, <b>PDH menos ativa</b> e menos quebra de glicogênio. É o mecanismo medido em músculo humano.'],
+ ['Estudos','O que Havemann (2006) achou?','Tempo total igual, mas <b>menos potência nos tiros</b> de 1 km. É o custo que ficou fora dos slides.'],
+ ['Custos','Por que a leptina cai mesmo com mais gordura?','A leptina responde mais a <b>carboidrato e insulina</b>. Trocar carbo por gordura não a preserva.'],
+ ['Custos','Para quem o próprio autor diz que vale?','Só para quem já está com <b>percentual de gordura baixo</b> — e nem todos respondem bem.']
+],'pd04-fc-known');
+
+quiz([
+ {q:'O que a CPT-1 faz?',a:['Transporta ácidos graxos de cadeia longa para dentro da mitocôndria','Quebra glicogênio','Produz insulina','Transporta glicose para a célula'],e:'É o passo limitante da oxidação de gordura, na membrana externa da mitocôndria.'},
+ {q:'Por que o malonil-CoA inibe a CPT-1?',a:['Porque é o primeiro passo da síntese de gordura: não se fabrica e queima gordura ao mesmo tempo','Porque é um produto da beta-oxidação','Porque bloqueia a insulina','Porque é um aminoácido'],e:'Com carboidrato baixo, o malonil-CoA cai e a porta abre.'},
+ {q:'No fat-loading, o acúmulo de acetil-CoA na mitocôndria:',a:['Inibe a PDH e ativa a piruvato carboxilase','Ativa a PDH','Aumenta a glicólise','Bloqueia a beta-oxidação'],e:'É a base do efeito de poupança de glicose, o ciclo de Randle.'},
+ {q:'Um RER de 0,80 durante o exercício indica:',a:['Predomínio de gordura como combustível','Predomínio de carboidrato','Nenhuma oxidação','Erro de medida'],e:'1,0 seria carboidrato puro; perto de 0,7, gordura pura.'},
+ {q:'No estudo de Stellingwerff (2006), após fat-loading com restauração de carboidrato:',a:['O glicogênio de repouso foi igual, mas a PDH estava menos ativa','O glicogênio ficou muito menor','A PDH ficou mais ativa','Nada mudou'],e:'A adaptação à gordura persistiu mesmo com o estoque reposto.'},
+ {q:'No estudo de Burke (2000), o desempenho no contrarrelógio:',a:['Não mostrou benefício claro com o fat-loading','Melhorou muito','Piorou muito','Não foi medido'],e:'O metabolismo mudou, o resultado não. É a diferença entre mecanismo e efeito.'},
+ {q:'Qual custo do protocolo ficou fora dos slides do post?',a:['Queda de potência em esforços de alta intensidade','Perda de massa magra','Aumento da pressão arterial','Queda de testosterona'],e:'Havemann, 2006: tempo total igual, mas menos potência nos tiros de 1 km.'},
+ {q:'A frase "a gordura alta aumenta a sensibilidade do músculo à insulina" é:',a:['Imprecisa: quem aumenta a captação é a depleção de glicogênio','Totalmente correta','Correta só em mulheres','Um achado de Burke, 2000'],e:'No estudo de Lovejoy, citado pelo próprio post, a dieta rica em gordura reduziu a sensibilidade em cerca de 6%.'},
+ {q:'Por que o aumento de gordura não preserva a leptina?',a:['A leptina responde mais ao carboidrato e à insulina do que à gordura','A leptina não muda com a dieta','A gordura destrói a leptina','A leptina só responde ao exercício'],e:'Em Romon, 1999, a refeição de carboidrato elevou mais a leptina que a de gordura.'},
+ {q:'Quanta água acompanha cada grama de glicogênio armazenado?',a:['Cerca de 3 gramas','Cerca de 30 gramas','Nenhuma','Cerca de 0,1 grama'],e:'É o que dá o volume intracelular e a aparência de fullness.'},
+ {q:'No estudo com ratos citado pelo post (Caton, 2009), a dieta pobre em carbo e rica em gordura por 16 dias levou a:',a:['Menos peso, mais gordura corporal e mais reganho ao voltar à ração normal','Mais massa magra','Nenhuma alteração','Mais GH e IGF-1'],e:'Alerta sobre uso prolongado. O fat-loading de 1 a 5 dias é bem diferente desse protocolo.'},
+ {q:'Para qual atleta o próprio autor diz que a estratégia faz sentido?',a:['Quem já está com percentual de gordura baixo','Qualquer pessoa em dieta','Quem está em bulking','Iniciantes'],e:'É ajuste fino. Em quem não está seco, não há o que afinar — e a manobra pode atrapalhar a reta final.'}
+]);
+
+})();
+</script>
+</body>
+</html>

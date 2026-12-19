@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posts Destrinchados 02 &middot; Consolidação entre bulking e cutting | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Posts Destrinchados · Nº 02 — Consolidação: a fase entre o bulking e o cutting | MG COACH">
+    <meta property="og:description" content="O carrossel da Private Division sobre consolidação, slide por slide: adaptação metabólica, leptina, T3, testosterona, dieta reversa, rebote e pós-bulking, com estudos em atletas de físico, consenso de especialistas, simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/posts-destrinchados-02-consolidacao.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Posts Destrinchados · Nº 02 — Consolidação entre bulking e cutting">
+    <meta name="twitter:description" content="O carrossel da Private Division sobre consolidação, slide por slide: adaptação metabólica, leptina, T3, testosterona, dieta reversa, rebote e pós-bulking, com estudos em atletas de físico, consenso de especialistas, simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+
+/* ===== componentes da série Posts Destrinchados (escopo pd-) ===== */
+.pd-ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pd-ficha>div{border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:12px 14px;border-top:4px solid var(--orange)}
+.pd-ficha small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-faint)}
+.pd-ficha b{display:block;font:800 16px Poppins,Inter,sans-serif;margin:3px 0 1px;word-break:break-word}
+.pd-ficha b a{color:var(--orange-soft);text-decoration:none}
+.pd-ficha span{font-size:13px;color:var(--text-dim)}
+@media (max-width:700px){.pd-ficha{grid-template-columns:1fr 1fr}}
+.pd-ev{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.3px;border-radius:999px;padding:3px 9px;margin-right:4px;color:#fff;white-space:nowrap;vertical-align:middle}
+.pd-ev.meta{background:#15803d}.pd-ev.ens{background:#0369a1}.pd-ev.ani{background:#7c3aed}.pd-ev.caso{background:#be123c}.pd-ev.obs{background:#b45309}.pd-ev.fis{background:#475569}.pd-ev.prat{background:#c2410c}
+.pd-legend{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:14px;margin:18px 0;font-size:14px;color:var(--text-dim)}
+.pd-legend .pd-ev{justify-self:start}
+.pd-claim{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:0 16px 16px 0;background:var(--bg-card);padding:14px 18px;margin:16px 0}
+.pd-claim>b{display:block;font:700 16.5px Poppins,Inter,sans-serif;margin-bottom:8px;line-height:1.35}
+.pd-claim p:last-child{margin-bottom:0}
+.pd-bar{grid-template-columns:128px 1fr 54px}
+.pd-bar b{text-align:right;font-size:13px}
+.pd-bar .tk{height:18px}
+.pd-steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pd-steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 50px;font-size:14.5px;line-height:1.5;background:var(--bg-card-2);opacity:.38;transition:opacity .3s,border-color .3s}
+.pd-steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px Poppins,Inter,sans-serif;background:var(--line);color:var(--text)}
+.pd-steps li.past{opacity:.8}
+.pd-steps li.on{opacity:1;border-color:var(--orange);background:var(--orange-dim)}
+.pd-steps li.on::before{background:var(--orange);color:#0a0a0a}
+.pd-kbar{position:relative;height:16px;border-radius:999px;overflow:hidden;margin:2px 0 12px;border:1px solid var(--line)}
+.pd-kbar i{position:absolute;top:0;bottom:0;opacity:.75}
+.pd-kbar span{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--text);border-radius:2px}
+.pd-checks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pd-checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--bg-card-2);padding:9px 13px;min-height:42px;font:600 14px Inter,sans-serif;cursor:pointer}
+.pd-checks input{width:18px;height:18px;accent-color:#ff6b1a}
+.pd-v{display:inline-block;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pd-v.ok{background:rgba(22,163,74,.14);color:#15803d}.pd-v.mid{background:rgba(217,119,6,.16);color:#b45309}.pd-v.no{background:rgba(225,29,72,.12);color:#be123c}
+[data-theme]:not([data-theme="light"]) .pd-v.ok,:root:not([data-theme]) .pd-v.ok{color:#4ade80}
+[data-theme]:not([data-theme="light"]) .pd-v.mid,:root:not([data-theme]) .pd-v.mid{color:#fbbf24}
+[data-theme]:not([data-theme="light"]) .pd-v.no,:root:not([data-theme]) .pd-v.no{color:#fb7185}
+.pd-refs{font-size:14px;line-height:1.55;color:var(--text-dim);padding-left:20px;display:grid;gap:6px}
+.pd-refs a{color:var(--orange-soft)}
+.aula a,.callout a:not(.xlink),.pd-claim a,td a{color:var(--orange-soft)}
+.pd-lab{display:block;font-size:14px;color:var(--text-dim);margin-top:8px}.pd-lab b{color:var(--text);font-family:Poppins,Inter,sans-serif}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#ficha">Ficha do post</a>
+    <a href="#base">A base: manter e gastar</a>
+    <a href="#poscut">Depois do cutting</a>
+    <a href="#reversa">Dieta reversa</a>
+    <a href="#posbulk">Depois do bulking</a>
+    <a href="#como">Como consolidar</a>
+    <a href="#tempo">Quanto tempo</a>
+    <a href="#placar">Placar do post</a>
+    <a href="#pratica">Do post à prática</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário e referências</a>
+  </nav>
+</header>
+
+<div class="parte-bar">POSTS DESTRINCHADOS &nbsp;·&nbsp; <b>Nº 02</b> &nbsp;·&nbsp; @private.division</div>
+
+<div class="hero">
+  <div class="eyebrow">Posts Destrinchados &middot; rodada 1 &middot; post de 17 dez 2026</div>
+  <h1>Consolidação: <span class="em">a fase entre o bulking e o cutting</span></h1>
+  <p class="lede">O carrossel da Private Division defende que <b>manter antes de mudar de fase</b> é o que decide se o bulking e o cutting valeram. Aqui você vê o que a fisiologia e os estudos com atletas de físico dizem sobre <b>adaptação metabólica</b>, <b>leptina, T3 e testosterona</b>, <b>dieta reversa</b> e <b>rebote</b>, e onde o post acerta, simplifica ou contraria o consenso de especialistas. Com 4 simuladores, <b>16 flashcards</b> e <b>10 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<section id="ficha">
+  <span class="sec-num">01 &mdash; FICHA DO POST</span>
+  <h2>O que foi postado <span class="accent">e como ler este material</span></h2>
+  <p class="sec-sub">De onde veio, qual é a tese e como a evidência está marcada.</p>
+  <div class="pd-ficha">
+    <div><small>Perfil</small><b>@private.division</b><span>Private Division</span></div>
+    <div><small>Publicado</small><b>17 dez 2026</b><span>carrossel, 10 slides</span></div>
+    <div><small>Tema</small><b>Consolidação</b><span>manutenção entre fases</span></div>
+    <div><small>Post original</small><b><a href="https://www.instagram.com/p/DhEW1nnDqNO/" target="_blank" rel="noopener">abrir no Instagram ↗</a></b><span>leia antes ou depois</span></div>
+  </div>
+  <div class="aula">
+    <span class="tag">Do post · a tese em uma frase</span>
+    <p>"Constrói no bulking, perde no primeiro déficit. Seca no cutting, ganha gordura na volta do superávit." Para o autor, isso não é azar nem genética: é a falta da <b>consolidação</b>, uma fase de manutenção que ele programa por <b>60 a 80 dias</b> entre uma fase e outra.</p>
+  </div>
+  <div class="pd-legend">
+    <span class="pd-ev meta">Metanálise</span><span>vários ensaios somados: o degrau mais alto</span>
+    <span class="pd-ev ens">Ensaio em humanos</span><span>experimento controlado em pessoas</span>
+    <span class="pd-ev ani">Estudo em animal</span><span>mostra o mecanismo, não garante o efeito em gente</span>
+    <span class="pd-ev caso">Relato de caso</span><span>um paciente: prova que pode acontecer, não diz com que frequência</span>
+    <span class="pd-ev obs">Observacional</span><span>questionário ou acompanhamento: mostra o que os atletas fazem</span>
+    <span class="pd-ev fis">Fisiologia de livro</span><span>mecanismo consolidado (Guyton, Powers)</span>
+    <span class="pd-ev prat">Prática de treinadores</span><span>o que preparadores observam e recomendam</span>
+  </div>
+  
+  <div class="gy-grid">
+    <a class="gy-card" href="#base" style="--c:#0284c7"><span class="ic">⚖️</span><b>A base</b><p>Manutenção, gasto energético e adaptação metabólica.</p></a>
+    <a class="gy-card" href="#poscut" style="--c:#e11d48"><span class="ic">↓</span><b>Depois do cutting</b><p>Leptina, T3, cortisol, fome: o que cai e quanto demora a voltar.</p></a>
+    <a class="gy-card" href="#reversa" style="--c:#d97706"><span class="ic">↗</span><b>Dieta reversa</b><p>50 a 100 kcal por vez funciona? O ponto mais discutível do post.</p></a>
+    <a class="gy-card" href="#posbulk" style="--c:#16a34a"><span class="ic">↑</span><b>Depois do bulking</b><p>Por que não emendar o déficit, e o que não tem prova.</p></a>
+    <a class="gy-card" href="#como" style="--c:#7c3aed"><span class="ic">📋</span><b>Como consolidar</b><p>As condutas do post, uma a uma.</p></a>
+    <a class="gy-card" href="#tempo" style="--c:#4f46e5"><span class="ic">60</span><b>Quanto tempo</b><p>60 a 80 dias comparados com os estudos.</p></a>
+  </div>
+</section>
+
+<section id="base">
+  <span class="sec-num">02 &mdash; A BASE</span>
+  <h2>O que é <span class="accent">manter</span></h2>
+  <p class="sec-sub">Três ideias que o post usa sem explicar.</p>
+  <div class="trio3">
+    <div style="--c:#16a34a"><h4>Superávit</h4><p>Come mais do que gasta. O peso sobe. É o terreno do <b>bulking</b>.</p><div class="ex">sobra energia para construir, e para estocar gordura.</div></div>
+    <div style="--c:#0284c7"><h4>Manutenção</h4><p>Come o que gasta. O peso fica estável por semanas. É o terreno da <b>consolidação</b>.</p><div class="ex">o corpo para de receber sinal de escassez ou de excesso.</div></div>
+    <div style="--c:#e11d48"><h4>Déficit</h4><p>Come menos do que gasta. O peso cai. É o terreno do <b>cutting</b>.</p><div class="ex">o corpo passa a economizar.</div></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · a manutenção é um alvo móvel</span>
+    <p>O gasto do dia tem quatro partes: o <b>metabolismo de repouso</b> (manter o corpo vivo), o <b>movimento espontâneo</b> (andar, gesticular, ficar em pé; em inglês, NEAT), o <b>efeito térmico da comida</b> (digerir custa energia) e o <b>exercício</b>.</p>
+    <p>Em uma dieta longa, as quatro partes encolhem. Parte disso é óbvia: corpo menor gasta menos. Mas o gasto cai <b>mais do que o peso perdido explicaria</b>. Esse extra é a <b>adaptação metabólica</b> (ou termogênese adaptativa). O corpo fica mais econômico, você se mexe menos sem perceber e a fome sobe. No superávit acontece o inverso, em escala menor.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia</span> Revisão de referência para atletas: <a href="https://doi.org/10.1186/1550-2783-11-7">Trexler, 2014</a>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · para onde vai o gasto do dia</b><span class="muted">valores ilustrativos de um homem de 85 kg</span></div>
+    <div class="seg" id="geSeg">
+      <button type="button" class="on" data-k="man">Manutenção</button>
+      <button type="button" data-k="cut">Fim do cutting</button>
+      <button type="button" data-k="bulk">Fim do bulking</button>
+    </div>
+    <div style="margin-top:12px">
+      <div class="cmpbar pd-bar"><span>Repouso</span><div class="tk"><span id="geA" style="background:#0284c7"></span></div><b id="geAt"></b></div>
+      <div class="cmpbar pd-bar"><span>Movimento espontâneo</span><div class="tk"><span id="geB" style="background:#16a34a"></span></div><b id="geBt"></b></div>
+      <div class="cmpbar pd-bar"><span>Digestão</span><div class="tk"><span id="geC" style="background:#d97706"></span></div><b id="geCt"></b></div>
+      <div class="cmpbar pd-bar"><span>Exercício</span><div class="tk"><span id="geD" style="background:#e11d48"></span></div><b id="geDt"></b></div>
+    </div>
+    <div class="sz-out"><div style="--c:#ff6b1a"><small>Gasto total</small><b id="geT"></b><span>kcal por dia</span></div><div style="--c:#64748b"><small>Peso</small><b id="geP"></b><span>kg</span></div><div style="--c:#7c3aed"><small>Diferença</small><b id="geDf"></b><span>para a manutenção</span></div></div>
+    <div class="mc-v mid" id="geTxt"></div>
+  </div>
+</section>
+
+<section id="poscut">
+  <span class="sec-num">03 &mdash; DEPOIS DO CUTTING</span>
+  <h2>O corpo sai da dieta <span class="accent">em modo de economia</span></h2>
+  <p class="sec-sub">É a parte mais bem documentada do post.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 5</span>
+    <p>Por que consolidar após o cutting: <b>leptina ↓, T3 ↓, cortisol ↑, fadiga, fome e irritação ↑, performance nos treinos ↓</b>. "Nada disso normaliza sozinho em uma semana."</p>
+  </div>
+  <div class="pd-claim">
+    <b>Leptina: o medidor de combustível</b>
+    <p>A leptina é produzida pela gordura e avisa o cérebro quanto estoque existe. Ela cai por dois motivos: menos gordura e, antes disso, o próprio déficit (ela despenca em poucos dias de dieta). Com leptina baixa, o hipotálamo aumenta a fome e manda economizar: é o maestro da adaptação. Em 27 competidoras acompanhadas por 4 meses de dieta, leptina, T3, testosterona e estradiol caíram, com mais irregularidade menstrual.</p>
+    <p class="src"><span class="pd-ev ens">Estudo controlado em humanos</span> <a href="https://doi.org/10.3389/fphys.2016.00689">Hulmi, 2016</a> (27 em dieta, 23 controles)</p>
+  </div>
+  <div class="pd-claim">
+    <b>T3: o acelerador</b>
+    <p>O T3 é a forma ativa do hormônio da tireoide e regula quanto a célula gasta em repouso. Em restrição, o corpo converte menos T4 em T3. Em 19 atletas naturais, T3 e T4 livres caíram entre o início e o fim da preparação. Em um caso de atleta natural, o T3 livre chegou à faixa clinicamente baixa e o gasto de repouso caiu 519 kcal.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> <a href="https://doi.org/10.1080/15502783.2026.2676190">Buechel, 2026</a> · <span class="pd-ev caso">Relato de caso</span> <a href="https://doi.org/10.3389/fnut.2024.1465001">Ritson, 2024</a></p>
+  </div>
+  <div class="pd-claim">
+    <b>Cortisol sobe, testosterona cai</b>
+    <p>O cortisol sobe porque o déficit é um estresse: ele ajuda a manter a glicose do sangue quebrando proteína e gordura. Em 13 homens em preparação, a testosterona total e a livre caíram, a SHBG e o cortisol subiram e o IGF-1 caiu (e a queda de IGF-1 acompanhou a perda de massa magra). O caso clássico de Rossow mostra a escala: testosterona de 9,22 para 2,27 ng/mL em 6 meses de preparação, e frequência cardíaca de repouso de 53 para 27 batimentos por minuto.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> <a href="https://doi.org/10.1007/s00421-024-05606-z">Isola, 2025</a> · <span class="pd-ev caso">Relato de caso</span> <a href="https://doi.org/10.1123/ijspp.8.5.582">Rossow, 2013</a></p>
+  </div>
+  <h2>"Nada disso normaliza <span class="accent">em uma semana"</span></h2>
+  <p class="sec-sub">Verdadeiro. Mas cada coisa tem o seu relógio.</p>
+  <div class="sim">
+    <div class="sim-head"><b>Linha do tempo · o que volta quando</b><span class="muted">toque em um marco</span></div>
+    <div class="seg" id="rcSeg">
+      <button type="button" class="on" data-k="0">1ª semana</button>
+      <button type="button" data-k="1">4 a 6 semanas</button>
+      <button type="button" data-k="2">2 meses</button>
+      <button type="button" data-k="3">3 a 4 meses</button>
+      <button type="button" data-k="4">6 meses</button>
+    </div>
+    <div style="margin-top:12px">
+      <div class="cmpbar pd-bar"><span>Água e peso</span><div class="tk"><span id="rcA" style="background:#0284c7"></span></div><b id="rcAt"></b></div>
+      <div class="cmpbar pd-bar"><span>Gasto de repouso</span><div class="tk"><span id="rcB" style="background:#ff6b1a"></span></div><b id="rcBt"></b></div>
+      <div class="cmpbar pd-bar"><span>Leptina</span><div class="tk"><span id="rcC" style="background:#16a34a"></span></div><b id="rcCt"></b></div>
+      <div class="cmpbar pd-bar"><span>Testosterona</span><div class="tk"><span id="rcD" style="background:#7c3aed"></span></div><b id="rcDt"></b></div>
+      <div class="cmpbar pd-bar"><span>T3</span><div class="tk"><span id="rcE" style="background:#e11d48"></span></div><b id="rcEt"></b></div>
+      <div class="cmpbar pd-bar"><span>Força</span><div class="tk"><span id="rcF" style="background:#475569"></span></div><b id="rcFt"></b></div>
+    </div>
+    <div class="mc-v mid" id="rcTxt"></div>
+    <p class="src" style="margin-top:8px">Barras ilustrativas, montadas a partir de Trexler 2017, Chappell 2021, Hulmi 2016, Rossow 2013 e Buechel 2026. Os estudos são pequenos e a variação entre atletas é grande.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Contexto que o slide não deu</span>
+    <p>Os dados são quase todos de <b>atletas de palco</b>, que chegam a níveis extremos de gordura. Quem fez um cutting moderado, parando longe disso, tem adaptação bem menor e recuperação bem mais rápida. A regra é a do título de um estudo com 19 atletas: <b>quanto mais dura a preparação, mais dura a recuperação</b>.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> <a href="https://doi.org/10.1080/15502783.2025.2576238">Buechel, 2025</a></p>
+  </div>
+</section>
+
+<section id="reversa">
+  <span class="sec-num">04 &mdash; DIETA REVERSA</span>
+  <h2>Subir de 50 em 50 <span class="accent">é o melhor caminho?</span></h2>
+  <p class="sec-sub">O ponto em que o post e o consenso de especialistas se separam.</p>
+  <div class="aula">
+    <span class="tag">Do post · slides 6 e 8</span>
+    <p>"Comer demais logo após o cutting = rebote." A saída é a <b>dieta reversa</b>: aumentos graduais de <b>50 a 100 kcal</b>, baseados nos check-ins. O gráfico (o próprio post avisa que é ilustrativo) mostra a gordura subindo muito na "volta direta" e pouco na reversa. "A dieta reversa impede que o trabalho do cutting seja perdido em questão de semanas."</p>
+  </div>
+  <div class="pd-claim">
+    <b>A metade certa: comer sem freio depois da dieta engorda rápido</b>
+    <p>No fim de um cutting você tem a combinação perfeita para estocar gordura: fome altíssima, gasto reduzido e leptina baixa. No estudo piloto de Trexler, o gasto de repouso estava em 92% do previsto antes da prova e a <b>gordura foi recuperada preferencialmente</b> nas 4 a 6 semanas seguintes. Na coorte de Buechel, gordura e massa magra voltaram sobretudo nas primeiras 6 semanas. Existe ainda a hipótese de que a fome só sossega quando a <b>massa magra</b> perdida é reposta, e como gordura volta mais rápido que músculo, o corpo pode passar do ponto de partida em gordura.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> <a href="https://doi.org/10.1123/ijsnem.2017-0038">Trexler, 2017</a> · <a href="https://doi.org/10.1080/15502783.2026.2676190">Buechel, 2026</a> · <span class="pd-ev fis">Hipótese</span> <a href="https://doi.org/10.1002/oby.21734">Dulloo, 2017</a></p>
+  </div>
+  <div class="pd-claim">
+    <b>A metade discutível: 50 a 100 kcal por vez</b>
+    <p>Faça a conta. Se o atleta termina o cutting 500 kcal abaixo da manutenção e sobe 75 kcal por semana, ele passa <b>mais 6 ou 7 semanas em déficit</b>. A dieta acabou no papel, mas para o corpo ela continua. Leptina, T3 e testosterona só começam a se recuperar quando a energia disponível sobe de verdade.</p>
+    <p>Por isso um painel de especialistas (consenso por método Delphi, 2026) <b>não favoreceu a dieta reversa</b>. A recomendação foi um <b>aumento inicial rápido</b> de energia, seguido de ganho gradual. O mesmo painel estima de 1 a 6 meses de recuperação e um reganho de 10 a 15% do peso corporal como esperado e saudável. Detalhe importante: as afirmações sobre realimentação foram justamente as que <b>não</b> fecharam consenso. É área em aberto.</p>
+    <p class="src"><span class="pd-ev prat">Consenso de especialistas</span> <a href="https://doi.org/10.1519/JSC.0000000000005295">Buechel, 2026, <i>J Strength Cond Res</i></a></p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · quanto tempo a "dieta" continua depois do cutting?</b><span class="muted">mexa nos dois controles</span></div>
+    <label class="pd-lab">Déficit no último dia do cutting: <b id="rvDv"></b> kcal</label>
+    <input type="range" class="gy-range" id="rvD" min="200" max="900" step="50" value="500" aria-label="Déficit ao fim do cutting">
+    <label class="pd-lab">Aumento por semana: <b id="rvIv"></b> kcal</label>
+    <input type="range" class="gy-range" id="rvI" min="50" max="500" step="25" value="75" aria-label="Aumento por semana">
+    <svg class="gy-svg" id="rvSvg" viewBox="0 0 400 190" role="img" aria-label="Calorias por semana em relação à manutenção"></svg>
+    <div class="sz-out"><div style="--c:#e11d48"><small>Semanas ainda em déficit</small><b id="rvW"></b><span>depois do "fim" da dieta</span></div><div style="--c:#0284c7"><small>Déficit acumulado</small><b id="rvK"></b><span>kcal a mais de dieta</span></div><div style="--c:#16a34a"><small>Equivale a</small><b id="rvG"></b><span>de gordura a menos</span></div></div>
+    <div class="mc-v mid" id="rvTxt"></div>
+  </div>
+  <div class="callout ok">
+    <span class="tag">Prática de treinadores · o meio-termo que a maioria usa</span>
+    <p><b>1. Salto inicial.</b> Na primeira ou segunda semana, subir de uma vez até perto da manutenção estimada (em geral 300 a 500 kcal, quase tudo de carboidrato), para tirar o atleta do déficit.</p>
+    <p><b>2. Depois, devagar.</b> A partir daí, ajustes pequenos guiados pelo peso e pela fome, até o peso estabilizar em um patamar um pouco acima do peso de palco.</p>
+    <p><b>3. Estrutura, não liberdade total.</b> Refeições planejadas continuam. O que causa o rebote dos relatos não é a caloria a mais: é a semana sem controle.</p>
+    <p>A reversa lenta do post faz mais sentido em dois casos: quem tem histórico de compulsão pós-dieta e precisa de estrutura rígida, e quem vai competir de novo em poucas semanas e precisa segurar o condicionamento.</p>
+    <p class="src"><span class="pd-ev prat">Prática</span> Coerente com <a href="https://doi.org/10.2478/hukin-2019-0096">Roberts, 2020</a> e com o consenso acima.</p>
+  </div>
+</section>
+
+<section id="posbulk">
+  <span class="sec-num">05 &mdash; DEPOIS DO BULKING</span>
+  <h2>Por que não <span class="accent">emendar o déficit</span></h2>
+  <p class="sec-sub">A parte com menos estudo direto. Aqui a prática pesa mais.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 4</span>
+    <p>No fim do bulking: <b>massa magra ↑, sensibilidade à insulina ↓, eficiência metabólica ↓, digestão ↓</b>. "Reduzir calorias imediatamente = perda do volume adicionado ao físico. O tecido que você acabou de conquistar é o primeiro a ser degradado."</p>
+  </div>
+  <div class="pd-claim">
+    <b>"Sensibilidade à insulina ↓" e "digestão ↓"</b>
+    <p>Faz sentido fisiológico. Meses comendo acima do gasto, com mais gordura corporal, reduzem a resposta do músculo e do fígado à insulina. E um volume alto de comida por muito tempo cansa: apetite some, estufamento, refluxo. Voltar à manutenção melhora os dois em poucas semanas, mesmo sem perder peso.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia</span> Na biblioteca: <a href="ciclo-de-carboidratos.html">Ciclo de carboidratos</a>.</p>
+  </div>
+  <div class="pd-claim">
+    <b>"Eficiência metabólica ↓"</b>
+    <p>O termo confunde. No superávit, o gasto <b>sobe</b>: corpo maior, mais efeito térmico da comida e mais movimento espontâneo. O corpo fica menos econômico, que é o sentido de "menos eficiente". Na prática, isso é um presente para a consolidação: a manutenção no fim do bulking é alta, e dá para manter o peso comendo bem.</p>
+  </div>
+  <div class="pd-claim">
+    <b>"O tecido que você acabou de conquistar é o primeiro a ser degradado"</b>
+    <p>Não encontrei estudo que mostre que músculo recém-ganho seja mais frágil que músculo antigo, nem que uma fase de manutenção "fixe" o tecido. É uma ideia de prática, sem teste direto. O que existe de sólido é vizinho:</p>
+    <p><b>Déficit atrapalha ganhar massa magra.</b> A metanálise de Murphy e Koehler mostrou que treinar em déficit prejudica o ganho de massa magra (a força não), e que um déficit em torno de 500 kcal por dia já zera o ganho. Ou seja: emendar um déficit grande logo depois do bulking tem custo, mas o estudo não diz que o custo é maior para o músculo novo.</p>
+    <p><b>Parte do "volume" que some nem é músculo.</b> Ao cortar carbo e sal, saem glicogênio e água em dias. O atleta vê o braço diminuir e conclui que perdeu músculo. Se ele espera o peso estabilizar na manutenção, tem uma linha de base honesta para comparar.</p>
+    <p class="src"><span class="pd-ev meta">Metanálise</span> <a href="https://doi.org/10.1111/sms.14075">Murphy e Koehler, 2022</a></p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · o bulking que precisa de menos consolidação</span>
+    <p>Em 21 treinados por 8 semanas, superávit maior aumentou <b>dobras de gordura</b>, não força nem espessura muscular (exceto um efeito pequeno no bíceps). A revisão de Iraki recomenda superávit de 10 a 20% e ganho de 0,25 a 0,5% do peso por semana, menos ainda para avançados. Quem faz o bulking assim chega ao fim com pouca gordura a tirar, digestão inteira e sensibilidade à insulina preservada.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1186/s40798-023-00651-y">Helms, 2023</a> · <span class="pd-ev prat">Recomendação</span> <a href="https://doi.org/10.3390/sports7070154">Iraki, 2019</a> · <a href="https://doi.org/10.3389/fnut.2019.00131">Slater, 2019</a></p>
+  </div>
+</section>
+
+<section id="como">
+  <span class="sec-num">06 &mdash; COMO CONSOLIDAR</span>
+  <h2>As condutas do post, <span class="accent">uma a uma</span></h2>
+  <p class="sec-sub">Slides 7 e 8, com o que há de base para cada item.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Depois do bulking (post)</th><th>Faz sentido?</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Reintroduzir cardio aos poucos</td><td><span class="pd-v ok">Sim</span></td><td>Sobe o gasto sem cortar comida de uma vez e recupera condicionamento antes do déficit.</td></tr>
+        <tr><td>Reduzir 5 a 10% das calorias, pelos check-ins</td><td><span class="pd-v ok">Sim</span></td><td>É a diferença entre o superávit e a manutenção. O peso deve parar de subir, não cair.</td></tr>
+        <tr><td>Reduzir volume e técnicas avançadas, mantendo intensidade</td><td><span class="pd-v ok">Sim</span></td><td>Carga alta é o sinal que mantém o músculo; volume alto custa recuperação que vai faltar no déficit. Ver <a href="volume-de-treino.html">Volume de treino</a>.</td></tr>
+        <tr><td>Aumentar proteína</td><td><span class="pd-v ok">Sim</span></td><td>A necessidade de proteína sobe quando a energia cai. Diretrizes para a fase de dieta ficam acima das do off-season.</td></tr>
+        <tr><td>Remanejar gordura e carbo conforme resposta</td><td><span class="pd-v mid">Depende</span></td><td>Sem regra fixa; o que manda é adesão e desempenho no treino.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Depois do cutting (post)</th><th>Faz sentido?</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Reversa de 50 a 100 kcal</td><td><span class="pd-v mid">Discutível</span></td><td>Prolonga o déficit por semanas. O consenso prefere um salto inicial e depois subida gradual.</td></tr>
+        <tr><td>Priorizar carboidrato</td><td><span class="pd-v ok">Sim</span></td><td>Carbo repõe glicogênio, melhora o treino e é o macronutriente que mais sobe a leptina. Em treinados, 2 dias de recarga de carbo por semana preservaram massa magra e gasto de repouso durante a dieta.</td></tr>
+        <tr><td>Subir gordura aos poucos, pensando nos hormônios</td><td><span class="pd-v ok">Sim</span></td><td>Gordura muito baixa por muito tempo acompanha testosterona mais baixa. Voltar a uma faixa moderada faz parte da recuperação.</td></tr>
+        <tr><td>Não aumentar proteína</td><td><span class="pd-v ok">Sim</span></td><td>Ela já estava alta na dieta. A caloria extra rende mais como carbo e gordura.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.3390/jfmk5010019">Campbell, 2020</a> (recarga de carbo) · <a href="https://doi.org/10.1371/journal.pone.0247292">Peos, 2021</a> (pausa de 1 semana na dieta: menos fome e irritação, mais resistência muscular) · <span class="pd-ev prat">Recomendação</span> <a href="https://doi.org/10.2478/hukin-2019-0096">Roberts, 2020</a></p>
+  <div class="sim">
+    <div class="sim-head"><b>Jogo · qual é a conduta?</b><span class="muted" id="jgSc"></span></div>
+    <div class="molpick" id="jgPick"></div>
+    <p id="jgQ" style="font-weight:700;margin:6px 0"></p>
+    <div class="seg" id="jgAns"></div>
+    <div id="jgV"></div>
+  </div>
+</section>
+
+<section id="tempo">
+  <span class="sec-num">07 &mdash; QUANTO TEMPO</span>
+  <h2>60 a 80 dias: <span class="accent">de onde vem o número</span></h2>
+  <p class="sec-sub">O número é do autor. O critério que ele dá junto é melhor que o número.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 9</span>
+    <p>"Quanto tempo eu programo: <b>60 a 80 dias</b>. O que encerra a fase é a estabilização do peso e da composição. O prazo vem disso."</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Fonte</th><th>Quem</th><th>Tempo observado</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://doi.org/10.2478/hukin-2021-0082">Chappell, 2021</a> <span class="pd-ev obs">Observacional</span></td><td>4 fisiculturistas naturais</td><td>Muitas mudanças voltaram ao ponto de partida em 2 meses.</td></tr>
+        <tr><td><a href="https://doi.org/10.3389/fphys.2016.00689">Hulmi, 2016</a> <span class="pd-ev ens">Controlado</span></td><td>27 competidoras</td><td>Em 3 a 4 meses, peso e hormônios voltaram, <b>menos T3 e testosterona</b>.</td></tr>
+        <tr><td><a href="https://doi.org/10.1080/15502783.2026.2676190">Buechel, 2026</a> <span class="pd-ev obs">Observacional</span></td><td>19 atletas naturais</td><td>Em 12 semanas, tireoide de volta à referência, gordura perto do início e massa magra <b>acima</b> do início (+1,6 kg).</td></tr>
+        <tr><td><a href="https://doi.org/10.1123/ijspp.8.5.582">Rossow, 2013</a> <span class="pd-ev caso">Caso</span></td><td>1 natural</td><td>Testosterona normal no pós-prova; força <b>não</b> recuperada em 6 meses.</td></tr>
+        <tr><td><a href="https://doi.org/10.1519/JSC.0000000000005295">Consenso, 2026</a> <span class="pd-ev prat">Especialistas</span></td><td>Fisiculturistas</td><td>1 a 6 meses.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok">
+    <span class="tag">Leitura</span>
+    <p>60 a 80 dias (cerca de 9 a 11 semanas) cai <b>dentro</b> da faixa dos estudos para o pós-cutting. Para um cutting leve, pode ser mais do que o necessário; para um atleta que chegou a condição de palco, pode ser pouco. Por isso o critério do próprio autor é o que vale: a fase termina quando o <b>peso estabiliza</b>, a fome normaliza, o treino volta a render e, se houver exame, os hormônios voltam.</p>
+    <p>Para o pós-bulking, não há estudo que indique prazo. Preparadores que defendem fases de manutenção entre bulking e cutting costumam falar em algumas semanas, o suficiente para o peso estabilizar e o apetite voltar.</p>
+  </div>
+</section>
+
+<section id="placar">
+  <span class="sec-num">08 &mdash; PLACAR DO POST</span>
+  <h2>O que está <span class="accent">sólido, simplificado ou faltando</span></h2>
+  <p class="sec-sub">Conferência afirmação por afirmação.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Afirmação do post</th><th>Veredito</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Depois do cutting: leptina e T3 baixos, cortisol alto, fome, treino pior</td><td><span class="pd-v ok">Sólido</span></td><td>Vários estudos com atletas de físico.</td></tr>
+        <tr><td>Não normaliza em uma semana</td><td><span class="pd-v ok">Sólido</span></td><td>De semanas a meses; T3, testosterona e força são os mais lentos.</td></tr>
+        <tr><td>Comer demais logo após o cutting = rebote de gordura</td><td><span class="pd-v ok">Sólido</span></td><td>Gordura é recuperada primeiro e rápido.</td></tr>
+        <tr><td>Reversa de 50 a 100 kcal como solução</td><td><span class="pd-v mid">Discutível</span></td><td>Mantém o atleta em déficit por semanas. Consenso de 2026 não favorece; prefere salto inicial e depois subida gradual.</td></tr>
+        <tr><td>Gráfico "volta direta x dieta reversa"</td><td><span class="pd-v mid">Ilustrativo</span></td><td>O post avisa que é esquema. Não há ensaio comparando as duas curvas.</td></tr>
+        <tr><td>Fim do bulking: insulina e digestão piores</td><td><span class="pd-v ok">Sólido</span></td><td>Coerente com a fisiologia do superávit prolongado.</td></tr>
+        <tr><td>Tecido recém-ganho é o primeiro a ser degradado</td><td><span class="pd-v no">Sem evidência</span></td><td>Ideia de prática. O que há é que déficit grande atrapalha massa magra em geral.</td></tr>
+        <tr><td>Priorizar carbo e manter proteína no pós-cutting</td><td><span class="pd-v ok">Sólido</span></td><td>Alinhado a ensaios com recarga de carbo e às diretrizes.</td></tr>
+        <tr><td>60 a 80 dias, encerrando pela estabilização</td><td><span class="pd-v ok">Razoável</span></td><td>Dentro da faixa de 1 a 6 meses; o critério importa mais que o número.</td></tr>
+        <tr><td>"Não é genética"</td><td><span class="pd-v mid">Simplificado</span></td><td>A resposta à dieta e à realimentação varia muito entre pessoas; os estudos mostram isso.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Leitura geral</span>
+    <p>A ideia central é boa e tem apoio: <b>recuperação é uma fase planejada</b>, não um intervalo. O post é mais forte no diagnóstico (o que acontece depois do cutting) do que na receita (a reversa de 50 a 100 kcal). E vale lembrar o contexto: o slide final é uma chamada para a consultoria do autor, o que explica o tom de urgência ("jogar meses de trabalho no lixo").</p>
+  </div>
+</section>
+
+<section id="pratica">
+  <span class="sec-num">09 &mdash; DO POST À PRÁTICA</span>
+  <h2>O que levar <span class="accent">para o atendimento</span></h2>
+  <p class="sec-sub">Para o atleta e para o aluno comum que "fez dieta e engordou tudo de novo".</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Princípio</th><th>Como aplicar</th></tr></thead>
+      <tbody>
+        <tr><td>Planejar a saída antes de entrar</td><td>No primeiro dia do cutting, o aluno já sabe o que acontece no dia seguinte ao fim. Os atletas dos estudos pedem exatamente isso.</td></tr>
+        <tr><td>Tirar do déficit de verdade</td><td>Primeiro passo é chegar perto da manutenção. Subida lenta só depois.</td></tr>
+        <tr><td>Avisar sobre a balança</td><td>O peso sobe 1 a 3 kg nos primeiros dias por água e glicogênio. No estudo de Trexler, a água corporal subiu 1,9 L em uma semana. Não é gordura.</td></tr>
+        <tr><td>Critério, não calendário</td><td>Peso estável por 2 a 3 semanas, fome sob controle, treino rendendo, sono normal.</td></tr>
+        <tr><td>Bulking moderado</td><td>Superávit pequeno pede consolidação curta e cutting curto.</td></tr>
+        <tr><td>Treino na transição</td><td>Mantém a carga, reduz o volume. É o que segura músculo em qualquer fase.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Quando encaminhar</span>
+    <p>Meses de energia baixa têm nome clínico: <b>baixa disponibilidade de energia</b>. Menstruação ausente, libido zerada por meses, frio constante, fraturas por estresse, humor muito rebaixado ou episódios de compulsão pedem médico e nutricionista. Atletas de físico têm mais risco de transtorno alimentar, e o pós-competição é o período mais delicado.</p>
+    <p class="src"><a href="https://doi.org/10.2478/hukin-2019-0096">Roberts, 2020</a></p>
+  </div>
+  <div class="callout">
+    <span class="tag">Para o aluno que não compete</span>
+    <p>O "efeito sanfona" é a mesma história em escala menor: dieta agressiva, fim sem plano, fome alta e gasto baixo, tudo volta. A consolidação para esse aluno é simples: ao bater a meta, <b>duas a quatro semanas mantendo o peso novo</b> antes de pensar em qualquer outra coisa. É quando ele aprende a comer no peso em que quer ficar.</p>
+  </div>
+</section>
+
+<section id="memoria">
+  <span class="sec-num">10 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O post em <span class="accent">sete ganchos</span></h2>
+  <p class="sec-sub">Releia antes de explicar para alguém.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k">🎯</span><div><b>A MANUTENÇÃO É UM ALVO MÓVEL</b><p>Ela desce no cutting e sobe no bulking. Consolidar é esperar o alvo parar.</p></div></div>
+    <div class="mn"><span class="k">⛽</span><div><b>LEPTINA É O MEDIDOR DE COMBUSTÍVEL</b><p>Baixou, o cérebro liga a fome e desliga o gasto. T3 e testosterona caem junto.</p></div></div>
+    <div class="mn"><span class="k">🕰️</span><div><b>CADA HORMÔNIO TEM O SEU RELÓGIO</b><p>Água em dias, gasto em semanas, T3 e testosterona em meses, força por último.</p></div></div>
+    <div class="mn"><span class="k">🐢</span><div><b>REVERSA LENTA É DIETA DISFARÇADA</b><p>Déficit de 500 com +75 por semana: quase 7 semanas a mais de déficit.</p></div></div>
+    <div class="mn"><span class="k">🪜</span><div><b>PRIMEIRO O DEGRAU, DEPOIS A RAMPA</b><p>Salto até a manutenção, depois subida gradual. É o que o consenso prefere.</p></div></div>
+    <div class="mn"><span class="k">💧</span><div><b>O QUE SOME PRIMEIRO É ÁGUA</b><p>Cortou carbo depois do bulking: sai glicogênio e água, não músculo.</p></div></div>
+    <div class="mn"><span class="k">📏</span><div><b>CRITÉRIO, NÃO CALENDÁRIO</b><p>60 a 80 dias é referência. Quem encerra a fase é o peso estável.</p></div></div>
+  </div>
+</section>
+
+<section id="flashcards">
+  <span class="sec-num">11 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<section id="teste">
+  <span class="sec-num">12 &mdash; TESTE FINAL</span>
+  <h2>10 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<section id="glossario">
+  <span class="sec-num">13 &mdash; GLOSSÁRIO E REFERÊNCIAS</span>
+  <h2>Os termos <span class="accent">do post</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Consolidação</td><td>Fase de manutenção do peso entre bulking e cutting (ou depois deles).</td></tr>
+        <tr><td>Bulking</td><td>Fase de superávit calórico para ganhar massa.</td></tr>
+        <tr><td>Cutting</td><td>Fase de déficit calórico para perder gordura.</td></tr>
+        <tr><td>Dieta reversa</td><td>Aumento lento e progressivo das calorias depois de uma dieta.</td></tr>
+        <tr><td>Rebote</td><td>Reganho rápido de gordura depois da dieta.</td></tr>
+        <tr><td>Adaptação metabólica</td><td>Queda do gasto energético além do que a perda de peso explica.</td></tr>
+        <tr><td>Movimento espontâneo (NEAT)</td><td>Gasto com atividades do dia que não são exercício.</td></tr>
+        <tr><td>Efeito térmico da comida</td><td>Energia gasta para digerir e processar os alimentos.</td></tr>
+        <tr><td>Leptina</td><td>Hormônio da gordura que informa ao cérebro o estoque de energia.</td></tr>
+        <tr><td>T3</td><td>Forma ativa do hormônio da tireoide; regula o gasto de repouso.</td></tr>
+        <tr><td>Cortisol</td><td>Hormônio do estresse; sobe na restrição prolongada.</td></tr>
+        <tr><td>SHBG</td><td>Proteína que carrega a testosterona no sangue; quando sobe, sobra menos testosterona livre.</td></tr>
+        <tr><td>Disponibilidade de energia</td><td>O que sobra da comida para o corpo funcionar depois de descontar o exercício.</td></tr>
+        <tr><td>Check-in</td><td>Avaliação periódica do aluno: peso, fotos, medidas, relato.</td></tr>
+        <tr><td>Método Delphi</td><td>Rodadas de votação entre especialistas até chegar a consenso.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Referências <span class="accent">consultadas</span></h2>
+  <p class="sec-sub">Conferidas no PubMed em 18 dez 2026.</p>
+  <ul class="pd-refs">
+    <li>Trexler ET et al. Metabolic adaptation to weight loss: implications for the athlete. <i>J Int Soc Sports Nutr</i>, 2014. <a href="https://doi.org/10.1186/1550-2783-11-7">doi</a></li>
+    <li>Trexler ET et al. Physiological changes following competition in male and female physique athletes: a pilot study. <i>Int J Sport Nutr Exerc Metab</i>, 2017. <a href="https://doi.org/10.1123/ijsnem.2017-0038">doi</a></li>
+    <li>Buechel CM et al. Post-competition recovery in natural physique athletes. <i>J Int Soc Sports Nutr</i>, 2026. <a href="https://doi.org/10.1080/15502783.2026.2676190">doi</a></li>
+    <li>Buechel CM et al. Expert consensus on weight management strategies for strength and physique athletes before and after competition. <i>J Strength Cond Res</i>, 2026. <a href="https://doi.org/10.1519/JSC.0000000000005295">doi</a></li>
+    <li>Buechel CM et al. The harder the prep, the harder the recovery. <i>J Int Soc Sports Nutr</i>, 2025. <a href="https://doi.org/10.1080/15502783.2025.2576238">doi</a></li>
+    <li>Hulmi JJ et al. The effects of intensive weight reduction on body composition and serum hormones in female fitness competitors. <i>Front Physiol</i>, 2016. <a href="https://doi.org/10.3389/fphys.2016.00689">doi</a></li>
+    <li>Isola V et al. Changes in hormonal profiles during competition preparation in physique athletes. <i>Eur J Appl Physiol</i>, 2025. <a href="https://doi.org/10.1007/s00421-024-05606-z">doi</a></li>
+    <li>Rossow LM et al. Natural bodybuilding competition preparation and recovery: a 12-month case study. <i>Int J Sports Physiol Perform</i>, 2013. <a href="https://doi.org/10.1123/ijspp.8.5.582">doi</a></li>
+    <li>Ritson AJ et al. From semi-starvation to the stage. <i>Front Nutr</i>, 2024. <a href="https://doi.org/10.3389/fnut.2024.1465001">doi</a></li>
+    <li>Chappell AJ et al. Biopsychosocial effects of competition preparation in natural bodybuilders. <i>J Hum Kinet</i>, 2021. <a href="https://doi.org/10.2478/hukin-2021-0082">doi</a></li>
+    <li>Roberts BM et al. Nutritional recommendations for physique athletes. <i>J Hum Kinet</i>, 2020. <a href="https://doi.org/10.2478/hukin-2019-0096">doi</a></li>
+    <li>Dulloo AG. Collateral fattening: when a deficit in lean body mass drives overeating. <i>Obesity</i>, 2017. <a href="https://doi.org/10.1002/oby.21734">doi</a></li>
+    <li>Murphy C, Koehler K. Energy deficiency impairs resistance training gains in lean mass but not strength. <i>Scand J Med Sci Sports</i>, 2022. <a href="https://doi.org/10.1111/sms.14075">doi</a></li>
+    <li>Helms ER et al. Effect of small and large energy surpluses on strength, muscle, and skinfold thickness in resistance-trained individuals. <i>Sports Med Open</i>, 2023. <a href="https://doi.org/10.1186/s40798-023-00651-y">doi</a></li>
+    <li>Iraki J et al. Nutrition recommendations for bodybuilders in the off-season. <i>Sports</i>, 2019. <a href="https://doi.org/10.3390/sports7070154">doi</a></li>
+    <li>Slater GJ et al. Is an energy surplus required to maximize skeletal muscle hypertrophy associated with resistance training. <i>Front Nutr</i>, 2019. <a href="https://doi.org/10.3389/fnut.2019.00131">doi</a></li>
+    <li>Campbell BI et al. Intermittent energy restriction attenuates the loss of fat free mass in resistance trained individuals. <i>J Funct Morphol Kinesiol</i>, 2020. <a href="https://doi.org/10.3390/jfmk5010019">doi</a></li>
+    <li>Peos JJ et al. A 1-week diet break improves muscle endurance during an intermittent dieting regime in adult athletes. <i>PLoS One</i>, 2021. <a href="https://doi.org/10.1371/journal.pone.0247292">doi</a></li>
+  </ul>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="posts-destrinchados-01-peak-week-erros.html">Posts 01 · Peak week</a><a class="xlink" href="ciclo-de-carboidratos.html">Ciclo de carboidratos</a><a class="xlink" href="endurance-3-emagrecimento.html">Endurance 3 · Emagrecimento</a><a class="xlink" href="artigos-8-testosterona-endogena-eixo-hpg.html">Artigos 8 · Testosterona e eixo</a><a class="xlink" href="volume-de-treino.html">Volume de treino</a><a class="xlink" href="fgf21-metabolismo-emagrecimento.html">FGF21 e emagrecimento</a></p>
+  </div>
+  <div class="nav-next"><a href="posts-destrinchados-03-teacrina.html"><span class="lbl">Próximo post</span><span class="ttl">03 · Teacrina &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Posts Destrinchados &middot; Nº 02 &middot; Consolidação entre bulking e cutting</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo que analisa um post público de @private.division (17 dez 2026). Os blocos azuis resumem o que o post afirma; todo o resto é explicação, conferência com a literatura e aplicação. Conteúdo educativo: não substitui avaliação médica ou nutricional e não traz prescrição. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){var e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n,d){return (+n).toFixed(d===undefined?1:d).replace('.',',')}
+function segs(id,fn){var s=$(id);if(!s)return;s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});fn(b.dataset.k,b)});var f=s.querySelector('button.on')||s.querySelector('button');if(f)fn(f.dataset.k,f)}
+function steps(pre){var L=$(pre+'List');if(!L)return;var li=L.querySelectorAll('li'),cur=0;
+ function r(){li.forEach(function(x,i){x.classList.toggle('on',i===cur);x.classList.toggle('past',i<cur)});$(pre+'Count').textContent='passo '+(cur+1)+' de '+li.length;$(pre+'Next').disabled=cur===li.length-1}
+ $(pre+'Next').onclick=function(){if(cur<li.length-1){cur++;r()}};$(pre+'Reset').onclick=function(){cur=0;r()};r()}
+function game(pre,I,O){var pick=$(pre+'Pick');if(!pick)return;var done={},ok=0;
+ I.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n||('Caso '+(i+1));b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){var x=I[i],a=$(pre+'Ans');pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $(pre+'Q').textContent=x.q;a.innerHTML='';$(pre+'V').innerHTML='';a.dataset.d='0';
+  O.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.a;a.querySelectorAll('button')[x.a].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+    $(pre+'Sc').textContent=ok+' de '+I.length+' acertos';
+    $(pre+'V').innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+'</div>'};a.appendChild(b)})}
+ $(pre+'Sc').textContent='0 de '+I.length+' acertos';sel(0)}
+function flash(F,KEY){var grid=$('fcGrid');if(!grid)return;var known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};render()}
+function quiz(QZ){var box=$('qz');if(!box)return;var ok=0,n=0,lim=Math.ceil(QZ.length*.75);
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(0);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=lim?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc)}
+
+/* gasto energético */
+(function(){
+ var D={man:[1800,450,270,380,85,'<b>Ponto de partida.</b> Peso estável, fome normal, treino rendendo. É para cá que a consolidação quer levar o corpo, no peso novo.'],
+  cut:[1560,260,190,430,76,'<b>Modo de economia.</b> O corpo menor já gastaria menos, mas a queda vai além: o repouso cai mais do que o peso explica e o movimento espontâneo despenca (você senta mais, gesticula menos). O exercício sobe por causa do cardio, mas não compensa.'],
+  bulk:[1920,520,340,360,92,'<b>Modo de sobra.</b> Corpo maior, mais comida para digerir e mais inquietação. A manutenção fica alta: dá para parar de subir de peso comendo bem. Bom momento para consolidar.']};
+ var base=1800+450+270+380;
+ segs('geSeg',function(k){var d=D[k],t=d[0]+d[1]+d[2]+d[3];['A','B','C','D'].forEach(function(x,i){$('ge'+x).style.width=(d[i]/2000*100)+'%';$('ge'+x+'t').textContent=d[i]});
+  $('geT').textContent=t;$('geP').textContent=d[4];$('geDf').textContent=t===base?'igual':(t>base?'+':'\u2212')+Math.abs(t-base);$('geTxt').innerHTML=d[5]});
+})();
+
+/* linha do tempo da recuperação */
+(function(){
+ var T=[
+  [[70,20,25,10,5,5],'<b>Primeira semana.</b> O que muda rápido é água e glicogênio: o peso sobe sem ser gordura. O gasto de repouso reage à comida em dias (em Trexler, foi de 92% para 105% do previsto com a realimentação pós-prova). Hormônios mal saíram do lugar.'],
+  [[100,70,60,35,20,20],'<b>4 a 6 semanas.</b> É a janela em que a gordura volta primeiro. O gasto de repouso se aproxima do normal e a testosterona começa a subir. Fome ainda alta: é o período de maior risco de exagero.'],
+  [[100,90,80,60,45,45],'<b>2 meses.</b> Em Chappell, muitas medidas já tinham voltado ao ponto de partida. É a faixa de 60 a 80 dias do post.'],
+  [[100,100,100,80,75,65],'<b>3 a 4 meses.</b> Em Hulmi, peso e a maioria dos hormônios voltaram; T3 e testosterona ainda não. Em Buechel, a tireoide voltou à referência em 12 semanas e a massa magra passou do ponto inicial.'],
+  [[100,100,100,100,95,85],'<b>6 meses.</b> No caso de Rossow, a testosterona estava normal, mas a força ainda não tinha voltado por completo. O consenso de 2026 fala em 1 a 6 meses.']];
+ var L=['A','B','C','D','E','F'];
+ segs('rcSeg',function(k){var t=T[+k];L.forEach(function(x,i){$('rc'+x).style.width=t[0][i]+'%';$('rc'+x+'t').textContent=t[0][i]>=100?'ok':t[0][i]+'%'});$('rcTxt').innerHTML=t[1]});
+})();
+
+/* simulador da reversa */
+(function(){
+ var s=$('rvSvg');if(!s)return;var X0=40,X1=392,Y0=20,YM=70,Y1=165;
+ function upd(){var d=+$('rvD').value,inc=+$('rvI').value;$('rvDv').textContent=d;$('rvIv').textContent=inc;
+  var w=Math.ceil(d/inc),acc=0,pts=[];for(var i=0;i<=12;i++){var v=Math.min(300,-d+inc*i);pts.push(v);if(v<0)acc+=-v*7}
+  s.innerHTML='';
+  function y(v){return YM-(v/300)*(YM-Y0)*(v>0?1:0)-(v<0?(v/900)*(Y1-YM):0)}
+  function x(i){return X0+i/12*(X1-X0)}
+  el('rect',{x:X0,y:YM,width:X1-X0,height:Y1-YM,fill:'#e11d48','fill-opacity':.07},s);
+  el('line',{x1:X0,x2:X1,y1:YM,y2:YM,stroke:'#16a34a','stroke-width':2,'stroke-dasharray':'5 4'},s);
+  tx(s,X1,YM-5,'manutenção',{'text-anchor':'end','class':'sm'});tx(s,X0+4,Y1-6,'déficit',{'class':'sm'});
+  var p='';pts.forEach(function(v,i){p+=(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)});
+  el('path',{d:p,fill:'none',stroke:'#ff6b1a','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+  pts.forEach(function(v,i){el('circle',{cx:x(i),cy:y(v),r:4,fill:v<0?'#e11d48':'#16a34a'},s)});
+  [0,4,8,12].forEach(function(i){tx(s,x(i),Y1+16,'sem '+i,{'text-anchor':i===12?'end':(i===0?'start':'middle'),'class':'sm'})});
+  $('rvW').textContent=w>12?'12+':w;$('rvK').textContent=Math.round(acc/100)*100;$('rvG').textContent=fmt(acc/7700,1)+' kg';
+  $('rvTxt').innerHTML=w<=1?'<b>Degrau.</b> Em uma semana o atleta já está na manutenção. A recuperação hormonal começa logo. O cuidado passa a ser não deixar o degrau virar festa.':
+   w<=3?'<b>Meio-termo.</b> Sai do déficit em '+w+' semanas. É parecido com o que o consenso de especialistas descreve: subida inicial rápida e depois ajuste fino.':
+   '<b>Reversa lenta.</b> São '+(w>12?'mais de 12':w)+' semanas ainda abaixo da manutenção. O atleta continua perdendo gordura (o que pode até ser desejado), mas leptina, T3 e testosterona continuam recebendo sinal de escassez. É a faixa de 50 a 100 kcal do post.'}
+ $('rvD').addEventListener('input',upd);$('rvI').addEventListener('input',upd);upd();
+})();
+
+game('jg',[
+ {q:'Terminou 20 semanas de cutting ontem. Hoje quer "comer tudo que não comeu" por uma semana.',a:1,e:'Fome alta, gasto baixo e leptina baixa: é a receita do rebote. Subir até a manutenção de forma planejada.'},
+ {q:'Terminou o cutting, déficit de 600 kcal. Plano: +50 kcal por semana.',a:2,e:'São 12 semanas ainda em déficit. O consenso de 2026 prefere um salto inicial e só depois subida gradual.'},
+ {q:'Fim do bulking: sem apetite, estufado, peso subindo há 5 meses. Quer começar o cutting amanhã com −700 kcal.',a:1,e:'Volta primeiro à manutenção, deixa o peso estabilizar e a digestão normalizar. Déficit grande de saída atrapalha a massa magra.'},
+ {q:'Na consolidação pós-cutting, a balança subiu 2 kg em 5 dias e o aluno entrou em pânico.',a:0,e:'É água e glicogênio. Manter o plano e avaliar pela média de 2 a 3 semanas.'},
+ {q:'Pós-cutting, peso estável há 3 semanas, fome normal, cargas voltando. O calendário diz que faltam 30 dias de consolidação.',a:0,e:'O critério bateu. O próprio post diz que quem encerra a fase é a estabilização, não o prazo. Manter até decidir a próxima fase.'},
+ {q:'Na consolidação pós-bulking, o aluno quer manter todas as séries extras e técnicas avançadas.',a:2,e:'Mantém a carga, reduz o volume. Vem um déficit pela frente e a recuperação vai diminuir.'}
+],['Manter o plano','Voltar à manutenção com estrutura','Ajustar a estratégia']);
+
+flash([
+ ['Base','O que é consolidação?','Fase de <b>manutenção</b> do peso entre bulking e cutting, até o corpo estabilizar.'],
+ ['Base','O que é adaptação metabólica?','Queda do gasto <b>além</b> do que a perda de peso explica: corpo mais econômico, menos movimento espontâneo, mais fome.'],
+ ['Base','As 4 partes do gasto diário?','<b>Repouso</b>, <b>movimento espontâneo</b>, <b>efeito térmico</b> da comida e <b>exercício</b>.'],
+ ['Pós-cutting','O que a leptina sinaliza?','O <b>estoque de energia</b>. Baixa: cérebro aumenta a fome e reduz o gasto.'],
+ ['Pós-cutting','Por que o T3 cai na dieta?','O corpo converte menos T4 em T3 para <b>economizar</b>. O gasto de repouso cai junto.'],
+ ['Pós-cutting','O que demora mais a voltar?','<b>T3, testosterona e força</b>. Em Hulmi, T3 e testosterona não voltaram em 3 a 4 meses.'],
+ ['Pós-cutting','O que volta primeiro no peso?','<b>Água e glicogênio</b> (1,9 L em uma semana em Trexler), depois <b>gordura</b>, nas primeiras 6 semanas.'],
+ ['Reversa','Qual o problema da reversa de 50 a 100 kcal?','Mantém o atleta em <b>déficit por semanas</b>. Déficit de 500 com +75 por semana: quase 7 semanas.'],
+ ['Reversa','O que o consenso de 2026 recomenda?','<b>Aumento inicial rápido</b> e depois ganho gradual. Recuperação de 1 a 6 meses, reganho de 10 a 15% do peso.'],
+ ['Reversa','Hipótese de Dulloo para passar do ponto em gordura?','A fome só normaliza quando a <b>massa magra</b> é reposta, e a gordura volta mais rápido.'],
+ ['Pós-bulking','Existe prova de que músculo novo é mais frágil?','<b>Não.</b> É ideia de prática. O que há: déficit de cerca de 500 kcal já zera o ganho de massa magra.'],
+ ['Pós-bulking','Por que o braço "murcha" ao cortar carbo?','Sai <b>glicogênio e água</b> em dias. Não é perda de músculo.'],
+ ['Pós-bulking','Superávit maior dá mais músculo?','Em Helms 2023, deu mais <b>gordura</b>, não mais força nem espessura muscular.'],
+ ['Conduta','Qual macronutriente priorizar no pós-cutting?','<b>Carboidrato</b>: glicogênio, treino e leptina. Proteína já estava alta.'],
+ ['Conduta','Treino na transição?','Mantém a <b>carga</b>, reduz o <b>volume</b>.'],
+ ['Conduta','O que encerra a consolidação?','<b>Peso estável</b>, fome normal, treino rendendo. Critério, não calendário.']
+],'pd02-fc-known');
+
+quiz([
+ {q:'Adaptação metabólica é:',a:['A queda do gasto energético além do que a perda de peso explicaria','O aumento do metabolismo com o treino','A perda de massa magra na dieta','A troca de carboidrato por gordura como combustível'],e:'Inclui repouso mais econômico, menos movimento espontâneo e menor efeito térmico.'},
+ {q:'Qual hormônio funciona como "medidor de combustível" e cai no cutting?',a:['Leptina','Cortisol','Insulina','Adrenalina'],e:'Produzida pela gordura; com ela baixa, o hipotálamo aumenta a fome e reduz o gasto.'},
+ {q:'No estudo de Hulmi com competidoras, após 3 a 4 meses de recuperação:',a:['T3 e testosterona ainda não tinham voltado ao ponto de partida','Nenhum hormônio havia voltado','Todos os hormônios voltaram em 1 semana','A leptina continuou caindo'],e:'Peso e os demais hormônios voltaram. T3 e testosterona são os mais lentos.'},
+ {q:'Um atleta termina o cutting com déficit de 450 kcal e sobe 75 kcal por semana. Quantas semanas ainda passa em déficit?',a:['6','1','2','12'],e:'450 dividido por 75. A dieta continua, só que mais leve.'},
+ {q:'O que o consenso de especialistas de 2026 disse sobre a dieta reversa?',a:['Não foi favorecida; preferem aumento inicial rápido e depois ganho gradual','É obrigatória para todos','Deve durar 1 semana','Só serve para powerlifters'],e:'E as afirmações sobre realimentação foram as que menos fecharam consenso.'},
+ {q:'O peso sobe 2 kg na primeira semana após o cutting. A explicação mais provável:',a:['Água e glicogênio','2 kg de gordura','Massa muscular nova','Erro da balança'],e:'Em Trexler, a água corporal subiu 1,9 L em dias.'},
+ {q:'"O tecido recém-conquistado é o primeiro a ser degradado." Qual o status dessa afirmação?',a:['Ideia de prática, sem estudo direto que a confirme','Demonstrada em metanálise','Refutada por ensaio clínico','Mecanismo de livro'],e:'O que há de sólido é que déficits grandes prejudicam a massa magra em geral.'},
+ {q:'Na metanálise de Murphy e Koehler, treinar em déficit:',a:['Prejudicou o ganho de massa magra, mas não o de força','Prejudicou a força, mas não a massa magra','Não mudou nada','Aumentou a massa magra'],e:'E um déficit em torno de 500 kcal por dia já zerava o ganho de massa magra.'},
+ {q:'No estudo de Helms (2023), superávits maiores levaram principalmente a:',a:['Mais gordura, sem ganho extra relevante de força ou músculo','Mais músculo proporcionalmente','Mais força','Menos gordura'],e:'Por isso o bulking moderado chega ao fim precisando de menos "conserto".'},
+ {q:'Qual o melhor critério para encerrar a consolidação?',a:['Peso estável, fome normal e treino rendendo','Completar exatamente 60 dias','Voltar ao peso do fim do cutting','Zerar o carboidrato'],e:'É o critério que o próprio post dá: o prazo decorre da estabilização.'}
+]);
+
+})();
+</script>
+</body>
+</html>
