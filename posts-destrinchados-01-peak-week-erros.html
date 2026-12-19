@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("mgcoach-theme");if(t!=="dark")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posts Destrinchados 01 &middot; Peak week: os 7 erros | MG COACH</title>
+    <!-- OG START -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MG COACH">
+    <meta property="og:title" content="Posts Destrinchados · Nº 01 — Peak week: os 7 erros que deixam o físico flat ou retido | MG COACH">
+    <meta property="og:description" content="O carrossel do The Chemist sobre os erros da peak week, slide por slide: carb up, sódio, água, diurético, potássio e treino, com a fisiologia, os estudos, a prática dos preparadores, simuladores, flashcards e teste.">
+    <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/posts-destrinchados-01-peak-week-erros.html">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Posts Destrinchados · Nº 01 — Peak week: os 7 erros">
+    <meta name="twitter:description" content="O carrossel do The Chemist sobre os erros da peak week, slide por slide: carb up, sódio, água, diurético, potássio e treino, com a fisiologia, os estudos, a prática dos preparadores, simuladores, flashcards e teste.">
+    <meta name="theme-color" content="#ff6b1a">
+    <!-- OG END -->
+<link rel="stylesheet" href="mgcoach.css">
+<style>
+/* ===== componentes compartilhados com a série (copiados do padrão) ===== */
+.sim{border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px 14px 12px;margin:22px 0}
+.sim-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sim-head b{font-family:Poppins,Inter,sans-serif;font-size:15px}
+.sim .muted{font-size:12.5px;color:var(--text-faint)}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text-dim);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+.seg button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.seg button.no{background:#e11d48;border-color:#e11d48;color:#fff}
+.seg button:disabled{cursor:default}
+.play{background:#ff6b1a;color:#0a0a0a;border:0;border-radius:12px;padding:10px 14px;min-height:42px;font:700 14px Inter,sans-serif;cursor:pointer}
+.play.ghost{background:transparent;color:var(--text-dim);border:1px solid var(--line)}
+.play:disabled{opacity:.4;cursor:default}
+.mc-v{border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px;background:var(--bg-card-2);line-height:1.55}
+.mc-v b{font-family:Poppins,Inter,sans-serif}
+.mc-v.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35)}
+.mc-v.no{background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.35)}
+.mc-v.mid{background:var(--orange-dim);border:1px solid var(--orange-line)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio3>div{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c)}
+.trio3 h4{font:800 17px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c)}
+.trio3 p{font-size:14px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.trio3 .ex{font-size:13.5px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;line-height:1.45}
+.trio3 .ex::before{content:"No treino: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:700px){.trio3{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo>div{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-card);border-top:4px solid var(--c,#ff6b1a)}
+.duo h4{font:800 18px Poppins,Inter,sans-serif;margin-bottom:4px;color:var(--c,inherit)}
+.duo p{font-size:14.5px;color:var(--text-dim);margin:0 0 8px;line-height:1.5}
+.duo ul{margin:0 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.duo .ex{font-size:14px;background:var(--bg-card-2);border-radius:10px;padding:8px 10px;color:var(--text);line-height:1.45}
+.duo .ex::before{content:"No corpo: ";font-weight:700;color:var(--orange-soft)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* memória */
+.mnemo{display:grid;gap:10px;margin:18px 0}
+.mn{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--line)}
+.mn .k{font:800 26px Poppins,Inter,sans-serif;color:var(--orange);text-align:center;line-height:1}
+.mn b{font-family:Poppins,Inter,sans-serif}
+.mn p{margin:0;font-size:14.5px;color:var(--text-dim)}
+
+/* flashcards */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{perspective:900px;min-height:160px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.fc-f{background:var(--bg-card)}
+.fc-f small{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.fc-f b{font:700 16px Poppins,Inter,sans-serif;line-height:1.35}
+.fc-b{background:#0a0a0a;color:#f4f4f5;transform:rotateY(180deg);font-size:14.5px;line-height:1.5;border-color:#0a0a0a}
+.fc-b b{color:#ff8c4d}
+.fc.known .fc-f{border:2px solid #16a34a}
+.fc-mark{font-size:12px;margin-top:8px;color:#a1a1aa}
+
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg-card)}
+.qz p.q{font-weight:700;margin:0 0 10px}
+.qz>button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--text);background:var(--bg-card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.qz>button.ok{border:2px solid #16a34a;background:#f0fdf4;color:#111}
+.qz>button.no{border:2px solid #e11d48;background:#fff1f2;color:#111}
+.qz .ex{display:none;font-size:14px;margin-top:8px;color:var(--text-dim)}
+.qz.done .ex{display:block}
+.qscore{font:700 16px Poppins,Inter,sans-serif;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+
+
+/* ===== componentes desta parte (escopo gy-) ===== */
+.gy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.gy-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;background:var(--bg-card);padding:14px;position:relative;overflow:hidden}
+.gy-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.gy-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:8px;font:800 15px Poppins,Inter,sans-serif;color:var(--c)}
+.gy-card b{display:block;font:700 16px Poppins,Inter,sans-serif;margin-bottom:3px}
+.gy-card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0}
+@media (max-width:760px){.gy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.gy-grid{grid-template-columns:1fr}}
+
+.gy-svg{width:100%;height:auto;display:block}
+.gy-svg text{font-family:Inter,sans-serif;font-size:13px;font-weight:600;fill:var(--text)}
+.gy-svg .sm{font-size:11.5px;font-weight:700;fill:var(--text-faint);letter-spacing:.4px}
+.gy-svg .wt{fill:#fff}
+
+/* água corporal */
+input[type=range].gy-range{width:100%;accent-color:#ff6b1a;height:32px}
+.sz-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sz-out div{border-radius:12px;background:var(--bg-card-2);padding:10px;text-align:center;border-top:4px solid var(--c,var(--line))}
+.sz-out small{display:block;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:.4px;text-transform:uppercase}
+.sz-out b{display:block;font:800 21px Poppins,Inter,sans-serif;margin-top:2px}
+.sz-out span{display:block;font-size:12px;color:var(--text-dim)}
+@media (max-width:480px){.sz-out b{font-size:17px}}
+
+.molpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.molpick button{font:700 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg-card-2);color:var(--text);border-radius:12px;padding:8px 11px;min-height:38px;cursor:pointer}
+.molpick button.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.molpick button.done::after{content:" ✔";color:#16a34a}
+.molpick button.miss::after{content:" ✘";color:#e11d48}
+[data-theme]:not([data-theme="light"]) .molpick button.on{background:#fff;color:#0a0a0a}
+.trio3.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.trio3.q4{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.trio3.q4{grid-template-columns:1fr}}
+
+.cmpbar{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cmpbar .tk{height:14px;border-radius:999px;background:var(--bg-card);overflow:hidden;border:1px solid var(--line)}
+.cmpbar .tk span{display:block;height:100%;width:0;transition:width .6s ease}
+
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-faint);margin-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.legend-row i{width:12px;height:12px;border-radius:50%}
+.cmp td:first-child{font-weight:700}
+.xlink{display:inline-block;margin:2px 4px 2px 0;font:700 13px Inter,sans-serif;border:1px solid var(--orange-line);background:var(--orange-dim);color:var(--orange-soft);border-radius:999px;padding:6px 12px;text-decoration:none}
+
+/* ===== componentes da série Posts Destrinchados (escopo pd-) ===== */
+.pd-ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pd-ficha>div{border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:12px 14px;border-top:4px solid var(--orange)}
+.pd-ficha small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-faint)}
+.pd-ficha b{display:block;font:800 16px Poppins,Inter,sans-serif;margin:3px 0 1px;word-break:break-word}
+.pd-ficha b a{color:var(--orange-soft);text-decoration:none}
+.pd-ficha span{font-size:13px;color:var(--text-dim)}
+@media (max-width:700px){.pd-ficha{grid-template-columns:1fr 1fr}}
+.pd-ev{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.3px;border-radius:999px;padding:3px 9px;margin-right:4px;color:#fff;white-space:nowrap;vertical-align:middle}
+.pd-ev.meta{background:#15803d}.pd-ev.ens{background:#0369a1}.pd-ev.ani{background:#7c3aed}.pd-ev.caso{background:#be123c}.pd-ev.obs{background:#b45309}.pd-ev.fis{background:#475569}.pd-ev.prat{background:#c2410c}
+.pd-legend{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);padding:14px;margin:18px 0;font-size:14px;color:var(--text-dim)}
+.pd-legend .pd-ev{justify-self:start}
+.pd-claim{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:0 16px 16px 0;background:var(--bg-card);padding:14px 18px;margin:16px 0}
+.pd-claim>b{display:block;font:700 16.5px Poppins,Inter,sans-serif;margin-bottom:8px;line-height:1.35}
+.pd-claim p:last-child{margin-bottom:0}
+.pd-bar{grid-template-columns:128px 1fr 54px}
+.pd-bar b{text-align:right;font-size:13px}
+.pd-bar .tk{height:18px}
+.pd-steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pd-steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 50px;font-size:14.5px;line-height:1.5;background:var(--bg-card-2);opacity:.38;transition:opacity .3s,border-color .3s}
+.pd-steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px Poppins,Inter,sans-serif;background:var(--line);color:var(--text)}
+.pd-steps li.past{opacity:.8}
+.pd-steps li.on{opacity:1;border-color:var(--orange);background:var(--orange-dim)}
+.pd-steps li.on::before{background:var(--orange);color:#0a0a0a}
+.pd-kbar{position:relative;height:16px;border-radius:999px;overflow:hidden;margin:2px 0 12px;border:1px solid var(--line)}
+.pd-kbar i{position:absolute;top:0;bottom:0;opacity:.75}
+.pd-kbar span{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--text);border-radius:2px}
+.pd-checks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pd-checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--bg-card-2);padding:9px 13px;min-height:42px;font:600 14px Inter,sans-serif;cursor:pointer}
+.pd-checks input{width:18px;height:18px;accent-color:#ff6b1a}
+.pd-v{display:inline-block;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pd-v.ok{background:rgba(22,163,74,.14);color:#15803d}.pd-v.mid{background:rgba(217,119,6,.16);color:#b45309}.pd-v.no{background:rgba(225,29,72,.12);color:#be123c}
+[data-theme]:not([data-theme="light"]) .pd-v.ok,:root:not([data-theme]) .pd-v.ok{color:#4ade80}
+[data-theme]:not([data-theme="light"]) .pd-v.mid,:root:not([data-theme]) .pd-v.mid{color:#fbbf24}
+[data-theme]:not([data-theme="light"]) .pd-v.no,:root:not([data-theme]) .pd-v.no{color:#fb7185}
+.pd-refs{font-size:14px;line-height:1.55;color:var(--text-dim);padding-left:20px;display:grid;gap:6px}
+.pd-refs a{color:var(--orange-soft)}
+.aula a,.callout a:not(.xlink),.pd-claim a,td a{color:var(--orange-soft)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+      <span><span class="mg">MG</span> <span class="coach">COACH</span></span>
+    </div>
+    <button class="theme-toggle" aria-label="Alternar tema claro/escuro" type="button"><svg class="tt-icon" viewBox="0 0 24 24"></svg><span class="tt-label">Claro</span></button>
+    <a href="index.html" class="backlink">&#8592; Biblioteca</a>
+  </div>
+  <div class="toc-bar">
+    <button class="toc-toggle" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;flex:none"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <span id="tocLbl">&Iacute;ndice</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <nav class="toc" id="tocNav">
+    <a href="#ficha">Ficha do post</a>
+    <a href="#base">A base: água e compartimentos</a>
+    <a href="#carb">1 · Carb up exagerado</a>
+    <a href="#sodio">2 · Corte de sódio</a>
+    <a href="#agua">3 · Corte de água</a>
+    <a href="#diuretico">4 · Diurético e sauna</a>
+    <a href="#potassio">5 · Potássio alterado</a>
+    <a href="#treino">6 · Treino pesado</a>
+    <a href="#manobras">7 · Manobras demais</a>
+    <a href="#placar">Placar do post</a>
+    <a href="#pratica">Do post à prática</a>
+    <a href="#memoria">Gatilhos de memória</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#teste">Teste final</a>
+    <a href="#glossario">Glossário e referências</a>
+  </nav>
+</header>
+
+<div class="parte-bar">POSTS DESTRINCHADOS &nbsp;·&nbsp; <b>Nº 01</b> &nbsp;·&nbsp; @the.chemist.01</div>
+
+<div class="hero">
+  <div class="eyebrow">Posts Destrinchados &middot; rodada 1 &middot; post de 18 dez 2026</div>
+  <h1>Peak week: <span class="em">os 7 erros que deixam o físico flat ou retido</span></h1>
+  <p class="lede">O carrossel do The Chemist diz que <b>mexer em tudo no fim do prep</b> deixa o físico flat e derruba o potássio. Aqui cada slide vira uma aula: a <b>fisiologia por trás</b>, o <b>estudo que sustenta</b> (ou não) cada número, o que <b>preparadores fazem na prática</b> e onde o post simplificou. Com 6 simuladores, <b>20 flashcards</b> e <b>12 questões comentadas</b>.</p>
+</div>
+
+<main>
+
+<!-- 01 FICHA -->
+<section id="ficha">
+  <span class="sec-num">01 &mdash; FICHA DO POST</span>
+  <h2>O que foi postado <span class="accent">e como ler este material</span></h2>
+  <p class="sec-sub">Todo material desta série começa igual: de onde veio, qual é a tese e como a evidência está marcada.</p>
+  <div class="pd-ficha">
+    <div><small>Perfil</small><b>@the.chemist.01</b><span>The Chemist Team</span></div>
+    <div><small>Publicado</small><b>18 dez 2026</b><span>carrossel, 9 slides</span></div>
+    <div><small>Tema</small><b>Peak week</b><span>água, sódio, carbo, potássio</span></div>
+    <div><small>Post original</small><b><a href="https://www.instagram.com/p/DhGvRI_H5NM/" target="_blank" rel="noopener">abrir no Instagram ↗</a></b><span>leia antes ou depois</span></div>
+  </div>
+  <div class="aula">
+    <span class="tag">Do post · a tese em uma frase</span>
+    <p>O que derruba a peak week é <b>mudar o plano na última hora</b> e mexer em <b>carb up, sódio, corte de água e diurético ao mesmo tempo</b>. Cada manobra tem um efeito no físico (flat ou retido) e um efeito no corpo (potássio, pressão, coração).</p>
+  </div>
+  <h2>Os selos <span class="accent">de evidência</span></h2>
+  <p class="sec-sub">Cada afirmação recebe um selo. Assim você sabe o peso de cada frase antes de repetir para um aluno.</p>
+  <div class="pd-legend">
+    <span class="pd-ev meta">Metanálise</span><span>vários ensaios somados: o degrau mais alto</span>
+    <span class="pd-ev ens">Ensaio em humanos</span><span>experimento controlado em pessoas</span>
+    <span class="pd-ev ani">Estudo em animal</span><span>mostra o mecanismo, não garante o efeito em gente</span>
+    <span class="pd-ev caso">Relato de caso</span><span>um paciente: prova que pode acontecer, não diz com que frequência</span>
+    <span class="pd-ev obs">Observacional</span><span>questionário ou acompanhamento: mostra o que os atletas fazem</span>
+    <span class="pd-ev fis">Fisiologia de livro</span><span>mecanismo consolidado (Guyton, Powers)</span>
+    <span class="pd-ev prat">Prática de treinadores</span><span>o que preparadores observam e recomendam</span>
+  </div>
+  <div class="gy-grid">
+    <a class="gy-card" href="#base" style="--c:#0284c7"><span class="ic">💧</span><b>A base</b><p>Onde a água do corpo fica e o que é flat e retido.</p></a>
+    <a class="gy-card" href="#carb" style="--c:#d97706"><span class="ic">1</span><b>Carb up exagerado</b><p>O glicogênio tem teto. O excedente vira retenção.</p></a>
+    <a class="gy-card" href="#sodio" style="--c:#7c3aed"><span class="ic">2</span><b>Corte de sódio</b><p>O rim liga a renina e a aldosterona.</p></a>
+    <a class="gy-card" href="#agua" style="--c:#0891b2"><span class="ic">3</span><b>Corte de água</b><p>A água sai de todo lugar, inclusive do músculo.</p></a>
+    <a class="gy-card" href="#diuretico" style="--c:#e11d48"><span class="ic">4</span><b>Diurético e sauna</b><p>Sai sódio, água e, junto, potássio.</p></a>
+    <a class="gy-card" href="#potassio" style="--c:#16a34a"><span class="ic">K⁺</span><b>Potássio alterado</b><p>Baixo ou alto, quem paga é o coração.</p></a>
+    <a class="gy-card" href="#treino" style="--c:#4f46e5"><span class="ic">6</span><b>Treino pesado</b><p>Fibra lesada repõe menos glicogênio.</p></a>
+    <a class="gy-card" href="#manobras" style="--c:#be123c"><span class="ic">7</span><b>Manobras demais</b><p>Sem tempo para ler a resposta, ninguém acha o erro.</p></a>
+    <a class="gy-card" href="#placar" style="--c:#ff6b1a"><span class="ic">✓</span><b>Placar do post</b><p>O que está sólido e o que foi simplificado.</p></a>
+  </div>
+</section>
+
+<!-- 02 BASE -->
+<section id="base">
+  <span class="sec-num">02 &mdash; A BASE</span>
+  <h2>O que a peak week <span class="accent">tenta fazer</span></h2>
+  <p class="sec-sub">O post já começa nos erros. Antes deles, você precisa de três ideias.</p>
+  <div class="callout">
+    <span class="tag">Aprofundamento · o objetivo da semana</span>
+    <p>A última semana não cria músculo nem queima gordura que faça diferença. O que ela ajusta é <b>onde a água está</b>. O alvo tem três partes:</p>
+    <p><b>1. Músculo cheio.</b> Glicogênio alto dentro da fibra. Cada grama de glicogênio guarda junto cerca de 3 g de água, então fibra com glicogênio é fibra mais volumosa.<br>
+    <b>2. Pele fina.</b> Pouco líquido entre o músculo e a pele, para o corte aparecer.<br>
+    <b>3. Abdome plano.</b> Sem gás nem volume de comida no intestino.</p>
+    <p class="src">Objetivos descritos em <a href="https://doi.org/10.1186/s13102-021-00296-y">Escalante, 2021</a>. A relação glicogênio e água vem de Olsson e Saltin, 1970.</p>
+  </div>
+  <h2>Onde a água <span class="accent">mora</span></h2>
+  <p class="sec-sub">Três endereços. Dois deles são, na verdade, o mesmo bairro.</p>
+  <div class="trio3">
+    <div style="--c:#16a34a"><h4>Dentro da célula</h4><p>Cerca de <b>2/3</b> da água do corpo. No músculo, é ela que dá volume. O potássio é o íon que manda aqui.</p><div class="ex">é a água que você quer manter.</div></div>
+    <div style="--c:#0284c7"><h4>Entre as células</h4><p>O líquido intersticial. Banha o músculo <b>e</b> fica sob a pele. O sódio é o íon que manda aqui.</p><div class="ex">é a água que borra o contorno.</div></div>
+    <div style="--c:#e11d48"><h4>No sangue</h4><p>O plasma. É pequeno, mas mantém a pressão e enche as veias.</p><div class="ex">é a água da vascularização.</div></div>
+  </div>
+  <div class="callout warn">
+    <span class="tag">A ideia que desmonta metade dos erros</span>
+    <p>O líquido entre as células e o plasma formam <b>um compartimento só</b>, o extracelular. A parede do capilar deixa água e sódio passarem livremente de um para o outro. Por isso <b>não existe um jeito de tirar só a "água debaixo da pele"</b>: o que tira água de fora da célula tira também do sangue. E se a falta for grande, a célula também cede água. O atleta que seca "a pele" seca junto o plasma (menos veia) e o músculo (menos volume).</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia de livro</span> Compartimentos líquidos, Guyton cap. 25. Ver <a href="guyton-2-sistemas-de-controle.html">Guyton 2</a> na biblioteca.</p>
+  </div>
+  <div class="duo">
+    <div style="--c:#64748b"><h4>Flat</h4><p>Músculo <b>vazio</b>: pouco glicogênio ou pouca água dentro da fibra. Some o volume, o bombeamento não vem, a veia murcha.</p><div class="ex">falta água dentro da célula e no sangue.</div></div>
+    <div style="--c:#0284c7"><h4>Retido</h4><p>Contorno <b>borrado</b>: sobra líquido fora da célula, sob a pele. O músculo pode até estar cheio, mas não aparece.</p><div class="ex">sobra água entre as células.</div></div>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · para onde a água vai em cada manobra</b><span class="muted">valores ilustrativos, só para comparar a direção</span></div>
+    <div class="seg" id="cpSeg">
+      <button type="button" class="on" data-k="base">Plano mantido</button>
+      <button type="button" data-k="carbok">Carb up na medida</button>
+      <button type="button" data-k="carbex">Carb up exagerado</button>
+      <button type="button" data-k="sodio">Corte longo de sódio</button>
+      <button type="button" data-k="agua">Corte de água</button>
+      <button type="button" data-k="diur">Diurético</button>
+    </div>
+    <div style="margin-top:12px">
+      <div class="cmpbar pd-bar"><span>Dentro do músculo</span><div class="tk"><span id="cpA" style="background:#16a34a"></span></div><b id="cpAt"></b></div>
+      <div class="cmpbar pd-bar"><span>Entre as células</span><div class="tk"><span id="cpB" style="background:#0284c7"></span></div><b id="cpBt"></b></div>
+      <div class="cmpbar pd-bar"><span>No sangue</span><div class="tk"><span id="cpC" style="background:#e11d48"></span></div><b id="cpCt"></b></div>
+    </div>
+    <div class="mc-v mid" id="cpTxt"></div>
+  </div>
+</section>
+
+<!-- 03 CARB -->
+<section id="carb">
+  <span class="sec-num">03 &mdash; ERRO 1 · CARB UP EXAGERADO</span>
+  <h2>O glicogênio <span class="accent">tem teto</span></h2>
+  <p class="sec-sub">O que não cabe no músculo não some: muda de endereço.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 2</span>
+    <p>O músculo guarda glicogênio até um limite, e o excedente do carb up não entra, pois o <b>glicogênio cheio inibe a enzima que o fabrica</b>. A insulina segue alta, e o <b>rim retém sódio e água</b>.</p>
+    <p>O atleta entra <b>retido em vez de cheio</b>: a água fica sob a pele, o contorno borra e o abdome distende pela fermentação. A insulina também <b>puxa o potássio para dentro da célula</b>, com relatos abaixo de 2 mmol/L após cargas grandes.</p>
+  </div>
+  <h2>Destrinchando <span class="accent">frase por frase</span></h2>
+  <p class="sec-sub">Quatro mecanismos em um slide.</p>
+  <div class="pd-claim">
+    <b>"O glicogênio cheio inibe a enzima que o fabrica"</b>
+    <p>A enzima é a <b>glicogênio sintase</b>. Ela funciona como uma torneira com boia: quanto mais cheio o estoque, mais ela fecha. Depois de esvaziar o músculo (dieta baixa em carbo e treino), a enzima fica muito ativa e o músculo "puxa" glicose com força. É a <b>supercompensação</b>. Conforme o estoque enche, a enzima desacelera, e o mesmo prato de arroz rende cada vez menos glicogênio.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia de livro</span> Regulação da glicogênio sintase pelo conteúdo de glicogênio. Na biblioteca: <a href="bioquimica-3-bioenergetica.html">Bioquímica 3</a>.</p>
+  </div>
+  <div class="pd-claim">
+    <b>"A insulina segue alta, e o rim retém sódio e água"</b>
+    <p>A insulina não age só no músculo. No rim, ela aumenta a <b>reabsorção de sódio</b>. E onde o sódio fica, a água fica. Como o sódio mora <b>fora</b> da célula, essa água extra vai para o líquido entre as células, exatamente o que borra o contorno. É por isso que um dia de muito carbo "incha" mesmo sem excesso de sal.</p>
+    <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> Efeito antinatriurético da insulina: DeFronzo, 1975 (clássico de clamp em voluntários).</p>
+  </div>
+  <div class="pd-claim">
+    <b>"O abdome distende pela fermentação"</b>
+    <p>O intestino delgado também tem limite de absorção. O carbo que passa direto chega ao cólon, as bactérias fermentam, e o resultado é gás e água no intestino. No estudo brasileiro com 24 fisiculturistas, <b>7 dos 15</b> que fizeram a carga relataram diarreia.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> de Moraes, 2019, <i>J Sports Sci Med</i> (PubMed 31827362).</p>
+  </div>
+  <div class="pd-claim">
+    <b>"A insulina puxa o potássio para dentro da célula"</b>
+    <p>A insulina acelera a <b>bomba de sódio e potássio</b> da membrana, que joga potássio para dentro da célula. O potássio não saiu do corpo, só mudou de lado. Mas o exame mede o do sangue, e é o do sangue que o coração sente. Depois de meses de dieta, com o estoque do corpo já baixo, uma enxurrada de carbo pode derrubar o potássio do sangue. Medicina chama o quadro completo de <b>síndrome de realimentação</b>.</p>
+    <p class="src"><span class="pd-ev caso">Relato de caso</span> <a href="https://doi.org/10.1097/MD.0000000000008251">Lee, 2017</a>: 28 anos, 4 dias comendo muito carbo, +10 kg, potássio de 1,8 mmol/L, paralisia das pernas e lesão muscular. <a href="https://doi.org/10.1155/2014/483835">Cheung, 2014</a>: 1,6 mmol/L. <a href="https://doi.org/10.1016/j.clnesp.2017.10.003">Lapinskienė, 2018</a>: síndrome de realimentação em fisiculturista.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Contexto que o slide não deu</span>
+    <p>Os relatos abaixo de 2 mmol/L existem, mas repare: quase todos aconteceram <b>depois do campeonato</b>, no "lixo" pós-prova, e vários tinham um agravante. No caso de <a href="https://doi.org/10.1530/EDM-21-0060">Bonnar, 2021</a> (1,9 mmol/L), o atleta também usava hormônio da tireoide e clembuterol, e os dois também empurram potássio para dentro da célula. O carb up sozinho, planejado, não costuma chegar nisso. O risco sobe quando ele se soma a diurético, a estimulantes e a um corpo que já vem depletado.</p>
+  </div>
+  <h2>O carb up <span class="accent">funciona?</span></h2>
+  <p class="sec-sub">Funciona. O erro do post é o "exagerado", não o carb up.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Estudo</th><th>O que fez</th><th>O que achou</th></tr></thead>
+      <tbody>
+        <tr><td>de Moraes, 2019 <span class="pd-ev obs">Observacional</span></td><td>24 fisiculturistas brasileiros; 15 fizeram carga após 3 dias de depleção</td><td>Quem carregou aumentou espessura muscular e circunferências e melhorou a nota de silhueta por foto. Quem não carregou não mudou.</td></tr>
+        <tr><td><a href="https://doi.org/10.1016/j.nut.2024.112528">Homer, 2024</a> <span class="pd-ev ens">Ensaio em humanos</span></td><td>Crossover com placebo, 4 homens muito secos, 9 g/kg de carbo</td><td>Espessura muscular +2,9% após a carga; nada com placebo. Resposta bem diferente entre os atletas.</td></tr>
+        <tr><td><a href="https://doi.org/10.3390/sports10070106">Barakat, 2022</a> <span class="pd-ev caso">Relato de caso</span></td><td>1 atleta natural acompanhado com ultrassom e bioimpedância</td><td>Mais água <b>dentro</b> da célula e dobra subcutânea 10% menor no dia da prova, sem cortar água de forma agressiva.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok">
+    <span class="tag">Prática de treinadores · como evitam o exagero</span>
+    <p><b>Testar antes.</b> A recomendação que mais se repete nas revisões é fazer um ensaio da carga semanas antes da prova, com a mesma comida, para descobrir quanto aquele atleta aguenta sem borrar.</p>
+    <p><b>Carga na frente ou no fim.</b> Há dois desenhos. Na <b>carga antecipada</b>, o carbo alto vem no começo da semana e sobra tempo para corrigir se o atleta retiver. Na <b>carga no fim</b>, ela vem nos últimos 1 a 3 dias. Em um questionário com 160 atletas, a carga no fim foi a estratégia mais usada (45%). A antecipada dá mais margem de erro.</p>
+    <p><b>Mesmos alimentos.</b> Nada de comida nova na semana: o intestino do atleta já conhece arroz, batata e pão branco.</p>
+    <p class="src"><span class="pd-ev prat">Prática</span> <a href="https://doi.org/10.1186/s13102-021-00296-y">Escalante, 2021</a> · <a href="https://doi.org/10.1186/s40798-024-00674-z">Homer, 2024 (revisão)</a> · <a href="https://doi.org/10.1080/15502783.2024.2377178">Homer, 2024 (questionário)</a></p>
+  </div>
+</section>
+
+<!-- 04 SODIO -->
+<section id="sodio">
+  <span class="sec-num">04 &mdash; ERRO 2 · CORTE DE SÓDIO</span>
+  <h2>O rim <span class="accent">não aceita ficar sem sal</span></h2>
+  <p class="sec-sub">Você corta o sódio do prato; o corpo passa a economizar sódio. Empate.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 3</span>
+    <p>Sem sódio, o volume de líquido fora da célula cai, e o rim aciona a <b>renina e a aldosterona</b>, hormônios que poupam sódio e água. Em ensaios de dieta pobre em sódio, a aldosterona subiu cerca de três vezes.</p>
+    <p>No palco, o corte longo deixa o músculo flat, e o sal que volta, pois esses hormônios seguem altos, deixa o físico <b>retido por dias</b>. Na saúde, o volume baixo causa tontura.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Passo a passo · do prato sem sal à aldosterona</b><span class="muted">toque em "próximo"</span></div>
+    <ol class="pd-steps" id="raList">
+      <li><b>Menos sódio no prato.</b> Com menos sódio fora da célula, o líquido extracelular e o plasma encolhem.</li>
+      <li><b>O rim percebe.</b> Sensores na arteríola do rim sentem a pressão menor, e a mácula densa sente menos sódio passando pelo túbulo.</li>
+      <li><b>Sai a renina.</b> A enzima renina cai no sangue e inicia a cascata: angiotensinogênio vira angiotensina I, que vira angiotensina II.</li>
+      <li><b>Angiotensina II age.</b> Contrai os vasos para segurar a pressão e manda a glândula adrenal liberar aldosterona.</li>
+      <li><b>Aldosterona no rim.</b> No fim do néfron, ela faz o rim <b>reabsorver sódio</b> (a água vai junto) e <b>jogar potássio fora</b> na urina.</li>
+      <li><b>O sal volta ao prato.</b> A aldosterona demora dias para baixar. O sódio que entra agora é quase todo retido, com água. Físico borrado.</li>
+    </ol>
+    <div class="btnrow"><button class="play" type="button" id="raNext">Próximo passo</button><button class="play ghost" type="button" id="raReset">Recomeçar</button><span class="muted" id="raCount"></span></div>
+  </div>
+  <div class="pd-claim">
+    <b>"A aldosterona subiu cerca de três vezes"</b>
+    <p>A direção é das mais bem documentadas da fisiologia. A revisão Cochrane somou <b>195 ensaios</b>: ao reduzir o sódio de cerca de 200 para 65 mmol por dia (mais ou menos de 11,5 g para 4 g de sal), a renina subiu 1,56 ng/mL/h e a aldosterona subiu 104 pg/mL. Em pessoas saudáveis, isso significa algo entre dobrar e triplicar o valor de partida. A noradrenalina também subiu. Ou seja: o "três vezes" do post é um arredondamento honesto, e o tamanho exato varia com o corte e com a pessoa.</p>
+    <p class="src"><span class="pd-ev meta">Metanálise</span> <a href="https://doi.org/10.1002/14651858.CD004022.pub5">Graudal, 2020, Cochrane</a></p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · três coisas que o sódio faz e o slide não citou</span>
+    <p><b>Absorve o carbo.</b> A glicose entra na célula do intestino de carona com o sódio, pelo transportador SGLT1. Carb up sem sal é carbo absorvido pior, e carbo não absorvido é fermentação.</p>
+    <p><b>Segura o plasma.</b> Menos sódio é menos volume de sangue, e menos volume de sangue é menos veia aparente e menos bombeamento no aquecimento.</p>
+    <p><b>A aldosterona custa potássio.</b> Para cada sódio que ela recupera, um potássio vai embora. O corte de sal já começa a mexer no potássio antes de qualquer diurético.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia de livro</span> Guyton, caps. 28 a 30 e 66.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">Prática de treinadores</span>
+    <p>A revisão de Escalante recomenda <b>não restringir sódio de forma severa</b>. Entre preparadores, a conduta mais comum hoje é manter o sódio constante (ou até um pouco alto) durante a semana, justamente para a aldosterona não subir, e alguns só reduzem nas últimas horas. No questionário de Homer, homens e profissionais eram os que mais faziam <b>carga</b> de sódio, não corte. No levantamento britânico com 81 naturais, mexer em sódio, água e carbo ainda era a regra: só 6,2% mantiveram a dieta normal.</p>
+    <p class="src"><span class="pd-ev prat">Prática</span> <a href="https://doi.org/10.1186/s13102-021-00296-y">Escalante, 2021</a> · <span class="pd-ev obs">Observacional</span> <a href="https://doi.org/10.3390/sports6040126">Chappell, 2018</a></p>
+  </div>
+</section>
+
+<!-- 05 AGUA -->
+<section id="agua">
+  <span class="sec-num">05 &mdash; ERRO 3 · CORTE DE ÁGUA</span>
+  <h2>A água sai <span class="accent">de todos os lugares</span></h2>
+  <p class="sec-sub">O músculo é o maior reservatório de água do corpo. Adivinhe quem mais perde.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 4</span>
+    <p>O corte excessivo de água esvazia <b>todos os compartimentos</b>, e o músculo, com cerca de 75% de água, perde volume. O corpo reage elevando o <b>antidiurético e a aldosterona</b>, hormônios que passam a poupar água e sódio.</p>
+    <p>O físico sobe flat, e em atletas desidratados em laboratório a força caiu cerca de 5%. Quando a água volta, esses hormônios seguem altos, e o <b>rebote</b> deixa o físico retido e borrado.</p>
+  </div>
+  <div class="duo">
+    <div style="--c:#0891b2"><h4>Hormônio antidiurético</h4><p>Também chamado vasopressina. Sai da hipófise quando o sangue fica <b>mais concentrado</b>. Abre canais de água no fim do néfron e o rim devolve água ao sangue.</p><div class="ex">urina escura e pouca.</div></div>
+    <div style="--c:#7c3aed"><h4>Aldosterona</h4><p>Sai da adrenal quando o <b>volume</b> de sangue cai. Faz o rim segurar sódio (e água por tabela) e perder potássio.</p><div class="ex">retenção quando a água volta.</div></div>
+  </div>
+  <div class="pd-claim">
+    <b>"A força caiu cerca de 5%"</b>
+    <p>O número bate com a metanálise de Savoie: somando 28 estudos, a desidratação reduziu a <b>força em 5,5%</b>, a resistência muscular em 8,3% e a potência anaeróbia em 5,8%. No palco ninguém levanta peso, mas a prova tem aquecimento, poses mantidas por minutos e, às vezes, duas subidas no mesmo dia. Músculo desidratado contrai pior e entra em câimbra mais fácil.</p>
+    <p class="src"><span class="pd-ev meta">Metanálise</span> <a href="https://doi.org/10.1007/s40279-015-0349-0">Savoie, 2015, <i>Sports Medicine</i></a></p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · de onde veio a ideia de "carregar e cortar" água</span>
+    <p>A manobra clássica é beber muita água por dias e cortar de repente perto da prova. A lógica: com muita água entrando, o antidiurético fica baixo e o rim urina muito; ao cortar, o rim levaria algumas horas para "perceber" e continuaria urinando. Funciona para <b>perder peso</b> na balança (lutadores usam). O problema para o fisiculturista é que a balança não é o juiz: a água perdida sai dos três compartimentos, não só de sob a pele.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> Descrita em <a href="https://doi.org/10.3390/sports6040126">Chappell, 2018</a>. No questionário de <a href="https://doi.org/10.1080/15502783.2024.2377178">Homer, 2024</a>, quem usava drogas tinha mais chance de restringir água do que os naturais.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">Prática de treinadores</span>
+    <p>O caso de Barakat mostra o caminho oposto: <b>água alta junto com o carbo</b>, porque o glicogênio precisa de água para ser guardado. O resultado medido foi mais água dentro da célula e dobra de pele menor. A diretriz para naturais de Helms e colegas vai na mesma linha e desaconselha a desidratação. Muitos preparadores hoje só reduzem a água nas últimas horas, e pouco, mais para o abdome ficar plano do que para "secar".</p>
+    <p class="src"><span class="pd-ev prat">Prática</span> <a href="https://doi.org/10.3390/sports10070106">Barakat, 2022</a> · <a href="https://doi.org/10.1186/1550-2783-11-20">Helms, 2014</a></p>
+  </div>
+</section>
+
+<!-- 06 DIURETICO -->
+<section id="diuretico">
+  <span class="sec-num">06 &mdash; ERRO 4 · DIURÉTICO E SAUNA</span>
+  <h2>Sódio, água e, <span class="accent">de brinde, potássio</span></h2>
+  <p class="sec-sub">É o erro com mais internações documentadas.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 5</span>
+    <p>O diurético faz o rim eliminar sódio e água, e os <b>de alça e os tiazídicos levam o potássio junto</b>. A sauna e o suor retiram água e sódio do plasma, e o volume de sangue cai.</p>
+    <p>Usados sem necessidade, deixam o físico flat, com câimbra nas poses e vascularidade em queda. Em relatos de diurético com restrição de líquido, o potássio ficou abaixo de 2 mmol/L (o normal começa perto de 3,5), com <b>paralisia e arritmia</b>.</p>
+  </div>
+  <h2>As três famílias <span class="accent">e onde cada uma age</span></h2>
+  <p class="sec-sub">O néfron é um cano comprido. Cada família fecha uma "porta" de sódio em um trecho diferente.</p>
+  <div class="trio3">
+    <div style="--c:#e11d48"><h4>De alça</h4><p>Agem na <b>alça de Henle</b>, onde o rim recupera cerca de 25% do sódio. São os mais potentes. Perdem potássio, magnésio e cálcio.</p><div class="ex">o que mais derruba volume e potássio.</div></div>
+    <div style="--c:#d97706"><h4>Tiazídicos</h4><p>Agem no <b>túbulo distal</b> (cerca de 5% do sódio). Mais fracos, mas também perdem potássio.</p><div class="ex">muito usados em combinação.</div></div>
+    <div style="--c:#16a34a"><h4>Poupadores de potássio</h4><p>Agem no <b>ducto coletor</b>, bloqueando a aldosterona ou o canal de sódio que ela abre. Fracos como diuréticos. <b>Seguram</b> potássio.</p><div class="ex">o risco aqui é potássio alto.</div></div>
+  </div>
+  <div class="pd-claim">
+    <b>Por que os de alça e os tiazídicos "levam o potássio junto"?</b>
+    <p>Eles bloqueiam o sódio lá no começo ou no meio do cano. Esse sódio que não foi recuperado chega em grande quantidade ao fim do néfron. Ali, o rim tenta salvar o que dá: recupera sódio e, em troca, <b>secreta potássio</b>. Some a isso a aldosterona, que já está alta porque o volume caiu, e que manda fazer exatamente essa troca. Mais sódio chegando, mais aldosterona mandando: o potássio vai embora na urina.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia de livro</span> Guyton, cap. 32 (diuréticos).</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Relato</th><th>O que o atleta fez</th><th>Como chegou ao hospital</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://doi.org/10.1097/JSM.0000000000000763">Pfisterer, 2020</a></td><td>22 anos; tiazídico combinado com poupador de potássio, por conta própria, mais restrição de líquido</td><td>Potássio de <b>1,8 mmol/L</b>, fraqueza nos quatro membros, retenção de urina, eletrocardiograma com QT de 625 ms (o normal fica abaixo de 450)</td></tr>
+        <tr><td><a href="https://doi.org/10.1016/j.ajem.2011.06.029">Mayr, 2012</a></td><td>Fisiculturista profissional usando diurético</td><td>Paralisia por potássio baixo</td></tr>
+        <tr><td>Britschgi, 1991</td><td>Carbo extremo, restrição de sódio e água na última semana</td><td>Potássio e fosfato baixos, lesão muscular e paralisia dos quatro membros</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src"><span class="pd-ev caso">Relato de caso</span> Repare no primeiro: a combinação tinha um poupador de potássio e mesmo assim o potássio despencou. Misturar famílias não "equilibra" a conta.</p>
+  <div class="callout warn">
+    <span class="tag">O dado brasileiro</span>
+    <p>Um estudo acompanhou <b>10 fisiculturistas amadores brasileiros</b> na peak week. O mesmo treinador prescreveu <b>o mesmo protocolo</b> de anabolizantes, diuréticos e outros fármacos para todos. Mesmo com doses altas de anabolizantes, os atletas <b>perderam massa magra</b> na semana, com muito aeróbio e pouca comida. Protocolo igual para corpos diferentes é a definição de "usados sem necessidade" do slide.</p>
+    <p class="src"><span class="pd-ev obs">Observacional</span> <a href="https://doi.org/10.3390/sports12010011">Almeida, 2023</a></p>
+  </div>
+  <div class="callout">
+    <span class="tag">E a sauna?</span>
+    <p>O suor sai do plasma e leva água e sódio (pouco potássio). O volume de sangue cai, a frequência cardíaca sobe e a veia some. Somada a diurético e a pouca água, é a mesma perda de volume por três vias ao mesmo tempo.</p>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Limite de atuação</span>
+    <p>Diurético é remédio de prescrição médica. Não cabe a treinador, consultor ou nutricionista indicar, e este material não traz dose de propósito. O que cabe a você é <b>reconhecer o risco</b> e saber quando mandar o atleta para o pronto-socorro (seção 11).</p>
+  </div>
+</section>
+
+<!-- 07 POTASSIO -->
+<section id="potassio">
+  <span class="sec-num">07 &mdash; ERRO 5 · POTÁSSIO ALTERADO</span>
+  <h2>O íon que <span class="accent">o coração não perdoa</span></h2>
+  <p class="sec-sub">A faixa segura é estreita, e a peak week empurra para os dois lados.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 6</span>
+    <p>O potássio sai do eixo para os dois lados. <b>Baixo</b>, vem do diurético e da insulina do carb up, e <b>alto</b>, do suplemento sem exame, do substituto do sal e do diurético poupador de potássio.</p>
+    <p>Nos dois extremos o coração sofre: há relato de fisiculturista com eletrocardiograma alterado e lesão muscular após combinar diurético, suplemento de potássio e restrição alimentar.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Aprofundamento · por que um íon manda tanto</span>
+    <p>Cerca de <b>98% do potássio</b> do corpo fica dentro das células. Fora, no sangue, fica só um pouquinho: 3,5 a 5,0 mmol/L. É a <b>diferença</b> entre dentro e fora que cria a voltagem de repouso de toda célula que dispara: neurônio, fibra muscular e músculo do coração.</p>
+    <p><b>Potássio baixo no sangue:</b> a diferença aumenta, a célula fica "longe do gatilho" e custa a disparar. Resultado: fraqueza, câimbra, intestino parado, paralisia. No coração, a repolarização atrasa (QT longo) e surgem arritmias.<br>
+    <b>Potássio alto no sangue:</b> a diferença diminui, a célula fica meio disparada e os canais de sódio travam. Resultado: fraqueza também, e o coração pode parar.</p>
+    <p class="src"><span class="pd-ev fis">Fisiologia de livro</span> Potencial de membrana, Guyton cap. 5. Na biblioteca: <a href="contracao-muscular.html">Contração muscular</a>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Régua do potássio</b><span class="muted">arraste e veja o que acontece em cada faixa</span></div>
+    <input type="range" class="gy-range" id="kR" min="1.5" max="7" step="0.1" value="4.2" aria-label="Potássio no sangue">
+    <div class="pd-kbar"><i style="left:0;width:36.4%;background:#e11d48"></i><i style="left:36.4%;width:27.2%;background:#16a34a"></i><i style="left:63.6%;width:36.4%;background:#d97706"></i><span id="kDot"></span></div>
+    <div class="sz-out"><div style="--c:#0284c7"><small>Potássio</small><b id="kVal"></b><span>mmol/L</span></div><div id="kZoneBox"><small>Faixa</small><b id="kZone" style="font-size:17px"></b><span id="kZoneS"></span></div><div style="--c:#64748b"><small>Relatos nesta faixa</small><b id="kCase" style="font-size:14px;line-height:1.3"></b><span></span></div></div>
+    <div class="mc-v mid" id="kTxt"></div>
+  </div>
+  <div class="pd-claim">
+    <b>"Eletrocardiograma alterado e lesão muscular após combinar diurético, suplemento de potássio e restrição alimentar"</b>
+    <p>É o caso de Sturmi e Rutecki: profissional de 27 anos, fraqueza profunda e câimbras. Exames: <b>potássio alto</b> com risco de vida, eletrocardiograma alterado, lesão muscular leve e rim sofrendo por falta de volume. Reverteu com soro e medidas para baixar o potássio. Os autores notam que o quadro lembrava o de outro profissional que <b>morreu</b> usando estratégia parecida.</p>
+    <p>O mecanismo é traiçoeiro: o atleta toma um poupador de potássio "para proteger", acrescenta suplemento de potássio ou sal sem sódio (que é cloreto de potássio), e ainda desidrata. Com pouco volume, o rim filtra menos e não consegue eliminar o excesso.</p>
+    <p class="src"><span class="pd-ev caso">Relato de caso</span> <a href="https://doi.org/10.1080/00913847.1995.11947868">Sturmi e Rutecki, 1995, <i>Phys Sportsmed</i></a></p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Empurra para baixo</th><th>Empurra para cima</th></tr></thead>
+      <tbody>
+        <tr><td>Diurético de alça ou tiazídico (perda na urina)</td><td>Diurético poupador de potássio</td></tr>
+        <tr><td>Insulina do carb up (entra na célula)</td><td>Suplemento de potássio sem exame</td></tr>
+        <tr><td>Aldosterona alta por corte de sal e de água</td><td>Sal sem sódio (cloreto de potássio)</td></tr>
+        <tr><td>Estimulantes do tipo clembuterol e hormônio da tireoide (entra na célula)</td><td>Desidratação forte (o rim filtra menos)</td></tr>
+        <tr><td>Meses de dieta (estoque do corpo baixo)</td><td>Lesão muscular (a fibra rompida solta potássio)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 08 TREINO -->
+<section id="treino">
+  <span class="sec-num">08 &mdash; ERRO 6 · TREINO PESADO</span>
+  <h2>Fibra lesada <span class="accent">enche menos</span></h2>
+  <p class="sec-sub">O erro que mais tem a ver com a sua área.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 7</span>
+    <p>O treino pesado na peak week, sobretudo à falha ou com descida lenta da carga, <b>lesa a fibra muscular</b>. A fibra lesada perde parte do transportador que leva a glicose para dentro e passa a responder pior à insulina.</p>
+    <p>Em ensaios com treino excêntrico, o músculo lesado repôs menos glicogênio por cerca de dois dias, mesmo com carboidrato alto. Quanto mais perto da prova, menos tempo ele tem para se recuperar.</p>
+  </div>
+  <div class="pd-claim">
+    <b>"Perde parte do transportador que leva a glicose para dentro"</b>
+    <p>O transportador é o <b>GLUT4</b>. Ele fica guardado dentro da fibra e sobe para a membrana quando a insulina ou a contração mandam. É a porta por onde a glicose entra para virar glicogênio. No estudo de Asp, o músculo de rato lesado por contrações excêntricas tinha <b>menos GLUT4</b> um e dois dias depois, e o glicogênio continuou baixo por mais de dois dias. A enzima que fabrica glicogênio estava normal: o problema era a porta, não a fábrica.</p>
+    <p class="src"><span class="pd-ev ani">Estudo em animal</span> <a href="https://doi.org/10.1152/jappl.1995.79.4.1338">Asp, 1995, <i>J Appl Physiol</i></a>. Os próprios autores escrevem que o achado sugere, mas não prova, a ligação.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>O estudo de Costill · glicogênio na coxa, perna a perna</b><span class="muted">mmol/kg de músculo seco</span></div>
+    <svg class="gy-svg" id="coSvg" viewBox="0 0 400 240" role="img" aria-label="Glicogênio muscular após exercício concêntrico e excêntrico em 0, 24 e 72 horas"></svg>
+    <div class="legend-row"><span><i style="background:#16a34a"></i>perna do exercício concêntrico (bicicleta)</span><span><i style="background:#e11d48"></i>perna do exercício excêntrico</span></div>
+    <div class="mc-v mid">Oito homens fizeram <b>10 séries de 10 descidas</b> com uma perna só, com 120% da força máxima. Depois pedalaram com as duas. A perna do excêntrico começou com <b>mais</b> glicogênio (gastou menos), mas em 72 horas ficou <b>27% atrás</b> (435 contra 592), mesmo no grupo que comeu 8,5 g/kg de carbo.</div>
+  </div>
+  <p class="src"><span class="pd-ev ens">Ensaio em humanos</span> <a href="https://doi.org/10.1152/jappl.1990.69.1.46">Costill, 1990, <i>J Appl Physiol</i></a></p>
+  <div class="callout warn">
+    <span class="tag">Contexto que o slide não deu</span>
+    <p>O protocolo de Costill é <b>brutal</b>: só descida, com carga acima do máximo, em gente não acostumada. A enzima de lesão muscular (CK) passou de 57 para quase 7.000. Um atleta treinado, fazendo o treino de sempre, sofre muito menos lesão, por causa do efeito protetor da repetição. Então o recado correto é: o perigo na peak week é o treino <b>diferente do habitual</b>. Exercício novo, excêntrico enfatizado, falha onde não havia falha, volume acima do normal.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">Prática de treinadores · o treino da última semana</span>
+    <p><b>Nada novo.</b> Mesmos exercícios, mesma técnica. A semana não é para ganhar nada.</p>
+    <p><b>Longe da falha, sem excêntrico lento.</b> Séries com repetições sobrando preservam a fibra.</p>
+    <p><b>Pernas primeiro.</b> O último treino de pernas costuma ficar vários dias antes da prova, porque coxa é o músculo que mais retém líquido de inflamação e o que mais demora a "secar".</p>
+    <p><b>Treino de depleção, se houver, é leve.</b> Repetições altas, carga moderada, para gastar glicogênio sem lesar. É o gasto que liga a supercompensação, não o dano.</p>
+    <p class="src"><span class="pd-ev prat">Prática</span> <a href="https://doi.org/10.1186/s13102-021-00296-y">Escalante, 2021</a> · <a href="https://doi.org/10.3390/sports8110149">Alves, 2020</a></p>
+  </div>
+</section>
+
+<!-- 09 MANOBRAS -->
+<section id="manobras">
+  <span class="sec-num">09 &mdash; ERRO 7 · MANOBRAS DEMAIS</span>
+  <h2>Um experimento <span class="accent">sem tempo de leitura</span></h2>
+  <p class="sec-sub">É o slide de método científico do carrossel.</p>
+  <div class="aula">
+    <span class="tag">Do post · slide 8</span>
+    <p>O físico da prova resulta de semanas de dados, e cada manobra nova na última semana é um <b>teste sem tempo para ler a resposta</b>. Sódio, água, carbo e diurético agem no mesmo líquido, e os hormônios levam dias para responder.</p>
+    <p>Com várias manobras juntas, ninguém sabe qual causou o desvio, e o erro aparece no palco, flat ou retido. Preparadores observam que o erro mais caro é <b>tratar a oscilação normal como defeito</b>.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Simulador · quantos suspeitos se der errado?</b><span class="muted">marque o que foi mexido na semana</span></div>
+    <div class="pd-checks" id="mnBox">
+      <label><input type="checkbox" value="Carbo"> Carbo</label>
+      <label><input type="checkbox" value="Sódio"> Sódio</label>
+      <label><input type="checkbox" value="Água"> Água</label>
+      <label><input type="checkbox" value="Diurético"> Diurético</label>
+      <label><input type="checkbox" value="Treino"> Treino</label>
+    </div>
+    <div class="sz-out"><div style="--c:#0284c7"><small>Variáveis mexidas</small><b id="mnN">0</b><span>de 5</span></div><div style="--c:#d97706"><small>Pares que interagem</small><b id="mnP">0</b><span>uma mexe na outra</span></div><div style="--c:#e11d48"><small>Explicações possíveis</small><b id="mnC">0</b><span>para um físico ruim</span></div></div>
+    <div class="mc-v mid" id="mnTxt"></div>
+  </div>
+  <div class="callout">
+    <span class="tag">Ponte com Metodologia Científica</span>
+    <p>É o problema da <b>variável de confusão</b>. Em um experimento, você muda uma coisa e segura o resto, para poder dizer que o efeito veio dela. A peak week clássica muda quatro ou cinco coisas no mesmo dia, em uma única pessoa, sem repetição. É um estudo de caso sem controle. Ver <a href="metodologia-3-tipos-de-estudos-2.html">Metodologia 3</a>.</p>
+  </div>
+  <div class="pd-claim">
+    <b>"Tratar a oscilação normal como defeito"</b>
+    <p>O peso e a aparência mudam de um dia para o outro por motivos banais: o sal do jantar, o horário da última refeição, o sono, o intestino, o estresse (o cortisol também retém líquido). Na última semana, com o atleta ansioso e se olhando dez vezes por dia, uma manhã um pouco pior vira "estou retido", o plano muda, e a mudança é que causa o problema. Por isso a comparação tem de ser sempre <b>igual com igual</b>: mesma hora, mesma luz, mesmo espelho, em jejum.</p>
+    <p class="src"><span class="pd-ev prat">Prática de treinadores</span> Observação do próprio post, coerente com as revisões abaixo.</p>
+  </div>
+  <div class="callout ok">
+    <span class="tag">O que as revisões recomendam</span>
+    <p>A revisão de Homer fecha com duas recomendações diretas para treinadores e atletas: <b>mexer no menor número possível de variáveis</b> e <b>testar a carga de carbo antes da prova</b>. A diretriz de Helms diz o mesmo: ensaiar a semana com antecedência. Na prática isso virou o "ensaio geral": duas a quatro semanas antes, o atleta roda a peak week inteira, com fotos diárias, e a semana da prova só repete o que funcionou.</p>
+    <p class="src"><span class="pd-ev prat">Prática</span> <a href="https://doi.org/10.1186/s40798-024-00674-z">Homer, 2024</a> · <a href="https://doi.org/10.1186/1550-2783-11-20">Helms, 2014</a> · <a href="https://doi.org/10.1186/s13102-021-00296-y">Escalante, 2021</a></p>
+  </div>
+  <div class="sim">
+    <div class="sim-head"><b>Jogo · flat ou retido?</b><span class="muted" id="jgSc">0 de 8 acertos</span></div>
+    <div class="molpick" id="jgPick"></div>
+    <p id="jgQ" style="font-weight:700;margin:6px 0"></p>
+    <div class="seg" id="jgAns"></div>
+    <div id="jgV"></div>
+  </div>
+</section>
+
+<!-- 10 PLACAR -->
+<section id="placar">
+  <span class="sec-num">10 &mdash; PLACAR DO POST</span>
+  <h2>O que está <span class="accent">sólido, simplificado ou faltando</span></h2>
+  <p class="sec-sub">Toda edição da série termina com esta conferência.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Afirmação do post</th><th>Veredito</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Glicogênio cheio freia a própria síntese</td><td><span class="pd-v ok">Sólido</span></td><td>Mecanismo de livro.</td></tr>
+        <tr><td>Insulina alta faz o rim reter sódio</td><td><span class="pd-v ok">Sólido</span></td><td>Demonstrado em humanos desde 1975.</td></tr>
+        <tr><td>Potássio abaixo de 2 após cargas de carbo</td><td><span class="pd-v mid">Simplificado</span></td><td>Os relatos existem, mas quase todos são do pós-campeonato e com agravantes (estimulantes, hormônio da tireoide, meses de dieta).</td></tr>
+        <tr><td>Aldosterona sobe cerca de 3 vezes sem sódio</td><td><span class="pd-v ok">Sólido</span></td><td>Cochrane com 195 ensaios; o tamanho exato varia.</td></tr>
+        <tr><td>Desidratação derruba a força em cerca de 5%</td><td><span class="pd-v ok">Sólido</span></td><td>Metanálise: 5,5%.</td></tr>
+        <tr><td>Diurético com restrição de líquido: potássio abaixo de 2</td><td><span class="pd-v ok">Sólido</span></td><td>Relato de 1,8 mmol/L com QT de 625 ms.</td></tr>
+        <tr><td>Potássio alto com suplemento e poupador</td><td><span class="pd-v ok">Sólido</span></td><td>Relato clássico de 1995.</td></tr>
+        <tr><td>Músculo lesado repõe menos glicogênio por 2 dias</td><td><span class="pd-v mid">Simplificado</span></td><td>Verdadeiro, mas com protocolo excêntrico extremo em não treinados; em 72 h a diferença ainda existia. O risco real é o treino fora do habitual.</td></tr>
+        <tr><td>Menos manobras, mais previsível</td><td><span class="pd-v ok">Sólido</span></td><td>Conclusão das revisões da área.</td></tr>
+        <tr><td>O que fazer no lugar dos erros</td><td><span class="pd-v no">Faltou</span></td><td>O post lista os erros e não mostra a alternativa. As seções 3 a 9 deste material preenchem isso.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="tag">Leitura geral</span>
+    <p>É um post <b>bem fundamentado</b>: os números batem com a literatura. A principal limitação é do próprio tema: quase não há ensaio controlado de peak week em fisiculturistas. O que existe são mecanismos de fisiologia, relatos de caso e questionários. Por isso, para <b>o que fazer</b>, a prática dos preparadores pesa tanto quanto os estudos.</p>
+  </div>
+</section>
+
+<!-- 11 PRATICA -->
+<section id="pratica">
+  <span class="sec-num">11 &mdash; DO POST À PRÁTICA</span>
+  <h2>O que levar <span class="accent">para o atendimento</span></h2>
+  <p class="sec-sub">Vale para o atleta de palco e para quem só quer estar bem em uma data: ensaio fotográfico, praia, casamento.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Princípio</th><th>Como aplicar</th></tr></thead>
+      <tbody>
+        <tr><td>O físico se ganha no prep</td><td>Se falta condicionamento a 7 dias, manobra de água não resolve. Chegar pronto uma ou duas semanas antes é a melhor peak week.</td></tr>
+        <tr><td>Ensaio geral</td><td>Rodar a semana completa 2 a 4 semanas antes, com fotos diárias no mesmo horário e na mesma luz.</td></tr>
+        <tr><td>Uma variável por vez</td><td>Se for ajustar, o carbo é a variável com mais evidência. Sódio e água constantes.</td></tr>
+        <tr><td>Carbo conhecido</td><td>Alimentos que o atleta já come, quantidade testada no ensaio.</td></tr>
+        <tr><td>Treino sem novidade</td><td>Mesmos exercícios, longe da falha, pernas primeiro.</td></tr>
+        <tr><td>Decidir pela tendência</td><td>Não mudar o plano por causa de uma manhã. Comparar igual com igual.</td></tr>
+        <tr><td>Pós-prova é parte do plano</td><td>A volta da comida também precisa ser gradual: os piores relatos de potássio vieram do exagero pós-campeonato.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <span class="tag">Sinais de pronto-socorro</span>
+    <p>O próprio post avisa na legenda, e vale decorar: <b>fraqueza que não passa, palpitação, confusão, desmaio ou urina escassa</b> na semana da prova (ou nos dias seguintes) pedem atendimento médico imediato. Some a isso: câimbras fortes e repetidas, formigamento nas mãos e nos pés, e pernas que "não obedecem". Não se trata com isotônico nem com banana.</p>
+  </div>
+  <div class="callout">
+    <span class="tag">Para o aluno que não compete</span>
+    <p>A versão "estilo de vida" do mesmo erro é cortar sal e água três dias antes da praia. A fisiologia é a mesma: aldosterona sobe, o músculo murcha, e o primeiro churrasco devolve tudo com juros. Para uma data, o que funciona é o básico: sal e água constantes, carbo um pouco mais alto na véspera, intestino funcionando e nada de comida nova.</p>
+  </div>
+</section>
+
+<!-- 12 MEMORIA -->
+<section id="memoria">
+  <span class="sec-num">12 &mdash; GATILHOS DE MEMÓRIA</span>
+  <h2>O post em <span class="accent">oito ganchos</span></h2>
+  <p class="sec-sub">Releia antes de explicar para alguém.</p>
+  <div class="mnemo">
+    <div class="mn"><span class="k">💧</span><div><b>A ÁGUA NÃO TEM ENDEREÇO FIXO</b><p>Sob a pele e no sangue é o mesmo compartimento. Secou um, secou o outro, e o músculo vai junto.</p></div></div>
+    <div class="mn"><span class="k">🚰</span><div><b>TORNEIRA COM BOIA</b><p>Glicogênio cheio fecha a glicogênio sintase. O carbo que sobra vira retenção e gás.</p></div></div>
+    <div class="mn"><span class="k">🧂</span><div><b>CORTOU O SAL, LIGOU A ALDOSTERONA</b><p>Renina, angiotensina, aldosterona: o rim passa a guardar sódio e a jogar potássio fora.</p></div></div>
+    <div class="mn"><span class="k">⏳</span><div><b>HORMÔNIO TEM INÉRCIA</b><p>A aldosterona e o antidiurético levam dias para baixar. Por isso o rebote retém.</p></div></div>
+    <div class="mn"><span class="k">K⁺</span><div><b>INSULINA GUARDA, DIURÉTICO JOGA FORA</b><p>Dois caminhos para o potássio baixar. Poupador e suplemento são os caminhos para subir.</p></div></div>
+    <div class="mn"><span class="k">❤️</span><div><b>3,5 A 5: A FAIXA DO CORAÇÃO</b><p>Abaixo de 2,5 ou acima de 6,5 é emergência. Os relatos de fisiculturistas ficaram em 1,6 a 1,9.</p></div></div>
+    <div class="mn"><span class="k">🚪</span><div><b>FIBRA LESADA, PORTA FECHADA</b><p>Menos GLUT4, menos glicose entrando, menos glicogênio. Nada de treino novo na semana.</p></div></div>
+    <div class="mn"><span class="k">🔬</span><div><b>UMA VARIÁVEL POR VEZ</b><p>Cinco manobras juntas dão 31 explicações possíveis para um físico ruim.</p></div></div>
+  </div>
+</section>
+
+<!-- 13 FLASHCARDS -->
+<section id="flashcards">
+  <span class="sec-num">13 &mdash; FLASHCARDS</span>
+  <h2>Toque para <span class="accent">virar</span></h2>
+  <p class="sec-sub">Tente responder antes de virar. Marque os que já sabe para tirar da frente.</p>
+  <div class="fc-tools">
+    <button class="play" type="button" id="fcShuffle">Embaralhar</button>
+    <button class="play ghost" type="button" id="fcHide">Esconder os que já sei</button>
+    <span id="fcCount" style="font-size:13px;color:var(--text-faint)"></span>
+  </div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- 14 TESTE -->
+<section id="teste">
+  <span class="sec-num">14 &mdash; TESTE FINAL</span>
+  <h2>12 questões <span class="accent">comentadas</span></h2>
+  <p class="sec-sub">A explicação aparece depois de responder.</p>
+  <div id="qz"></div>
+</section>
+
+<!-- 15 GLOSSARIO -->
+<section id="glossario">
+  <span class="sec-num">15 &mdash; GLOSSÁRIO E REFERÊNCIAS</span>
+  <h2>Os termos <span class="accent">do post</span></h2>
+  <p class="sec-sub">Referência rápida.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>Peak week</td><td>A última semana antes da prova, usada para ajustar glicogênio e água.</td></tr>
+        <tr><td>Carb up</td><td>Carga de carboidrato para encher o glicogênio muscular.</td></tr>
+        <tr><td>Flat</td><td>Músculo com aparência vazia, sem volume.</td></tr>
+        <tr><td>Retido</td><td>Contorno borrado por líquido fora da célula, sob a pele.</td></tr>
+        <tr><td>Glicogênio</td><td>Forma de estoque da glicose no músculo e no fígado; guarda água junto.</td></tr>
+        <tr><td>Glicogênio sintase</td><td>Enzima que monta o glicogênio; é freada quando o estoque está cheio.</td></tr>
+        <tr><td>Supercompensação</td><td>Estoque de glicogênio acima do normal após esvaziar e recarregar.</td></tr>
+        <tr><td>GLUT4</td><td>Transportador que leva glicose para dentro da fibra muscular.</td></tr>
+        <tr><td>Líquido extracelular</td><td>Água fora das células: plasma mais líquido intersticial.</td></tr>
+        <tr><td>Líquido intersticial</td><td>Água entre as células, inclusive sob a pele.</td></tr>
+        <tr><td>Renina</td><td>Enzima liberada pelo rim quando a pressão ou o sódio caem.</td></tr>
+        <tr><td>Aldosterona</td><td>Hormônio da adrenal que faz o rim reter sódio e eliminar potássio.</td></tr>
+        <tr><td>Hormônio antidiurético</td><td>Vasopressina; faz o rim reter água quando o sangue concentra.</td></tr>
+        <tr><td>Diurético de alça</td><td>Bloqueia a reabsorção de sódio na alça de Henle; perde potássio.</td></tr>
+        <tr><td>Tiazídico</td><td>Bloqueia a reabsorção de sódio no túbulo distal; perde potássio.</td></tr>
+        <tr><td>Poupador de potássio</td><td>Age no ducto coletor; elimina sódio e retém potássio.</td></tr>
+        <tr><td>Hipocalemia</td><td>Potássio no sangue abaixo de 3,5 mmol/L.</td></tr>
+        <tr><td>Hipercalemia</td><td>Potássio no sangue acima de 5,0 mmol/L.</td></tr>
+        <tr><td>Síndrome de realimentação</td><td>Queda de potássio, fosfato e magnésio ao voltar a comer muito após restrição.</td></tr>
+        <tr><td>Rabdomiólise</td><td>Ruptura de fibras musculares com liberação do conteúdo no sangue.</td></tr>
+        <tr><td>Intervalo QT</td><td>Trecho do eletrocardiograma que mede a repolarização; longo demais favorece arritmia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Referências <span class="accent">consultadas</span></h2>
+  <p class="sec-sub">Todas conferidas no PubMed em 18 dez 2026.</p>
+  <ul class="pd-refs">
+    <li>Escalante G et al. Peak week recommendations for bodybuilders: an evidence based approach. <i>BMC Sports Sci Med Rehabil</i>, 2021. <a href="https://doi.org/10.1186/s13102-021-00296-y">doi</a></li>
+    <li>Homer KA et al. Peak week carbohydrate manipulation practices in physique athletes: a narrative review. <i>Sports Med Open</i>, 2024. <a href="https://doi.org/10.1186/s40798-024-00674-z">doi</a></li>
+    <li>Homer KA et al. An examination of the associations between nutritional peaking strategies in physique sport and competitor characteristics. <i>J Int Soc Sports Nutr</i>, 2024. <a href="https://doi.org/10.1080/15502783.2024.2377178">doi</a></li>
+    <li>Homer KA et al. The effect of a bodybuilding carbohydrate-loading protocol on anthropometry. <i>Nutrition</i>, 2024. <a href="https://doi.org/10.1016/j.nut.2024.112528">doi</a></li>
+    <li>Barakat C et al. Can bodybuilding peak week manipulations favorably affect muscle size, subcutaneous thickness, and related body composition variables? <i>Sports</i>, 2022. <a href="https://doi.org/10.3390/sports10070106">doi</a></li>
+    <li>de Moraes WMAM et al. Carbohydrate loading practice in bodybuilders. <i>J Sports Sci Med</i>, 2019. PubMed 31827362</li>
+    <li>Chappell AJ, Simper TN. Nutritional peak week and competition day strategies of competitive natural bodybuilders. <i>Sports</i>, 2018. <a href="https://doi.org/10.3390/sports6040126">doi</a></li>
+    <li>Almeida FN et al. Training, pharmacological ergogenic aids, dehydration, and nutrition strategies during a peak week in competitive Brazilian bodybuilders. <i>Sports</i>, 2023. <a href="https://doi.org/10.3390/sports12010011">doi</a></li>
+    <li>Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation. <i>J Int Soc Sports Nutr</i>, 2014. <a href="https://doi.org/10.1186/1550-2783-11-20">doi</a></li>
+    <li>Alves RC et al. Training programs designed for muscle hypertrophy in bodybuilders: a narrative review. <i>Sports</i>, 2020. <a href="https://doi.org/10.3390/sports8110149">doi</a></li>
+    <li>Graudal NA et al. Effects of low sodium diet versus high sodium diet on blood pressure, renin, aldosterone... <i>Cochrane Database Syst Rev</i>, 2020. <a href="https://doi.org/10.1002/14651858.CD004022.pub5">doi</a></li>
+    <li>Savoie FA et al. Effect of hypohydration on muscle endurance, strength, anaerobic power and capacity and vertical jumping ability: a meta-analysis. <i>Sports Med</i>, 2015. <a href="https://doi.org/10.1007/s40279-015-0349-0">doi</a></li>
+    <li>Costill DL et al. Impaired muscle glycogen resynthesis after eccentric exercise. <i>J Appl Physiol</i>, 1990. <a href="https://doi.org/10.1152/jappl.1990.69.1.46">doi</a></li>
+    <li>Asp S et al. Eccentric muscle damage transiently decreases rat skeletal muscle GLUT-4 protein. <i>J Appl Physiol</i>, 1995. <a href="https://doi.org/10.1152/jappl.1995.79.4.1338">doi</a></li>
+    <li>Pfisterer N et al. Severe acquired hypokalemic paralysis in a bodybuilder after self-medication with triamterene/hydrochlorothiazide. <i>Clin J Sport Med</i>, 2020. <a href="https://doi.org/10.1097/JSM.0000000000000763">doi</a></li>
+    <li>Mayr FB et al. Hypokalemic paralysis in a professional bodybuilder. <i>Am J Emerg Med</i>, 2012. <a href="https://doi.org/10.1016/j.ajem.2011.06.029">doi</a></li>
+    <li>Lee TW et al. Severe hypokalemic paralysis and rhabdomyolysis occurring after binge eating in a young bodybuilder. <i>Medicine</i>, 2017. <a href="https://doi.org/10.1097/MD.0000000000008251">doi</a></li>
+    <li>Cheung KKT et al. Life-threatening hypokalemic paralysis in a young bodybuilder. <i>Case Rep Endocrinol</i>, 2014. <a href="https://doi.org/10.1155/2014/483835">doi</a></li>
+    <li>Bonnar CE et al. Making weight: acute muscle weakness and hypokalaemia exacerbated by thyrotoxicosis factitia in a bodybuilder. <i>Endocrinol Diabetes Metab Case Rep</i>, 2021. <a href="https://doi.org/10.1530/EDM-21-0060">doi</a></li>
+    <li>Lapinskienė I et al. Consequences of an extreme diet in the professional sport: refeeding syndrome to a bodybuilder. <i>Clin Nutr ESPEN</i>, 2018. <a href="https://doi.org/10.1016/j.clnesp.2017.10.003">doi</a></li>
+    <li>Sturmi JE, Rutecki GW. When competitive bodybuilders collapse. <i>Phys Sportsmed</i>, 1995. <a href="https://doi.org/10.1080/00913847.1995.11947868">doi</a></li>
+    <li>Britschgi F, Zünd G. Bodybuilding: hypokalemia and hypophosphatemia. <i>Schweiz Med Wochenschr</i>, 1991. PubMed 1925444</li>
+    <li>Citados como clássicos, sem consulta direta nesta edição: Olsson e Saltin, 1970 (glicogênio e água); DeFronzo, 1975 (insulina e sódio no rim).</li>
+  </ul>
+  <div class="callout">
+    <span class="tag">Para ir além na biblioteca</span>
+    <p><a class="xlink" href="ciclo-de-carboidratos.html">Ciclo de carboidratos</a><a class="xlink" href="bioquimica-3-bioenergetica.html">Bioquímica 3 · Bioenergética</a><a class="xlink" href="guyton-2-sistemas-de-controle.html">Guyton 2 · Sistemas de controle</a><a class="xlink" href="contracao-muscular.html">Contração muscular</a><a class="xlink" href="farmacologia-hormonal-4-exames-monitoramento.html">Farmacologia 4 · Exames</a><a class="xlink" href="metodologia-3-tipos-de-estudos-2.html">Metodologia 3 · Tipos de estudos</a></p>
+  </div>
+  <div class="nav-next"><a href="index.html"><span class="lbl">Próximo post</span><span class="ttl">Em breve &rarr;</span></a></div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="star" viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>
+  <p>Posts Destrinchados &middot; Nº 01 &middot; Peak week: os 7 erros</p>
+  <div class="tag-row">MG COACH</div>
+  <p style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">Material de estudo que analisa um post público de @the.chemist.01 (18 dez 2026). Os blocos azuis resumem o que o post afirma; todo o resto é explicação, conferência com a literatura e aplicação. Conteúdo educativo: não substitui avaliação médica e não traz prescrição de medicamentos. Conteúdo de estudo MG COACH.</p>
+</footer>
+<script src="mgcoach.js"></script>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){var e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n,d){return (+n).toFixed(d===undefined?1:d).replace('.',',')}
+
+/* ---------- compartimentos ---------- */
+(function(){
+ var seg=$('cpSeg');if(!seg)return;
+ var D={
+  base:[100,100,100,'<b>Referência.</b> O físico que o atleta construiu no prep. Qualquer manobra parte daqui, e cada uma tem um custo.'],
+  carbok:[112,102,101,'<b>Cheio.</b> O glicogênio sobe e leva água para <b>dentro</b> da fibra. Fora da célula quase nada muda. É o resultado que a semana procura.'],
+  carbex:[113,122,106,'<b>Retido.</b> O músculo já estava no teto, então dentro da célula não entra mais. A insulina alta faz o rim segurar sódio, e a água extra fica <b>entre as células</b>, sob a pele.'],
+  sodio:[96,84,82,'<b>Flat e sem veia.</b> Menos sódio, menos líquido fora da célula e menos plasma. A aldosterona dispara. Quando o sal voltar, a barra azul passa dos 100.'],
+  agua:[90,86,84,'<b>Flat.</b> A água sai dos três lugares. O músculo, que é o maior reservatório, perde volume. Antidiurético e aldosterona sobem e preparam o rebote.'],
+  diur:[93,78,76,'<b>Seco, flat e arriscado.</b> O diurético tira sódio e água de fora da célula, e o plasma cai junto: menos veia, câimbra, pressão baixa. E o potássio vai embora na urina.']
+ };
+ function show(k){var d=D[k];['cpA','cpB','cpC'].forEach(function(id,i){var v=d[i];$(id).style.width=Math.min(100,v/1.25)+'%';$(id+'t').textContent=v===100?'igual':(v>100?'+':'\u2212')+Math.abs(v-100)+'%'});
+  $('cpTxt').innerHTML=d[3]}
+ seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show(b.dataset.k)});
+ show('base');
+})();
+
+/* ---------- SRAA passo a passo ---------- */
+(function(){
+ var L=$('raList');if(!L)return;var li=L.querySelectorAll('li'),cur=0;
+ function r(){li.forEach(function(x,i){x.classList.toggle('on',i===cur);x.classList.toggle('past',i<cur)});$('raCount').textContent='passo '+(cur+1)+' de '+li.length;$('raNext').disabled=cur===li.length-1}
+ $('raNext').onclick=function(){if(cur<li.length-1){cur++;r()}};
+ $('raReset').onclick=function(){cur=0;r()};
+ r();
+})();
+
+/* ---------- régua do potássio ---------- */
+(function(){
+ var R=$('kR');if(!R)return;
+ var Z=[
+  [2.5,'Grave: baixo','#e11d48','emergência','<b>Emergência.</b> Paralisia que sobe das pernas, respiração fraca, arritmias. É a faixa em que os fisiculturistas dos relatos chegaram ao hospital.','Cheung 1,6 · Lee 1,8 · Pfisterer 1,8 · Bonnar 1,9'],
+  [3.0,'Baixo moderado','#e11d48','hipocalemia','<b>Fraqueza e câimbras fortes.</b> O intestino desacelera, o eletrocardiograma começa a mudar (onda T achatada, onda U).','sem relato específico'],
+  [3.5,'Baixo leve','#d97706','hipocalemia','<b>Quase sem sintoma.</b> Cansaço, câimbra na pose. Muita gente está aqui sem saber no fim do prep, e é daqui que uma carga de carbo ou um diurético empurra para baixo.','sem relato específico'],
+  [5.01,'Normal','#16a34a','3,5 a 5,0','<b>Faixa normal.</b> Célula com voltagem de repouso certa: músculo contrai e relaxa bem, coração no ritmo.','é onde o atleta deve subir ao palco'],
+  [6.0,'Alto leve','#d97706','hipercalemia','<b>Em geral sem sintoma.</b> É o perigo: não avisa. Aparece em quem soma poupador de potássio, suplemento e sal sem sódio.','sem relato específico'],
+  [6.5,'Alto moderado','#d97706','hipercalemia','<b>Fraqueza, formigamento.</b> O eletrocardiograma mostra onda T alta e pontuda.','sem relato específico'],
+  [99,'Grave: alto','#e11d48','emergência','<b>Emergência.</b> Risco de parada cardíaca. Foi o lado em que caiu o profissional do relato de 1995, com diurético, suplemento de potássio e desidratação.','Sturmi e Rutecki, 1995']
+ ];
+ function upd(){var v=+R.value,z=Z.filter(function(q){return v<q[0]})[0];
+  $('kVal').textContent=fmt(v,1);$('kZone').textContent=z[1];$('kZone').style.color=z[2];$('kZoneS').textContent=z[3];$('kZoneBox').style.setProperty('--c',z[2]);
+  $('kTxt').innerHTML=z[4];$('kCase').textContent=z[5];$('kDot').style.left=((v-1.5)/5.5*100)+'%'}
+ R.addEventListener('input',upd);upd();
+})();
+
+/* ---------- gráfico de Costill ---------- */
+(function(){
+ var s=$('coSvg');if(!s)return;
+ var T=['logo após','24 horas','72 horas'],C=[90,395,592],E=[168,329,435],X0=48,Y0=200,H=170,MAX=640;
+ function y(v){return Y0-v/MAX*H}
+ [0,200,400,600].forEach(function(g){el('line',{x1:X0,x2:392,y1:y(g),y2:y(g),stroke:'currentColor','stroke-opacity':.12},s);tx(s,X0-6,y(g)+4,g,{'text-anchor':'end','class':'sm'})});
+ T.forEach(function(t,i){var gx=X0+22+i*114;
+  el('rect',{x:gx,y:y(C[i]),width:38,height:Y0-y(C[i]),rx:5,fill:'#16a34a'},s);
+  el('rect',{x:gx+42,y:y(E[i]),width:38,height:Y0-y(E[i]),rx:5,fill:'#e11d48'},s);
+  tx(s,gx+19,y(C[i])-5,C[i],{'text-anchor':'middle'});tx(s,gx+61,y(E[i])-5,E[i],{'text-anchor':'middle'});
+  tx(s,gx+40,Y0+18,t,{'text-anchor':'middle','class':'sm'})});
+})();
+
+/* ---------- manobras ---------- */
+(function(){
+ var B=$('mnBox');if(!B)return;
+ function upd(){var n=B.querySelectorAll('input:checked').length,p=n*(n-1)/2,c=n?Math.pow(2,n)-1:0;
+  $('mnN').textContent=n;$('mnP').textContent=p;$('mnC').textContent=c;
+  var t=n===0?'<b>Plano mantido.</b> Se o físico oscilar, é oscilação normal. Nada para investigar.':
+   n===1?'<b>Um suspeito só.</b> Se o físico piorar, você sabe o que foi e sabe o que desfazer. É assim que se aprende com a semana.':
+   n<=3?'<b>Já complicou.</b> '+c+' explicações possíveis: cada manobra sozinha ou em combinação. E todas agem no mesmo líquido fora da célula.':
+   '<b>Impossível de ler.</b> '+c+' explicações possíveis e '+p+' pares interagindo, com hormônios que levam dias para responder. Se der certo, ninguém sabe por quê. Se der errado, também não.';
+  $('mnTxt').innerHTML=t}
+ B.addEventListener('change',upd);upd();
+})();
+
+/* ---------- jogo flat ou retido ---------- */
+(function(){
+ var pick=$('jgPick');if(!pick)return;
+ var O=['Flat','Retido','Risco de saúde'];
+ var I=[
+  {n:'Caso 1',q:'Dobrou o arroz na véspera "para garantir" e acordou com o abdome estufado.',a:1,e:'O glicogênio já estava no teto. O excedente fermentou no intestino e a insulina alta segurou sódio e água fora da célula.'},
+  {n:'Caso 2',q:'Sete dias sem sal. No palco, sem veia e sem volume.',a:0,e:'Menos sódio é menos líquido fora da célula e menos plasma. O músculo murcha e a vascularização some.'},
+  {n:'Caso 3',q:'Sete dias sem sal e, depois da pesagem, um prato bem salgado. Acordou borrado.',a:1,e:'A aldosterona ainda estava alta. Todo o sódio que entrou foi retido com água.'},
+  {n:'Caso 4',q:'Diurético mais sauna mais meio copo de água no dia. Câimbras e coração disparado.',a:2,e:'Três vias de perda de volume e de potássio ao mesmo tempo. Palpitação com câimbra na peak week é pronto-socorro.'},
+  {n:'Caso 5',q:'Treino de pernas até a falha, com descida lenta, três dias antes. Coxa inchada e sem corte.',a:1,e:'Fibra lesada inflama e acumula líquido, e ainda repõe menos glicogênio. Retida por fora e vazia por dentro.'},
+  {n:'Caso 6',q:'Cortou a água 36 horas antes. Subiu "seco", mas pequeno.',a:0,e:'A água saiu também de dentro do músculo, que tem cerca de 75% de água.'},
+  {n:'Caso 7',q:'Poupador de potássio, cápsulas de potássio e sal sem sódio "para não ter câimbra".',a:2,e:'Três fontes de potássio para cima, sem exame. É a combinação do relato de 1995.'},
+  {n:'Caso 8',q:'Depois da prova, quatro dias de rodízio. Pernas fracas, não consegue levantar da cama.',a:2,e:'Quadro dos relatos de potássio abaixo de 2: a insulina joga o potássio para dentro da célula em um corpo já depletado.'}
+ ];
+ var done={},ok=0;
+ I.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.onclick=function(){sel(i)};pick.appendChild(b)});
+ function sel(i){var x=I[i],a=$('jgAns');pick.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $('jgQ').textContent=x.q;a.innerHTML='';$('jgV').innerHTML='';
+  O.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=function(){if(a.dataset.d==='1')return;a.dataset.d='1';var right=k===x.a;a.querySelectorAll('button')[x.a].classList.add('ok');if(!right)b.classList.add('no');a.querySelectorAll('button').forEach(function(z){z.disabled=true});
+    if(!(i in done)){done[i]=right;if(right)ok++;pick.querySelectorAll('button')[i].classList.add(right?'done':'miss')}
+    $('jgSc').textContent=ok+' de '+I.length+' acertos';
+    $('jgV').innerHTML='<div class="mc-v '+(right?'ok':'no')+'"><b>'+(right?'Isso!':'Não exatamente.')+'</b> '+x.e+'</div>'};a.appendChild(b)});
+  a.dataset.d='0'}
+ sel(0);
+})();
+
+/* ---------- flashcards ---------- */
+(function(){
+ var grid=$('fcGrid');if(!grid)return;
+ var F=[
+  ['Base','Quais são os três objetivos da peak week?','<b>Músculo cheio</b> (glicogênio e água dentro da fibra), <b>pele fina</b> (pouco líquido sob a pele) e <b>abdome plano</b>.'],
+  ['Base','Flat x retido?','<b>Flat</b>: falta água dentro do músculo e no sangue. <b>Retido</b>: sobra água entre as células, sob a pele.'],
+  ['Base','Por que não dá para tirar só a "água da pele"?','O líquido sob a pele e o plasma são o <b>mesmo compartimento</b> (extracelular). Secou um, secou o outro.'],
+  ['Base','Quanta água acompanha 1 g de glicogênio?','Cerca de <b>3 g</b>. Por isso glicogênio alto dá volume.'],
+  ['Carb up','Qual enzima é freada pelo glicogênio cheio?','A <b>glicogênio sintase</b>. Funciona como torneira com boia.'],
+  ['Carb up','O que a insulina alta faz no rim?','Aumenta a <b>reabsorção de sódio</b>. A água vai junto e fica fora da célula.'],
+  ['Carb up','Por que a insulina baixa o potássio do sangue?','Ela acelera a <b>bomba de sódio e potássio</b>, que joga potássio para <b>dentro</b> da célula.'],
+  ['Carb up','Carga antecipada x carga no fim?','<b>Antecipada</b>: carbo alto no começo da semana, sobra tempo para corrigir. <b>No fim</b>: últimos 1 a 3 dias, mais usada (45%), menos margem.'],
+  ['Sódio','O que o rim libera quando o sódio cai?','<b>Renina</b>, que leva à angiotensina II e à <b>aldosterona</b>.'],
+  ['Sódio','Quanto a aldosterona subiu na Cochrane?','<b>+104 pg/mL</b> em 195 ensaios, algo entre o dobro e o triplo. A renina também subiu.'],
+  ['Sódio','Por que o sal que volta deixa retido?','A aldosterona <b>demora dias</b> para baixar. O sódio que entra é retido com água.'],
+  ['Sódio','O que o sódio tem a ver com absorver carbo?','A glicose entra no intestino <b>de carona com o sódio</b> (SGLT1).'],
+  ['Água','Quais hormônios sobem no corte de água?','<b>Antidiurético</b> (sangue concentrado) e <b>aldosterona</b> (volume baixo).'],
+  ['Água','Quanto a desidratação tira de força?','<b>5,5%</b> na metanálise de Savoie; resistência muscular, 8,3%.'],
+  ['Diurético','Quais famílias perdem potássio?','<b>De alça</b> e <b>tiazídicos</b>. Os poupadores fazem o contrário.'],
+  ['Diurético','Por que o de alça perde potássio?','Chega <b>mais sódio</b> ao fim do néfron e a <b>aldosterona</b> está alta: o rim troca sódio por potássio.'],
+  ['Potássio','Faixa normal do potássio no sangue?','<b>3,5 a 5,0 mmol/L</b>. Os relatos de fisiculturistas ficaram entre 1,6 e 1,9.'],
+  ['Potássio','O que empurra o potássio para cima?','<b>Poupador</b> de potássio, <b>suplemento</b> sem exame, <b>sal sem sódio</b> e desidratação forte.'],
+  ['Treino','O que é GLUT4 e o que a lesão faz com ele?','A <b>porta da glicose</b> na fibra. No músculo lesado por excêntrico há menos GLUT4 por 1 a 2 dias.'],
+  ['Método','Qual a recomendação central das revisões?','Mexer no <b>menor número de variáveis</b> e <b>ensaiar antes</b> da prova.']
+ ];
+ var KEY='pd01-fc-known',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var hide=false,order=F.map(function(_,i){return i});
+ function count(){$('fcCount').textContent=Object.keys(known).length+' de '+F.length+' marcados como "já sei"'}
+ function render(){grid.innerHTML='';order.forEach(function(i){var f=F[i];if(hide&&known[i])return;var c=document.createElement('div');c.className='fc'+(known[i]?' known':'');c.innerHTML='<div class="fc-in"><div class="fc-f"><small>'+f[0]+'</small><b>'+f[1]+'</b></div><div class="fc-b"><div>'+f[2]+'</div><div class="fc-mark"><label style="cursor:pointer"><input type="checkbox" '+(known[i]?'checked':'')+'> já sei este</label></div></div></div>';
+  c.addEventListener('click',function(e){if(e.target.closest('label'))return;c.classList.toggle('flip')});
+  c.querySelector('input').addEventListener('change',function(e){e.stopPropagation();if(this.checked)known[i]=1;else delete known[i];c.classList.toggle('known',!!known[i]);try{localStorage.setItem(KEY,JSON.stringify(known))}catch(err){}count()});
+  grid.appendChild(c)});count()}
+ $('fcShuffle').onclick=function(){shuffle(order);render()};
+ $('fcHide').onclick=function(){hide=!hide;this.textContent=hide?'Mostrar todos':'Esconder os que já sei';render()};
+ render();
+})();
+
+/* ---------- teste ---------- */
+var QZ=[
+ {q:'Um atleta diz que vai "tirar só a água de baixo da pele". Qual é o problema fisiológico da ideia?',a:['O líquido sob a pele e o plasma são o mesmo compartimento, então o volume de sangue cai junto','A água sob a pele não existe','A água sob a pele só sai com diurético de alça','O líquido sob a pele é intracelular'],c:0,e:'Intersticial e plasma formam o extracelular e trocam água e sódio livremente. Secar um seca o outro.'},
+ {q:'Por que o carbo extra, depois que o glicogênio encheu, não aumenta mais o volume do músculo?',a:['Porque o glicogênio cheio freia a glicogênio sintase','Porque a insulina para de ser liberada','Porque o GLUT4 é destruído pelo carbo','Porque o rim elimina a glicose'],c:0,e:'A enzima que monta o glicogênio é inibida pelo próprio estoque. O excedente não entra.'},
+ {q:'O atleta exagerou no carb up e ficou "retido". Qual mecanismo explica a água sob a pele?',a:['A insulina alta aumenta a reabsorção de sódio no rim','O glicogênio vaza da fibra','O potássio alto puxa água','A aldosterona cai'],c:0,e:'Sódio retido fica fora da célula e segura água no mesmo lugar.'},
+ {q:'Na revisão Cochrane (195 ensaios), reduzir o sódio da dieta fez:',a:['Subir renina, aldosterona e noradrenalina','Cair renina e aldosterona','Subir só a pressão arterial','Nenhuma mudança hormonal'],c:0,e:'A resposta do corpo ao corte de sal é hormonal: ele passa a poupar sódio.'},
+ {q:'Depois de 7 dias sem sal, o atleta volta a comer sal e retém. Por quê?',a:['A aldosterona leva dias para baixar e o sódio que entra é retido','O sal novo é mais forte','O glicogênio expulsa a água','O antidiurético caiu'],c:0,e:'É a inércia hormonal: o rim ainda está em modo de economia.'},
+ {q:'Segundo a metanálise de Savoie, a desidratação reduz a força muscular em cerca de:',a:['5,5%','0,5%','20%','Não reduz'],c:0,e:'E reduz a resistência muscular em 8,3%. Poses longas e aquecimento sentem.'},
+ {q:'Qual família de diurético tende a ELEVAR o potássio?',a:['Poupadores de potássio','De alça','Tiazídicos','Todas baixam'],c:0,e:'Eles bloqueiam a troca de sódio por potássio no ducto coletor. Somados a suplemento de potássio, o risco é hipercalemia.'},
+ {q:'Um fisiculturista chega ao hospital com potássio de 1,8 mmol/L. Qual combinação aparece nos relatos publicados?',a:['Diurético tiazídico com restrição de líquido','Excesso de sal','Creatina com água','Dieta rica em frutas'],c:0,e:'Relato de Pfisterer, 2020: paralisia e QT de 625 ms. Outros relatos envolvem cargas enormes de carbo após a prova.'},
+ {q:'Por que potássio baixo causa fraqueza e paralisia?',a:['A diferença entre dentro e fora da célula aumenta e a fibra fica mais difícil de disparar','Porque falta ATP','Porque o cálcio some do músculo','Porque o glicogênio acaba'],c:0,e:'O potássio define a voltagem de repouso. Com menos potássio fora, a célula fica hiperpolarizada.'},
+ {q:'No estudo de Costill, a perna que fez exercício excêntrico:',a:['Repôs menos glicogênio em 72 h, mesmo com muito carbo','Repôs mais glicogênio','Não gastou glicogênio','Só repôs com 8,5 g/kg'],c:0,e:'435 contra 592 mmol/kg. Com mais carbo os dois lados subiram, mas a perna lesada continuou atrás.'},
+ {q:'Qual é a leitura mais correta do "erro do treino pesado" para um atleta treinado?',a:['O risco é o treino diferente do habitual: exercício novo, excêntrico enfatizado, falha','Não se deve treinar na peak week','Só o treino de pernas lesa','Treinar pesado sempre impede o carb up'],c:0,e:'O protocolo de Costill era extremo e em não treinados. Quem repete o treino de sempre tem o efeito protetor da repetição.'},
+ {q:'O que as revisões sobre peak week recomendam a treinadores e atletas?',a:['Mexer em poucas variáveis e ensaiar a estratégia antes da prova','Cortar sódio e água juntos','Usar o mesmo protocolo para todos','Deixar para decidir na véspera'],c:0,e:'Conclusão de Homer, 2024, alinhada a Escalante, 2021, e Helms, 2014.'}
+];
+(function(){
+ var box=$('qz');if(!box)return;var ok=0,n=0;
+ QZ.forEach(function(q){var idx=q.a.map(function(_,k){return k});shuffle(idx);q.c=idx.indexOf(q.c);q.a=idx.map(function(k){return q.a[k]})});
+ var sc=document.createElement('p');sc.className='qscore';
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<p class="q">'+(i+1)+'. '+q.q+'</p>'+q.a.map(function(a,j){return '<button type="button" data-j="'+j+'">'+a+'</button>'}).join('')+'<p class="ex">'+q.e+'</p>';box.appendChild(d);
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('done'))return;d.classList.add('done');n++;var j=+b.dataset.j;if(j===q.c)ok++;d.querySelectorAll('button')[q.c].classList.add('ok');if(j!==q.c)b.classList.add('no');sc.textContent=ok+' de '+n+' certas'+(n===QZ.length?(ok===n?' · perfeito!':(ok>=9?' · muito bem!':' · revise os flashcards')):'')})})});
+ box.appendChild(sc);
+})();
+})();
+</script>
+</body>
+</html>
