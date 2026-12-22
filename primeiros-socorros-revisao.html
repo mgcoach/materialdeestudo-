@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html data-solta lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -139,13 +139,15 @@ footer{max-width:760px;margin:0 auto;padding:0 1rem 3rem;color:var(--muted);font
 </style>
 <link rel="stylesheet" href="tutoria-skin.css">
 <script>try{if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<!-- IMERSAO --><script src="areas.js"></script><link rel="stylesheet" href="imersao.css"><script src="palco.js" defer></script><script src="imersao.js" defer></script><!-- /IMERSAO -->
 </head>
-<body>
+<body><!-- CAPA --><div class="capa"><a class="mca" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg>MG COACH<span>Biblioteca</span></a><h1>Primeiros Socorros</h1><p class="lede">Revisão completa: o conteúdo da prova anterior em versão compacta e os assuntos novos (emergências clínicas, intoxicação e parto), na ordem do atendimento.</p></div>
+<div class="folha">
 <div class="bar"><div class="t">Primeiros Socorros · NUC002</div><a class="btn" href="#indice">Índice</a></div>
 
-<header class="hero">
-  <h1><i class="cross" aria-hidden="true"></i>Primeiros Socorros</h1>
-  <p>Revisão completa: o conteúdo da prova anterior em versão compacta e os assuntos novos (emergências clínicas, intoxicação e parto), na ordem do atendimento.</p>
+<header class="hero propria">
+  <div role="presentation" class="na-capa"><i class="cross" aria-hidden="true"></i>Primeiros Socorros</div>
+  <p class="na-capa">Revisão completa: o conteúdo da prova anterior em versão compacta e os assuntos novos (emergências clínicas, intoxicação e parto), na ordem do atendimento.</p>
   <div class="plan">
     <strong>Plano para hoje</strong>
     <ol>
@@ -739,5 +741,6 @@ footer{max-width:760px;margin:0 auto;padding:0 1rem 3rem;color:var(--muted);font
   Base: aulas da unidade Primeiros Socorros NUC002 (prova anterior + Parto de emergência, Intoxicação exógena e animais com veneno), anotações do caderno, diretrizes da AHA 2025 e orientações do Ministério da Saúde/Instituto Butantan. Material de revisão: em caso de divergência, vale o que o professor enfatizou em sala.
 </footer>
 <script>(function(){var b=document.querySelector('.bar-in')||document.querySelector('.bar');if(!b||b.querySelector('.mgb'))return;var a=document.createElement('a');a.className='mgb';a.href='index.html';a.title='Voltar à Biblioteca';a.setAttribute('aria-label','Voltar à Biblioteca MG COACH');a.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>';b.insertBefore(a,b.firstChild)})();</script>
+</div><!-- /folha -->
 </body>
 </html>

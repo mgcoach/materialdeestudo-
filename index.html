@@ -2,323 +2,70 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblioteca MG COACH · seu mapa de estudos</title>
-<meta name="description" content="Biblioteca de estudos MG COACH: fisiologia, biomecânica, treino, nutrição, hormônios e graduação, com séries, trilhas e materiais ligados entre si.">
-<meta property="og:title" content="Biblioteca MG COACH">
-<meta property="og:description" content="Tudo o que você estuda, ligado entre si.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MG Estudos · biblioteca</title>
+<meta name="description" content="Biblioteca de estudos: fisiologia, biomecânica, treino, nutrição, hormônios e graduação, com revisão diária, séries e materiais ligados entre si.">
+<meta property="og:title" content="MG Estudos">
+<meta property="og:description" content="Seu corpo de conhecimento.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mgcoach.github.io/materialdeestudo-/">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff;--ink:#111;--mut:#5f6470;--line:#e7e7ea;--soft:#f4f4f5;--or:#ff6b1a;--or-ink:#c2410c;--or-soft:#fff1e8;--dark:#121214;--r:18px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,.pp{font-family:Poppins,system-ui,sans-serif}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:8px}
-/* topo */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #ececef}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:10px;font:800 18px Poppins,sans-serif;white-space:nowrap}
-.logo b{color:var(--or)}
-.search{flex:1 1 300px;display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid #e4e4e7;border-radius:14px;padding:0 14px;height:46px}
-.search input{border:0;background:transparent;font:16px Inter,sans-serif;flex:1;outline:none;color:var(--ink)}
-.kbd{font-size:12px;border:1px solid #d4d4d8;border-radius:6px;padding:1px 6px;color:var(--mut)}
-.nav{display:flex;gap:4px;font-weight:600;font-size:14px;flex-wrap:wrap}
-.nav a{padding:10px 12px;border-radius:10px;color:var(--mut)}
-.nav a:hover,.nav a.on{background:var(--or-soft);color:var(--or-ink)}
-@media (max-width:760px){.nav,.kbd{display:none}.search{flex-basis:180px;height:42px}.logo{font-size:16px}.top .wrap{flex-wrap:nowrap}}
-/* hero */
-.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:40px;padding-bottom:22px}
-.eyebrow{margin:0 0 10px;font-weight:700;color:var(--or-ink);font-size:14px}
-.hero h1{margin:0;font-size:clamp(34px,5.4vw,54px);line-height:1.04;letter-spacing:-.02em;max-width:780px;text-wrap:balance}
-.hero p.lead{margin:14px 0 0;font-size:18px;color:var(--mut);max-width:680px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;border:0}
-.btn.or{background:var(--or);color:#0a0a0a}
-.btn.ghost{background:var(--soft);color:var(--ink)}
-/* mapa */
-.map{position:relative;height:480px;border-radius:28px;overflow:hidden;border:1px solid #1f1f23;color:#f4f4f5;background:radial-gradient(45% 60% at 50% 50%,rgba(255,107,26,.28),rgba(10,10,10,0) 70%),var(--dark)}
-.map svg.lines{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;transform:translate(-50%,-50%);background:#18181b;border:1.5px solid var(--c);border-radius:16px;padding:12px 16px;display:flex;gap:10px;align-items:center;color:#f4f4f5;transition:transform .2s,box-shadow .2s;white-space:nowrap}
-.node:hover,.node.on{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent)}
-.node i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.node b{font:700 16px Poppins,sans-serif;display:block}
-.node small{font-size:12px;color:#a1a1aa}
-.node.center{background:var(--or);color:#0a0a0a;border:0;padding:18px 26px;box-shadow:0 0 0 12px rgba(255,107,26,.16),0 0 60px rgba(255,107,26,.45)}
-.node.center small{color:#3b1d0a}
-.map .leg{position:absolute;left:20px;bottom:16px;font-size:12px;color:#71717a}
-@media (max-width:760px){.map{height:auto;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.map svg.lines,.map .leg{display:none}.node,.node.center{position:static;transform:none;white-space:normal;padding:12px;gap:8px;align-items:flex-start}.node i{margin-top:6px;width:8px;height:8px}.node b{font-size:14px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}.node small{display:block;font-size:11.5px;line-height:1.35;margin-top:3px}.node.center{grid-column:1/-1;justify-content:center;align-items:center;padding:14px}.node.center b{font-size:17px}.node:hover,.node.on{transform:none}}
-/* blocos */
-section.blk{padding-top:34px}
-.blk h2{margin:0 0 14px;font-size:24px;letter-spacing:-.01em}
-.blk .sub{margin:-8px 0 16px;color:var(--mut)}
-.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.row-head a{font-size:14px;color:var(--mut);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.stat{border:1px solid var(--line);border-radius:20px;padding:18px 20px}
-.stat span{font-size:13px;color:var(--mut)}
-.stat b{display:block;font:700 30px Poppins,sans-serif;margin-top:2px}
-.dots{display:flex;gap:6px;margin-top:10px}.dots i{flex:1;height:8px;border-radius:9px;background:#eeeef0}.dots i.on{background:var(--or)}
-@media (max-width:700px){.stats{grid-template-columns:1fr}}
-.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:900px){.cards3{grid-template-columns:1fr}}
-.cont{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:block;background:#fff;transition:transform .2s,box-shadow .2s}
-.cont:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
-.cont .cv{height:120px;position:relative;background:#111 center/cover}
-.cont .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 65%)}
-.cont .bd{padding:14px 16px 16px}
-.tagc{font-size:12px;font-weight:700}
-.cont b{display:block;font:700 17px/1.25 Poppins,sans-serif;margin-top:2px}
-.cont .meta{font-size:13px;color:var(--mut);margin-top:4px}
-.empty{border:1px dashed #d4d4d8;border-radius:20px;padding:22px;color:var(--mut)}
-/* trilhas */
-.trails{display:grid;gap:14px}
-.trail{border:1px solid var(--line);border-radius:22px;padding:18px}
-.trail h3{margin:0 0 4px;font-size:18px}
-.trail p{margin:0 0 12px;color:var(--mut);font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
-.step{border-radius:16px;padding:14px;background:var(--soft);border:1px solid transparent;display:block}
-.step.done{background:#fff4ec;border-color:#ffd8bf}
-.step.now{background:var(--or);color:#0a0a0a}
-.step em{font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}.step.done em{color:var(--or-ink)}.step.now em{color:#3b1d0a}
-.step div{font:600 14px/1.3 Poppins,sans-serif;margin-top:4px}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
-/* prateleiras */
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,16vw,196px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
-.poster{position:relative;display:block;aspect-ratio:2/3;border-radius:16px;overflow:hidden;color:#fff;background:#111 center/cover;scroll-snap-align:start;box-shadow:0 10px 24px rgba(0,0,0,.16);transition:transform .2s}
-.poster:hover{transform:scale(1.04)}
-.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.9))}
-.poster .n{position:absolute;left:10px;top:10px;z-index:1;font-size:11px;font-weight:700;background:rgba(0,0,0,.55);border-radius:6px;padding:3px 7px}
-.poster .new{position:absolute;right:10px;top:10px;z-index:1;font-size:11px;font-weight:800;background:var(--or);color:#0a0a0a;border-radius:6px;padding:3px 7px}
-.poster b{position:absolute;left:12px;right:10px;bottom:12px;z-index:1;font:700 16px/1.15 Poppins,sans-serif}
-.area-row{margin-top:26px}
-.area-row h3{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:10px}
-.area-row h3 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
-/* lista */
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff}
-.item:hover{border-color:#d4d4d8;background:#fafafa}
-.item .th{width:56px;height:56px;border-radius:12px;background:#111 center/cover;flex:none}
-.item b{display:block;font-size:14px;line-height:1.3}
-.item span{font-size:12px;color:var(--mut)}
-/* painel de série */
-.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(10,10,10,.55);align-items:flex-end;justify-content:center}
-.sheet.open{display:flex}
-.sheet .pn{background:#fff;width:min(760px,100%);max-height:88vh;overflow:auto;border-radius:24px 24px 0 0}
-@media (min-width:760px){.sheet{align-items:center}.sheet .pn{border-radius:24px}}
-.pn .hd{position:relative;height:220px;background:#111 center/cover;color:#fff;display:flex;align-items:flex-end;padding:20px}
-.pn .hd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.85))}
-.pn .hd h3{position:relative;z-index:1;margin:0;font-size:28px;line-height:1.1}
-.pn .hd small{position:relative;z-index:1;display:block;font-size:13px;opacity:.85;margin-bottom:4px}
-.pn .x{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px}
-.ep{display:flex;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line)}
-.ep:hover{background:#fafafa}
-.ep .k{font:800 22px Poppins,sans-serif;color:#d4d4d8;width:34px;flex:none}
-.ep b{display:block;font-size:15px}
-.ep p{margin:4px 0 0;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ep .seen{font-size:11px;font-weight:700;color:var(--or-ink)}
-/* busca */
-#results{display:none}
-body.searching #results{display:block}
-body.searching .hide-on-search{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:8px 14px;background:var(--soft);border:0;color:var(--ink)}
-.chip.on{background:var(--ink);color:#fff}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-footer{margin-top:56px;border-top:1px solid #ececef;padding:26px 0 40px;color:var(--mut);font-size:13px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<meta name="theme-color" content="#050406">
+<link rel="preload" href="fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="inicio.css">
+<script src="areas.js"></script>
+<script src="palco.js"></script>
 </head>
 <body>
-<header class="top">
-<div class="wrap">
-<a class="logo" href="./"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#ff6b1a"/></svg>MG <b>ESTUDOS</b></a>
-<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6470" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar materiais, séries e assuntos" aria-label="Buscar na biblioteca" autocomplete="off"><span class="kbd">/</span></label>
-<nav class="nav" aria-label="Seções"><a href="#mapa">Mapa</a><a href="#series">Séries</a><a href="#trilhas">Trilhas</a><a href="#todos">Todos</a></nav>
-</div>
-</header>
+<header class="topo"><div class="faixa">
+ <a class="marca" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#ff4b3a"/></svg>MG Estudos</a>
+ <a class="tp so-tela" href="#series">Séries</a>
+ <a class="tp so-tela" href="#trilhas">Trilhas</a>
+ <a class="tp so-tela" href="#todos">Todos</a>
+ <button class="tp" id="abreRev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="12" height="14" rx="2.5"/><path d="M8.5 7V5.500A2.500 2.500 0 0 1 11 3h6.500A2.500 2.500 0 0 1 20 5.500v9a2.500 2.500 0 0 1-2.500 2.500H16"/></svg>Revisar <b id="nRev"></b></button>
+ <button class="tp" id="abreBusca" type="button" aria-label="Buscar na biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4-4"/></svg></button>
+</div></header>
 
-<main>
-<section id="results" class="wrap blk" aria-live="polite"><h2 id="rtitle">Resultados</h2><div class="list" id="rlist"></div></section>
-
-<div class="hide-on-search">
-<section class="wrap hero">
-<div>
-<p class="eyebrow">Seu mapa de estudos</p>
-<h1>Tudo o que você estuda, ligado entre si.</h1>
-<p class="lead">Cada área do mapa abre as séries e os materiais dela. As trilhas levam de um assunto ao próximo, do mecanismo à prática.</p>
-</div>
-<a class="btn or" id="contBtn" href="#todos">Explorar a biblioteca</a>
+<section class="palco" id="palco" aria-label="Áreas da biblioteca">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <div class="cena"><div class="faixa">
+  <h1 id="h1">Seu corpo de conhecimento</h1>
+  <p class="frase" id="frase" aria-live="polite">Toque numa área para o corpo mudar, ou comece pela sessão de hoje.</p>
+  <div class="acoes"><a class="bt cheio" id="ac1" href="#hoje">Sessão de hoje</a><a class="bt vidro" id="ac2" href="#series">Ver as séries</a></div>
+  <div class="areas" id="areas" role="group" aria-label="Escolher área"></div>
+ </div></div>
 </section>
 
-<section class="wrap" id="mapa" aria-label="Mapa do conhecimento">
-<div class="map" id="map"></div>
-</section>
+<main class="sala">
+ <section class="blk" id="hoje"><div class="faixa">
+  <h2>Sessão de hoje</h2>
+  <p class="sub">Primeiro puxe da memória, depois avance no conteúdo. Nessa ordem fixa mais.</p>
+  <div class="hoje" id="grade"></div>
+ </div></section>
 
-<section class="wrap blk">
-<div class="stats" id="stats"></div>
-</section>
+ <section class="blk" id="series">
+  <div class="faixa"><div class="cab"><h2>Séries</h2></div></div>
+  <div id="estantes"></div>
+ </section>
 
-<section class="wrap blk">
-<h2>Continue de onde parou</h2>
-<div class="cards3" id="cont"></div>
-</section>
+ <section class="blk" id="trilhas"><div class="faixa">
+  <h2>Trilhas</h2>
+  <p class="sub">Caminhos que atravessam séries diferentes, na ordem em que um assunto apoia o outro.</p>
+  <div class="trilhas" id="trs"></div>
+ </div></section>
 
-<section class="wrap blk" id="trilhas">
-<h2>Trilhas guiadas</h2>
-<p class="sub">Sequências que atravessam séries diferentes, na ordem em que os assuntos se apoiam.</p>
-<div class="trails" id="trails"></div>
-</section>
-
-<section class="wrap blk" id="series">
-<div class="row-head"><h2>Séries</h2><a href="#todos">ver todos os materiais →</a></div>
-<div id="shelves"></div>
-</section>
-
-<section class="wrap blk">
-<h2>Recém-chegados</h2>
-<div class="list" id="recent"></div>
-</section>
-
-<section class="wrap blk" id="todos">
-<h2>Todos os materiais</h2>
-<div class="chips" id="fchips"></div>
-<div class="list" id="all"></div>
-</section>
-</div>
+ <section class="blk" id="todos"><div class="faixa">
+  <h2>Todos os materiais</h2>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por área"></div>
+  <div class="linhas" id="linhas"></div>
+  <button class="bt vidro mais" id="mais" type="button"></button>
+ </div></section>
 </main>
+<footer><div class="faixa">Biblioteca de estudos de Matheus Garrido. Modelos anatômicos derivados do <a href="https://www.z-anatomy.com" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0). Capas geradas por IA.</div></footer>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="pn"><div class="hd" id="shHd"><button class="x" type="button" aria-label="Fechar" id="shX">×</button><div><small id="shSub"></small><h3 id="shTitle"></h3></div></div><div id="shList"></div></div></div>
-
-<footer><div class="wrap">Biblioteca de estudos MG COACH · Matheus Garrido · capas geradas por IA para esta biblioteca.</div></footer>
-
-<script>
-{
-const AREAS=[
- {id:'fis',name:'Fisiologia',c:'#ff6b1a',x:50,y:50,center:true,cover:'fisiologia-endocrina'},
- {id:'bio',name:'Biomecânica e anatomia',c:'#60a5fa',x:20,y:22,cover:'biomecanica-1'},
- {id:'tre',name:'Treino e hipertrofia',c:'#f97316',x:22,y:76,cover:'treino-hipertrofia'},
- {id:'hor',name:'Hormônios e farmacologia',c:'#a78bfa',x:78,y:20,cover:'farmacologia-hormonal'},
- {id:'nut',name:'Nutrição e suplementação',c:'#4ade80',x:79,y:76,cover:'nutricao-haluch'},
- {id:'neu',name:'Neurociência',c:'#fbbf24',x:50,y:9,cover:'nootropicos'},
- {id:'gra',name:'Graduação',c:'#f472b6',x:50,y:90,cover:'tutorias-graduacao'},
- {id:'cie',name:'Ciência e método',c:'#22d3ee',x:13,y:50,cover:'metodologia-cientifica'}
-];
-const LINKS=[['fis','bio'],['fis','tre'],['fis','hor'],['fis','nut'],['fis','neu'],['fis','gra'],['bio','tre'],['hor','nut'],['bio','gra'],['tre','nut'],['cie','fis'],['cie','tre'],['cie','gra']];
-const SERIE_INFO={
- 'Farmacologia Hormonal':['hor','farmacologia-hormonal'],'Perfis dos Compostos':['hor','perfis-dos-compostos'],'Jornada Kaminski':['hor','jornada-kaminski'],
- 'Fisiologia Endócrina (CBMF)':['fis','fisiologia-endocrina'],'Bioquímica do Exercício (CBMF)':['fis','bioquimica-do-exercicio'],'Fisiologia Metabólica':['fis','fisiologia-metabolica'],'Bioquímica (Lehninger)':['fis','bioquimica-lehninger'],'Fisiologia (Guyton)':['fis','fisiologia-guyton'],'Fisiologia do Exercício (Powers)':['fis','fisiologia-do-exercicio-powers'],'Endurance (CBMF)':['fis','endurance'],
- 'Biomecânica 1 (CBMF)':['bio','biomecanica-1'],'Biomecânica 2 (CBMF)':['bio','biomecanica-2'],'Anatomia (CBMF)':['bio','anatomia'],'Avaliação Postural (CBMF)':['bio','avaliacao-postural'],'Biomecânica (Hall)':['bio','biomecanica-hall'],'Cinesiologia (Neumann)':['bio','cinesiologia-neumann'],
- 'Artigos Comentados':['tre','artigos-comentados'],'Glúteos':['tre','gluteos'],
- 'Biomecânica e Dieta Feminina (Livro)':['nut','biomecanica-e-dieta-feminina'],'Nutrição Haluch':['nut','nutricao-haluch'],
- 'Tutoria (Graduação)':['gra','tutorias-graduacao'],'Graduação':['gra','tutorias-graduacao'],
- 'Neurociência':['neu','nootropicos'],
- 'Metodologia Científica (CBMF)':['cie','metodologia-cientifica'],
- 'Posts Destrinchados':['fis','posts-destrinchados']
-};
-const AVULSO=[ // [regex no arquivo, área, capa]
- [/leitura-de-exames/,'fis','fisiologia-endocrina'],
- [/colesterol/,'hor','colesterol-hormonios'],[/testosterona|interacoes-hormonais/,'hor','farmacologia-hormonal'],
- [/contracao-muscular|fgf21/,'fis','bioquimica-do-exercicio'],
- [/nutricao-do-atleta/,'nut','nutricao-haluch'],
- [/torque-/,'bio','biomecanica-1'],
- [/joelho|coluna|workshop-biomecanica|perfil-de-resistencia|dor-lombar|pullover|vasto/,'bio','biomecanica-articular'],
- [/creatina|pre-treino|ciclo-de-carbo|suplement/,'nut','suplementacao'],
- [/socorros/,'gra','primeiros-socorros'],
- [/tutoria|atlas|histolog|epitel|historia-ef|fut7|pliometria/,'gra','tutorias-graduacao'],
- [/nootrop/,'neu','nootropicos'],
- [/./,'tre','treino-hipertrofia']
-];
-const TRAILS=[
- {t:'Do colesterol ao anabolizante',d:'Do mecanismo da síntese de hormônios aos compostos usados na prática.',f:['colesterol-da-digestao-aos-hormonios.html','fisiologia-3-pancreas-gonadas.html','farmacologia-hormonal-2-testosterona-dht.html','perfil-3-familia-19-nor.html']},
- {t:'Do torque ao exercício',d:'A física do movimento aplicada a escolher e ajustar exercícios.',f:['biomecanica1-2-torque-alavancas.html','biomecanica2-2-forca-comprimento.html','perfil-de-resistencia.html','agachamento-vs-legpress.html']},
- {t:'Energia: da célula ao treino',d:'Como o corpo produz energia e o que isso muda na prescrição.',f:['fisiologia-metabolica-0-1-sinalizacao.html','bioquimica-3-bioenergetica.html','bioquimica-4-fadiga.html','endurance-1-fisiologia.html']}
-];
-const cov=s=>'capas/'+s+'.jpg';
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LS={};try{LS=JSON.parse(localStorage.getItem('mgb-hist')||'{}')}catch(e){LS={}}
-LS.open=LS.open||{};LS.days=LS.days||[];
-const today=new Date().toISOString().slice(0,10);
-if(LS.days[LS.days.length-1]!==today){LS.days.push(today);LS.days=LS.days.slice(-60)}
-const save=()=>{try{localStorage.setItem('mgb-hist',JSON.stringify(LS))}catch(e){}};save();
-
-function areaOf(m){if(m.serie&&SERIE_INFO[m.serie])return SERIE_INFO[m.serie];for(const [re,a,c] of AVULSO)if(re.test(m.arquivo))return [a,c];return ['tre','treino-hipertrofia']}
-function hrefOf(m){return m.link||m.arquivo}
-function track(a){a.addEventListener('click',()=>{LS.open[a.dataset.f]=Date.now();save()})}
-
-fetch('estudos.json?v='+Date.now()).then(r=>r.json()).then(D=>{
- D.forEach((m,i)=>{const [a,c]=areaOf(m);m._a=a;m._c=c;m._i=i});
- const byA={};AREAS.forEach(a=>byA[a.id]=[]);D.forEach(m=>byA[m._a].push(m));
- const series={};D.forEach(m=>{if(m.serie){(series[m.serie]=series[m.serie]||[]).push(m)}});
- Object.values(series).forEach(l=>l.reverse());
- // mapa
- const map=document.getElementById('map');
- let svg='<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
- LINKS.forEach(([p,q])=>{const A=AREAS.find(a=>a.id===p),B=AREAS.find(a=>a.id===q);svg+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2e2e33" stroke-width=".35" vector-effect="non-scaling-stroke" style="stroke-width:2px"/>`});
- svg+='</svg>';
- map.innerHTML=svg+AREAS.map(a=>{const ns=new Set(byA[a.id].map(m=>m.serie).filter(Boolean)).size;return `<a class="node${a.center?' center':''}" href="#area-${a.id}" style="left:${a.x}%;top:${a.y}%;--c:${a.c}" data-area="${a.id}"><i></i><span><b>${esc(a.name)}</b><small>${byA[a.id].length} ${byA[a.id].length===1?'material':'materiais'}${ns?' · '+ns+(ns===1?' série':' séries'):''}</small></span></a>`}).join('')+'<div class="leg">Toque numa área para ver as séries dela · linhas = assuntos que se apoiam</div>';
- // estatísticas
- const opened=Object.entries(LS.open).sort((a,b)=>b[1]-a[1]);
- let streak=0;{let d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(LS.days.includes(k)){streak++;d.setDate(d.getDate()-1)}else break}}
- const week=opened.filter(([f,t])=>Date.now()-t<7*864e5).length;
- const last7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return LS.days.includes(d.toISOString().slice(0,10))});
- document.getElementById('stats').innerHTML=`<div class="stat"><span>Sequência de estudo</span><b>${streak} ${streak===1?'dia':'dias'}</b><div class="dots">${last7.map(o=>`<i class="${o?'on':''}"></i>`).join('')}</div></div><div class="stat"><span>Abertos nos últimos 7 dias</span><b>${week} ${week===1?'material':'materiais'}</b></div><div class="stat"><span>Na biblioteca</span><b>${D.length} materiais</b><span>${Object.keys(series).length} séries · ${AREAS.length} áreas</span></div>`;
- // continue
- const byF={};D.forEach(m=>byF[m.arquivo]=m);
- const recentOpen=opened.map(([f])=>byF[f]).filter(Boolean).slice(0,3);
- const contEl=document.getElementById('cont');
- const card=m=>{const A=AREAS.find(a=>a.id===m._a);return `<a class="cont" href="${esc(hrefOf(m))}" data-f="${esc(m.arquivo)}"><div class="cv" style="background-image:url('${cov(m._c)}')"></div><div class="bd"><span class="tagc" style="color:${A.c==='#ff6b1a'?'#c2410c':'#52525b'}">${esc(m.serie||A.name)}</span><b>${esc(m.titulo)}</b><div class="meta">${esc(m.data||'')}</div></div></a>`};
- contEl.innerHTML=recentOpen.length?recentOpen.map(card).join(''):D.slice(0,3).map(card).join('');
- if(recentOpen.length){const b=document.getElementById('contBtn');b.textContent='Continuar: '+recentOpen[0].titulo.slice(0,38)+(recentOpen[0].titulo.length>38?'…':'');b.href=hrefOf(recentOpen[0]);b.dataset.f=recentOpen[0].arquivo;track(b)}
- // trilhas
- document.getElementById('trails').innerHTML=TRAILS.map(t=>{const ms=t.f.map(f=>byF[f]).filter(Boolean);let now=ms.findIndex(m=>!LS.open[m.arquivo]);return `<div class="trail"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p><div class="steps" style="--n:${ms.length}">${ms.map((m,i)=>`<a class="step ${LS.open[m.arquivo]?'done':(i===now?'now':'')}" href="${esc(hrefOf(m))}" data-f="${esc(m.arquivo)}"><em>${i+1}${LS.open[m.arquivo]?' · feito ✓':(i===now?' · agora':'')}</em><div>${esc(m.titulo)}</div></a>`).join('')}</div></div>`}).join('');
- // prateleiras por área
- const NEWS=new Set(D.slice(0,6).map(m=>m.serie).filter(Boolean));
- document.getElementById('shelves').innerHTML=AREAS.map(a=>{
-   const ss=Object.keys(series).filter(s=>series[s][0]._a===a.id);
-   const av=byA[a.id].filter(m=>!m.serie);
-   const posters=ss.map(s=>{const info=SERIE_INFO[s]||[a.id,a.cover];return `<a class="poster" href="#" data-serie="${esc(s)}" style="background-image:url('${cov(info[1])}')"><span class="n">${series[s].length} ${series[s].length===1?'parte':'partes'}</span>${NEWS.has(s)?'<span class="new">NOVO</span>':''}<b>${esc(s.replace(/ \((CBMF|Livro|Graduação)\)/,''))}</b></a>`});
-   if(av.length)posters.push(`<a class="poster" href="#" data-avulsos="${a.id}" style="background-image:url('${cov(av[0]._c)}')"><span class="n">${av.length} ${av.length===1?'material':'materiais'}</span><b>${esc(a.name)}: avulsos</b></a>`);
-   if(!posters.length)return '';
-   return `<div class="area-row" id="area-${a.id}" style="--c:${a.c}"><h3><i></i>${esc(a.name)}</h3><div class="shelf">${posters.join('')}</div></div>`}).join('');
- // recentes
- const item=m=>`<a class="item" href="${esc(hrefOf(m))}" data-f="${esc(m.arquivo)}"><span class="th" style="background-image:url('${cov(m._c)}')"></span><span><b>${esc(m.titulo)}</b><span>${esc(m.serie||AREAS.find(a=>a.id===m._a).name)} · ${esc(m.data||'')}</span></span></a>`;
- document.getElementById('recent').innerHTML=D.slice(0,8).map(item).join('');
- // todos + filtro
- let filt='all';const fc=document.getElementById('fchips');
- const drawAll=()=>{document.getElementById('all').innerHTML=D.filter(m=>filt==='all'||m._a===filt).map(item).join('');document.querySelectorAll('#all a').forEach(track)};
- fc.innerHTML='<button class="chip on" data-a="all" type="button">Todas</button>'+AREAS.map(a=>`<button class="chip" data-a="${a.id}" type="button"><i style="width:9px;height:9px;border-radius:50%;background:${a.c}"></i>${esc(a.name)}</button>`).join('');
- fc.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.a;fc.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawAll()}));
- drawAll();
- // painel de série
- const sh=document.getElementById('sheet');
- const openSheet=(title,sub,img,list)=>{document.getElementById('shTitle').textContent=title;document.getElementById('shSub').textContent=sub;document.getElementById('shHd').style.backgroundImage=`url('${img}')`;
-   document.getElementById('shList').innerHTML=list.map((m,i)=>`<a class="ep" href="${esc(hrefOf(m))}" data-f="${esc(m.arquivo)}"><span class="k">${i+1}</span><span><b>${esc(m.titulo)}</b>${LS.open[m.arquivo]?'<span class="seen">aberto ✓</span>':''}<p>${esc(m.resumo||'')}</p></span></a>`).join('');
-   document.querySelectorAll('#shList a').forEach(track);sh.classList.add('open');document.getElementById('shX').focus()};
- const close=()=>sh.classList.remove('open');
- document.getElementById('shX').addEventListener('click',close);sh.addEventListener('click',e=>{if(e.target===sh)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- document.getElementById('shelves').addEventListener('click',e=>{const p=e.target.closest('.poster');if(!p)return;e.preventDefault();
-   if(p.dataset.serie){const s=p.dataset.serie;const info=SERIE_INFO[s];openSheet(s,series[s].length+' partes · '+AREAS.find(a=>a.id===series[s][0]._a).name,cov(info?info[1]:'treino-hipertrofia'),series[s])}
-   else{const a=AREAS.find(x=>x.id===p.dataset.avulsos);const l=byA[a.id].filter(m=>!m.serie);openSheet(a.name+': materiais avulsos',l.length+' materiais',cov(a.cover),l)}});
- // mapa → prateleira
- map.addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;map.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',x===n))});
- document.querySelectorAll('.cont,.step,#recent a').forEach(track);
- // busca
- const q=document.getElementById('q'),norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
- q.addEventListener('input',()=>{const v=norm(q.value.trim());document.body.classList.toggle('searching',!!v);if(!v)return;
-   const words=v.split(/\s+/);const r=D.filter(m=>{const t=norm(m.titulo+' '+(m.serie||'')+' '+m.resumo);return words.every(w=>t.includes(w))});
-   document.getElementById('rtitle').textContent=r.length+(r.length===1?' resultado':' resultados')+' para “'+q.value.trim()+'”';
-   document.getElementById('rlist').innerHTML=r.length?r.map(item).join(''):'<div class="empty">Nada encontrado. Tente outra palavra, como “glúteo”, “insulina” ou “torque”.</div>';
-   document.querySelectorAll('#rlist a').forEach(track)});
- document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
-}).catch(()=>{document.getElementById('map').innerHTML='<div style="padding:30px">Não consegui carregar a lista de materiais. Recarregue a página.</div>'});
-}
-</script>
+<dialog class="gav" id="gav" aria-labelledby="gTit"></dialog>
+<dialog class="busca" id="busca" aria-label="Buscar"><div class="cx"><div class="cp"><input id="q" type="search" placeholder="Glúteo, insulina, torque…" aria-label="Buscar na biblioteca" autocomplete="off" enterkeyhint="search"><button class="tp" type="button" data-fecha>Fechar</button></div><div class="rs" id="rs"></div></div></dialog>
+<dialog class="sessao" id="sessao" aria-label="Revisão"><div class="fd"></div><div class="ses" id="ses"></div></dialog>
+<script src="inicio.js"></script>
 </body>
 </html>

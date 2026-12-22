@@ -1,51 +1,33 @@
-# Biblioteca MG COACH — como adicionar um novo material
+# Biblioteca de estudos · MG Estudos
 
-## O fluxo agora é simples (2 arquivos)
+Página inicial: `index.html` (com `inicio.css` e `inicio.js`). A versão anterior ficou em `index-v2.html`.
 
-A lista de estudos vive num único arquivo: **`estudos.json`**.
-O `index.html` lê esse arquivo e monta os cards sozinho. **Você nunca mais mexe no `index.html`.**
+## Como a biblioteca está montada
+| Arquivo | Para que serve |
+|---|---|
+| `areas.js` | As 8 áreas (nome, luz, forma 3D), a capa de cada série e as regras que dizem a área e a forma de cada material pelo nome do arquivo. **Fonte única**: a página inicial e os materiais leem daqui |
+| `palco.js` + `formas/` | Motor 3D e as 28 formas (anatomia real, moléculas, DNA, célula, fibra, curva normal) |
+| `imersao.css` + `imersao.js` | Camada de todos os materiais: capa imersiva, folha de leitura, doca, índice, modo foco, fecho de seção, "Ligado a este assunto" |
+| `mgcoach.css` + `mgcoach.js` | Componentes do miolo (blocos, tabelas, cartões) e tema claro/escuro |
+| `fontes.css` + `fontes/` | Mona Sans (títulos) e Inter (texto), guardadas no site |
+| `estudos.json` | Catálogo. Entrada nova na posição 0 |
+| `flashcards.json` | Cartões da revisão espaçada |
 
-A cada estudo novo, o Claude te entrega:
-1. O **HTML do estudo** → você sobe na pasta `estudos/`
-2. O **`estudos.json` já atualizado** → você substitui o antigo
+## Material novo
+1. Usar o molde de um material recente (`<div class="hero">` com `eyebrow`, `h1` e `lede`; depois `<main>` com `<section id>`). Não precisa montar capa: ela nasce do `hero`.
+2. Colar antes de `</head>`, depois do `<style>` da página:
+   `<!-- IMERSAO --><script src="areas.js"></script><link rel="stylesheet" href="imersao.css"><script src="palco.js" defer></script><script src="imersao.js" defer></script><!-- /IMERSAO -->`
+3. A área e a forma 3D saem do nome do arquivo (regras em `areas.js`). Para forçar uma forma: `<html data-forma="joelho">`.
+4. Entrada no `estudos.json` (posição 0) e cartões no `flashcards.json`: `"arquivo.html":[["assunto","pergunta","resposta"], …]`. O texto da pergunta é a chave do histórico: mudar a pergunta zera o cartão.
+5. Série nova: capa em `capas/` e uma linha em `CAPAS`, no `areas.js`.
 
-Pronto. O card novo aparece na home automaticamente, com filtro e tudo.
+## Regras de cor
+- A luz da área pinta capa, títulos, progresso e doca. **Não** pinta o conteúdo.
+- No miolo a cor tem significado fixo: azul = veio da aula ou do post, laranja = aprofundamento, verde = prática, vermelho = cuidado.
+- Leitura em fundo branco por padrão; o escuro fica no botão do topo.
 
-## Se quiser editar o estudos.json você mesmo
+## O que fica guardado no aparelho (localStorage)
+`mgb-hist` (abertos e dias), `mgb-prog` (progresso por material), `mgb-sec` (Consegui / Rever depois), `mgb-srs` (revisão espaçada), `mgb-novos` (cartões novos do dia).
 
-É uma lista. Cada estudo é um bloco entre chaves `{ }`, separado por vírgula.
-Coloque o mais novo **no topo** (primeiro da lista). Modelo:
-
-```json
-{
-  "titulo": "Título do estudo",
-  "categoria": "treino",
-  "data": "Jul · 2026",
-  "resumo": "Uma ou duas frases sobre o que o material cobre.",
-  "arquivo": "nome-do-arquivo.html"
-}
-```
-
-Regras:
-- **categoria** deve ser uma destas (sem acento, minúsculo): `biomecanica`, `treino`, `nutricao`, `suplementacao`
-- **arquivo** é só o nome do arquivo dentro de `estudos/` (sem a pasta)
-- Todo bloco, menos o último, termina com vírgula
-- Não esqueça as aspas
-
-## Estrutura do site
-
-```
-/ (raiz do repositório)
-├── index.html       ← a home (não precisa editar)
-├── estudos.json     ← a lista de estudos (você atualiza)
-└── estudos/
-    └── agachamento-vs-legpress.html
-```
-
-## Publicar no GitHub Pages
-1. Suba `index.html`, `estudos.json` e a pasta `estudos/` para a raiz do repositório.
-2. Settings → Pages → branch `main`, pasta `/` (root).
-3. Aguarde 2–3 min e teste em aba anônima.
-
-## Observação técnica
-Abrir o `index.html` com dois cliques no computador (modo `file://`) **não carrega os cards** — é uma proteção do navegador, e é esperado. No GitHub Pages (ou qualquer servidor) funciona normalmente. Para testar localmente, o Claude pode rodar um servidor simples.
+## Créditos
+Modelos anatômicos derivados do Z-Anatomy (CC BY-SA 4.0): as formas em `formas/` seguem a mesma licença. Mona Sans e Inter: SIL Open Font License.

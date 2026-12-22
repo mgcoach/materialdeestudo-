@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html data-solta lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -109,17 +109,19 @@ footer{color:var(--muted);font-size:.85rem;margin-top:50px;border-top:1px solid 
 </style>
 <link rel="stylesheet" href="tutoria-skin.css">
 <script>try{if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<!-- IMERSAO --><script src="areas.js"></script><link rel="stylesheet" href="imersao.css"><script src="palco.js" defer></script><script src="imersao.js" defer></script><!-- /IMERSAO -->
 </head>
-<body>
+<body><!-- CAPA --><div class="capa"><a class="mca" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg>MG COACH<span>Biblioteca</span></a><h1>Prova prática de Biomorfofuncional I</h1><p class="lede">Ossos, músculos, lâminas e células, desenhados para você aprender a apontar e nomear. Ative o <b>modo prova</b> no topo: as legendas ficam borradas e você revela uma a uma, como na bancada. Toque num número do desenho para achar o nome na legenda.</p></div>
+<div class="folha">
 <div class="bar"><div class="bar-in">
   <span class="bar-t">Atlas de bancada</span>
   <button class="tg" id="bProva" aria-pressed="false" title="Esconde os nomes das legendas: toque para revelar">Modo prova</button>
   <button class="tg" id="bTema" aria-label="Alternar tema claro/escuro">Tema</button>
 </div></div>
 <main>
-<header class="hero">
-  <h1>Prova prática de Biomorfofuncional I</h1>
-  <p>Ossos, músculos, lâminas e células, desenhados para você aprender a apontar e nomear. Ative o <b>modo prova</b> no topo: as legendas ficam borradas e você revela uma a uma, como na bancada. Toque num número do desenho para achar o nome na legenda.</p>
+<header class="hero propria">
+  <div role="presentation" class="na-capa">Prova prática de Biomorfofuncional I</div>
+  <p class="na-capa">Ossos, músculos, lâminas e células, desenhados para você aprender a apontar e nomear. Ative o <b>modo prova</b> no topo: as legendas ficam borradas e você revela uma a uma, como na bancada. Toque num número do desenho para achar o nome na legenda.</p>
   <span class="count" id="countdown">Prova na sexta, 18/09</span>
   <div class="cta"><a class="p" href="#treino">Treinar identificação</a><a href="#s-pelve">Começar pelo cíngulo pélvico</a></div>
 </header>
@@ -481,5 +483,6 @@ function nova(){respondido=false;const pool=D.filter(d=>filtro==='Tudo'||d.bl===
 document.getElementById('qn').addEventListener('click',nova);drawChips();nova();
 </script>
 <script>(function(){var b=document.querySelector('.bar-in')||document.querySelector('.bar');if(!b||b.querySelector('.mgb'))return;var a=document.createElement('a');a.className='mgb';a.href='index.html';a.title='Voltar à Biblioteca';a.setAttribute('aria-label','Voltar à Biblioteca MG COACH');a.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 1.5l2.95 6.55 7.05.62-5.3 4.73 1.6 6.9L12 16.9 5.7 20.8l1.6-6.9L2 9.17l7.05-.62L12 1.5z" fill="#ff6b1a"/></svg>';b.insertBefore(a,b.firstChild)})();</script>
+</div><!-- /folha -->
 </body>
 </html>

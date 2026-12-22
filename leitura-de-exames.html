@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html data-solta lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -99,14 +99,16 @@ table.ex td.flag{color:var(--red);font-weight:600;font-size:.85rem}
 .foot{margin-top:3rem;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
 @media print{.bar,.wbox,.busca{display:none}details.mk{break-inside:avoid}}
 </style>
+<!-- IMERSAO --><script src="areas.js"></script><link rel="stylesheet" href="imersao.css"><script src="palco.js" defer></script><script src="imersao.js" defer></script><!-- /IMERSAO -->
 </head>
-<body>
+<body><!-- CAPA --><div class="capa"><a class="mca" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg>MG COACH<span>Biblioteca</span></a><p class="eyebrow">Fisiologia aplicada · Exames laboratoriais</p><h1>Leitura de Exames <em>do Atleta</em></h1><p class="lede">Não é decorar valor de referência. É entender <b>o que cada marcador mede</b>, <b>por que ele sobe ou desce</b>, o que o treino faz com ele, como os marcadores se explicam entre si e <b>quando o aluno precisa de um médico</b>.</p></div>
+<div class="folha">
 <div class="bar"><div class="bar-in"><a class="mgb" href="index.html" aria-label="Voltar à biblioteca"><svg viewBox="0 0 24 24"><path fill="#ff6b1a" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></a><span class="t">Leitura de Exames do Atleta</span><a class="btn" href="#casos">Casos</a></div></div>
 <main>
-<header class="hero">
-<div class="kicker">Fisiologia aplicada · Exames laboratoriais</div>
-<h1>Leitura de Exames <span>do Atleta</span></h1>
-<p class="lede">Não é decorar valor de referência. É entender <b>o que cada marcador mede</b>, <b>por que ele sobe ou desce</b>, o que o treino faz com ele, como os marcadores se explicam entre si e <b>quando o aluno precisa de um médico</b>.</p>
+<header class="hero propria">
+<div class="na-capa kicker">Fisiologia aplicada · Exames laboratoriais</div>
+<div role="presentation" class="na-capa">Leitura de Exames <span>do Atleta</span></div>
+<p class="na-capa lede">Não é decorar valor de referência. É entender <b>o que cada marcador mede</b>, <b>por que ele sobe ou desce</b>, o que o treino faz com ele, como os marcadores se explicam entre si e <b>quando o aluno precisa de um médico</b>.</p>
 <div class="scope"><b>Seu papel:</b> o profissional de Educação Física usa o exame para ajustar treino, recuperação e orientar hábitos, e para reconhecer sinais de risco e encaminhar. Diagnóstico, prescrição de medicamento e ajuste de tratamento são do médico. Este material segue essa linha: ensina a ler, a cruzar e a encaminhar.</div>
 <div class="toc"><a href="#metodo"><span>Base</span>Como ler um laudo</a><a href="#coleta"><span>Base</span>Antes da coleta</a><a href="#p-hemo"><span>Painel</span>Hemograma e ferro</a><a href="#p-glic"><span>Painel</span>Glicose e sensibilidade à insulina</a><a href="#p-lip"><span>Painel</span>Lipídios</a><a href="#p-card"><span>Painel</span>Coração e vasos</a><a href="#p-coag"><span>Painel</span>Coagulação</a><a href="#p-ren"><span>Painel</span>Rim e hidratação</a><a href="#p-fig"><span>Painel</span>Fígado e músculo</a><a href="#p-ele"><span>Painel</span>Eletrólitos</a><a href="#p-min"><span>Painel</span>Minerais-traço</a><a href="#p-vit"><span>Painel</span>Vitaminas</a><a href="#p-gon"><span>Painel</span>Eixo gonadal masculino</a><a href="#p-fem"><span>Painel</span>Hormônios femininos</a><a href="#p-adr"><span>Painel</span>Adrenal, estresse e pressão</a><a href="#p-tir"><span>Painel</span>Tireoide</a><a href="#p-cres"><span>Painel</span>Crescimento, apetite e tecido adiposo</a><a href="#p-osso"><span>Painel</span>Osso</a><a href="#p-inf"><span>Painel</span>Inflamação e imunidade</a><a href="#p-fad"><span>Painel</span>Monitoramento de fadiga</a><a href="#p-perf"><span>Painel</span>Desempenho</a><a href="#padroes"><span>Macro</span>Leitura cruzada</a><a href="#hormonios"><span>Macro</span>Aluno que usa hormônios</a><a href="#calc"><span>Ferramentas</span>Calculadoras</a><a href="#casos"><span>Treino</span>Casos comentados</a><a href="#refs"><span>Fontes</span>Referências</a></div>
 </header>
@@ -331,5 +333,6 @@ W.busca=function(box){var inp=H('input','busca',box);inp.type='search';inp.place
 document.querySelectorAll('[data-w]').forEach(function(b){var f=W[b.getAttribute('data-w')];if(f)try{f(b)}catch(e){b.textContent='Erro: '+e.message;console.error(e)}});
 })();
 </script>
+</div><!-- /folha -->
 </body>
 </html>
