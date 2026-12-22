@@ -92,7 +92,7 @@ window.Palco=function(cv,op){
   function tam(){var b=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,b.width>1100?1.5:2);var w=Math.max(1,Math.round(b.width*dpr)),h=Math.max(1,Math.round(b.height*dpr));if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}}
   function quadro(agora){
     raf=0;if(!vis)return;
-    var dt=Math.min((agora-ult)/1000,.05);ult=agora;var T=(agora-t0)/1000;tam();
+    var dt=Math.min((agora-ult)/1000,.25);ult=agora;var T=(agora-t0)/1000;tam();
     if(E.mix<1)E.mix=calma?1:Math.min(1,(agora-ini)/dur);
     E.scatter+=(0-E.scatter)*(1-Math.exp(-dt*2.6))*(pronto?1:0);if(E.scatter<.002)E.scatter=0;
     for(var i=0;i<3;i++)E.cor[i]+=(E.cB[i]-E.cor[i])*(1-Math.exp(-dt*3));
